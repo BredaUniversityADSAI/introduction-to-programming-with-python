@@ -38,6 +38,11 @@ If you changed the material, say so (for example "adapted from").
 ## Not covered by these licenses
 
 - The name and logo of Breda University of Applied Sciences.
+- The photos of computer parts in `images/computer-literacy/` (`cpu.jpg`, `gpu.jpg`, `ram.jpg`, `ssd.jpg`,
+  `hdd.jpg`): from Wikimedia Commons under CC BY 4.0 or CC BY-SA 3.0, with author and license in their
+  captions on the Computer Literacy page and in `images/computer-literacy/credits.json`.
+- Screenshots of Google Colab (`images/getting-started/`, `images/computer-literacy/colab_ram_disk.jpg`):
+  the Colab interface belongs to Google.
 - The screenshots linked from external sites (for example the terminal screenshots in Module 5), and
   the websites and APIs that the course links to or uses.
 - The font files in `fonts/` (Source Sans Pro, SIL Open Font License, see `fonts/OFL.txt`).

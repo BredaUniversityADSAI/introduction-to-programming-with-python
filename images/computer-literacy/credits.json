@@ -1,0 +1,37 @@
+{
+ "cpu": {
+  "file": "AMD Ryzen 9 9950X.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:AMD_Ryzen_9_9950X.jpg",
+  "author": "4300streetcar",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "gpu": {
+  "file": "MSI GeForce RTX 3070 VENTUS 3X OC.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:MSI_GeForce_RTX_3070_VENTUS_3X_OC.jpg",
+  "author": "TheStriker",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "ram": {
+  "file": "16 GiB-DDR4-RAM-Riegel RAM019FIX Small Crop 90 PCNT.png",
+  "source": "https://commons.wikimedia.org/wiki/File:16_GiB-DDR4-RAM-Riegel_RAM019FIX_Small_Crop_90_PCNT.png",
+  "author": "PantheraLeo1359531",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "ssd": {
+  "file": "Western Digital SN850X NVME solid state drive 8TB front side.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Western_Digital_SN850X_NVME_solid_state_drive_8TB_front_side.jpg",
+  "author": "4300streetcar",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "hdd": {
+  "file": "Laptop-hard-drive-exposed.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Laptop-hard-drive-exposed.jpg",
+  "author": "Evan-Amos",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+ }
+}

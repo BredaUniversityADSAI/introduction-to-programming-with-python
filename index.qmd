@@ -122,7 +122,7 @@ Are you a BUas student? Follow your course in the BUas learning environment.
 
 ### Variables & Conditionals
 
-Values and types, variables, operators, user input, reading error messages, and making decisions with `if`, `elif` and `else`.
+Your first notebook in Colab, then values and types, variables, operators, error messages, and decisions with `if`, `elif` and `else`. Followed by a page on computer literacy: hardware, files, the terminal and networks.
 :::
 
 ::: {.py-module}

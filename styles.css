@@ -2494,3 +2494,129 @@ body.quarto-dark .py-module {
     min-height: 0;
   }
 }
+
+/* Screenshots on Getting Started and Computer Literacy */
+.gs-shot img,
+img.gs-shot {
+  border: 1px solid #d7dde5;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(18, 38, 63, 0.08);
+}
+
+/* Computer Literacy: file manager and terminal windows (drawn in HTML, not screenshots) */
+.cl-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1rem 0 1.5rem 0;
+}
+
+@media (max-width: 700px) {
+  .cl-compare {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cl-files,
+.cl-terminal {
+  margin: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #d7dde5;
+  box-shadow: 0 6px 18px rgba(18, 38, 63, 0.08);
+}
+
+.cl-terminal-wide {
+  margin: 0.5rem 0 1rem 0;
+}
+
+.cl-window-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.7rem;
+  background: #e9edf2;
+  font-size: 0.8rem;
+  color: #475467;
+}
+
+.cl-window-bar span {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: #c3ccd6;
+}
+
+.cl-window-bar em {
+  font-style: normal;
+  margin-left: 0.5rem;
+}
+
+.cl-terminal .cl-window-bar {
+  background: #1d2b38;
+  color: #c3ccd6;
+}
+
+.cl-terminal .cl-window-bar span {
+  background: #3b4f63;
+}
+
+.cl-terminal pre {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  background: #0f1a24;
+  color: #d5dde6;
+  border: 0;
+  border-radius: 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.cl-terminal .p { color: #8fd18a; }
+.cl-terminal .c { color: #ffffff; font-weight: 600; }
+
+.cl-files ul {
+  list-style: none;
+  margin: 0;
+  padding: 0.7rem 1rem;
+  background: #ffffff;
+}
+
+.cl-files li {
+  padding: 0.25rem 0;
+  font-size: 0.92rem;
+}
+
+.cl-files li i {
+  color: #00558c;
+  margin-right: 0.4rem;
+}
+
+.cl-files figcaption,
+.cl-terminal figcaption {
+  font-size: 0.8rem;
+  text-align: center;
+  padding: 0.35rem;
+  background: #f6f8fb;
+  color: #667085;
+}
+
+body.quarto-dark .cl-files ul { background: #18222c; }
+body.quarto-dark .cl-files figcaption,
+body.quarto-dark .cl-terminal figcaption { background: #111820; color: #9aa8b6; }
+body.quarto-dark .cl-files,
+body.quarto-dark .cl-terminal { border-color: #2a3744; }
+body.quarto-dark .cl-window-bar { background: #22303d; color: #c3ccd6; }
+body.quarto-dark .gs-shot img,
+body.quarto-dark img.gs-shot { border-color: #2a3744; }
+
+.cl-terminal {
+  display: flex;
+  flex-direction: column;
+}
+
+.cl-terminal pre {
+  flex: 1;
+}

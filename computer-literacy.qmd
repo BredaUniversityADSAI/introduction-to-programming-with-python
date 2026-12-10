@@ -1,0 +1,436 @@
+---
+title: "Computer Literacy"
+---
+
+In Module 1 you wrote your first programs. This page explains what happens inside the computer that runs them, and the words you need for the rest of the course: in [Set Up Your Computer](setup.qmd) you install tools from a terminal, and in Module 4 your programs read files and get data from the internet. You don't need to remember everything at once; come back to this page when you need it.
+
+You can try the Python examples on this page in a Colab notebook: open one of your notebooks, add a code cell with "+ Code" and paste the example into it. You can try the terminal commands on your own computer.
+
+## 1. The parts of a computer {#hardware}
+
+A computer has physical parts, the **hardware**, and programs that run on them, the **software**. Your Python code is software. Four parts of the hardware matter most for programming.
+
+::: {.column-margin}
+**Hardware** are the physical parts of a computer; **software** are the programs that run on it.
+:::
+
+### The CPU {#cpu}
+
+![A CPU, seen from the top. The chip itself is under the metal cover. Photo: [4300streetcar](https://commons.wikimedia.org/wiki/File:AMD_Ryzen_9_9950X.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via Wikimedia Commons.](images/computer-literacy/cpu.jpg){width="40%" fig-alt="A square computer processor with a metal cover, seen from above."}
+
+The **CPU** (central processing unit, or processor) carries out the instructions of a program, one small step after another: add two numbers, compare two numbers, copy a value from one place to another. It does billions of these steps per second. Its speed is given in gigahertz (GHz): 3 GHz means three billion steps per second. Most CPUs today contain several **cores**, independent processors on one chip that can work on different tasks at the same time.
+
+::: {.column-margin}
+The **CPU** carries out the instructions of programs. A CPU with several **cores** can work on several tasks at once.
+:::
+
+When you run `hours_per_week = hours_per_day * 7`, Python turns this line into many small steps for the CPU: get the value of `hours_per_day`, multiply it by 7, and store the result under the name `hours_per_week`.
+
+Try it: this shows how many cores the computer that runs your code has.
+
+```python
+import os
+print(os.cpu_count())
+```
+
+In Colab, this prints `2` (it did when we wrote this page): Colab lends you two cores of a large computer in a Google data center. A laptop usually has between 4 and 16.
+
+### RAM: the working memory {#ram}
+
+![A RAM module of 16 GB. The black chips hold the data. Photo: [PantheraLeo1359531](https://commons.wikimedia.org/wiki/File:16_GiB-DDR4-RAM-Riegel_RAM019FIX_Small_Crop_90_PCNT.png), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via Wikimedia Commons.](images/computer-literacy/ram.jpg){width="75%" fig-alt="A long green circuit board with eight black memory chips."}
+
+**RAM** (random access memory) is the working memory of the computer. It holds the programs that are running and the data they work with. The CPU can read from RAM very quickly. RAM is temporary: when a program stops or the computer is switched off, its contents are lost. Laptops have 8 to 32 gigabytes of RAM.
+
+::: {.column-margin}
+**RAM** is the fast, temporary working memory of a computer. Its contents are lost when a program stops or the computer is switched off.
+:::
+
+This is where your variables live. When you run `x = 5`, Python puts the number 5 in RAM and remembers that the name `x` refers to it. When you use `x` again in another cell, Python reads the value from RAM. You can ask how many bytes the number takes:
+
+```python
+import sys
+x = 5
+print(sys.getsizeof(x))
+```
+
+This prints `28`: Python stores a little extra information with each number, such as its type. It also explains why Colab forgets your variables when it stops your notebook after a pause: the RAM of the computer you used is cleared, and the next time you get a new, empty one.
+
+Colab shows how much RAM and disk space its computer has: hover over the RAM and Disk bars at the top right of a notebook.
+
+![The RAM and disk space of the Colab computer: 12.67 GB of RAM, of which 1.16 GB is in use.](images/computer-literacy/colab_ram_disk.jpg){.gs-shot width="50%"}
+
+### Storage: SSD and hard disk {#storage}
+
+::: {layout-ncol=2}
+![An SSD stores data in chips, without moving parts. Photo: [4300streetcar](https://commons.wikimedia.org/wiki/File:Western_Digital_SN850X_NVME_solid_state_drive_8TB_front_side.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via Wikimedia Commons.](images/computer-literacy/ssd.jpg){fig-alt="A small, flat circuit board with a black label: an SSD."}
+
+![An opened hard disk: data is stored on the spinning disk and read by the arm above it. Photo: [Evan-Amos](https://commons.wikimedia.org/wiki/File:Laptop-hard-drive-exposed.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), via Wikimedia Commons.](images/computer-literacy/hdd.jpg){fig-alt="An opened laptop hard disk with a shiny round platter and a read arm."}
+:::
+
+**Storage** keeps your files when the computer is switched off: your documents, photos, programs and the operating system. Most laptops today have an **SSD** (solid-state drive), which stores data in chips. Older and cheaper computers have a **hard disk** (HDD), which stores data on a spinning magnetic disk: it holds more for the same price, but it is much slower. Laptops have between 256 gigabytes and 2 terabytes of storage.
+
+::: {.column-margin}
+**Storage** (an SSD or a hard disk) keeps files permanently. It is much larger and slower than RAM.
+:::
+
+RAM and storage work together. When you open a file, the computer copies it from storage into RAM, where programs can work with it. When you save a file, it copies the data from RAM back to storage. Work you haven't saved exists only in RAM, which is why it is lost when a program crashes. In Module 4 your programs read and save files themselves.
+
+### The GPU {#gpu}
+
+![A graphics card for a desktop computer. The GPU is under the fans that keep it cool. Photo: [TheStriker](https://commons.wikimedia.org/wiki/File:MSI_GeForce_RTX_3070_VENTUS_3X_OC.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via Wikimedia Commons.](images/computer-literacy/gpu.jpg){width="70%" fig-alt="A long graphics card with three fans."}
+
+A **GPU** (graphics processing unit) has thousands of small cores that do the same simple calculation on many numbers at the same time. GPUs were made to compute the colors of the millions of pixels on a screen, for games and video. Today they are also used to train artificial intelligence models, which consist mostly of very large numbers of multiplications. Most laptops have a small GPU built into the CPU chip; computers for games and AI have a separate graphics card.
+
+::: {.column-margin}
+A **GPU** does many simple calculations at the same time. It is used for graphics and for training AI models.
+:::
+
+You don't need a GPU for this course: everything runs on the CPU. Colab can lend you a GPU when you need one later ("Runtime" > "Change runtime type").
+
+### Bytes, megabytes, gigabytes {#units}
+
+Computers store everything as **bits**: values that are either 0 or 1. Eight bits make a **byte**, enough for one letter of simple text. Larger amounts are counted in multiples of a thousand:
+
+::: {.column-margin}
+A **bit** is a 0 or a 1. A **byte** is 8 bits.
+:::
+
+| Unit | Bytes | Roughly the size of |
+|---|---|---|
+| kilobyte (KB) | 1,000 | a short text file |
+| megabyte (MB) | 1,000,000 | a photo from a phone (a few MB) |
+| gigabyte (GB) | 1,000,000,000 | a film (a few GB); the RAM of a laptop (8 to 32 GB) |
+| terabyte (TB) | 1,000,000,000,000 | the storage of a large laptop |
+
+Sometimes a kilobyte is 1,024 bytes instead of 1,000, so the numbers can differ slightly between programs. Internet speeds are given in bits per second, not bytes: a connection of 100 megabits per second downloads about 12.5 megabytes per second.
+
+### What does your computer have? {#your-computer}
+
+::: {.panel-tabset group="os"}
+
+### <i class="bi bi-windows" aria-hidden="true"></i> Windows
+
+- Processor and RAM: open Settings > System > About. "Processor" is the CPU, "Installed RAM" the RAM.
+- Storage: open Settings > System > Storage. It shows how much of your disk is used and how much is free.
+
+### <i class="bi bi-apple" aria-hidden="true"></i> macOS
+
+- Processor and RAM: open the Apple menu > About This Mac. "Chip" or "Processor" is the CPU, "Memory" the RAM.
+- Storage: open the Apple menu > System Settings > General > Storage.
+
+:::
+
+For this course you need about 2 GB of free storage, for Python, the packages and the course files.
+
+## 2. The operating system {#os}
+
+The **operating system** is the software that manages the hardware and runs all other programs. It decides which program may use the CPU, gives each program its part of the RAM, and keeps track of the files in storage. The best-known operating systems are **Windows** (Microsoft), **macOS** (Apple) and **Linux**, which runs most servers on the internet, including the computers Colab lends you.
+
+::: {.column-margin}
+The **operating system** (Windows, macOS, Linux) manages the hardware and runs the other programs.
+:::
+
+Python is also a program. When you run your code, the Python **interpreter** reads it line by line and asks the operating system and the CPU to do the work. Python runs on Windows, macOS and Linux, and most Python code works the same on all three. The differences you meet in this course are in file paths and in terminal commands, both explained below.
+
+## 3. Files and folders {#files}
+
+A **file** is a named piece of data in storage: a text, a photo, a notebook. Files are kept in **folders** (also called directories), and folders can contain other folders. Together they form a tree, the **file system**:
+
+::: {.column-margin}
+The **file system** is the tree of folders and files in storage.
+:::
+
+```text
+Documents
+├── notes.txt
+└── introduction-to-programming-with-python
+    ├── README.md
+    └── modules
+        └── 1_variables_and_conditionals
+            └── 02_variables.ipynb
+```
+
+### Paths {#paths}
+
+A **path** is the address of a file or folder: the folders you pass on the way from the top of the tree, separated by a slash. Every user has a home folder, which contains Documents, Downloads, Desktop and so on.
+
+::: {.column-margin}
+A **path** is the address of a file or folder in the file system.
+:::
+
+::: {.panel-tabset group="os"}
+
+### <i class="bi bi-windows" aria-hidden="true"></i> Windows
+
+```text
+C:\Users\ada\Documents\notes.txt
+```
+
+Windows uses backslashes (`\`). Each disk gets a **drive letter**: `C:` is the disk on which Windows is installed, with your home folder in `C:\Users\`. Other disks, USB sticks and network drives get the next letters: `D:`, `E:` and so on. The letters `A:` and `B:` were used for floppy disks, which is why the main disk starts at `C:`.
+
+### <i class="bi bi-apple" aria-hidden="true"></i> macOS
+
+```text
+/Users/ada/Documents/notes.txt
+```
+
+macOS uses forward slashes (`/`) and has no drive letters: there is one tree, which starts at `/` (the root). Your home folder is `/Users/` followed by your user name. Other disks and USB sticks appear as folders in `/Volumes/`. Linux works the same way, with home folders in `/home/`.
+
+:::
+
+Python accepts forward slashes on all operating systems, so the course uses them in code. Paths such as `/Users/ada/Documents/notes.txt` are **absolute**: they start at the top of the tree. In Module 4 you also meet **relative** paths, which start at the folder your program runs in.
+
+### File names and extensions {#extensions}
+
+The end of a file name after the dot, such as `.txt`, is its **extension**. It tells the operating system which kind of file it is and which program opens it. You will meet these in the course:
+
+| Extension | Kind of file |
+|---|---|
+| `.py` | a Python script (Module 5) |
+| `.ipynb` | a Jupyter notebook, such as the ones you use in Colab |
+| `.txt` | plain text |
+| `.csv` | a table as plain text, with values separated by commas |
+| `.json` | structured data as plain text, often from the internet (Module 4) |
+
+Windows and macOS hide extensions by default. Programmers prefer to see them. On Windows, open File Explorer and choose View > Show > File name extensions. On macOS, open Finder and choose Finder > Settings > Advanced > "Show all filename extensions".
+
+For files you use in code, avoid spaces and special characters in names: `my_notes.txt` is easier to type and to use in a terminal than `My Notes (final).txt`.
+
+### Saving and reading a file in Python {#files-in-python}
+
+Try this in Colab. It saves a short text in a file, then reads the file back. Module 4 explains the code; for now, look at what happens.
+
+```python
+with open("hello.txt", "w") as file:
+    file.write("Hello from Python!")
+
+with open("hello.txt") as file:
+    print(file.read())
+```
+
+The file is saved in the storage of the Colab computer, in the folder `/content`. Click the folder icon in the left bar of Colab to see it. Like your variables, it is deleted when Colab stops your notebook.
+
+## 4. The terminal {#terminal}
+
+### Clicking or typing {#gui-and-terminal}
+
+Usually you work with a computer through a **graphical user interface** (GUI): windows, icons and a mouse. In File Explorer on Windows or Finder on macOS you open a folder by double-clicking it, and make a new folder with a right-click.
+
+A **terminal** (or command line) does the same with typed text. You type a command, press Enter, and the computer answers with text. Both show the same files and folders:
+
+::: {.column-margin}
+A **terminal** is a program in which you control the computer by typing commands.
+:::
+
+```{=html}
+<div class="cl-compare">
+  <figure class="cl-files" aria-label="A file manager showing the folder practice with one file, hello.txt">
+    <div class="cl-window-bar"><span></span><span></span><span></span><em>practice</em></div>
+    <ul>
+      <li><i class="bi bi-file-earmark-text" aria-hidden="true"></i> hello.txt</li>
+      <li><i class="bi bi-file-earmark-code" aria-hidden="true"></i> greeting.py</li>
+      <li><i class="bi bi-folder-fill" aria-hidden="true"></i> data</li>
+    </ul>
+    <figcaption>File Explorer or Finder</figcaption>
+  </figure>
+  <figure class="cl-terminal" aria-label="A terminal listing the same folder">
+    <div class="cl-window-bar"><span></span><span></span><span></span><em>Terminal</em></div>
+<pre><span class="p">practice %</span> <span class="c">ls</span>
+data        greeting.py hello.txt
+<span class="p">practice %</span> </pre>
+    <figcaption>Terminal</figcaption>
+  </figure>
+</div>
+```
+
+Programmers use the terminal a lot, for several reasons:
+
+- Many programming tools have no windows or buttons, only commands. In [Set Up Your Computer](setup.qmd) you install and use uv and Git this way.
+- A command is exact and easy to share: a web page can tell you to type `uv sync`, instead of describing ten clicks with screenshots.
+- Commands can be repeated and combined, and programs can run them for you.
+- Servers on the internet, such as the computers Colab lends you, often have no screen at all. You control them with commands.
+
+### What is a command? {#commands}
+
+A **command** is the name of a program, often followed by **arguments**: extra information for the program, separated by spaces. When you press Enter, the program runs, shows its output and stops. Then the terminal shows the **prompt** again: the text before the cursor, which shows that it waits for your next command, and in which folder you are.
+
+::: {.column-margin}
+A **command** is a program name followed by arguments. The **prompt** shows that the terminal waits for a command.
+:::
+
+This works like a function call in Python:
+
+| | Name | Argument |
+|---|---|---|
+| Python | `print` | `("Hello")` |
+| Terminal | `mkdir` | `practice` |
+
+`mkdir practice` runs the program `mkdir` ("make directory") with the argument `practice`: it makes a new folder called practice.
+
+### Open a terminal {#open-a-terminal}
+
+::: {.panel-tabset group="os"}
+
+### <i class="bi bi-windows" aria-hidden="true"></i> Windows
+
+Click Start, type `PowerShell` and open "Windows PowerShell". Use PowerShell, not the older "Command Prompt", which uses other names for the commands below.
+
+### <i class="bi bi-apple" aria-hidden="true"></i> macOS
+
+Press Cmd+Space, type `Terminal` and press Enter.
+
+### <i class="bi bi-ubuntu" aria-hidden="true"></i> Linux
+
+Press Ctrl+Alt+T (on Ubuntu), or search your applications for "Terminal".
+
+:::
+
+The terminal always works in one folder, the **working directory**. When it opens, that is your home folder. Commands that create, list or open files work in the working directory, unless you give a path.
+
+::: {.column-margin}
+The **working directory** is the folder in which the terminal (or a program) works.
+:::
+
+### The commands you need {#must-know-commands}
+
+These commands work in the macOS and Linux terminal and in Windows PowerShell:
+
+| Command | What it does |
+|---|---|
+| `pwd` | print the working directory: where am I? |
+| `ls` | list the files and folders in the working directory |
+| `cd practice` | change directory: go into the folder `practice` |
+| `cd ..` | go up one folder (`..` means the folder above) |
+| `cd ~` | go to your home folder |
+| `mkdir practice` | make a new folder `practice` |
+| `echo "Hi" > notes.txt` | write the text `Hi` into the file `notes.txt` |
+| `cat notes.txt` | show the contents of a file |
+| `rm notes.txt` | remove a file |
+| `clear` | clear the screen |
+
+Some keys save you a lot of typing:
+
+- Tab completes a file or folder name: type `cd pra` and press Tab.
+- The Up arrow brings back your previous commands.
+- Ctrl+C stops a command that runs too long.
+
+::: {.callout-warning}
+## `rm` doesn't use the Recycle Bin or Trash
+
+A file you remove with `rm` is gone immediately. Check the name before you press Enter.
+:::
+
+### Try it {#try-it}
+
+Open a terminal and type the commands below, one at a time: type the text after the prompt and press Enter. You make a folder with a file in it, look at it, and remove both again.
+
+::: {.panel-tabset group="os"}
+
+### <i class="bi bi-windows" aria-hidden="true"></i> Windows
+
+```{=html}
+<figure class="cl-terminal cl-terminal-wide" aria-label="A PowerShell session">
+<div class="cl-window-bar"><span></span><span></span><span></span><em>Windows PowerShell</em></div>
+<pre><span class="p">PS C:\Users\ada&gt;</span> <span class="c">pwd</span>
+
+Path
+----
+C:\Users\ada
+
+<span class="p">PS C:\Users\ada&gt;</span> <span class="c">mkdir practice</span>
+<span class="p">PS C:\Users\ada&gt;</span> <span class="c">cd practice</span>
+<span class="p">PS C:\Users\ada\practice&gt;</span> <span class="c">echo "Hello from the terminal" &gt; hello.txt</span>
+<span class="p">PS C:\Users\ada\practice&gt;</span> <span class="c">ls</span>
+
+    Directory: C:\Users\ada\practice
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----        10-12-2026     15:20             52 hello.txt
+
+<span class="p">PS C:\Users\ada\practice&gt;</span> <span class="c">cat hello.txt</span>
+Hello from the terminal
+<span class="p">PS C:\Users\ada\practice&gt;</span> <span class="c">explorer .</span>
+<span class="p">PS C:\Users\ada\practice&gt;</span> <span class="c">cd ..</span>
+<span class="p">PS C:\Users\ada&gt;</span> <span class="c">rm practice\hello.txt</span>
+<span class="p">PS C:\Users\ada&gt;</span> <span class="c">rmdir practice</span></pre>
+</figure>
+```
+
+(`mkdir` also prints a short table about the new folder; you can ignore it.)
+
+### <i class="bi bi-apple" aria-hidden="true"></i> macOS and Linux
+
+```{=html}
+<figure class="cl-terminal cl-terminal-wide" aria-label="A terminal session on macOS">
+<div class="cl-window-bar"><span></span><span></span><span></span><em>Terminal</em></div>
+<pre><span class="p">ada@laptop ~ %</span> <span class="c">pwd</span>
+/Users/ada
+<span class="p">ada@laptop ~ %</span> <span class="c">mkdir practice</span>
+<span class="p">ada@laptop ~ %</span> <span class="c">cd practice</span>
+<span class="p">ada@laptop practice %</span> <span class="c">echo "Hello from the terminal" &gt; hello.txt</span>
+<span class="p">ada@laptop practice %</span> <span class="c">ls</span>
+hello.txt
+<span class="p">ada@laptop practice %</span> <span class="c">cat hello.txt</span>
+Hello from the terminal
+<span class="p">ada@laptop practice %</span> <span class="c">open .</span>
+<span class="p">ada@laptop practice %</span> <span class="c">cd ..</span>
+<span class="p">ada@laptop ~ %</span> <span class="c">rm practice/hello.txt</span>
+<span class="p">ada@laptop ~ %</span> <span class="c">rmdir practice</span></pre>
+</figure>
+```
+
+On Linux, use `xdg-open .` instead of `open .`.
+
+:::
+
+Some commands print nothing: `cd` and `rm` (and `mkdir` on macOS and Linux) do their work silently, and the prompt appears again. `explorer .` (Windows) and `open .` (macOS) open the working directory (`.` means "this folder") in File Explorer or Finder: there you see the same `hello.txt`, in the graphical interface. `rmdir` removes an empty folder.
+
+In a Colab code cell you can run terminal commands too, on the Colab computer: put an exclamation mark before the command, as in `!pwd` or `!ls`.
+
+## 5. Networks and the internet {#network}
+
+A **network** connects computers, so that they can send data to each other: by cable, by Wi-Fi or through the mobile phone network. The **internet** is the network that connects networks all over the world. Every computer on it has an address, its **IP address**, such as `140.82.121.4`, and servers also have names such as `github.com`.
+
+::: {.column-margin}
+The **internet** connects networks all over the world. Every computer on it has an **IP address**.
+:::
+
+Most of the internet works with **clients** and **servers**. A client, such as your web browser, sends a **request** to a server: "send me the page `github.com/BredaUniversityADSAI`". The server sends back a **response**: the page. The address you type in a browser is a **URL**:
+
+::: {.column-margin}
+A **client** sends a **request** to a **server**, which sends back a **response**.
+:::
+
+`https://api.open-meteo.com/v1/forecast?latitude=51.59&longitude=4.79&current=temperature_2m`
+
+| Part | In this URL |
+|---|---|
+| protocol: how client and server talk | `https://` |
+| server name | `api.open-meteo.com` |
+| path: what you ask for | `/v1/forecast` |
+| parameters: details of the request | `?latitude=51.59&longitude=4.79&current=temperature_2m` |
+
+Colab works this way too. When you run a cell, your browser sends your code over the internet to a Google server. The server runs it, with its own CPU and RAM, and sends the output back to your browser. That is why Colab works on any computer with a browser, and why it needs an internet connection.
+
+Programs can also send requests, without a browser. Many servers offer an **API** (application programming interface): a set of URLs that return data for programs instead of web pages for people. Open the URL above in your browser: it asks a weather service for the current temperature in Breda, the Netherlands, and the response is text that a program can read easily:
+
+::: {.column-margin}
+An **API** lets programs request data from a server.
+:::
+
+```text
+{"latitude":51.592,"longitude":4.785, ..., "current":{"time":"2026-12-10T14:30","interval":900,"temperature_2m":11.2}}
+```
+
+In Module 4 you write Python code that sends such requests and uses the data in the response.
+
+## In short {#summary}
+
+- The CPU runs your code; RAM holds your variables while the program runs; storage keeps your files; a GPU does many calculations at once.
+- The operating system manages the hardware; Python is a program that runs on it.
+- Files are kept in a tree of folders; a path is the address of a file.
+- In a terminal, you control the computer with typed commands; `pwd`, `ls`, `cd`, `mkdir`, `cat` and `rm` are the ones to know.
+- On the internet, clients send requests to servers; an API is a server that answers programs.
+
+Next, Module 2: functions, loops and strings.

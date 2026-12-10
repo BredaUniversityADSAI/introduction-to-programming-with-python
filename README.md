@@ -20,7 +20,8 @@ explains how to make a private copy of this repository ("Use this template"), do
 
 | Module | Folder | Topics |
 |---|---|---|
-| 1. Variables & Conditionals | [`modules/1_variables_and_conditionals/`](modules/1_variables_and_conditionals/) | values and types, variables, operators, input, errors, `if`/`elif`/`else` |
+| 1. Variables & Conditionals | [`modules/1_variables_and_conditionals/`](modules/1_variables_and_conditionals/) | your first notebook in Colab, values and types, variables, operators, input, errors, `if`/`elif`/`else` |
+| Computer Literacy | website page `computer-literacy.qmd` | CPU, RAM, storage, GPU, files and paths, the terminal, networks and APIs |
 | 2. Functions, Loops & Strings | [`modules/2_functions_loops_strings/`](modules/2_functions_loops_strings/) | functions, `while` and `for` loops, strings |
 | 3. Data Structures | [`modules/3_data_structures/`](modules/3_data_structures/) | lists, dictionaries, tuples, sets |
 | 4. Objects & Data | [`modules/4_objects_and_data/`](modules/4_objects_and_data/) | classes, files and paths, CSV and JSON, APIs, Pydantic |
