@@ -70,9 +70,9 @@ Start from your first line of code and work up to writing your own functions, cl
 ::::: {.ml-course-info}
 
 ::: {.ml-course-info-item .lead}
-<div class="ml-course-info-label">Level</div>
-<div class="ml-course-info-value">Beginner</div>
-<div class="ml-course-info-meta">No programming experience needed</div>
+<div class="ml-course-info-label">Instructor</div>
+<div class="ml-course-info-value">M. Alican Noyan</div>
+<div class="ml-course-info-meta">Programming with Python</div>
 :::
 
 ::: {.ml-course-info-item}
@@ -88,9 +88,9 @@ Start from your first line of code and work up to writing your own functions, cl
 :::
 
 ::: {.ml-course-info-item}
-<div class="ml-course-info-label">Format</div>
-<div class="ml-course-info-value">Notebooks with exercises</div>
-<div class="ml-course-info-meta">Self-paced · free</div>
+<div class="ml-course-info-label">Level</div>
+<div class="ml-course-info-value">Beginner</div>
+<div class="ml-course-info-meta">No programming experience needed · self-paced</div>
 :::
 
 :::::
@@ -109,7 +109,7 @@ The Structure
 
 Each module is a set of Jupyter notebooks. Every notebook explains a topic step by step, with small code examples that you run and change, and ends with exercises. Work through the modules in order and follow the Next link at the bottom of each page.
 
-There is no registration, no deadline and no certificate: start whenever you like and learn at your own pace.
+There is no registration, no deadline and no certificate: start whenever you like and learn at your own pace. The course is free to use, also for other teachers in their own non-commercial courses ([license](https://github.com/BredaUniversityADSAI/introduction-to-programming-with-python/blob/main/LICENSE.md)). Parts of Modules 1 to 3 are adapted from [*Python for Everybody*](https://www.py4e.com/) by Charles R. Severance.
 
 Are you a BUas student? Follow your course in the BUas learning environment.
 

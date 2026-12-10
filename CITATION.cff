@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use or adapt this course, please cite it as below."
+title: "Introduction to Programming with Python"
+type: generic
+authors:
+  - family-names: Noyan
+    given-names: M. Alican
+    affiliation: "Applied Data Science & AI, Breda University of Applied Sciences"
+repository-code: "https://github.com/BredaUniversityADSAI/introduction-to-programming-with-python"
+url: "https://bredauniversityadsai.github.io/introduction-to-programming-with-python/"
+license: CC-BY-NC-SA-4.0
+keywords:
+  - python
+  - programming
+  - open course
