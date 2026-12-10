@@ -26,7 +26,7 @@ From Module 3 on you need your own computer. In Module 4 your programs read and 
 
 You need a free Google account. If you have a Gmail address, you already have one.
 
-1. Open the first notebook page, [Variables, Expressions & Statements](modules/1_variables_and_conditionals/01_variables.ipynb), and click "Open in Colab" below the title. Colab opens the notebook in a new tab. Sign in with your Google account if Colab asks you to.
+1. Open the first notebook page, [Your First Notebook](modules/1_variables_and_conditionals/01_first_notebook.ipynb), and click "Open in Colab" below the title. Colab opens the notebook in a new tab. Sign in with your Google account if Colab asks you to.
 2. Click "File" > "Save a copy in Drive". Colab saves your own copy in the folder "Colab Notebooks" of your Google Drive and opens it in a new tab. Its name starts with "Copy of". Work in this copy: Colab doesn't save changes to the notebook you opened from this website.
 3. Run a code cell: click the round play button to the left of the cell, or click in the cell and press Shift+Enter. The output appears below the cell. If Colab warns that the notebook was not authored by Google, click "Run anyway".
 4. Read the notebook from top to bottom, run every cell and do the exercises in the empty cells.

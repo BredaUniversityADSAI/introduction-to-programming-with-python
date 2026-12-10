@@ -196,7 +196,7 @@ You are ready to continue with Module 3, [Lists](modules/3_data_structures/01_li
 Your notebooks of Modules 1 and 2 stay in your Google Drive, in the folder "Colab Notebooks", and you can keep them there. If you want all your work in your copy of the course, replace the notebooks of Modules 1 and 2 with your Colab copies:
 
 1. In Colab, open your copy of a notebook and choose "File" > "Download" > "Download .ipynb".
-2. Rename the downloaded file to the name of the course notebook, without "Copy of": for example `01_variables.ipynb`.
+2. Rename the downloaded file to the name of the course notebook, without "Copy of": for example `02_variables.ipynb`.
 3. Move it into its module folder in the course folder, for example `modules/1_variables_and_conditionals/`, and replace the file that is there.
 4. Commit and push, as in [Save your work](#save-your-work).
 

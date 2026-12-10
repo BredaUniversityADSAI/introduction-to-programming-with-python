@@ -51,9 +51,11 @@ website:
 
     - section: "1. Variables & Conditionals"
       contents:
-        - href: modules/1_variables_and_conditionals/01_variables.ipynb
+        - href: modules/1_variables_and_conditionals/01_first_notebook.ipynb
+          text: "Your First Notebook"
+        - href: modules/1_variables_and_conditionals/02_variables.ipynb
           text: "Variables, Expressions & Statements"
-        - href: modules/1_variables_and_conditionals/02_conditionals.ipynb
+        - href: modules/1_variables_and_conditionals/03_conditionals.ipynb
           text: "Conditional Execution"
 
     - section: "2. Functions, Loops & Strings"
