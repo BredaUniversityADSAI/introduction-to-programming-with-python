@@ -1,0 +1,105 @@
+project:
+  type: website
+  output-dir: _book
+  # Only the course pages; README.md and LICENSE.md stay GitHub files.
+  render:
+    - index.qmd
+    - setup.qmd
+    - modules/
+  resources:
+    - fonts/
+    - images/icons/
+    - images/favicon/
+
+website:
+  title: "Introduction to Programming with Python"
+  page-navigation: true
+  # Served from GitHub Pages for now; it moves to ai.buas.nl/open-courses/ later.
+  site-url: https://bredauniversityadsai.github.io/introduction-to-programming-with-python/
+  favicon: images/favicon/favicon.png
+  description: "A free, open introductory Python course from Breda University of Applied Sciences: from your first variable to working with files, APIs and data in NumPy, pandas and Matplotlib."
+  open-graph: true
+  twitter-card: true
+
+  page-footer:
+    left: >-
+      © 2025–2026 [Breda University of Applied Sciences](https://www.buas.nl) ·
+      [License](https://github.com/BredaUniversityADSAI/introduction-to-programming-with-python/blob/main/LICENSE.md)
+    right: "[Applied Data Science & AI](https://ai.buas.nl/)"
+
+  # "Report an issue" link (with GitHub icon) under each page's table of contents.
+  repo-url: https://github.com/BredaUniversityADSAI/introduction-to-programming-with-python
+  repo-actions: [issue]
+
+  # The sidebar defines both the visual hierarchy and the previous/next order.
+  # Folders and file numbers in modules/ follow this order: keep them in step.
+  sidebar:
+    style: floating
+    collapse-level: 1
+    tools:
+      - icon: github
+        href: https://github.com/BredaUniversityADSAI/introduction-to-programming-with-python
+        aria-label: GitHub repository
+
+    contents:
+    - index.qmd
+    - href: setup.qmd
+      text: "Set Up Your Computer"
+
+    - section: "1. Variables & Conditionals"
+      contents:
+        - href: modules/1_variables_and_conditionals/01_variables.ipynb
+          text: "Variables, Expressions & Statements"
+        - href: modules/1_variables_and_conditionals/02_conditionals.ipynb
+          text: "Conditional Execution"
+
+    - section: "2. Functions, Loops & Strings"
+      contents:
+        - href: modules/2_functions_loops_strings/01_functions.ipynb
+          text: "Functions"
+        - href: modules/2_functions_loops_strings/02_loops.ipynb
+          text: "Loops"
+        - href: modules/2_functions_loops_strings/03_strings.ipynb
+          text: "Strings"
+
+    - section: "3. Data Structures"
+      contents:
+        - href: modules/3_data_structures/01_lists.ipynb
+          text: "Lists"
+        - href: modules/3_data_structures/02_dictionaries.ipynb
+          text: "Dictionaries"
+        - href: modules/3_data_structures/03_tuples.ipynb
+          text: "Tuples & Sets"
+
+    - section: "4. Objects & Data"
+      contents:
+        - href: modules/4_objects_and_data/01_object_oriented_programming.ipynb
+          text: "Object-Oriented Programming"
+        - href: modules/4_objects_and_data/02_files_and_apis.ipynb
+          text: "Data from Files & APIs"
+
+    - section: "5. Python Scripts"
+      contents:
+        - href: modules/5_python_scripts/01_working_with_scripts.qmd
+          text: "Working with Python Scripts"
+
+    - section: "6. NumPy, pandas & Matplotlib"
+      contents:
+        - href: modules/6_numpy_pandas_matplotlib/01_numpy_pandas_matplotlib.ipynb
+          text: "NumPy, pandas & Matplotlib"
+
+    - section: "Extra Practice"
+      contents:
+        - href: modules/7_extra_practice/01_practice_exercises.ipynb
+          text: "Practice Exercises"
+
+format:
+  html:
+    theme:
+      light: [cosmo, theme-fonts.scss]
+      dark: [cosmo, theme-fonts.scss, theme-dark.scss]
+    css: styles.css
+    filters:
+      - filters/colab-button.lua
+    toc: true
+    number-sections: false

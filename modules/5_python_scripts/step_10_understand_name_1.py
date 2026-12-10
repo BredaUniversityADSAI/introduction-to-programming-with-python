@@ -1,0 +1,1 @@
+print("The value of the __name__ variable is:", __name__)

@@ -1,0 +1,15 @@
+[project]
+name = "introduction-to-programming-with-python"
+version = "0.1.0"
+description = "Introduction to Programming with Python: an open course from BUas Applied Data Science & AI."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "ipykernel>=7.3.0",
+    "matplotlib>=3.11.1",
+    "numpy>=2.5.1",
+    "openpyxl>=3.1.5",
+    "pandas>=3.0.5",
+    "pydantic>=2.13.4",
+    "requests>=2.34.2",
+]

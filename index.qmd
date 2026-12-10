@@ -1,0 +1,221 @@
+---
+subtitle: "Applied Data Science & AI · Breda University of Applied Sciences"
+description: "A free, open introductory Python course from Breda University of Applied Sciences: from your first variable to working with files, APIs and data in NumPy, pandas and Matplotlib."
+page-layout: full
+toc: false
+---
+
+<style>
+.quarto-title-block {
+  display: none;
+}
+</style>
+
+# Overview {.unnumbered .overview-title}
+
+:::::::: {.ml-home}
+
+:::::: {.ml-hero}
+
+::::: {.ml-hero-copy}
+
+:::: {.ml-brand}
+
+![](images/buas-logo.png){alt="Breda University of Applied Sciences logo"}
+
+::: {.ml-program}
+**Applied Data Science & AI**\
+Year 1 · Programming with Python
+:::
+
+::::
+
+::: {.ml-hero-title}
+<span class="hero-line">Learn to program</span>
+<span class="hero-line accent">in Python.</span>
+:::
+
+::: {.ml-lead}
+Start from your first line of code and work up to writing your own functions, classes and scripts, reading data from files and web APIs, and analyzing it with NumPy, pandas and Matplotlib. No programming experience is needed.
+:::
+
+::: {.ml-actions}
+[Set up your computer](setup.qmd){.ml-btn .ml-btn-primary}
+[See the modules](#course-structure){.ml-btn .ml-btn-secondary}
+:::
+
+:::::
+
+```{=html}
+<div class="ml-hero-image py-hero-code" aria-hidden="true">
+  <div class="py-code-window">
+    <div class="py-code-bar"><span></span><span></span><span></span></div>
+<pre><span class="k">def</span> <span class="f">greet</span>(name):
+    <span class="k">return</span> <span class="s">f"Hello, {name}!"</span>
+
+<span class="k">for</span> name <span class="k">in</span> [<span class="s">"Ada"</span>, <span class="s">"Guido"</span>, <span class="s">"Grace"</span>]:
+    <span class="f">print</span>(greet(name))
+
+<span class="c"># Hello, Ada!</span>
+<span class="c"># Hello, Guido!</span>
+<span class="c"># Hello, Grace!</span></pre>
+  </div>
+</div>
+```
+
+::::::
+
+:::::: {.ml-course-info-wrap}
+
+::::: {.ml-course-info}
+
+::: {.ml-course-info-item .lead}
+<div class="ml-course-info-label">Level</div>
+<div class="ml-course-info-value">Beginner</div>
+<div class="ml-course-info-meta">No programming experience needed</div>
+:::
+
+::: {.ml-course-info-item}
+<div class="ml-course-info-label">Program</div>
+<div class="ml-course-info-value">Applied Data Science & AI</div>
+<div class="ml-course-info-meta">Year 1 · as taught in 2026/27</div>
+:::
+
+::: {.ml-course-info-item}
+<div class="ml-course-info-label">Institution</div>
+<div class="ml-course-info-value">Breda University of Applied Sciences</div>
+<div class="ml-course-info-meta">Breda, The Netherlands</div>
+:::
+
+::: {.ml-course-info-item}
+<div class="ml-course-info-label">Format</div>
+<div class="ml-course-info-value">Notebooks with exercises</div>
+<div class="ml-course-info-meta">Self-paced · free</div>
+:::
+
+:::::
+
+::::::
+
+:::::: {.ml-section #course-structure}
+
+:::: {.ml-section-head}
+
+::: {.ml-eyebrow}
+The Structure
+:::
+
+## Six modules, from basics to data.
+
+Each module is a set of Jupyter notebooks. Every notebook explains a topic step by step, with small code examples that you run and change, and ends with exercises. Work through the modules in order and follow the Next link at the bottom of each page.
+
+There is no registration, no deadline and no certificate: start whenever you like and learn at your own pace.
+
+Are you a BUas student? Follow your course in the BUas learning environment.
+
+::::
+
+::::: {.py-modules}
+
+::: {.py-module}
+<div class="num">Module 1</div>
+
+### Variables & Conditionals
+
+Values and types, variables, operators, user input, reading error messages, and making decisions with `if`, `elif` and `else`.
+:::
+
+::: {.py-module}
+<div class="num">Module 2</div>
+
+### Functions, Loops & Strings
+
+Writing your own functions, repeating work with `while` and `for` loops, and working with text.
+:::
+
+::: {.py-module}
+<div class="num">Module 3</div>
+
+### Data Structures
+
+Lists, dictionaries, tuples and sets: storing and organizing many values, and choosing the right structure.
+:::
+
+::: {.py-module}
+<div class="num">Module 4</div>
+
+### Objects & Data
+
+Classes and objects, then data outside your program: files, paths, CSV and JSON, web APIs, and validating data with Pydantic.
+:::
+
+::: {.py-module}
+<div class="num">Module 5</div>
+
+### Python Scripts
+
+Running `.py` files from the terminal, splitting a program over several files, and `if __name__ == "__main__":`.
+:::
+
+::: {.py-module}
+<div class="num">Module 6</div>
+
+### NumPy, pandas & Matplotlib
+
+Arrays, data frames and plots: the libraries you use for data analysis and machine learning.
+:::
+
+:::::
+
+::: {.ml-note}
+After the modules, the [Practice Exercises](modules/7_extra_practice/01_practice_exercises.ipynb) notebook has extra exercises in three levels, each with tests that check your answer.
+:::
+
+::::::
+
+:::::: {.ml-section}
+
+:::: {.ml-section-head}
+
+::: {.ml-eyebrow}
+COURSE MATERIALS & SETUP
+:::
+
+## Everything you need to get started.
+
+You work on your own computer, in VS Code, with the notebooks of the course repository. [Set Up Your Computer](setup.qmd) explains how to install the tools and download the course. Every notebook page on this website also has an "Open in Colab" button for a quick look in your browser.
+
+::::
+
+::::: {.ml-resource-grid}
+
+::: {.ml-resource-card}
+<div class="ml-resource-top">
+<span class="ml-resource-logo"><img src="images/icons/github.svg" alt="GitHub"></span>
+<a class="ml-status ml-status-live" href="https://github.com/BredaUniversityADSAI/introduction-to-programming-with-python" target="_blank" rel="noopener">View on GitHub →</a>
+</div>
+
+### Course repository
+
+The repository contains all notebooks, scripts and data files of the course, and the Python environment (managed with uv) to run them.
+:::
+
+:::::
+
+::::::
+
+:::::: {.ml-footer-cta}
+
+:::: {.ml-footer-copy}
+## Applied Data Science & AI at BUas
+
+A public look at how we teach programming in the first year of the programme.
+::::
+
+::: {.ml-footer-action}
+[Visit ADS&AI](https://ai.buas.nl/){.ml-btn .ml-btn-primary target="_blank"}
+:::
+
+::::::
+
+::::::::

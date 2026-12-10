@@ -1,0 +1,51 @@
+name: Publish website
+
+# Renders the Quarto website and publishes it on GitHub Pages at every push to main.
+# The notebooks are shown as they are saved (they are not executed), so the build
+# needs Quarto only. Later the course moves to ai.buas.nl/open-courses/ with releases.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # Only in the course repository, not in learners' copies of it (Set Up Your Computer).
+    if: github.repository == 'BredaUniversityADSAI/introduction-to-programming-with-python'
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+
+      - name: Render Quarto website
+        run: quarto render
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload the website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _book
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

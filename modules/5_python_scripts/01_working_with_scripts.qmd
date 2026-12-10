@@ -1,0 +1,812 @@
+---
+title: "Working with Python Scripts"
+---
+
+Jupyter notebooks make it easy to combine explanations, code, and results in one document. They are especially useful for exploration, experimentation, data analysis, visualizations, and documenting your thought process.
+
+A Python script is a `.py` text file containing Python code. Scripts are commonly used for reusable programs, automation, applications, data pipelines, testing, and production systems. When you run a script, Python normally executes its top-level instructions from the first line to the last line.
+
+In this lesson, you will not learn new Python syntax. You will use concepts you already know to:
+
+* run Python scripts;
+* write code in `.py` files;
+* divide a program across multiple files;
+* import functions from another Python file;
+* understand how Python treats a file differently when it is run or imported.
+
+Complete the files in order, starting with `step_01_hello.py` and ending with `step_14_understand_name_5.py`.
+
+## Learning goals
+
+After completing this lesson, you should be able to:
+
+* run a Python script;
+* explain when to use a notebook and when to use a script;
+* describe how Python executes a script;
+* divide a program across multiple Python files;
+* import functions from another Python file;
+* explain the purpose of `main.py`;
+* explain `if __name__ == "__main__":`.
+
+---
+
+## Before you begin
+
+### Open the project in VS Code
+
+1. Open VS Code.
+2. Open the course folder, `introduction-to-programming-with-python` (File > Open Folder…).
+3. Open a terminal (Terminal > New Terminal).
+4. Go to the folder of this lesson:
+
+   ```bash
+   cd modules/5_python_scripts
+   ```
+
+<img src="https://i.imgur.com/MXhHkzE.png" width="100%">
+
+### Running scripts with `uv`
+
+A Python script can normally be run with:
+
+```bash
+python filename.py
+```
+
+In this course, you will use:
+
+```bash
+uv run python filename.py
+```
+
+`uv` runs the script using the Python version and project environment associated with the project. This makes it easier for everyone working on a project to use the same environment and dependencies.
+
+All commands in this lesson assume that your terminal is inside the `modules/5_python_scripts` folder.
+
+---
+
+## `step_01_hello.py`
+
+Open `step_01_hello.py` and inspect its contents.
+
+The file contains one print statement:
+
+```python
+print("Hello World!")
+```
+
+Run it from the terminal:
+
+```bash
+uv run python step_01_hello.py
+```
+
+You should see:
+
+```text
+Hello World!
+```
+
+Python opened the file, executed the `print()` instruction, and then stopped because it reached the end of the file.
+
+<img src="https://i.imgur.com/gtT8gfP.png" width="100%">
+
+---
+
+## `step_02_your_turn.py`
+
+This file is initially empty. Write a simple program into this file. Make sure it contains several `print()` statements so that you can see some output in the terminal.
+
+Save the file and run it:
+
+```bash
+uv run python step_02_your_turn.py
+```
+
+Every time you modify a script, you must save it and run it again to see the new result. After you run the file, verify that you see the expected output.
+
+---
+
+## `step_03_functions_1.py`
+
+Open `step_03_functions_1.py`.
+
+The file contains three function definitions:
+
+* `find_sum()` calculates a sum;
+* `find_mean()` calculates a mean;
+* `find_max()` finds the largest value.
+
+Run the file:
+
+```bash
+uv run python step_03_functions_1.py
+```
+
+You should not see any output.
+
+This does not mean that Python ignored the file. Python executed each `def` instruction and created the three function objects. However, defining a function does not execute its body.
+
+The functions are available, but none of them are called and there are no `print()` instructions.
+
+This distinction is important:
+
+```python
+def greet():
+    print("Hello")
+```
+
+This defines the function but produces no output.
+
+```python
+greet()
+```
+
+This calls the function and produces output.
+
+---
+
+## `step_04_functions_2.py`
+
+Open `step_04_functions_2.py`.
+
+This script contains the same functions, followed by:
+
+```python
+a = 5
+b = 3
+```
+
+It then calls the functions and prints their returned values.
+
+Run the script:
+
+```bash
+uv run python step_04_functions_2.py
+```
+
+You should see:
+
+```text
+Sum: 8
+Mean: 4.0
+Max: 5
+```
+
+<img src="https://i.imgur.com/E7hAB9j.png" width="100%">
+
+Python executes the script from top to bottom:
+
+1. it defines `find_sum()`;
+2. it defines `find_mean()`;
+3. it defines `find_max()`;
+4. it assigns values to `a` and `b`;
+5. it calls the functions;
+6. it prints the results.
+
+The functions must be defined before the lines that call them. Python must already know what `find_sum` means when it reaches:
+
+```python
+find_sum(a, b)
+```
+
+Change the values of `a` and `b` several times. Save and rerun the file after each change.
+
+Try at least these combinations:
+
+```python
+a = 20
+b = 10
+```
+
+```python
+a = -5
+b = 4
+```
+
+```python
+a = 7
+b = 7
+```
+
+When the numbers are equal, notice what `find_max()` returns.
+
+---
+
+## `step_05_functions_3.py`
+
+In the previous script, you had to edit `a` and `b` every time you wanted to calculate new results. A program can instead ask the user for values while it is running.
+
+Inspect `step_05_functions_3.py`. Remember we learned the `input()` function previously. Run `step_05_functions_3.py`. Type the commands instead of copy pasting, there are no shortcuts to learning.
+
+```bash
+uv run python step_05_functions_3.py
+```
+
+The program will pause and display:
+
+```text
+Enter a:
+```
+
+Type a value and press <kbd>Enter</kbd>. Do the same when it asks for `b`.
+
+Run the script several times with different values. Notice that you can now reuse the program without editing its source code.
+
+<img src="https://i.imgur.com/QXTXH0I.png" width="100%">
+
+Now run the script again, instead of numbers enter text. It will give an error:
+
+```python
+5_python_scripts % uv run python step_05_functions_3.py
+Enter a:hey
+Enter b:hello
+Traceback (most recent call last):
+  File "/Users/yourname/.../step_05_functions_3.py", line 24, in <module>
+    a = float(a) # input will give you a string e.g. '5'
+        ^^^^^^^^
+ValueError: could not convert string to float: 'hey'
+```
+
+To prevent this, modify the code and add input validation. If the user enters invalid input, show them a message, without letting the program to fail. Try to obtain a similar output:
+
+```python
+5_python_scripts % uv run python step_05_functions_3.py
+Enter a:hey
+Enter b:hello
+Error: could not convert string to float: 'hey'
+Please enter a number.
+5_python_scripts % 
+```
+
+When working with external data, input validation is essential. You should never assume that incoming data will have the expected structure, type, or values.
+
+---
+
+## `step_06_your_turn.py`
+
+Write your own interactive script.
+
+Create a rectangle calculator that:
+
+1. asks the user for the width of a rectangle;
+2. asks the user for the height of a rectangle;
+3. converts both inputs to numbers;
+4. uses one function to calculate the area;
+5. uses another function to calculate the perimeter;
+6. prints both results.
+7. include input validation
+
+Use these formulas:
+
+```text
+area = width × height
+perimeter = 2 × (width + height)
+```
+
+Your file should contain at least these two functions:
+
+```python
+def calculate_area(width, height):
+    ...
+
+def calculate_perimeter(width, height):
+    ...
+```
+
+Do not put the complete calculation directly inside the `print()` instructions. Each function should calculate and return one result.
+
+Run your program with:
+
+```bash
+uv run python step_06_your_turn.py
+```
+
+An example interaction is:
+
+```text
+Enter the width: 5
+Enter the height: 3
+Area: 15.0
+Perimeter: 16.0
+```
+
+Test the program with at least three different rectangles.
+
+---
+
+# Dividing a program across files
+
+As programs become larger, placing all code in one file becomes difficult to manage.
+
+Python allows us to divide a program into multiple `.py` files. One file can contain reusable functions, while another file imports and uses those functions.
+
+A Python file that is imported is called a **module**.
+
+The filenames in this lesson use lowercase letters, numbers, and underscores. This naming style allows files such as `step_03_functions_1.py` to be imported as Python modules.
+
+---
+
+## `step_07_import_1.py`
+
+This file imports the functions from `step_03_functions_1.py`. Inspect the file.
+
+Run:
+
+```bash
+uv run python step_07_import_1.py
+```
+
+You should see:
+
+```text
+30
+```
+
+The import instruction is:
+
+```python
+import step_03_functions_1
+```
+
+Do not include `.py` in an import instruction.
+
+Python performs the following steps:
+
+1. it starts executing `step_07_import_1.py`;
+2. it reaches `import step_03_functions_1`;
+3. it finds `step_03_functions_1.py` in the same folder;
+4. it executes the top-level instructions in that file;
+5. it creates a module named `step_03_functions_1`;
+6. it continues executing `step_07_import_1.py`;
+7. it calls `find_max()` from the imported module.
+
+A function inside the module can be accessed using:
+
+```python
+module_name.function_name()
+```
+
+For example:
+
+```python
+step_03_functions_1.find_max(30, 10)
+```
+
+The module name before the dot tells Python which file contains the function.
+
+### The `__pycache__` folder
+
+After running the script, you may see a folder named:
+
+```text
+__pycache__
+```
+
+When Python imports a module, it may create a compiled version of the module inside this folder. Python can use this cache to load the module more efficiently during future runs.
+
+You do not need to open or edit the files inside `__pycache__`. Python manages this folder automatically. It is safe to delete it, but Python may create it again the next time you import a module. It is suggested to add such files and folders to `.gitignore`, there is no reasons to track them.
+
+<img src="https://i.imgur.com/J0EYCba.png" width="100%">
+
+---
+
+## `step_08_import_2.py`
+
+Python provides different ways to import modules and functions. Inspect the file `step_08_import_2.py`.
+
+Run:
+
+```bash
+uv run python step_08_import_2.py
+```
+
+You should see:
+
+```text
+30
+30
+```
+
+### Importing with an alias
+
+The first import uses:
+
+```python
+import step_03_functions_1 as my_module
+```
+
+The keyword `as` gives the imported module a different name inside the current file.
+
+The function is then called with:
+
+```python
+my_module.find_max(30, 10)
+```
+
+Aliases can make long module names shorter or clearer.
+
+### Importing one function
+
+The second import uses:
+
+```python
+from step_03_functions_1 import find_max
+```
+
+This imports only `find_max` into the current file. It can then be called directly:
+
+```python
+find_max(30, 10)
+```
+
+Compare the three approaches:
+
+```python
+import step_03_functions_1
+
+step_03_functions_1.find_max(30, 10)
+```
+
+```python
+import step_03_functions_1 as my_module
+
+my_module.find_max(30, 10)
+```
+
+```python
+from step_03_functions_1 import find_max
+
+find_max(30, 10)
+```
+
+All three approaches can be useful. Importing the complete module often makes it easier to see where a function came from.
+
+---
+
+## `step_09_import_3.py`
+
+Earlier, running `step_03_functions_1.py` produced no output because it only defined functions.
+
+`step_04_functions_2.py` is different. In addition to defining functions, it assigns variables, calls the functions, and prints results.
+
+Inspect `step_09_import_3.py`. Before running the file, predict what will happen when `step_04_functions_2.py` is imported.
+
+Now run:
+
+```bash
+uv run python step_09_import_3.py
+```
+
+You should see:
+
+```text
+Sum: 8
+Mean: 4.0
+Max: 5
+```
+
+`step_09_import_3.py` does not contain any `print()` instructions. The output appears because importing a module executes its top-level instructions.
+
+When Python imports `step_04_functions_2`, it executes:
+
+```python
+a = 5
+b = 3
+
+print(f"Sum: {find_sum(a, b)}")
+print(f"Mean: {find_mean(a, b)}")
+print(f"Max: {find_max(a, b)}")
+```
+
+This behaviour is not always desirable. We usually want to import reusable functions without automatically running the entire program.
+
+However, we may also want the same file to work as a program when it is run directly.
+
+Python provides a way to distinguish these two situations.
+
+---
+
+# Understanding `__name__`
+
+Python automatically creates a special variable named:
+
+```python
+__name__
+```
+
+Its value depends on how the current Python file is being used.
+
+* When a file is run directly, its `__name__` is `"__main__"`.
+* When a file is imported, its `__name__` is the module's name.
+
+The double underscores are sometimes pronounced “dunder,” so `__name__` may be called “dunder name.”
+
+---
+
+## `step_10_understand_name_1.py`
+
+Inspect the file `step_10_understand_name_1.py` and run it. This time I will not provide the `uv` command as you have done it enough times to know how to do it.
+
+You should see:
+
+```text
+The value of the __name__ variable is: __main__
+```
+
+The file was run directly, so Python assigned the value `"__main__"` to its `__name__` variable.
+
+In this situation, `step_10_understand_name_1.py` is the starting point of the program.
+
+<img src="https://i.imgur.com/hlq6Ccl.png" width="100%">
+
+---
+
+## `step_11_understand_name_2.py`
+
+Inspect `step_11_understand_name_2.py` and run it. This file imports `step_10_understand_name_1`.
+
+You should see:
+
+```text
+The value of the __name__ variable is: step_10_understand_name_1
+```
+
+This time, `step_10_understand_name_1.py` was imported instead of run directly.
+
+Python therefore assigned its module name to `__name__`:
+
+```text
+step_10_understand_name_1
+```
+
+The file you started directly was `step_11_understand_name_2.py`. That file is the main starting point, while `step_10_understand_name_1.py` is an imported module.
+
+---
+
+## `step_12_understand_name_3.py`
+
+Open the file and inspect this condition:
+
+```python
+if __name__ == '__main__':
+    print("You are running step_12 as a script.")
+else:
+    print("You are importing step_12 as a module")
+```
+
+Run the file directly.
+
+You should see:
+
+```text
+You are running step_12 as a script.
+```
+
+Because you ran this file directly, the condition is equivalent to:
+
+```python
+if "__main__" == "__main__":
+```
+
+The condition is `True`, so Python executes the first branch.
+
+---
+
+## `step_13_understand_name_4.py`
+
+This file imports `step_12_understand_name_3`.
+
+Run:
+
+```bash
+uv run python step_13_understand_name_4.py
+```
+
+You should see:
+
+```text
+You are importing step_12 as a module
+```
+
+During the import, the `__name__` value inside `step_12_understand_name_3.py` is:
+
+```text
+step_12_understand_name_3
+```
+
+The condition is therefore equivalent to:
+
+```python
+if "step_12_understand_name_3" == "__main__":
+```
+
+The condition is `False`, so Python executes the `else` branch.
+
+The same file can therefore behave differently depending on whether it is run directly or imported.
+
+<img src="https://i.imgur.com/tEIk8JV.png" width="100%">
+
+---
+
+## `step_14_understand_name_5.py`
+
+This file combines reusable functions with code that should only run when the file is started directly.
+
+The function definitions are outside the condition:
+
+```python
+def find_sum(a, b):
+    ...
+
+def find_mean(a, b):
+    ...
+
+def find_max(a, b):
+    ...
+```
+
+They are therefore available whether the file is run or imported.
+
+The program-specific instructions are inside:
+
+```python
+if __name__ == "__main__":
+```
+
+Run the file directly:
+
+```bash
+uv run python step_14_understand_name_5.py
+```
+
+You should see:
+
+```text
+Sum: 8
+Mean: 4.0
+Max: 5
+```
+
+Because the file was run directly, its `__name__` value is `"__main__"` and the indented code is executed.
+
+### Test what happens when the file is imported
+
+Temporarily change the import in `step_13_understand_name_4.py` to:
+
+```python
+import step_14_understand_name_5
+```
+
+Run `step_13_understand_name_4.py` again:
+
+```bash
+uv run python step_13_understand_name_4.py
+```
+
+You should see no output.
+
+Python still imports the module and defines its functions. However, the code inside the condition does not run because the module's `__name__` is now:
+
+```text
+step_14_understand_name_5
+```
+
+It is not `"__main__"`.
+
+You could still use its functions after importing it:
+
+```python
+import step_14_understand_name_5
+
+result = step_14_understand_name_5.find_sum(10, 20)
+print(result)
+```
+
+This would print:
+
+```text
+30
+```
+
+Restore `step_13_understand_name_4.py` to its original state after completing the experiment.
+
+---
+
+# The main guard
+
+This pattern is commonly called the **main guard**:
+
+```python
+if __name__ == "__main__":
+    ...
+```
+
+It separates:
+
+* reusable definitions, such as functions and classes;
+* instructions that should only run when the file is used as the main program.
+
+A common structure is:
+
+```python
+def main():
+    print("The program starts here.")
+
+
+if __name__ == "__main__":
+    main()
+```
+
+The `main()` function is not required by Python, but it helps organize the starting point of a program.
+
+Similarly, `main.py` is a common filename for the main entry point of an application:
+
+```text
+project/
+├── main.py
+├── calculations.py
+└── data_processing.py
+```
+
+`main.py` is a convention, not a special filename. Python does not require the main file to be called `main.py`.
+
+In this example:
+
+* `calculations.py` might contain reusable calculation functions;
+* `data_processing.py` might contain functions for loading and cleaning data;
+* `main.py` might import those functions and coordinate the complete program.
+
+---
+
+# Scripts and notebooks together
+
+You do not have to choose between notebooks and scripts. Real data science projects commonly use both.
+
+Use notebooks for:
+
+* exploring a dataset;
+* trying ideas interactively;
+* creating visualizations;
+* documenting an analysis;
+* presenting intermediate results.
+
+Use scripts for:
+
+* reusable functions;
+* repeated data-processing tasks;
+* applications;
+* automation;
+* testing;
+* code that should be shared and maintained;
+* code that will eventually run in production.
+
+A useful workflow is:
+
+1. explore an idea in a notebook;
+2. identify code that you want to reuse;
+3. move that code into functions in `.py` files;
+4. import those functions into notebooks or other scripts.
+
+As projects become larger, you will learn more about project structure, packages, testing, configuration, command-line interfaces, databases, APIs, and deployment. The examples in this lesson are only the first step toward building applications with multiple Python files.
+
+---
+
+# Final checklist
+
+Before finishing this lesson, confirm that you can answer these questions:
+
+* How do you run a Python script with `uv`?
+* From which directory should you run the commands in this lesson?
+* In what order does Python execute the top-level instructions in a script?
+* Why does defining a function not produce output?
+* What is a Python module?
+* How do you import a complete module?
+* How do you import one function from a module?
+* Why might Python create a `__pycache__` folder?
+* Why can importing a module sometimes produce unexpected output?
+* What is the value of `__name__` when a file is run directly?
+* What is the value of `__name__` when a file is imported?
+* What does `if __name__ == "__main__":` prevent?
+* Is `main.py` a requirement or a convention?
+* When would you choose a notebook instead of a script?

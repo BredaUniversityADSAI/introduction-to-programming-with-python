@@ -1,0 +1,232 @@
+---
+title: "Set Up Your Computer"
+---
+
+The course is a GitHub repository: it holds the notebooks, the scripts and the data files of the course. You make your own copy of this repository on GitHub, download your copy to your computer and work in it there. Each time you save your work to your copy on GitHub, you have a backup and a history of your work, and you can continue on another computer.
+
+Your copy is private, so your answers to the exercises stay yours.
+
+You need a free GitHub account and three tools:
+
+- **Git**, which keeps track of the changes to your files and sends them to GitHub;
+- **uv**, which installs the right Python version (3.12) and every package the course uses. You don't need to install Python yourself;
+- **VS Code**, the editor in which you open and run the notebooks and scripts.
+
+The setup takes about 20 minutes.
+
+## 1. Create a GitHub account
+
+Sign up at [github.com](https://github.com/signup). The free plan is all you need. If you already have an account, you can use it.
+
+## 2. Install Git
+
+::: {.panel-tabset group="os"}
+
+### <i class="bi bi-windows" aria-hidden="true"></i> Windows
+
+Open PowerShell: click Start, type `PowerShell` and open "Windows PowerShell". Check whether Git is installed:
+
+```powershell
+git --version
+```
+
+If you see a version number, such as `git version 2.56.1.windows.1`, Git is installed: go to step 3.
+
+If PowerShell says that `git` is not recognized, install Git:
+
+```powershell
+winget install --id Git.Git -e --source winget
+```
+
+If PowerShell says that `winget` is not recognized either, download the installer from [git-scm.com](https://git-scm.com/install/windows) instead, run it and keep the default options.
+
+Close PowerShell, open it again and check with `git --version` that Git now works.
+
+### <i class="bi bi-apple" aria-hidden="true"></i> macOS
+
+Open Terminal: press Cmd+Space, type `Terminal` and press Enter. Check whether Git is installed:
+
+```bash
+git --version
+```
+
+If you see a version number, such as `git version 2.50.1 (Apple Git-155)`, Git is installed: go to step 3.
+
+If a window asks you to install the command line developer tools, click "Install". These tools from Apple include Git. If no window opens and Terminal says that `git` is not found, start the installation yourself:
+
+```bash
+xcode-select --install
+```
+
+When the installation is done, check with `git --version` that Git now works.
+
+### <i class="bi bi-ubuntu" aria-hidden="true"></i> Linux
+
+Open a terminal (on Ubuntu: Ctrl+Alt+T). Check whether Git is installed:
+
+```bash
+git --version
+```
+
+If you see a version number, such as `git version 2.43.0`, Git is installed: go to step 3.
+
+If the terminal says that `git` is not found, install it with the package manager of your distribution. On Ubuntu and Debian:
+
+```bash
+sudo apt update
+sudo apt install git
+```
+
+On Fedora:
+
+```bash
+sudo dnf install git
+```
+
+For other distributions, see [git-scm.com](https://git-scm.com/install/linux). Then check with `git --version` that Git now works.
+
+:::
+
+## 3. Install uv
+
+uv installs Python and the packages of the course in step 7, so you don't need to install Python yourself. In the terminal, check whether uv is installed:
+
+```bash
+uv --version
+```
+
+If you see a version number, such as `uv 0.11.2`, uv is installed: go to step 4. If the terminal says that `uv` is not found or not recognized, install it:
+
+::: {.panel-tabset group="os"}
+
+### <i class="bi bi-windows" aria-hidden="true"></i> Windows
+
+In PowerShell:
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+### <i class="bi bi-apple" aria-hidden="true"></i> macOS
+
+In Terminal:
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+### <i class="bi bi-ubuntu" aria-hidden="true"></i> Linux
+
+In the terminal:
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+:::
+
+Close the terminal, open it again and check with `uv --version` that uv now works. Other ways to install uv are in the [uv documentation](https://docs.astral.sh/uv/getting-started/installation/).
+
+## 4. Install VS Code
+
+Download VS Code from [code.visualstudio.com](https://code.visualstudio.com/download) and install it with the default options, unless it is already on your computer. Then open VS Code to check that it works.
+
+## 5. Make your own copy of the course
+
+::: {.callout-tip}
+## New to Git and GitHub?
+
+You can follow the steps below without knowing Git or GitHub. If you want to understand what happens in them, GitHub has two free courses of less than an hour each: [Introduction to GitHub](https://github.com/skills/introduction-to-github) and [Introduction to Git](https://github.com/skills/introduction-to-git). You don't need to take them before you start.
+:::
+
+1. Open [Create your copy of the course](https://github.com/new?template_owner=BredaUniversityADSAI&template_name=introduction-to-programming-with-python&owner=@me&name=introduction-to-programming-with-python&visibility=private) and sign in to GitHub if it asks you to. The link opens GitHub's "Create a new repository" page with the course as the template.
+2. Check the form: "Owner" is your GitHub username, "Repository name" is `introduction-to-programming-with-python` and the visibility is "Private".
+3. Click "Create repository".
+
+After a few seconds, your copy is at `github.com/<your-username>/introduction-to-programming-with-python`.
+
+If the link doesn't fill in the form, open the [course repository](https://github.com/BredaUniversityADSAI/introduction-to-programming-with-python), click "Use this template" (top right), then "Create a new repository", and fill in the same form.
+
+## 6. Download your copy
+
+In VS Code:
+
+1. Open the Command Palette ("View" > "Command Palette…"), type `Git: Clone` and press Enter.
+2. Choose "Clone from GitHub". The first time, VS Code asks you to sign in to GitHub: click "Allow", sign in in your browser and go back to VS Code. Then choose `<your-username>/introduction-to-programming-with-python` from the list.
+3. VS Code asks for a folder. Choose the folder in which you want to keep the course, for example Documents. When VS Code asks whether to open the repository, click "Open".
+4. If VS Code asks whether you trust the authors of the files in this folder, click "Yes, I trust the authors".
+5. VS Code offers to install the extensions the course recommends, in a message at the bottom right: Python and Jupyter, which run the notebooks. Click "Install". If you don't see the message, open "View" > "Extensions", search for Python and for Jupyter (both by Microsoft) and install them.
+
+In the Explorer on the left you see the course in the folder `modules/`, one folder per module, with the files numbered in the order you work through them.
+
+## 7. Install Python and the packages
+
+Open a terminal in VS Code ("Terminal" > "New Terminal"). It opens in the course folder: the line where you type shows `introduction-to-programming-with-python`. Then:
+
+```bash
+uv sync
+```
+
+uv creates the course environment, a `.venv` folder inside the course folder, and installs all packages into it. If your computer doesn't have Python 3.12, uv downloads it. Check that it works:
+
+```bash
+uv run python -c "import numpy, pandas, matplotlib, pydantic, requests; print('All set')"
+```
+
+If you see `All set`, the packages are ready.
+
+## 8. Check the notebooks
+
+1. In the Explorer, open `modules/1_variables_and_conditionals/01_variables.ipynb`.
+2. Click "Select Kernel" in the top right and choose "Python Environments". Then choose the course environment, the one with `.venv` in its path. In other notebooks, VS Code usually selects it for you.
+3. Run the first code cell with the run button to its left, or with Shift+Enter.
+
+The setup works if the cell runs without a red error message. See [Jupyter notebooks in VS Code](https://code.visualstudio.com/docs/datascience/jupyter-notebooks) for more about working with notebooks.
+
+::: {.callout-tip}
+## Your setup is complete
+
+You are ready to start with [Variables, Expressions & Statements](modules/1_variables_and_conditionals/01_variables.ipynb), and then follow the Next link at the bottom of each page. You only do steps 1 to 8 once.
+:::
+
+## Save your work {#save-your-work}
+
+At the end of each session, save your work to your repository on GitHub.
+
+The first time, check that Git knows your name and email address, in the VS Code terminal:
+
+```bash
+git config user.name
+git config user.email
+```
+
+If one of them prints nothing, set it, with the email address of your GitHub account:
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+```
+
+After each session:
+
+1. Open "Source Control" in the bar on the left of VS Code. It lists the files you changed.
+2. Type a short message that says what you did, for example `Module 1: variables exercises`.
+3. Click "Commit". If VS Code asks whether to stage all your changes, choose "Yes".
+4. Click "Sync Changes" to send your commits to GitHub.
+
+## If something goes wrong
+
+- **`uv` or `git`: command not found.** Close and reopen the terminal after installing. On Windows, use PowerShell. If VS Code was open during the installation, restart VS Code too.
+- **`ModuleNotFoundError` in a notebook.** The notebook runs in another Python. Click the kernel name in the top right of the notebook and choose the environment with `.venv` in its path.
+- **`FileNotFoundError` for a data file.** Notebooks run in their own folder: check that you opened the course folder in VS Code, not a single notebook.
+- Still stuck? [Open an issue](https://github.com/BredaUniversityADSAI/introduction-to-programming-with-python/issues) and say which operating system you use and paste the full error message.
+
+## Without a GitHub account
+
+You can also download the course without a GitHub account. Follow steps 2 to 4, then in a terminal, in the folder where you keep your projects:
+
+```bash
+git clone https://github.com/BredaUniversityADSAI/introduction-to-programming-with-python.git
+```
+
+Open the new folder in VS Code ("File" > "Open Folder…") and continue with step 6, item 4. You can't save your work to GitHub this way, so make your own backups.

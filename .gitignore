@@ -1,0 +1,21 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Quarto
+.quarto/
+_book/
+**/*.quarto_ipynb
+
+# macOS
+.DS_Store
+
+# claude
+CLAUDE.md
+.claude/
+
+/.quarto/
