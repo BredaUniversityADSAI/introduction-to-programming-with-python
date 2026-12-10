@@ -1,0 +1,50 @@
+---
+title: "Getting Started"
+---
+
+You start programming right away, in your web browser: Modules 1 and 2 run in Google Colab, and you don't need to install anything. After Module 2 you set up your own computer, and you work there from Module 3 on.
+
+1. Modules 1 and 2 in Google Colab: variables, conditionals, functions, loops and strings.
+2. Set Up Your Computer: install Python, VS Code and Git, and download the course.
+3. Modules 3 to 6 and the Extra Practice on your own computer.
+
+The order of the menu on the left is the order of the course: follow the Next link at the bottom of each page.
+
+## Why you start in Colab {#why-colab}
+
+Setting up a computer for programming is hard when you have never written code. You install several tools, type commands in a terminal and choose a Python environment, and if something goes wrong, you get error messages that you can't read yet. Many beginners get stuck there, before they have written their first line of code.
+
+**Google Colab** runs Python notebooks in your browser, so you can concentrate on learning to program. In Modules 1 and 2 you learn the basics: values and variables, decisions, functions, loops and strings, and how to read an error message. After that, the setup is much easier to follow: you know what Python is, what a package is and what an error message tells you.
+
+::: {.column-margin}
+**Google Colab** is a free service from Google that runs Jupyter notebooks in the browser. You need a Google account.
+:::
+
+From Module 3 on you need your own computer. In Module 4 your programs read and write files in the course folder, in Module 5 you run Python scripts in a terminal, and in Module 6 you work with data files. Real programming projects also run on your own computer: there you keep your files, the packages your code needs, and the history of your work in Git.
+
+## Working in Colab
+
+You need a free Google account. If you have a Gmail address, you already have one.
+
+1. Open the first notebook page, [Variables, Expressions & Statements](modules/1_variables_and_conditionals/01_variables.ipynb), and click "Open in Colab" below the title. Colab opens the notebook in a new tab. Sign in with your Google account if Colab asks you to.
+2. Click "File" > "Save a copy in Drive". Colab saves your own copy in the folder "Colab Notebooks" of your Google Drive and opens it in a new tab. Its name starts with "Copy of". Work in this copy: Colab doesn't save changes to the notebook you opened from this website.
+3. Run a code cell: click the round play button to the left of the cell, or click in the cell and press Shift+Enter. The output appears below the cell. If Colab warns that the notebook was not authored by Google, click "Run anyway".
+4. Read the notebook from top to bottom, run every cell and do the exercises in the empty cells.
+
+Colab saves your copy automatically while you work. To continue later, open [Google Drive](https://drive.google.com/) and double-click the notebook in "Colab Notebooks", or open [colab.research.google.com](https://colab.research.google.com/) and choose it from the list.
+
+Do the same for each notebook of Modules 1 and 2: open its page on this website, click "Open in Colab" and save a copy in your Drive.
+
+::: {.callout-note}
+## When Colab forgets your variables
+
+Colab stops your notebook after some time without activity, and then it forgets your variables. Your code and text stay in your copy. If a cell gives a `NameError` for a variable that you created earlier, run the cells above it again: click in the cell and choose "Runtime" > "Run before".
+:::
+
+## After Module 2
+
+After the last page of Module 2, the Next link takes you to [Set Up Your Computer](setup.qmd). Your Colab notebooks stay in your Google Drive. The setup page explains how to add them to the course folder on your computer, if you want to keep all your work in one place.
+
+## Questions and mistakes
+
+If something in the course doesn't work or seems wrong, use the "Report an issue" link on the right of each page, or [open an issue](https://github.com/BredaUniversityADSAI/introduction-to-programming-with-python/issues) on GitHub.

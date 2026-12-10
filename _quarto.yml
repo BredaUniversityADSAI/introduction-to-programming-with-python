@@ -4,6 +4,7 @@ project:
   # Only the course pages; README.md and LICENSE.md stay GitHub files.
   render:
     - index.qmd
+    - getting-started.qmd
     - setup.qmd
     - modules/
   resources:
@@ -45,8 +46,8 @@ website:
 
     contents:
     - index.qmd
-    - href: setup.qmd
-      text: "Set Up Your Computer"
+    - href: getting-started.qmd
+      text: "Getting Started"
 
     - section: "1. Variables & Conditionals"
       contents:
@@ -63,6 +64,11 @@ website:
           text: "Loops"
         - href: modules/2_functions_loops_strings/03_strings.ipynb
           text: "Strings"
+
+    # Modules 1 and 2 run in Google Colab; learners set up their computer before Module 3
+    # (getting-started.qmd says why).
+    - href: setup.qmd
+      text: "Set Up Your Computer"
 
     - section: "3. Data Structures"
       contents:

@@ -9,9 +9,11 @@ No programming experience is needed.
 
 ## Start here
 
-Read the course on the website and follow
-[Set Up Your Computer](https://bredauniversityadsai.github.io/introduction-to-programming-with-python/setup.html):
-you make a private copy of this repository ("Use this template"), download it in VS Code and run
+Read the course on the website and start with
+[Getting Started](https://bredauniversityadsai.github.io/introduction-to-programming-with-python/getting-started.html).
+Modules 1 and 2 run in Google Colab, without installing anything. After Module 2,
+[Set Up Your Computer](https://bredauniversityadsai.github.io/introduction-to-programming-with-python/setup.html)
+explains how to make a private copy of this repository ("Use this template"), download it in VS Code and run
 `uv sync`. Then work through the notebooks in `modules/`, in the order of their numbers.
 
 ## Modules

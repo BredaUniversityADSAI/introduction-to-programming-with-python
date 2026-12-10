@@ -2,6 +2,8 @@
 title: "Set Up Your Computer"
 ---
 
+In Modules 1 and 2 you worked in Google Colab. From Module 3 on, you work on your own computer: your programs read and write files, you run scripts in a terminal, and you keep your work in Git. [Getting Started](getting-started.qmd#why-colab) explains why the course starts in Colab and moves to your computer now.
+
 The course is a GitHub repository: it holds the notebooks, the scripts and the data files of the course. You make your own copy of this repository on GitHub, download your copy to your computer and work in it there. Each time you save your work to your copy on GitHub, you have a backup and a history of your work, and you can continue on another computer.
 
 Your copy is private, so your answers to the exercises stay yours.
@@ -177,7 +179,7 @@ If you see `All set`, the packages are ready.
 
 ## 8. Check the notebooks
 
-1. In the Explorer, open `modules/1_variables_and_conditionals/01_variables.ipynb`.
+1. In the Explorer, open `modules/3_data_structures/01_lists.ipynb`, the first notebook of Module 3.
 2. Click "Select Kernel" in the top right and choose "Python Environments". Then choose the course environment, the one with `.venv` in its path. In other notebooks, VS Code usually selects it for you.
 3. Run the first code cell with the run button to its left, or with Shift+Enter.
 
@@ -186,8 +188,17 @@ The setup works if the cell runs without a red error message. See [Jupyter noteb
 ::: {.callout-tip}
 ## Your setup is complete
 
-You are ready to start with [Variables, Expressions & Statements](modules/1_variables_and_conditionals/01_variables.ipynb), and then follow the Next link at the bottom of each page. You only do steps 1 to 8 once.
+You are ready to continue with Module 3, [Lists](modules/3_data_structures/01_lists.ipynb), in VS Code. Follow the Next link at the bottom of each page, as before. You only do steps 1 to 8 once.
 :::
+
+## Your work from Colab {#colab-work}
+
+Your notebooks of Modules 1 and 2 stay in your Google Drive, in the folder "Colab Notebooks", and you can keep them there. If you want all your work in your copy of the course, replace the notebooks of Modules 1 and 2 with your Colab copies:
+
+1. In Colab, open your copy of a notebook and choose "File" > "Download" > "Download .ipynb".
+2. Rename the downloaded file to the name of the course notebook, without "Copy of": for example `01_variables.ipynb`.
+3. Move it into its module folder in the course folder, for example `modules/1_variables_and_conditionals/`, and replace the file that is there.
+4. Commit and push, as in [Save your work](#save-your-work).
 
 ## Save your work {#save-your-work}
 
