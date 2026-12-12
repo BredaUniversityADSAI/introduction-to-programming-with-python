@@ -2,7 +2,7 @@
 title: "Getting Started"
 ---
 
-You start programming right away, in your web browser: Modules 1 and 2 run in Google Colab, and you don't need to install anything. After Module 2 you set up your own computer, and you work there from Module 3 on.
+You start programming right away, in your web browser, and you don't need to install anything: [Your First Lines of Python](first-lines-of-python.qmd) runs Python on the page itself, and Modules 1 and 2 run in Google Colab. After Module 2 you set up your own computer, and you work there from Module 3 on.
 
 1. Modules 1 and 2 in Google Colab: variables, conditionals, functions, loops and strings. Between them, [Computer Literacy](computer-literacy.qmd) explains the parts of a computer, files and folders, the terminal and networks.
 2. Set Up Your Computer: install Python, VS Code and Git, and download the course.

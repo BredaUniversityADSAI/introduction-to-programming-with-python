@@ -40,7 +40,7 @@ Start from your first line of code and work up to writing your own functions, cl
 :::
 
 ::: {.ml-actions}
-[Get started](getting-started.qmd){.ml-btn .ml-btn-primary}
+[Get started](first-lines-of-python.qmd){.ml-btn .ml-btn-primary}
 [See the modules](#course-structure){.ml-btn .ml-btn-secondary}
 :::
 
@@ -107,7 +107,7 @@ The Structure
 
 ## Six modules, from basics to data.
 
-Each module is a set of Jupyter notebooks. Every notebook explains a topic step by step, with small code examples that you run and change, and ends with exercises. Work through the modules in order and follow the Next link at the bottom of each page. You start in your browser with Google Colab, without installing anything, and set up your own computer after Module 2 ([Getting Started](getting-started.qmd)).
+Each module is a set of Jupyter notebooks. Every notebook explains a topic step by step, with small code examples that you run and change, and ends with exercises. Work through the modules in order and follow the Next link at the bottom of each page. You start in your browser, without installing anything: first on [Your First Lines of Python](first-lines-of-python.qmd), then in Google Colab. You set up your own computer after Module 2 ([Getting Started](getting-started.qmd)).
 
 There is no registration, no deadline and no certificate: start whenever you like and learn at your own pace. The course is free to use, also for other teachers in their own non-commercial courses ([license](https://github.com/BredaUniversityADSAI/introduction-to-programming-with-python/blob/main/LICENSE.md)). Parts of Modules 1 to 3 are adapted from [*Python for Everybody*](https://www.py4e.com/) by Charles R. Severance.
 

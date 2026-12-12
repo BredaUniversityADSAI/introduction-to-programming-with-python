@@ -1,0 +1,229 @@
+---
+title: "Your First Lines of Python"
+# The code runs in the reader's browser, not at build time: no Jupyter kernel needed.
+engine: markdown
+# live-html (quarto-live extension) runs the {pyodide} blocks in the browser. The site's
+# html options in _quarto.yml don't apply to this format: keep these in step with them.
+format:
+  live-html:
+    theme:
+      light: [cosmo, theme-fonts.scss]
+      dark: [cosmo, theme-fonts.scss, theme-dark.scss]
+    css: styles.css
+    toc: true
+    number-sections: false
+---
+
+The best way to learn Python is to write Python code 🙂
+
+Each box below is a small editor with Python code in it. Click "Run Code" above a box, and the result appears below it. You can change the code and run it again as often as you like.
+
+If you get stuck on an exercise, click "Show Hint". After the hint, the same button shows a solution.
+
+## 1. Your first line
+
+```{pyodide}
+print("Hello, World!")
+```
+
+`print` shows on the screen what you put between its parentheses. The text between the quotation marks is a **string**: Python's name for a piece of text. The quotation marks tell Python where the text starts and ends; they are not part of it, so `print` doesn't show them.
+
+::: {.column-margin}
+A **string** is a piece of text in your code, written between quotation marks: `"Hello"` or `'Hello'`.
+:::
+
+### Exercise 1
+
+Now try it yourself: replace the underscores with your name and click "Run Code".
+
+```{pyodide}
+#| exercise: ex_hello
+print("Hello, ______!")
+```
+
+::: {.hint exercise="ex_hello"}
+Replace the underscores with your name, and keep the quotation marks around the text.
+:::
+
+::: {.solution exercise="ex_hello"}
+```python
+print("Hello, Ada!")
+```
+:::
+
+## 2. Several lines
+
+A program is a list of instructions. Python runs them one by one, from the top line to the bottom line.
+
+```{pyodide}
+print("Good morning!")
+print("This is my first program.")
+print("It has three lines.")
+```
+
+### Exercise 2
+
+Write a program with four `print` lines. The first line is already there: add three more, each with a sentence of your own.
+
+```{pyodide}
+#| exercise: ex_four_lines
+print("This is my second program.")
+```
+
+::: {.hint exercise="ex_four_lines"}
+Copy the first line three times and change the text between the quotation marks. Each `print` goes on a line of its own.
+:::
+
+::: {.solution exercise="ex_four_lines"}
+```python
+print("This is my second program.")
+print("It prints four lines.")
+print("Python runs them from top to bottom.")
+print("This is the last line.")
+```
+:::
+
+## 3. Python as a calculator
+
+Python can calculate. On a computer keyboard, `*` means multiply, `/` means divide and `**` means "to the power of".
+
+```{pyodide}
+print(5 + 3)
+print(10 - 4)
+print(6 * 7)
+print(10 / 4)
+print(2 ** 10)
+```
+
+Python writes decimal numbers with a point, not a comma: `2.5`, not `2,5`. You type them the same way.
+
+Quotation marks make a difference. Without them, Python calculates `5 + 3`. With them, `"5 + 3"` is a string, and Python shows the text as it is:
+
+```{pyodide}
+print(5 + 3)
+print("5 + 3")
+```
+
+### Exercise 3
+
+How many seconds are there in a week? Calculate and print the value using Python. The answer is around 600,000.
+
+```{pyodide}
+#| exercise: ex_seconds
+print(______)
+```
+
+::: {.hint exercise="ex_seconds"}
+A minute has 60 seconds, an hour has 60 minutes, a day has 24 hours and a week has 7 days. Multiply these four numbers with `*`.
+:::
+
+::: {.solution exercise="ex_seconds"}
+```python
+print(60 * 60 * 24 * 7)
+```
+:::
+
+## 4. Variables
+
+You can store a value under a name, and use the name later in your program. The name with its value is a **variable**. The `=` sign means "store the value on the right under the name on the left".
+
+::: {.column-margin}
+A **variable** is a name that refers to a value, such as `x = 5`.
+:::
+
+```{pyodide}
+x = 5
+print(x)
+```
+
+Change `x` to `6` and run the code again.
+
+You can use variables in calculations.
+
+```{pyodide}
+price = 10
+tickets = 3
+total_price = price * tickets
+print(total_price)
+```
+
+### Exercise 4
+
+A jacket costs 80 euros, and in the sale you get a discount of 25 percent. Store the price in a variable `price` and the discount in a variable `discount`, calculate the price you pay and store it in a variable `final_price`. The last line prints it.
+
+```{pyodide}
+#| exercise: ex_discount
+price = ______
+discount = ______
+final_price = ______
+print(final_price)
+```
+
+::: {.hint exercise="ex_discount"}
+Start with `price = 80` and `discount = 25`. The discount in euros is `price * discount / 100`: subtract it from `price`.
+:::
+
+::: {.solution exercise="ex_discount"}
+```python
+price = 80
+discount = 25
+final_price = price - price * discount / 100
+print(final_price)
+```
+
+You pay 60 euros. Python prints `60.0` because the result of `/` is always a decimal number.
+:::
+
+## 5. When something goes wrong
+
+Everyone who programs makes mistakes, and Python tells you when it can't run your code. Run this code:
+
+```{pyodide}
+print("Hello, World!"
+```
+
+The message says that the opening parenthesis `(` is never closed, on line 1. Add the missing `)` at the end of the line and run the code again.
+
+### Exercise 5
+
+The code below has a different mistake. Run it, read the message, and fix the code so that it prints the word Hello.
+
+```{pyodide}
+#| exercise: ex_fix
+print(Hello)
+```
+
+::: {.hint exercise="ex_fix"}
+Python reads `Hello` without quotation marks as the name of a variable, and there is no variable with that name. Make it a string.
+:::
+
+::: {.solution exercise="ex_fix"}
+```python
+print("Hello")
+```
+:::
+
+## What comes next
+
+Congratulations 🥳 You wrote your first lines of Python.
+
+Real programs have many more lines. You save them in files, often several files that work together, and you continue working on them another day. This page can't do that: when you reload it, every box shows its original code again.
+
+There are several ways to write and run Python. The course uses these:
+
+| Way | Where Python runs | Your work is saved | In this course |
+|---|---|---|---|
+| A web page like this one | In your browser, on your own computer | No | This page |
+| A notebook in Google Colab | On a computer at Google: your browser only shows the notebook and the results | In your Google Drive | Modules 1 and 2 |
+| A notebook in VS Code | On your own computer | In a file on your computer | Modules 3, 4 and 6 |
+| A script in a terminal | On your own computer | In a file on your computer | Module 5 |
+
+A **notebook** mixes text and code cells: you run a cell and its result appears below it, as on this page. A **script** is a file with only Python code, which runs from top to bottom. There are more ways, such as typing `python` in a terminal and entering code line by line, or other code editors than VS Code, but you don't need them in this course.
+
+::: {.column-margin}
+A **notebook** is a document with text cells and code cells, saved as an `.ipynb` file.
+
+A **script** is a file with Python code, saved as a `.py` file.
+:::
+
+Colab needs no installation, so you start there. From Module 3 on you work on your own computer, where you keep your files and install the tools that your programs need. [Getting Started](getting-started.qmd) shows how to open your first notebook in Colab.

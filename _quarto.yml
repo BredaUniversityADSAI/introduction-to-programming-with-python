@@ -4,6 +4,7 @@ project:
   # Only the course pages; README.md and LICENSE.md stay GitHub files.
   render:
     - index.qmd
+    - first-lines-of-python.qmd
     - getting-started.qmd
     - computer-literacy.qmd
     - setup.qmd
@@ -47,6 +48,9 @@ website:
 
     contents:
     - index.qmd
+    # Python runs on this page itself (quarto-live + Pyodide): no install, no account.
+    - href: first-lines-of-python.qmd
+      text: "Your First Lines of Python"
     - href: getting-started.qmd
       text: "Getting Started"
 
