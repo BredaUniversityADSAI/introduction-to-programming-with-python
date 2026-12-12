@@ -12,7 +12,7 @@ No programming experience is needed.
 Read the course on the website and start with
 [Your First Lines of Python](https://bredauniversityadsai.github.io/introduction-to-programming-with-python/modules/1_getting_started/01_first_lines_of_python.html).
 Module 1 runs in your browser and in Google Colab, without installing anything. In Module 2,
-[Set Up Your Computer](https://bredauniversityadsai.github.io/introduction-to-programming-with-python/modules/2_infrastructure/03_set_up_your_computer.html)
+[Set Up Your Computer](https://bredauniversityadsai.github.io/introduction-to-programming-with-python/modules/2_infrastructure/04_set_up_your_computer.html)
 explains how to make a private copy of this repository ("Use this template"), download it in VS Code and run
 `uv sync`. Then work through the notebooks in `modules/`, in the order of their numbers.
 
@@ -21,7 +21,7 @@ explains how to make a private copy of this repository ("Use this template"), do
 | Module | Folder | Topics |
 |---|---|---|
 | 1. Getting Started | [`modules/1_getting_started/`](modules/1_getting_started/) | your first lines of Python in the browser, working in Colab, values and types, variables, operators, input, errors, `if`/`elif`/`else` |
-| 2. Infrastructure | [`modules/2_infrastructure/`](modules/2_infrastructure/) | computer literacy (CPU, RAM, storage, files and paths, the terminal, networks), Git and GitHub, setting up your computer |
+| 2. Infrastructure | [`modules/2_infrastructure/`](modules/2_infrastructure/) | the landscape of software development, computer literacy (CPU, RAM, storage, files and paths, the terminal, networks), Git and GitHub, setting up your computer |
 | 3. Functions, Loops & Strings | [`modules/3_functions_loops_strings/`](modules/3_functions_loops_strings/) | functions, `while` and `for` loops, strings |
 | 4. Data Structures | [`modules/4_data_structures/`](modules/4_data_structures/) | lists, dictionaries, tuples, sets |
 | 5. Objects & Data | [`modules/5_objects_and_data/`](modules/5_objects_and_data/) | classes, files and paths, CSV and JSON, APIs, Pydantic |

@@ -9,6 +9,8 @@ project:
     - fonts/
     - images/icons/
     - images/favicon/
+    # quiz.js (multiple-choice questions, copied from the Introduction to ML course), loaded with a <script> tag.
+    - assets/
 
 website:
   title: "Introduction to Programming with Python"
@@ -58,14 +60,17 @@ website:
         - href: modules/1_getting_started/04_conditionals.ipynb
           text: "Conditional Execution"
 
-    # Module 2 prepares the learner's own computer; Modules 3 to 8 run there.
+    # Module 2: an overview of software development besides Python (The Landscape), then the
+    # learner's own computer; Modules 3 to 8 run there.
     - section: "2. Infrastructure"
       contents:
-        - href: modules/2_infrastructure/01_computer_literacy.qmd
+        - href: modules/2_infrastructure/01_landscape.qmd
+          text: "The Landscape"
+        - href: modules/2_infrastructure/02_computer_literacy.qmd
           text: "Computer Literacy"
-        - href: modules/2_infrastructure/02_git_and_github.qmd
+        - href: modules/2_infrastructure/03_git_and_github.qmd
           text: "Git & GitHub"
-        - href: modules/2_infrastructure/03_set_up_your_computer.qmd
+        - href: modules/2_infrastructure/04_set_up_your_computer.qmd
           text: "Set Up Your Computer"
 
     - section: "3. Functions, Loops & Strings"

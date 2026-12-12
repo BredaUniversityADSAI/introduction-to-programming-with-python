@@ -3,9 +3,10 @@ title: "Set Up Your Computer"
 # Redirect from the address the page had before the course was split into modules.
 aliases:
   - /setup.html
+  - 03_set_up_your_computer.html
 ---
 
-In Module 1 you worked in Google Colab. From Module 3 on, you work on your own computer: your programs read and write files, you run scripts in a terminal, and you keep your work in Git. [Working in Colab](../1_getting_started/02_working_in_colab.qmd#why-colab) explains why the course starts in Colab and moves to your computer now. [Git & GitHub](02_git_and_github.qmd) explains the two tools that you use to download and save your work.
+In Module 1 you worked in Google Colab. From Module 3 on, you work on your own computer: your programs read and write files, you run scripts in a terminal, and you keep your work in Git. [Working in Colab](../1_getting_started/02_working_in_colab.qmd#why-colab) explains why the course starts in Colab and moves to your computer now. [Git & GitHub](03_git_and_github.qmd) explains the two tools that you use to download and save your work.
 
 The course is a GitHub repository: it holds the notebooks, the scripts and the data files of the course. You make your own copy of this repository on GitHub, download your copy to your computer and work in it there. Each time you save your work to your copy on GitHub, you have a backup and a history of your work, and you can continue on another computer.
 

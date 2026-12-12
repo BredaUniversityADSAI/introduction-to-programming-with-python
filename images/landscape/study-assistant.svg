@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="t d">
+  <title id="t">The study assistant and its parts</title>
+  <desc id="d">Your team writes and tests the code on their laptops and pushes it to GitHub. From GitHub the code is deployed to a server in a data center that runs Linux. On the server, a web app receives questions, a search part finds the matching passages, a database stores users, notes and questions, and an AI model on a GPU writes the answers. Students use the study assistant over the internet, in their browsers. Orange numbers refer to the sections of the page.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5b6575"/>
+    </marker>
+    <style>
+      text { font-family: "Source Sans Pro", "Source Sans 3", "Helvetica Neue", Arial, sans-serif; fill: #1f2937; }
+      .h { font-size: 19px; font-weight: 700; }
+      .t { font-size: 15.5px; fill: #4b5563; }
+      .l { font-size: 15px; font-weight: 700; fill: #5b6575; }
+      .box { fill: #ffffff; stroke: #c9ced6; stroke-width: 1.5; }
+      .zone { fill: #f4f6f9; stroke: #c9ced6; stroke-width: 1.5; }
+      .line { stroke: #5b6575; stroke-width: 2; fill: none; }
+      .badge circle { fill: #f47a20; }
+      .badge text { font-size: 13px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="498" rx="16" fill="#ffffff" stroke="#e3e6ea" stroke-width="2"/>
+
+  <!-- Your team -->
+  <rect class="box" x="30" y="60" width="220" height="150" rx="12"/>
+  <text class="h" x="50" y="95">Your team</text>
+  <text class="t" x="50" y="125">writes and tests the code</text>
+  <text class="t" x="50" y="147">on their own laptops,</text>
+  <text class="t" x="50" y="169">with VS Code and uv</text>
+  <g class="badge"><circle cx="166" cy="60" r="12"/><text x="166" y="64.5">5</text></g>
+  <g class="badge"><circle cx="196" cy="60" r="12"/><text x="196" y="64.5">8</text></g>
+  <g class="badge"><circle cx="226" cy="60" r="12"/><text x="226" y="64.5">12</text></g>
+
+  <!-- push -->
+  <line class="line" x1="140" y1="212" x2="140" y2="296" marker-end="url(#arrow)"/>
+  <text class="l" x="152" y="259">push</text>
+
+  <!-- GitHub -->
+  <rect class="box" x="30" y="300" width="220" height="120" rx="12"/>
+  <text class="h" x="50" y="335">GitHub</text>
+  <text class="t" x="50" y="365">stores the code and</text>
+  <text class="t" x="50" y="387">its whole history</text>
+  <g class="badge"><circle cx="226" cy="300" r="12"/><text x="226" y="304.5">1</text></g>
+
+  <!-- deploy -->
+  <line class="line" x1="252" y1="360" x2="326" y2="360" marker-end="url(#arrow)"/>
+  <text class="l" x="262" y="348">deploy</text>
+  <g class="badge"><circle cx="289" cy="385" r="12"/><text x="289" y="389.5">9</text></g>
+
+  <!-- Server -->
+  <rect class="zone" x="330" y="30" width="390" height="445" rx="14"/>
+  <text class="h" x="352" y="64">Server in a data center</text>
+  <text class="t" x="352" y="88">runs Linux, day and night, in four parts</text>
+  <g class="badge"><circle cx="642" cy="58" r="12"/><text x="642" y="62.5">3</text></g>
+  <g class="badge"><circle cx="672" cy="58" r="12"/><text x="672" y="62.5">7</text></g>
+
+  <!-- Search (top left) -->
+  <rect class="box" x="350" y="115" width="165" height="140" rx="10"/>
+  <text class="h" x="366" y="147">Search</text>
+  <text class="t" x="366" y="175">finds the passages</text>
+  <text class="t" x="366" y="197">in the notes that</text>
+  <text class="t" x="366" y="219">fit a question</text>
+  <g class="badge"><circle cx="503" cy="115" r="12"/><text x="503" y="119.5">11</text></g>
+
+  <!-- Web app (top right) -->
+  <rect class="box" x="535" y="115" width="165" height="140" rx="10"/>
+  <text class="h" x="551" y="147">Web app</text>
+  <text class="t" x="551" y="175">Python code that</text>
+  <text class="t" x="551" y="197">receives questions</text>
+  <text class="t" x="551" y="219">and sends answers</text>
+
+  <!-- AI model (bottom left) -->
+  <rect class="box" x="350" y="310" width="165" height="140" rx="10"/>
+  <text class="h" x="366" y="342">AI model</text>
+  <text class="t" x="366" y="370">runs on a GPU and</text>
+  <text class="t" x="366" y="392">writes the answer</text>
+  <text class="t" x="366" y="414">from the passages</text>
+  <g class="badge"><circle cx="503" cy="310" r="12"/><text x="503" y="314.5">2</text></g>
+
+  <!-- Database (bottom right) -->
+  <rect class="box" x="535" y="310" width="165" height="140" rx="10"/>
+  <text class="h" x="551" y="342">Database</text>
+  <text class="t" x="551" y="370">users, uploaded</text>
+  <text class="t" x="551" y="392">notes, questions</text>
+  <text class="t" x="551" y="414">and answers</text>
+  <g class="badge"><circle cx="688" cy="310" r="12"/><text x="688" y="314.5">6</text></g>
+
+  <!-- connections inside the server -->
+  <line class="line" x1="517" y1="185" x2="533" y2="185"/>
+  <line class="line" x1="617" y1="257" x2="617" y2="308"/>
+  <line class="line" x1="432" y1="257" x2="432" y2="308"/>
+
+  <!-- internet -->
+  <line class="line" x1="724" y1="185" x2="786" y2="185" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="l" x="726" y="170">internet</text>
+  <g class="badge"><circle cx="742" cy="212" r="12"/><text x="742" y="216.5">4</text></g>
+  <g class="badge"><circle cx="772" cy="212" r="12"/><text x="772" y="216.5">10</text></g>
+
+  <!-- Students -->
+  <rect class="box" x="790" y="115" width="150" height="140" rx="12"/>
+  <text class="h" x="806" y="147">Students</text>
+  <text class="t" x="806" y="175">in their browsers:</text>
+  <text class="t" x="806" y="197">upload notes,</text>
+  <text class="t" x="806" y="219">ask questions</text>
+</svg>

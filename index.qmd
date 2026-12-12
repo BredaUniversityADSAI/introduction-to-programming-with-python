@@ -130,7 +130,7 @@ Your first lines of Python, on the web page itself. Then notebooks in Google Col
 
 ### Infrastructure
 
-How a computer works: hardware, files, the terminal and networks. Then Git and GitHub, and setting up your own computer for the rest of the course.
+A map of what building software involves besides Python. How a computer works: hardware, files, the terminal and networks. Then Git and GitHub, and setting up your own computer for the rest of the course.
 :::
 
 ::: {.py-module}
@@ -195,7 +195,7 @@ COURSE MATERIALS & SETUP
 
 ## Everything you need to get started.
 
-For Module 1 you only need a browser and a Google account: every notebook page on this website has an "Open in Colab" button. From Module 3 on you work on your own computer, in VS Code, with your copy of the course repository: [Set Up Your Computer](modules/2_infrastructure/03_set_up_your_computer.qmd) explains how to install the tools and download the course.
+For Module 1 you only need a browser and a Google account: every notebook page on this website has an "Open in Colab" button. From Module 3 on you work on your own computer, in VS Code, with your copy of the course repository: [Set Up Your Computer](modules/2_infrastructure/04_set_up_your_computer.qmd) explains how to install the tools and download the course.
 
 ::::
 

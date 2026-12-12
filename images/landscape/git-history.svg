@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" role="img" aria-labelledby="t d">
+  <title id="t">The history of the study assistant in Git</title>
+  <desc id="d">A line of commits from left to right, each with a short message and its author: Add the upload page (Sara), Save notes in the database (Tom), Add search (Lin), Fix upload of large PDFs (Sara), Show the sources of an answer (Tom). A branch called try-other-model leaves the main line after Add search, has two commits by Lin, Use a smaller AI model and Compare answer quality, and joins the main line again at the end.</desc>
+  <style>
+    text { font-family: "Source Sans Pro", "Source Sans 3", "Helvetica Neue", Arial, sans-serif; fill: #1f2937; }
+    .m { font-size: 15.5px; font-weight: 700; }
+    .a { font-size: 14px; fill: #6b7280; }
+    .b { font-size: 15px; font-weight: 700; fill: #b45309; }
+    .main { stroke: #5b6575; stroke-width: 4; fill: none; }
+    .branch { stroke: #f47a20; stroke-width: 4; fill: none; }
+    .c { fill: #ffffff; stroke: #5b6575; stroke-width: 4; }
+    .cb { fill: #ffffff; stroke: #f47a20; stroke-width: 4; }
+  </style>
+  <rect x="1" y="1" width="958" height="298" rx="16" fill="#ffffff" stroke="#e3e6ea" stroke-width="2"/>
+
+  <text class="b" x="100" y="172" text-anchor="middle" style="fill:#5b6575">main</text>
+  <text class="b" x="565" y="70" text-anchor="middle">branch: try-other-model</text>
+
+  <!-- branch line -->
+  <path class="branch" d="M380 200 C 410 200, 420 100, 470 100 L 650 100 C 700 100, 710 200, 760 200"/>
+  <!-- main line -->
+  <line class="main" x1="80" y1="200" x2="900" y2="200"/>
+
+  <!-- commits on main -->
+  <circle class="c" cx="100" cy="200" r="12"/>
+  <circle class="c" cx="240" cy="200" r="12"/>
+  <circle class="c" cx="380" cy="200" r="12"/>
+  <circle class="c" cx="570" cy="200" r="12"/>
+  <circle class="c" cx="760" cy="200" r="12"/>
+  <circle class="c" cx="890" cy="200" r="12"/>
+
+  <!-- commits on the branch -->
+  <circle class="cb" cx="500" cy="100" r="12"/>
+  <circle class="cb" cx="630" cy="100" r="12"/>
+
+  <!-- messages on main -->
+  <text class="m" x="100" y="238" text-anchor="middle">Add the</text>
+  <text class="m" x="100" y="257" text-anchor="middle">upload page</text>
+  <text class="a" x="100" y="277" text-anchor="middle">Sara</text>
+
+  <text class="m" x="240" y="238" text-anchor="middle">Save notes in</text>
+  <text class="m" x="240" y="257" text-anchor="middle">the database</text>
+  <text class="a" x="240" y="277" text-anchor="middle">Tom</text>
+
+  <text class="m" x="380" y="238" text-anchor="middle">Add search</text>
+  <text class="a" x="380" y="258" text-anchor="middle">Lin</text>
+
+  <text class="m" x="570" y="238" text-anchor="middle">Fix upload of</text>
+  <text class="m" x="570" y="257" text-anchor="middle">large PDFs</text>
+  <text class="a" x="570" y="277" text-anchor="middle">Sara</text>
+
+  <text class="m" x="760" y="238" text-anchor="middle">Merge</text>
+  <text class="m" x="760" y="257" text-anchor="middle">try-other-model</text>
+  <text class="a" x="760" y="277" text-anchor="middle">Lin</text>
+
+  <text class="m" x="890" y="238" text-anchor="middle">Show the</text>
+  <text class="m" x="890" y="257" text-anchor="middle">sources</text>
+  <text class="a" x="890" y="277" text-anchor="middle">Tom</text>
+
+  <!-- messages on the branch -->
+  <text class="m" x="500" y="138" text-anchor="middle">Use a smaller</text>
+  <text class="m" x="500" y="157" text-anchor="middle">AI model · <tspan class="a">Lin</tspan></text>
+  <text class="m" x="630" y="138" text-anchor="middle">Compare the</text>
+  <text class="m" x="630" y="157" text-anchor="middle">answers · <tspan class="a">Lin</tspan></text>
+</svg>

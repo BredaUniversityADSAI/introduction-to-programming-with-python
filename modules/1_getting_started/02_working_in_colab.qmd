@@ -8,7 +8,7 @@ aliases:
 You work through Module 1 in your web browser, without installing anything. [Your First Lines of Python](01_first_lines_of_python.qmd) runs Python on the page itself. The two notebooks of Module 1, on variables and conditionals, run in Google Colab: this page explains how. In Module 2 you set up your own computer, and you work there from Module 3 on.
 
 1. Module 1 in your browser: Your First Lines of Python, then the notebooks Variables and Conditionals in Google Colab.
-2. Module 2 about your computer and tools: [Computer Literacy](../2_infrastructure/01_computer_literacy.qmd) explains the parts of a computer, files and folders, the terminal and networks, [Git & GitHub](../2_infrastructure/02_git_and_github.qmd) explains how you keep track of your work, and [Set Up Your Computer](../2_infrastructure/03_set_up_your_computer.qmd) installs Python, VS Code and Git and downloads the course.
+2. Module 2 about your computer and tools: [The Landscape](../2_infrastructure/01_landscape.qmd) shows what building software involves besides writing Python, [Computer Literacy](../2_infrastructure/02_computer_literacy.qmd) explains the parts of a computer, files and folders, the terminal and networks, [Git & GitHub](../2_infrastructure/03_git_and_github.qmd) explains how you keep track of your work, and [Set Up Your Computer](../2_infrastructure/04_set_up_your_computer.qmd) installs Python, VS Code and Git and downloads the course.
 3. Modules 3 to 7 and the Extra Practice on your own computer.
 
 The order of the menu on the left is the order of the course: follow the Next link at the bottom of each page.
@@ -62,12 +62,12 @@ Read the notebook from top to bottom, run every cell, and do the exercises in th
 ::: {.callout-note}
 ## When Colab forgets your variables
 
-Colab stops your notebook after some time without activity, and then it forgets your variables: they were kept in the memory of the computer that Colab lent you ([Computer Literacy](../2_infrastructure/01_computer_literacy.qmd#ram) explains this). Your code and text stay in your copy. If a cell gives a `NameError` for a variable that you created earlier, run the cells above it again: click in the cell and choose "Runtime" > "Run before".
+Colab stops your notebook after some time without activity, and then it forgets your variables: they were kept in the memory of the computer that Colab lent you ([Computer Literacy](../2_infrastructure/02_computer_literacy.qmd#ram) explains this). Your code and text stay in your copy. If a cell gives a `NameError` for a variable that you created earlier, run the cells above it again: click in the cell and choose "Runtime" > "Run before".
 :::
 
 ## After Module 1
 
-After the last notebook of Module 1, the Next link takes you to Module 2, where you learn about your computer and its tools and then [set up your computer](../2_infrastructure/03_set_up_your_computer.qmd). Your Colab notebooks stay in your Google Drive. The setup page explains how to add them to the course folder on your computer, if you want to keep all your work in one place.
+After the last notebook of Module 1, the Next link takes you to Module 2, where you learn about your computer and its tools and then [set up your computer](../2_infrastructure/04_set_up_your_computer.qmd). Your Colab notebooks stay in your Google Drive. The setup page explains how to add them to the course folder on your computer, if you want to keep all your work in one place.
 
 ## Questions and mistakes
 

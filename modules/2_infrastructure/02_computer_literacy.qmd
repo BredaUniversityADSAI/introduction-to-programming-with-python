@@ -3,9 +3,10 @@ title: "Computer Literacy"
 # Redirect from the address the page had before the course was split into modules.
 aliases:
   - /computer-literacy.html
+  - 01_computer_literacy.html
 ---
 
-In Module 1 you wrote your first programs. This page explains what happens inside the computer that runs them, and the words you need for the rest of the course: in [Set Up Your Computer](03_set_up_your_computer.qmd) you install tools from a terminal, and in Module 5 your programs read files and get data from the internet. You don't need to remember everything at once; come back to this page when you need it.
+In Module 1 you wrote your first programs. [The Landscape](01_landscape.qmd) gave you an overview of what building software involves besides Python; this page goes deeper into the first areas on that map: the hardware, the operating system and the network. It explains what happens inside the computer that runs your programs, and the words you need for the rest of the course: in [Set Up Your Computer](04_set_up_your_computer.qmd) you install tools from a terminal, and in Module 5 your programs read files and get data from the internet. You don't need to remember everything at once; come back to this page when you need it.
 
 You can try the Python examples on this page in a Colab notebook: open one of your notebooks, add a code cell with "+ Code" and paste the example into it. You can try the terminal commands on your own computer.
 
@@ -248,7 +249,7 @@ data        greeting.py hello.txt
 
 Programmers use the terminal a lot, for several reasons:
 
-- Many programming tools have no windows or buttons, only commands. In [Set Up Your Computer](03_set_up_your_computer.qmd) you install and use uv and Git this way.
+- Many programming tools have no windows or buttons, only commands. In [Set Up Your Computer](04_set_up_your_computer.qmd) you install and use uv and Git this way.
 - A command is exact and easy to share: a web page can tell you to type `uv sync`, instead of describing ten clicks with screenshots.
 - Commands can be repeated and combined, and programs can run them for you.
 - Servers on the internet, such as the computers Colab lends you, often have no screen at all. You control them with commands.
@@ -436,4 +437,4 @@ In Module 5 you write Python code that sends such requests and uses the data in 
 - In a terminal, you control the computer with typed commands; `pwd`, `ls`, `cd`, `mkdir`, `cat` and `rm` are the ones to know.
 - On the internet, clients send requests to servers; an API is a server that answers programs.
 
-Next: [Git & GitHub](02_git_and_github.qmd).
+Next: [Git & GitHub](03_git_and_github.qmd).

@@ -1,0 +1,38 @@
+{
+  "linus-torvalds.jpg": {
+    "source": "https://commons.wikimedia.org/wiki/File:LinuxCon_Europe_Linus_Torvalds_03_(cropped).jpg",
+    "author": "Krd (photo), Von Sprat (crop)",
+    "license": "CC BY-SA 4.0",
+    "changes": "resized to 500 px high"
+  },
+  "first-web-server.jpg": {
+    "source": "https://commons.wikimedia.org/wiki/File:First_Web_Server.jpg",
+    "author": "Coolcaesar",
+    "license": "CC BY-SA 3.0",
+    "changes": "resized to 900 px wide"
+  },
+  "first-bug.jpg": {
+    "source": "https://commons.wikimedia.org/wiki/File:First_Computer_Bug,_1945.jpg",
+    "author": "U.S. Naval History and Heritage Command (courtesy of the Naval Surface Warfare Center, Dahlgren, VA, 1988)",
+    "license": "Public domain",
+    "changes": "resized to 900 px wide"
+  },
+  "data-center.jpg": {
+    "source": "https://commons.wikimedia.org/wiki/File:CERN_Server_03.jpg",
+    "author": "Florian Hirzinger, www.fh-ap.com",
+    "license": "CC BY-SA 3.0",
+    "changes": "resized to 1000 px wide"
+  },
+  "study-assistant.svg": {
+    "author": "course authors",
+    "license": "CC BY-NC-SA 4.0"
+  },
+  "git-history.svg": {
+    "author": "course authors",
+    "license": "CC BY-NC-SA 4.0"
+  },
+  "lookup-times.svg": {
+    "author": "course authors, made with tools/make_landscape_figures.py",
+    "license": "CC BY-NC-SA 4.0"
+  }
+}

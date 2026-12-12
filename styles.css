@@ -2862,3 +2862,70 @@ body.quarto-dark pre.py-expected {
 body.quarto-dark pre.py-expected code {
   color: #d5dde6;
 }
+
+/* In-page checks on The Landscape: a label instead of a number, so the end-of-page quiz counts from 1. */
+.quiz-check {
+  counter-increment: none;
+}
+
+.quiz-check .quiz-question::before {
+  content: none;
+}
+
+.quiz-check::before {
+  content: "Quick check";
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+body.quarto-dark .quiz-check::before {
+  color: #9aa8b6;
+}
+
+/* ------------------------------------------------------------------
+   The Landscape (modules/2_infrastructure/01_landscape.qmd)
+   ------------------------------------------------------------------ */
+
+/* Diagrams and chart: white SVGs with their own rounded card; in dark mode
+   they stay white, as a card on the dark page. */
+.ls-figure img,
+img.ls-figure {
+  width: 100%;
+  border-radius: 16px;
+}
+
+/* "In this course: ..." line at the end of each section. */
+.ls-where {
+  display: block;
+  margin: 1rem 0 1.5rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 10px;
+  background: #f4f6f9;
+  color: #374151;
+  font-size: 0.95rem;
+}
+
+.ls-where .bi {
+  margin-right: 0.35rem;
+  color: #f47a20;
+}
+
+body.quarto-dark .ls-where {
+  background: #1b2631;
+  color: #d5dde5;
+}
+
+/* Did you know? box with a wide (landscape) photo. */
+.py-fact.py-fact-wide .quarto-figure,
+.py-fact.py-fact-wide figure {
+  flex: 0 0 240px;
+}
+
+.py-fact.py-fact-wide img {
+  width: 240px;
+}

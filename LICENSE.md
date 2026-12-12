@@ -45,6 +45,10 @@ If you changed the material, say so (for example "adapted from").
   `cern-atlas.jpg`, `alphafold-protein.png`, `ai-neural-network.jpg`): from Wikimedia Commons, in the public
   domain or under CC BY-SA 4.0 or CC BY 2.0, with author and license on the Your First Lines of Python page and
   in `images/first-lines-of-python/credits.json`. The background of `alphafold-protein.png` was made transparent.
+- The photos in `images/landscape/` (`linus-torvalds.jpg`, `first-web-server.jpg`, `first-bug.jpg`,
+  `data-center.jpg`): from Wikimedia Commons, in the public domain or under CC BY-SA 4.0 or CC BY-SA 3.0, with
+  author and license in their captions on The Landscape page and in `images/landscape/credits.json`. The
+  diagrams and the chart in that folder are part of the course.
 - The two lines of DeepSeek-V3 code quoted on the Your First Lines of Python page (MIT License, © DeepSeek).
 - Screenshots of Google Colab (`images/getting-started/`, `images/computer-literacy/colab_ram_disk.jpg`):
   the Colab interface belongs to Google.
