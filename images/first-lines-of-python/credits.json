@@ -5,5 +5,33 @@
   "author": "Kushal Das",
   "license": "CC BY-SA 4.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "webb-cosmic-cliffs": {
+  "file": "NASA’s Webb Reveals Cosmic Cliffs, Glittering Landscape of Star Birth.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:NASA%E2%80%99s_Webb_Reveals_Cosmic_Cliffs,_Glittering_Landscape_of_Star_Birth.jpg",
+  "author": "NASA, ESA, CSA, STScI",
+  "license": "Public domain",
+  "license_url": ""
+ },
+ "cern-atlas": {
+  "file": "CERN LHC ATLAS Detector.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:CERN_LHC_ATLAS_Detector.jpg",
+  "author": "SimonWaldherr",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "alphafold-protein": {
+  "file": "AlphaFold predicted structure of human G3BP1.png",
+  "source": "https://commons.wikimedia.org/wiki/File:AlphaFold_predicted_structure_of_human_G3BP1.png",
+  "author": "AlphaFold Protein Structure Database",
+  "license": "Public domain (as marked on Wikimedia Commons)",
+  "license_url": ""
+ },
+ "ai-neural-network": {
+  "file": "Artificial Neural Network with Chip.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Artificial_Neural_Network_with_Chip.jpg",
+  "author": "mikemacmarketing",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0"
  }
 }

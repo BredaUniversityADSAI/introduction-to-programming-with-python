@@ -2697,3 +2697,162 @@ body.quarto-dark .py-fact figcaption {
 body.quarto-dark .py-fact-label {
   color: #ff9a4d;
 }
+
+/* Your First Lines of Python: "Where Python is used" box (2x2 image cards + real code). */
+.py-showcase {
+  margin: 2.5rem 0;
+  padding: 1.6rem 1.7rem 1.3rem;
+  border: 1px solid #e6e9ef;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 10px 26px rgba(16, 47, 70, 0.07);
+}
+
+.py-showcase-title {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.py-showcase-subtitle {
+  margin-top: 0.4rem;
+  padding-top: 1.3rem;
+  border-top: 1px solid #e6e9ef;
+  font-size: 1.1rem;
+}
+
+.py-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4rem 1.2rem;
+  margin: 1.2rem 0 1.6rem;
+}
+
+.py-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.py-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 0.7rem;
+}
+
+/* The protein has a transparent background: show all of it on a dark tile. */
+.py-card-contain img {
+  object-fit: contain;
+  padding: 0.6rem;
+  background: radial-gradient(circle at 50% 40%, #1b2b45 0%, #0b1220 75%);
+}
+
+.py-card-title {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.py-showcase-code {
+  margin: 0.8rem 0 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  background: #f6f8fb;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.py-showcase-code code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* A wrapped first line continues indented, so the two lines still read as two lines. */
+.py-showcase-code .py-dim {
+  display: block;
+  padding-left: 4ch;
+  text-indent: -4ch;
+  color: #667085;
+}
+
+.py-showcase-code .py-hl {
+  display: inline-block;
+  margin-top: 0.3rem;
+  margin-left: -0.35rem;
+  padding: 0 0.35rem;
+  border-radius: 6px;
+  background: #dcf3e3;
+  color: #116b35;
+  font-weight: 600;
+}
+
+.py-showcase-credits {
+  display: block;
+  margin-top: 1rem;
+  font-size: 0.68rem;
+  line-height: 1.4;
+  color: #667085;
+}
+
+.py-showcase > p:last-child {
+  margin-bottom: 0;
+}
+
+@media only screen and (max-width: 576px) {
+  .py-showcase {
+    padding: 1.2rem 1.1rem 1rem;
+  }
+  .py-showcase-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+body.quarto-dark .py-showcase {
+  border-color: #2a3744;
+  background: #151d26;
+  box-shadow: none;
+}
+
+body.quarto-dark .py-showcase-subtitle {
+  border-top-color: #2a3744;
+}
+
+body.quarto-dark .py-showcase-code {
+  background: #18222c;
+}
+
+body.quarto-dark .py-showcase-code .py-dim,
+body.quarto-dark .py-showcase-credits {
+  color: #9aa8b6;
+}
+
+body.quarto-dark .py-showcase-code .py-hl {
+  background: #1d3a29;
+  color: #8be0a8;
+}
+
+/* Your First Lines of Python: "Expected output" blocks of Exercises 6 and 7. */
+pre.py-expected {
+  padding: 0.55rem 0.9rem;
+  border-radius: 8px;
+  background: #f6f8fb;
+}
+
+pre.py-expected code {
+  color: #1f2937;
+}
+
+body.quarto-dark pre.py-expected {
+  background: #18222c;
+}
+
+body.quarto-dark pre.py-expected code {
+  color: #d5dde6;
+}

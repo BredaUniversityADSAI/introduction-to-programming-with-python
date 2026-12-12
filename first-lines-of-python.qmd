@@ -245,7 +245,7 @@ Four pizzas each have eight slices. Six people each eat three slices. Write a pr
 
 Expected output:
 
-```text
+```{.py-expected}
 14
 ```
 
@@ -271,7 +271,7 @@ Three friends go on a weekend trip. The accommodation costs 240 euros in total a
 
 Expected output:
 
-```text
+```{.py-expected}
 155.0
 ```
 
@@ -295,6 +295,60 @@ print(total / people)
 ```
 
 The output is `155.0` and not `155` because dividing with `/` always gives a decimal number.
+:::
+
+::: {.py-showcase}
+[Where Python is used]{.py-fact-label}
+
+[From your first line to artificial intelligence]{.py-showcase-title}
+
+The language you are learning on this page is also used in large scientific and technological projects.
+
+:::: {.py-showcase-grid}
+
+::: {.py-card}
+![](images/first-lines-of-python/webb-cosmic-cliffs.jpg){fig-alt="The Cosmic Cliffs in the Carina Nebula: orange clouds of gas and dust under a blue sky full of stars."}
+
+[Exploring the universe]{.py-card-title}
+The software that turns the raw data of the James Webb Space Telescope into images and measurements is written in Python.
+:::
+
+::: {.py-card}
+![](images/first-lines-of-python/cern-atlas.jpg){fig-alt="The ATLAS detector at CERN: a huge round machine with cables, pipes and yellow stairs."}
+
+[Discovering particles]{.py-card-title}
+Physicists at CERN use Python to analyse the particle collisions in the Large Hadron Collider, recorded by detectors such as ATLAS.
+:::
+
+::: {.py-card .py-card-contain}
+![](images/first-lines-of-python/alphafold-protein.png){fig-alt="A protein structure predicted by AlphaFold: a blue ribbon folded into spirals and sheets."}
+
+[Understanding life]{.py-card-title}
+AlphaFold, an AI system written in Python, predicts the 3D shape of proteins. This helps research into diseases and new medicines.
+:::
+
+::: {.py-card}
+![](images/first-lines-of-python/ai-neural-network.jpg){fig-alt="An illustration of artificial intelligence: a glowing circuit in the shape of a brain."}
+
+[Building artificial intelligence]{.py-card-title}
+The AI models behind assistants such as ChatGPT and DeepSeek are developed with Python.
+:::
+
+::::
+
+[Can you recognise something?]{.py-showcase-title .py-showcase-subtitle}
+
+These two lines are real Python code from DeepSeek-V3, an AI language model:
+
+```{=html}
+<pre class="py-showcase-code"><code><span class="py-dim">completion = tokenizer.decode(completion_tokens[0], skip_special_tokens=True)</span><span class="py-hl">print(completion)</span></code></pre>
+```
+
+You don't need to understand the first line. It turns the output of the model into text and stores that text in a variable called `completion`. The second line shows the text with `print`: the same instruction as in your first line of code on this page. You can find both lines in the [source code of DeepSeek-V3 on GitHub](https://github.com/deepseek-ai/DeepSeek-V3/blob/2756e130c2430eedc916ca331f5e360b519ed7ab/inference/generate.py#L142-L143).
+
+The programs behind these projects are much larger, but they are written with the same kind of instructions as the ones on this page.
+
+[Images via Wikimedia Commons: [NASA, ESA, CSA, STScI](https://commons.wikimedia.org/wiki/File:NASA%E2%80%99s_Webb_Reveals_Cosmic_Cliffs,_Glittering_Landscape_of_Star_Birth.jpg) (public domain); [SimonWaldherr](https://commons.wikimedia.org/wiki/File:CERN_LHC_ATLAS_Detector.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); [AlphaFold Protein Structure Database](https://commons.wikimedia.org/wiki/File:AlphaFold_predicted_structure_of_human_G3BP1.png) (public domain); [mikemacmarketing](https://commons.wikimedia.org/wiki/File:Artificial_Neural_Network_with_Chip.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).]{.py-showcase-credits}
 :::
 
 ## 7. Your Python playground
