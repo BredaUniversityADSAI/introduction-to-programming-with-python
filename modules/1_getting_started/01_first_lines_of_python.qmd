@@ -1,5 +1,8 @@
 ---
 title: "Your First Lines of Python"
+# Redirect from the address the page had before the course was split into modules.
+aliases:
+  - /first-lines-of-python.html
 # The code runs in the reader's browser, not at build time: no Jupyter kernel needed.
 engine: markdown
 # live-html (quarto-live extension) runs the {pyodide} blocks in the browser. The site's
@@ -7,9 +10,9 @@ engine: markdown
 format:
   live-html:
     theme:
-      light: [cosmo, theme-fonts.scss]
-      dark: [cosmo, theme-fonts.scss, theme-dark.scss]
-    css: styles.css
+      light: [cosmo, ../../theme-fonts.scss]
+      dark: [cosmo, ../../theme-fonts.scss, ../../theme-dark.scss]
+    css: ../../styles.css
     toc: true
     number-sections: false
 ---
@@ -140,7 +143,7 @@ print(60 * 60 * 24 * 7)
 :::
 
 ::: {.py-fact}
-![Photo: [Kushal Das](https://commons.wikimedia.org/wiki/File:Guido_van_Rossum_in_PyConUS24_(cropped).jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via Wikimedia Commons.](images/first-lines-of-python/guido-van-rossum.jpg){fig-alt="Portrait of Guido van Rossum: a smiling man with grey hair, glasses and a grey beard."}
+![Photo: [Kushal Das](https://commons.wikimedia.org/wiki/File:Guido_van_Rossum_in_PyConUS24_(cropped).jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via Wikimedia Commons.](../../images/first-lines-of-python/guido-van-rossum.jpg){fig-alt="Portrait of Guido van Rossum: a smiling man with grey hair, glasses and a grey beard."}
 
 ::: {.py-fact-text}
 [Did you know?]{.py-fact-label}
@@ -307,28 +310,28 @@ The language you are learning on this page is also used in large scientific and 
 :::: {.py-showcase-grid}
 
 ::: {.py-card}
-![](images/first-lines-of-python/webb-cosmic-cliffs.jpg){fig-alt="The Cosmic Cliffs in the Carina Nebula: orange clouds of gas and dust under a blue sky full of stars."}
+![](../../images/first-lines-of-python/webb-cosmic-cliffs.jpg){fig-alt="The Cosmic Cliffs in the Carina Nebula: orange clouds of gas and dust under a blue sky full of stars."}
 
 [Exploring the universe]{.py-card-title}
 The software that turns the raw data of the James Webb Space Telescope into images and measurements is written in Python.
 :::
 
 ::: {.py-card}
-![](images/first-lines-of-python/cern-atlas.jpg){fig-alt="The ATLAS detector at CERN: a huge round machine with cables, pipes and yellow stairs."}
+![](../../images/first-lines-of-python/cern-atlas.jpg){fig-alt="The ATLAS detector at CERN: a huge round machine with cables, pipes and yellow stairs."}
 
 [Discovering particles]{.py-card-title}
 Physicists at CERN use Python to analyse the particle collisions in the Large Hadron Collider, recorded by detectors such as ATLAS.
 :::
 
 ::: {.py-card .py-card-contain}
-![](images/first-lines-of-python/alphafold-protein.png){fig-alt="A protein structure predicted by AlphaFold: a blue ribbon folded into spirals and sheets."}
+![](../../images/first-lines-of-python/alphafold-protein.png){fig-alt="A protein structure predicted by AlphaFold: a blue ribbon folded into spirals and sheets."}
 
 [Understanding life]{.py-card-title}
 AlphaFold, an AI system written in Python, predicts the 3D shape of proteins. This helps research into diseases and new medicines.
 :::
 
 ::: {.py-card}
-![](images/first-lines-of-python/ai-neural-network.jpg){fig-alt="An illustration of artificial intelligence: a glowing circuit in the shape of a brain."}
+![](../../images/first-lines-of-python/ai-neural-network.jpg){fig-alt="An illustration of artificial intelligence: a glowing circuit in the shape of a brain."}
 
 [Building artificial intelligence]{.py-card-title}
 The AI models behind assistants such as ChatGPT and DeepSeek are developed with Python.
@@ -369,9 +372,9 @@ There are several ways to write and run Python. The course uses these:
 | Way | Where Python runs | Your work is saved | In this course |
 |---|---|---|---|
 | A web page like this one | In your browser, on your own computer | No | This page |
-| A notebook in Google Colab | On a computer at Google: your browser only shows the notebook and the results | In your Google Drive | Modules 1 and 2 |
-| A notebook in VS Code | On your own computer | In a file on your computer | Modules 3, 4 and 6 |
-| A script in a terminal | On your own computer | In a file on your computer | Module 5 |
+| A notebook in Google Colab | On a computer at Google: your browser only shows the notebook and the results | In your Google Drive | Module 1 |
+| A notebook in VS Code | On your own computer | In a file on your computer | Modules 3, 4, 5 and 7 |
+| A script in a terminal | On your own computer | In a file on your computer | Module 6 |
 
 A **notebook** mixes text and code cells: you run a cell and its result appears below it, as on this page. A **script** is a file with only Python code, which runs from top to bottom. There are more ways, such as typing `python` in a terminal and entering code line by line, or other code editors than VS Code, but you don't need them in this course.
 
@@ -381,4 +384,4 @@ A **notebook** is a document with text cells and code cells, saved as an `.ipynb
 A **script** is a file with Python code, saved as a `.py` file.
 :::
 
-Colab needs no installation, so you start there. From Module 3 on you work on your own computer, where you keep your files and install the tools that your programs need. [Getting Started](getting-started.qmd) shows how to open your first notebook in Colab.
+Colab needs no installation, so you start there. From Module 3 on you work on your own computer, where you keep your files and install the tools that your programs need. [Working in Colab](02_working_in_colab.qmd) shows how to open your first notebook in Colab.

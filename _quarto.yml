@@ -4,10 +4,6 @@ project:
   # Only the course pages; README.md and LICENSE.md stay GitHub files.
   render:
     - index.qmd
-    - first-lines-of-python.qmd
-    - getting-started.qmd
-    - computer-literacy.qmd
-    - setup.qmd
     - modules/
   resources:
     - fonts/
@@ -48,68 +44,68 @@ website:
 
     contents:
     - index.qmd
-    # Python runs on this page itself (quarto-live + Pyodide): no install, no account.
-    - href: first-lines-of-python.qmd
-      text: "Your First Lines of Python"
-    - href: getting-started.qmd
-      text: "Getting Started"
 
-    - section: "1. Variables & Conditionals"
+    # Module 1 runs in the browser: First Lines of Python on the page itself (quarto-live),
+    # then Variables and Conditionals in Google Colab (02_working_in_colab.qmd says why).
+    - section: "1. Getting Started"
       contents:
-        - href: modules/1_variables_and_conditionals/01_first_notebook.ipynb
-          text: "Your First Notebook"
-        - href: modules/1_variables_and_conditionals/02_variables.ipynb
+        - href: modules/1_getting_started/01_first_lines_of_python.qmd
+          text: "Your First Lines of Python"
+        - href: modules/1_getting_started/02_working_in_colab.qmd
+          text: "Working in Colab"
+        - href: modules/1_getting_started/03_variables.ipynb
           text: "Variables, Expressions & Statements"
-        - href: modules/1_variables_and_conditionals/03_conditionals.ipynb
+        - href: modules/1_getting_started/04_conditionals.ipynb
           text: "Conditional Execution"
 
-    # A reading page between Modules 1 and 2 (hardware, files, terminal, networks).
-    - href: computer-literacy.qmd
-      text: "Computer Literacy"
-
-    - section: "2. Functions, Loops & Strings"
+    # Module 2 prepares the learner's own computer; Modules 3 to 8 run there.
+    - section: "2. Infrastructure"
       contents:
-        - href: modules/2_functions_loops_strings/01_functions.ipynb
+        - href: modules/2_infrastructure/01_computer_literacy.qmd
+          text: "Computer Literacy"
+        - href: modules/2_infrastructure/02_git_and_github.qmd
+          text: "Git & GitHub"
+        - href: modules/2_infrastructure/03_set_up_your_computer.qmd
+          text: "Set Up Your Computer"
+
+    - section: "3. Functions, Loops & Strings"
+      contents:
+        - href: modules/3_functions_loops_strings/01_functions.ipynb
           text: "Functions"
-        - href: modules/2_functions_loops_strings/02_loops.ipynb
+        - href: modules/3_functions_loops_strings/02_loops.ipynb
           text: "Loops"
-        - href: modules/2_functions_loops_strings/03_strings.ipynb
+        - href: modules/3_functions_loops_strings/03_strings.ipynb
           text: "Strings"
 
-    # Modules 1 and 2 run in Google Colab; learners set up their computer before Module 3
-    # (getting-started.qmd says why).
-    - href: setup.qmd
-      text: "Set Up Your Computer"
-
-    - section: "3. Data Structures"
+    - section: "4. Data Structures"
       contents:
-        - href: modules/3_data_structures/01_lists.ipynb
+        - href: modules/4_data_structures/01_lists.ipynb
           text: "Lists"
-        - href: modules/3_data_structures/02_dictionaries.ipynb
+        - href: modules/4_data_structures/02_dictionaries.ipynb
           text: "Dictionaries"
-        - href: modules/3_data_structures/03_tuples.ipynb
+        - href: modules/4_data_structures/03_tuples.ipynb
           text: "Tuples & Sets"
 
-    - section: "4. Objects & Data"
+    - section: "5. Objects & Data"
       contents:
-        - href: modules/4_objects_and_data/01_object_oriented_programming.ipynb
+        - href: modules/5_objects_and_data/01_object_oriented_programming.ipynb
           text: "Object-Oriented Programming"
-        - href: modules/4_objects_and_data/02_files_and_apis.ipynb
+        - href: modules/5_objects_and_data/02_files_and_apis.ipynb
           text: "Data from Files & APIs"
 
-    - section: "5. Python Scripts"
+    - section: "6. Python Scripts"
       contents:
-        - href: modules/5_python_scripts/01_working_with_scripts.qmd
+        - href: modules/6_python_scripts/01_working_with_scripts.qmd
           text: "Working with Python Scripts"
 
-    - section: "6. NumPy, pandas & Matplotlib"
+    - section: "7. NumPy, pandas & Matplotlib"
       contents:
-        - href: modules/6_numpy_pandas_matplotlib/01_numpy_pandas_matplotlib.ipynb
+        - href: modules/7_numpy_pandas_matplotlib/01_numpy_pandas_matplotlib.ipynb
           text: "NumPy, pandas & Matplotlib"
 
     - section: "Extra Practice"
       contents:
-        - href: modules/7_extra_practice/01_practice_exercises.ipynb
+        - href: modules/8_extra_practice/01_practice_exercises.ipynb
           text: "Practice Exercises"
 
 format:

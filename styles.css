@@ -2437,7 +2437,7 @@ body.quarto-dark .project-figure {
 /* Module cards on the homepage */
 .py-modules {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 1rem;
   margin-top: 1.2rem;
 }
@@ -2469,7 +2469,13 @@ body.quarto-dark .project-figure {
   line-height: 1.5;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1200px) {
+  .py-modules {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
   .py-modules {
     grid-template-columns: 1fr;
   }

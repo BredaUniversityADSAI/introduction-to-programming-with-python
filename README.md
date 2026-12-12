@@ -10,9 +10,9 @@ No programming experience is needed.
 ## Start here
 
 Read the course on the website and start with
-[Getting Started](https://bredauniversityadsai.github.io/introduction-to-programming-with-python/getting-started.html).
-Modules 1 and 2 run in Google Colab, without installing anything. After Module 2,
-[Set Up Your Computer](https://bredauniversityadsai.github.io/introduction-to-programming-with-python/setup.html)
+[Your First Lines of Python](https://bredauniversityadsai.github.io/introduction-to-programming-with-python/modules/1_getting_started/01_first_lines_of_python.html).
+Module 1 runs in your browser and in Google Colab, without installing anything. In Module 2,
+[Set Up Your Computer](https://bredauniversityadsai.github.io/introduction-to-programming-with-python/modules/2_infrastructure/03_set_up_your_computer.html)
 explains how to make a private copy of this repository ("Use this template"), download it in VS Code and run
 `uv sync`. Then work through the notebooks in `modules/`, in the order of their numbers.
 
@@ -20,14 +20,14 @@ explains how to make a private copy of this repository ("Use this template"), do
 
 | Module | Folder | Topics |
 |---|---|---|
-| 1. Variables & Conditionals | [`modules/1_variables_and_conditionals/`](modules/1_variables_and_conditionals/) | your first notebook in Colab, values and types, variables, operators, input, errors, `if`/`elif`/`else` |
-| Computer Literacy | website page `computer-literacy.qmd` | CPU, RAM, storage, GPU, files and paths, the terminal, networks and APIs |
-| 2. Functions, Loops & Strings | [`modules/2_functions_loops_strings/`](modules/2_functions_loops_strings/) | functions, `while` and `for` loops, strings |
-| 3. Data Structures | [`modules/3_data_structures/`](modules/3_data_structures/) | lists, dictionaries, tuples, sets |
-| 4. Objects & Data | [`modules/4_objects_and_data/`](modules/4_objects_and_data/) | classes, files and paths, CSV and JSON, APIs, Pydantic |
-| 5. Python Scripts | [`modules/5_python_scripts/`](modules/5_python_scripts/) | running scripts, imports between files, `__name__` |
-| 6. NumPy, pandas & Matplotlib | [`modules/6_numpy_pandas_matplotlib/`](modules/6_numpy_pandas_matplotlib/) | arrays, data frames, plots |
-| Extra Practice | [`modules/7_extra_practice/`](modules/7_extra_practice/) | exercises in three levels, with tests |
+| 1. Getting Started | [`modules/1_getting_started/`](modules/1_getting_started/) | your first lines of Python in the browser, working in Colab, values and types, variables, operators, input, errors, `if`/`elif`/`else` |
+| 2. Infrastructure | [`modules/2_infrastructure/`](modules/2_infrastructure/) | computer literacy (CPU, RAM, storage, files and paths, the terminal, networks), Git and GitHub, setting up your computer |
+| 3. Functions, Loops & Strings | [`modules/3_functions_loops_strings/`](modules/3_functions_loops_strings/) | functions, `while` and `for` loops, strings |
+| 4. Data Structures | [`modules/4_data_structures/`](modules/4_data_structures/) | lists, dictionaries, tuples, sets |
+| 5. Objects & Data | [`modules/5_objects_and_data/`](modules/5_objects_and_data/) | classes, files and paths, CSV and JSON, APIs, Pydantic |
+| 6. Python Scripts | [`modules/6_python_scripts/`](modules/6_python_scripts/) | running scripts, imports between files, `__name__` |
+| 7. NumPy, pandas & Matplotlib | [`modules/7_numpy_pandas_matplotlib/`](modules/7_numpy_pandas_matplotlib/) | arrays, data frames, plots |
+| Extra Practice | [`modules/8_extra_practice/`](modules/8_extra_practice/) | exercises in three levels, with tests |
 
 ## Building the website
 

@@ -1,8 +1,11 @@
 ---
 title: "Computer Literacy"
+# Redirect from the address the page had before the course was split into modules.
+aliases:
+  - /computer-literacy.html
 ---
 
-In Module 1 you wrote your first programs. This page explains what happens inside the computer that runs them, and the words you need for the rest of the course: in [Set Up Your Computer](setup.qmd) you install tools from a terminal, and in Module 4 your programs read files and get data from the internet. You don't need to remember everything at once; come back to this page when you need it.
+In Module 1 you wrote your first programs. This page explains what happens inside the computer that runs them, and the words you need for the rest of the course: in [Set Up Your Computer](03_set_up_your_computer.qmd) you install tools from a terminal, and in Module 5 your programs read files and get data from the internet. You don't need to remember everything at once; come back to this page when you need it.
 
 You can try the Python examples on this page in a Colab notebook: open one of your notebooks, add a code cell with "+ Code" and paste the example into it. You can try the terminal commands on your own computer.
 
@@ -16,7 +19,7 @@ A computer has physical parts, the **hardware**, and programs that run on them, 
 
 ### The CPU {#cpu}
 
-![A CPU, seen from the top. The chip itself is under the metal cover. Photo: [4300streetcar](https://commons.wikimedia.org/wiki/File:AMD_Ryzen_9_9950X.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via Wikimedia Commons.](images/computer-literacy/cpu.jpg){width="40%" fig-alt="A square computer processor with a metal cover, seen from above."}
+![A CPU, seen from the top. The chip itself is under the metal cover. Photo: [4300streetcar](https://commons.wikimedia.org/wiki/File:AMD_Ryzen_9_9950X.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via Wikimedia Commons.](../../images/computer-literacy/cpu.jpg){width="40%" fig-alt="A square computer processor with a metal cover, seen from above."}
 
 The **CPU** (central processing unit, or processor) carries out the instructions of a program, one small step after another: add two numbers, compare two numbers, copy a value from one place to another. It does billions of these steps per second. Its speed is given in gigahertz (GHz): 3 GHz means three billion steps per second. Most CPUs today contain several **cores**, independent processors on one chip that can work on different tasks at the same time.
 
@@ -37,7 +40,7 @@ In Colab, this prints `2` (it did when we wrote this page): Colab lends you two 
 
 ### RAM: the working memory {#ram}
 
-![A RAM module of 16 GB. The black chips hold the data. Photo: [PantheraLeo1359531](https://commons.wikimedia.org/wiki/File:16_GiB-DDR4-RAM-Riegel_RAM019FIX_Small_Crop_90_PCNT.png), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via Wikimedia Commons.](images/computer-literacy/ram.jpg){width="75%" fig-alt="A long green circuit board with eight black memory chips."}
+![A RAM module of 16 GB. The black chips hold the data. Photo: [PantheraLeo1359531](https://commons.wikimedia.org/wiki/File:16_GiB-DDR4-RAM-Riegel_RAM019FIX_Small_Crop_90_PCNT.png), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via Wikimedia Commons.](../../images/computer-literacy/ram.jpg){width="75%" fig-alt="A long green circuit board with eight black memory chips."}
 
 **RAM** (random access memory) is the working memory of the computer. It holds the programs that are running and the data they work with. The CPU can read from RAM very quickly. RAM is temporary: when a program stops or the computer is switched off, its contents are lost. Laptops have 8 to 32 gigabytes of RAM.
 
@@ -57,14 +60,14 @@ This prints `28`: Python stores a little extra information with each number, suc
 
 Colab shows how much RAM and disk space its computer has: hover over the RAM and Disk bars at the top right of a notebook.
 
-![The RAM and disk space of the Colab computer: 12.67 GB of RAM, of which 1.16 GB is in use.](images/computer-literacy/colab_ram_disk.jpg){.gs-shot width="50%"}
+![The RAM and disk space of the Colab computer: 12.67 GB of RAM, of which 1.16 GB is in use.](../../images/computer-literacy/colab_ram_disk.jpg){.gs-shot width="50%"}
 
 ### Storage: SSD and hard disk {#storage}
 
 ::: {layout-ncol=2}
-![An SSD stores data in chips, without moving parts. Photo: [4300streetcar](https://commons.wikimedia.org/wiki/File:Western_Digital_SN850X_NVME_solid_state_drive_8TB_front_side.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via Wikimedia Commons.](images/computer-literacy/ssd.jpg){fig-alt="A small, flat circuit board with a black label: an SSD."}
+![An SSD stores data in chips, without moving parts. Photo: [4300streetcar](https://commons.wikimedia.org/wiki/File:Western_Digital_SN850X_NVME_solid_state_drive_8TB_front_side.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via Wikimedia Commons.](../../images/computer-literacy/ssd.jpg){fig-alt="A small, flat circuit board with a black label: an SSD."}
 
-![An opened hard disk: data is stored on the spinning disk and read by the arm above it. Photo: [Evan-Amos](https://commons.wikimedia.org/wiki/File:Laptop-hard-drive-exposed.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), via Wikimedia Commons.](images/computer-literacy/hdd.jpg){fig-alt="An opened laptop hard disk with a shiny round platter and a read arm."}
+![An opened hard disk: data is stored on the spinning disk and read by the arm above it. Photo: [Evan-Amos](https://commons.wikimedia.org/wiki/File:Laptop-hard-drive-exposed.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), via Wikimedia Commons.](../../images/computer-literacy/hdd.jpg){fig-alt="An opened laptop hard disk with a shiny round platter and a read arm."}
 :::
 
 **Storage** keeps your files when the computer is switched off: your documents, photos, programs and the operating system. Most laptops today have an **SSD** (solid-state drive), which stores data in chips. Older and cheaper computers have a **hard disk** (HDD), which stores data on a spinning magnetic disk: it holds more for the same price, but it is much slower. Laptops have between 256 gigabytes and 2 terabytes of storage.
@@ -73,11 +76,11 @@ Colab shows how much RAM and disk space its computer has: hover over the RAM and
 **Storage** (an SSD or a hard disk) keeps files permanently. It is much larger and slower than RAM.
 :::
 
-RAM and storage work together. When you open a file, the computer copies it from storage into RAM, where programs can work with it. When you save a file, it copies the data from RAM back to storage. Work you haven't saved exists only in RAM, which is why it is lost when a program crashes. In Module 4 your programs read and save files themselves.
+RAM and storage work together. When you open a file, the computer copies it from storage into RAM, where programs can work with it. When you save a file, it copies the data from RAM back to storage. Work you haven't saved exists only in RAM, which is why it is lost when a program crashes. In Module 5 your programs read and save files themselves.
 
 ### The GPU {#gpu}
 
-![A graphics card for a desktop computer. The GPU is under the fans that keep it cool. Photo: [TheStriker](https://commons.wikimedia.org/wiki/File:MSI_GeForce_RTX_3070_VENTUS_3X_OC.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via Wikimedia Commons.](images/computer-literacy/gpu.jpg){width="70%" fig-alt="A long graphics card with three fans."}
+![A graphics card for a desktop computer. The GPU is under the fans that keep it cool. Photo: [TheStriker](https://commons.wikimedia.org/wiki/File:MSI_GeForce_RTX_3070_VENTUS_3X_OC.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via Wikimedia Commons.](../../images/computer-literacy/gpu.jpg){width="70%" fig-alt="A long graphics card with three fans."}
 
 A **GPU** (graphics processing unit) has thousands of small cores that do the same simple calculation on many numbers at the same time. GPUs were made to compute the colors of the millions of pixels on a screen, for games and video. Today they are also used to train artificial intelligence models, which consist mostly of very large numbers of multiplications. Most laptops have a small GPU built into the CPU chip; computers for games and AI have a separate graphics card.
 
@@ -146,8 +149,8 @@ Documents
 └── introduction-to-programming-with-python
     ├── README.md
     └── modules
-        └── 1_variables_and_conditionals
-            └── 02_variables.ipynb
+        └── 1_getting_started
+            └── 03_variables.ipynb
 ```
 
 ### Paths {#paths}
@@ -178,7 +181,7 @@ macOS uses forward slashes (`/`) and has no drive letters: there is one tree, wh
 
 :::
 
-Python accepts forward slashes on all operating systems, so the course uses them in code. Paths such as `/Users/ada/Documents/notes.txt` are **absolute**: they start at the top of the tree. In Module 4 you also meet **relative** paths, which start at the folder your program runs in.
+Python accepts forward slashes on all operating systems, so the course uses them in code. Paths such as `/Users/ada/Documents/notes.txt` are **absolute**: they start at the top of the tree. In Module 5 you also meet **relative** paths, which start at the folder your program runs in.
 
 ### File names and extensions {#extensions}
 
@@ -186,11 +189,11 @@ The end of a file name after the dot, such as `.txt`, is its **extension**. It t
 
 | Extension | Kind of file |
 |---|---|
-| `.py` | a Python script (Module 5) |
+| `.py` | a Python script (Module 6) |
 | `.ipynb` | a Jupyter notebook, such as the ones you use in Colab |
 | `.txt` | plain text |
 | `.csv` | a table as plain text, with values separated by commas |
-| `.json` | structured data as plain text, often from the internet (Module 4) |
+| `.json` | structured data as plain text, often from the internet (Module 5) |
 
 Windows and macOS hide extensions by default. Programmers prefer to see them. On Windows, open File Explorer and choose View > Show > File name extensions. On macOS, open Finder and choose Finder > Settings > Advanced > "Show all filename extensions".
 
@@ -198,7 +201,7 @@ For files you use in code, avoid spaces and special characters in names: `my_not
 
 ### Saving and reading a file in Python {#files-in-python}
 
-Try this in Colab. It saves a short text in a file, then reads the file back. Module 4 explains the code; for now, look at what happens.
+Try this in Colab. It saves a short text in a file, then reads the file back. Module 5 explains the code; for now, look at what happens.
 
 ```python
 with open("hello.txt", "w") as file:
@@ -245,7 +248,7 @@ data        greeting.py hello.txt
 
 Programmers use the terminal a lot, for several reasons:
 
-- Many programming tools have no windows or buttons, only commands. In [Set Up Your Computer](setup.qmd) you install and use uv and Git this way.
+- Many programming tools have no windows or buttons, only commands. In [Set Up Your Computer](03_set_up_your_computer.qmd) you install and use uv and Git this way.
 - A command is exact and easy to share: a web page can tell you to type `uv sync`, instead of describing ten clicks with screenshots.
 - Commands can be repeated and combined, and programs can run them for you.
 - Servers on the internet, such as the computers Colab lends you, often have no screen at all. You control them with commands.
@@ -423,7 +426,7 @@ An **API** lets programs request data from a server.
 {"latitude":51.592,"longitude":4.785, ..., "current":{"time":"2026-12-10T14:30","interval":900,"temperature_2m":11.2}}
 ```
 
-In Module 4 you write Python code that sends such requests and uses the data in the response.
+In Module 5 you write Python code that sends such requests and uses the data in the response.
 
 ## In short {#summary}
 
@@ -433,4 +436,4 @@ In Module 4 you write Python code that sends such requests and uses the data in 
 - In a terminal, you control the computer with typed commands; `pwd`, `ls`, `cd`, `mkdir`, `cat` and `rm` are the ones to know.
 - On the internet, clients send requests to servers; an API is a server that answers programs.
 
-Next, Module 2: functions, loops and strings.
+Next: [Git & GitHub](02_git_and_github.qmd).

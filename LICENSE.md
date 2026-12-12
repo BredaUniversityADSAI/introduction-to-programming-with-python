@@ -15,7 +15,7 @@ Copyright © 2025–2026 Breda University of Applied Sciences.
 
 ## Based on Python for Everybody
 
-Parts of the notebooks in modules 1 to 3 (variables, conditionals, functions, loops, strings, lists,
+Parts of the notebooks in modules 1, 3 and 4 (variables, conditionals, functions, loops, strings, lists,
 dictionaries and tuples), including their text, examples, exercises and flow-of-execution figures, are
 adapted from *Python for Everybody: Exploring Data in Python 3* by Charles R. Severance,
 <https://www.py4e.com/>, licensed under
@@ -41,8 +41,13 @@ If you changed the material, say so (for example "adapted from").
 - The photos of computer parts in `images/computer-literacy/` (`cpu.jpg`, `gpu.jpg`, `ram.jpg`, `ssd.jpg`,
   `hdd.jpg`): from Wikimedia Commons under CC BY 4.0 or CC BY-SA 3.0, with author and license in their
   captions on the Computer Literacy page and in `images/computer-literacy/credits.json`.
+- The photo and images in `images/first-lines-of-python/` (`guido-van-rossum.jpg`, `webb-cosmic-cliffs.jpg`,
+  `cern-atlas.jpg`, `alphafold-protein.png`, `ai-neural-network.jpg`): from Wikimedia Commons, in the public
+  domain or under CC BY-SA 4.0 or CC BY 2.0, with author and license on the Your First Lines of Python page and
+  in `images/first-lines-of-python/credits.json`. The background of `alphafold-protein.png` was made transparent.
+- The two lines of DeepSeek-V3 code quoted on the Your First Lines of Python page (MIT License, © DeepSeek).
 - Screenshots of Google Colab (`images/getting-started/`, `images/computer-literacy/colab_ram_disk.jpg`):
   the Colab interface belongs to Google.
-- The screenshots linked from external sites (for example the terminal screenshots in Module 5), and
+- The screenshots linked from external sites (for example the terminal screenshots in Module 6), and
   the websites and APIs that the course links to or uses.
 - The font files in `fonts/` (Source Sans Pro, SIL Open Font License, see `fonts/OFL.txt`).

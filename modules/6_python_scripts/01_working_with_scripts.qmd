@@ -40,7 +40,7 @@ After completing this lesson, you should be able to:
 4. Go to the folder of this lesson:
 
    ```bash
-   cd modules/5_python_scripts
+   cd modules/6_python_scripts
    ```
 
 <img src="https://i.imgur.com/MXhHkzE.png" width="100%">
@@ -61,7 +61,7 @@ uv run python filename.py
 
 `uv` runs the script using the Python version and project environment associated with the project. This makes it easier for everyone working on a project to use the same environment and dependencies.
 
-All commands in this lesson assume that your terminal is inside the `modules/5_python_scripts` folder.
+All commands in this lesson assume that your terminal is inside the `modules/6_python_scripts` folder.
 
 ---
 
@@ -238,7 +238,7 @@ Run the script several times with different values. Notice that you can now reus
 Now run the script again, instead of numbers enter text. It will give an error:
 
 ```python
-5_python_scripts % uv run python step_05_functions_3.py
+6_python_scripts % uv run python step_05_functions_3.py
 Enter a:hey
 Enter b:hello
 Traceback (most recent call last):
@@ -251,12 +251,12 @@ ValueError: could not convert string to float: 'hey'
 To prevent this, modify the code and add input validation. If the user enters invalid input, show them a message, without letting the program to fail. Try to obtain a similar output:
 
 ```python
-5_python_scripts % uv run python step_05_functions_3.py
+6_python_scripts % uv run python step_05_functions_3.py
 Enter a:hey
 Enter b:hello
 Error: could not convert string to float: 'hey'
 Please enter a number.
-5_python_scripts % 
+6_python_scripts % 
 ```
 
 When working with external data, input validation is essential. You should never assume that incoming data will have the expected structure, type, or values.

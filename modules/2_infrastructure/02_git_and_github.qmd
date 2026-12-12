@@ -1,0 +1,20 @@
+---
+title: "Git & GitHub"
+---
+
+::: {.callout-note}
+## This page is not finished yet
+
+This page will explain Git and GitHub before you use them in [Set Up Your Computer](03_set_up_your_computer.qmd). Until then, the setup page tells you every step you need, and you can follow it without knowing Git or GitHub.
+:::
+
+**Git** keeps track of the changes to the files in a folder, so you can see what you changed and go back to an earlier version. **GitHub** is a website that stores such folders online, so you have a backup and can work on them from any computer.
+
+::: {.column-margin}
+**Git** is a tool that records the history of your files. **GitHub** is a website that stores that history online.
+:::
+
+The course itself is stored on GitHub. In the next page you make your own copy of it and download it to your computer.
+
+<!-- Planned content: repository, commit, push and pull, the GitHub account, private copies of
+     the course (template), and the daily routine of saving work (setup page, "Save your work"). -->
