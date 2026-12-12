@@ -14,9 +14,11 @@ format:
     number-sections: false
 ---
 
-The best way to learn Python is to write Python code 🙂
+This page is your first hands-on experience with Python. You don't need to install anything, you don't need an account, and you don't need any programming experience: everything runs here, in your web browser.
 
-Each box below is a small editor with Python code in it. Click "Run Code" above a box, and the result appears below it. You can change the code and run it again as often as you like.
+Each box below is a small editor with Python code in it. Click "Run Code" above a box, and the result appears below it. Change the code, run it again, and see what happens: you can't break anything. "Start Over" brings back the original code of a box.
+
+The first time you run code, the "Run Code" buttons stay grey for a few seconds while your browser loads Python.
 
 If you get stuck on an exercise, click "Show Hint". After the hint, the same button shows a solution.
 
@@ -26,34 +28,41 @@ If you get stuck on an exercise, click "Show Hint". After the hint, the same but
 print("Hello, World!")
 ```
 
-`print` shows on the screen what you put between its parentheses. The text between the quotation marks is a **string**: Python's name for a piece of text. The quotation marks tell Python where the text starts and ends; they are not part of it, so `print` doesn't show them.
+1. Click "Run Code". The words Hello, World! appear below the box.
+2. In the box, replace `World` with your name.
+3. Click "Run Code" again. The result changes with your code.
+
+The text in the box is **code**: an instruction for the computer. When you click "Run Code", Python runs the code, and the result appears below the box. That result is the **output** of the code.
+
+::: {.column-margin}
+**Code** is a set of instructions for the computer, written in a programming language such as Python. The **output** is what the code shows when it runs.
+:::
+
+`print` shows what you put between its parentheses. The text between the quotation marks is a **string**: Python's name for a piece of text. The quotation marks tell Python where the text starts and ends. They are not part of the text, so `print` doesn't show them.
 
 ::: {.column-margin}
 A **string** is a piece of text in your code, written between quotation marks: `"Hello"` or `'Hello'`.
 :::
 
-### Exercise 1
+### Exercise 1: A sentence of your own
 
-Now try it yourself: replace the underscores with your name and click "Run Code".
+Write a line of code that prints the sentence I am learning Python.
 
 ```{pyodide}
-#| exercise: ex_hello
-print("Hello, ______!")
+#| exercise: ex_sentence
 ```
 
-::: {.hint exercise="ex_hello"}
-Replace the underscores with your name, and keep the quotation marks around the text.
+::: {.hint exercise="ex_sentence"}
+Start with `print`, and put the sentence between quotation marks inside the parentheses, as in `print("Hello, World!")`.
 :::
 
-::: {.solution exercise="ex_hello"}
+::: {.solution exercise="ex_sentence"}
 ```python
-print("Hello, Ada!")
+print("I am learning Python.")
 ```
 :::
 
 ## 2. Several lines
-
-A program is a list of instructions. Python runs them one by one, from the top line to the bottom line.
 
 ```{pyodide}
 print("Good morning!")
@@ -61,7 +70,13 @@ print("This is my first program.")
 print("It has three lines.")
 ```
 
-### Exercise 2
+Run the code: every `print` line shows one line of output. A **program** is a series of instructions. In the programs on this page, Python runs the lines one by one, from the top line to the bottom line. Later you learn how a program can skip or repeat lines.
+
+::: {.column-margin}
+A **program** is a series of instructions that the computer carries out.
+:::
+
+### Exercise 2: Four lines
 
 Write a program with four `print` lines. The first line is already there: add three more, each with a sentence of your own.
 
@@ -85,17 +100,18 @@ print("This is the last line.")
 
 ## 3. Python as a calculator
 
-Python can calculate. On a computer keyboard, `*` means multiply, `/` means divide and `**` means "to the power of".
-
 ```{pyodide}
 print(5 + 3)
 print(10 - 4)
 print(6 * 7)
 print(10 / 4)
+print(10 / 2)
 print(2 ** 10)
 ```
 
-Python writes decimal numbers with a point, not a comma: `2.5`, not `2,5`. You type them the same way.
+Run the code and compare every line with its output. In Python, `*` means multiply, `/` means divide and `**` means "to the power of". Dividing with `/` always gives a decimal number, also when the result is a whole number: `10 / 2` gives `5.0`. Python writes decimal numbers with a point, not a comma: `2.5`, not `2,5`. You type them the same way.
+
+As in mathematics, Python calculates `*` and `/` before `+` and `-`. Add the line `print(2 + 3 * 4)` to the box and run it: the output is `14`, not `20`.
 
 Quotation marks make a difference. Without them, Python calculates `5 + 3`. With them, `"5 + 3"` is a string, and Python shows the text as it is:
 
@@ -104,7 +120,7 @@ print(5 + 3)
 print("5 + 3")
 ```
 
-### Exercise 3
+### Exercise 3: Seconds in a week
 
 How many seconds are there in a week? Calculate and print the value using Python. The answer is around 600,000.
 
@@ -123,22 +139,36 @@ print(60 * 60 * 24 * 7)
 ```
 :::
 
-## 4. Variables
+::: {.py-fact}
+![Photo: [Kushal Das](https://commons.wikimedia.org/wiki/File:Guido_van_Rossum_in_PyConUS24_(cropped).jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via Wikimedia Commons.](images/first-lines-of-python/guido-van-rossum.jpg){fig-alt="Portrait of Guido van Rossum: a smiling man with grey hair, glasses and a grey beard."}
 
-You can store a value under a name, and use the name later in your program. The name with its value is a **variable**. The `=` sign means "store the value on the right under the name on the left".
+::: {.py-fact-text}
+[Did you know?]{.py-fact-label}
 
-::: {.column-margin}
-A **variable** is a name that refers to a value, such as `x = 5`.
+Python was invented in the Netherlands. [Guido van Rossum](https://en.wikipedia.org/wiki/Guido_van_Rossum), a Dutch programmer, started writing it in December 1989 at [CWI](https://www.cwi.nl/), the national research institute for mathematics and computer science in Amsterdam. He published the first version in February 1991. Today Python is one of the most widely used programming languages in the world.
+
+The name comes from the British comedy series *Monty Python's Flying Circus*.
+:::
 :::
 
+## 4. Variables
+
 ```{pyodide}
-x = 5
-print(x)
+name = "Ada"
+age = 25
+print(name)
+print(age)
 ```
 
-Change `x` to `6` and run the code again.
+Run the code. Then change the name and the age, and run it again.
 
-You can use variables in calculations.
+`name` and `age` are **variables**: names that refer to a value. The `=` sign means "store the value on the right under the name on the left". It doesn't mean "is equal to", as in mathematics. After `age = 25`, the name `age` refers to the value `25`, and `print(age)` shows that value.
+
+::: {.column-margin}
+A **variable** is a name that refers to a value, such as `age = 25`.
+:::
+
+You can use variables in calculations:
 
 ```{pyodide}
 price = 10
@@ -147,7 +177,9 @@ total_price = price * tickets
 print(total_price)
 ```
 
-### Exercise 4
+Change `tickets` to `5` and run the code again: the total changes with it.
+
+### Exercise 4: A discount
 
 A jacket costs 80 euros, and in the sale you get a discount of 25 percent. Store the price in a variable `price` and the discount in a variable `discount`, calculate the price you pay and store it in a variable `final_price`. The last line prints it.
 
@@ -171,20 +203,20 @@ final_price = price - price * discount / 100
 print(final_price)
 ```
 
-You pay 60 euros. Python prints `60.0` because the result of `/` is always a decimal number.
+You pay 60 euros. Python prints `60.0` because the calculation uses `/`, and dividing with `/` always gives a decimal number.
 :::
 
 ## 5. When something goes wrong
 
-Everyone who programs makes mistakes, and Python tells you when it can't run your code. Run this code:
+Everyone who programs makes mistakes, also experienced programmers. When Python can't run your code, it shows a message that helps you find the mistake. Reading the message and fixing the code is a normal part of programming. Run this code:
 
 ```{pyodide}
 print("Hello, World!"
 ```
 
-The message says that the opening parenthesis `(` is never closed, on line 1. Add the missing `)` at the end of the line and run the code again.
+The message says that the opening parenthesis `(` is never closed, on line 1. (`<exec>` is the name that this page gives your code.) Add the missing `)` at the end of the line and run the code again.
 
-### Exercise 5
+### Exercise 5: Fix the mistake
 
 The code below has a different mistake. Run it, read the message, and fix the code so that it prints the word Hello.
 
@@ -202,6 +234,75 @@ Python reads `Hello` without quotation marks as the name of a variable, and ther
 print("Hello")
 ```
 :::
+
+## 6. Putting it all together
+
+In these two exercises you decide yourself how to write the program. Everything you need is on this page.
+
+### Exercise 6: Sharing a pizza
+
+Four pizzas each have eight slices. Six people each eat three slices. Write a program that calculates and prints how many slices are left.
+
+Expected output:
+
+```text
+14
+```
+
+```{pyodide}
+#| exercise: ex_pizza
+```
+
+::: {.hint exercise="ex_pizza"}
+First work out how many slices there are in total, and how many slices are eaten. You can store each number in a variable.
+:::
+
+::: {.solution exercise="ex_pizza"}
+```python
+slices = 4 * 8
+eaten = 6 * 3
+print(slices - eaten)
+```
+:::
+
+### Exercise 7: A weekend trip
+
+Three friends go on a weekend trip. The accommodation costs 240 euros in total and the transport 90 euros in total, and each of them spends 45 euros on food. They share all costs equally. Write a program with variables that calculates and prints how much each person pays.
+
+Expected output:
+
+```text
+155.0
+```
+
+```{pyodide}
+#| exercise: ex_trip
+```
+
+::: {.hint exercise="ex_trip"}
+Store each amount and the number of people in a variable. Add up all costs of the trip, including the food of all three friends, and divide the total by the number of people.
+:::
+
+::: {.solution exercise="ex_trip"}
+```python
+accommodation = 240
+transport = 90
+food_per_person = 45
+people = 3
+food = food_per_person * people
+total = accommodation + transport + food
+print(total / people)
+```
+
+The output is `155.0` and not `155` because dividing with `/` always gives a decimal number.
+:::
+
+## 7. Your Python playground
+
+You have already written your first Python programs. Now it is your turn to experiment: write your own code in the box below, try out calculations, combine variables, or see what happens when you change something. There is no task and no expected output.
+
+```{pyodide}
+```
 
 ## What comes next
 
