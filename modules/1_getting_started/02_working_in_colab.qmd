@@ -45,7 +45,21 @@ Colab shows the notebook from this website, and it doesn't keep your changes to 
 
 Colab saves the copy in the folder "Colab Notebooks" of your Google Drive and opens it in a new tab. Its name starts with "Copy of": work in this copy. Colab saves it automatically while you work. To continue later, open [Google Drive](https://drive.google.com/) and double-click the notebook in "Colab Notebooks", or open [colab.research.google.com](https://colab.research.google.com/) and choose it from the list.
 
-### 3. Run a code cell
+### 3. Turn off the AI features
+
+Colab has AI features, called Gemini. While you type, Colab suggests how to finish your code, and on request Gemini writes or fixes code for you. Turn these features off for this course. You learn to program by writing the code yourself: thinking about each step, making mistakes and fixing them. When an AI writes the code for you, you see a working result, but you skip the practice that makes you a programmer, and you can't yet judge whether its code is right.
+
+Click the gear icon at the top right of Colab, or choose "Tools" > "Settings":
+
+![The Settings button, the gear icon next to "Share".](../../images/getting-started/6_settings_button.jpg){.gs-shot width="45%"}
+
+In the Settings window, click "AI Assistance". Uncheck "Show AI-powered inline completions" and "Consented to use generative AI features", and check "Hide generative AI features". Then click "Close".
+
+![The AI Assistance settings for this course: the first two boxes unchecked, "Hide generative AI features" checked.](../../images/getting-started/7_ai_settings.jpg){.gs-shot width="75%"}
+
+Colab keeps these settings for your next notebooks. If the AI features come back, for example when you use Colab in another browser, turn them off again in the same way.
+
+### 4. Run a code cell
 
 Click the round play button to the left of a code cell, or click in the cell and press Shift+Enter. The first time, Colab may warn that the notebook was not authored by Google, because it comes from GitHub. The course notebooks are safe to run: click "Run anyway".
 
@@ -55,7 +69,7 @@ The first run takes a few seconds, because Colab starts a computer for you. Then
 
 ![A code cell with its play button, and its output below it.](../../images/getting-started/5_first_output.jpg){.gs-shot}
 
-### 4. Work through the notebook
+### 5. Work through the notebook
 
 Read the notebook from top to bottom, run every cell, and do the exercises in the empty cells. You can add cells of your own with "+ Code" and "+ Text". Do the same for the second notebook of Module 1, [Conditional Execution](04_conditionals.ipynb): open its page on this website, click "Open in Colab" and save a copy in your Drive.
 
