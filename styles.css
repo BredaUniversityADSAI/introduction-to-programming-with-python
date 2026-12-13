@@ -2917,6 +2917,10 @@ details.py-code-file pre.sourceCode > code > span {
   text-indent: calc(-4em - (var(--indent, 0) + 4) * 1ch);
 }
 
+details.py-code-file pre.sourceCode > code > span.py-line-hl {
+  background: #dcf3e3;
+}
+
 details.py-code-file pre.sourceCode > code > span:target {
   background: #fff3bf;
 }
@@ -2931,6 +2935,10 @@ details.py-code-file pre.sourceCode > code > span:target {
 body.quarto-dark details.py-code-file,
 body.quarto-dark details.py-code-file[open] > summary {
   border-color: #2a3744;
+}
+
+body.quarto-dark details.py-code-file pre.sourceCode > code > span.py-line-hl {
+  background: #1d3a29;
 }
 
 body.quarto-dark details.py-code-file pre.sourceCode > code > span:target {

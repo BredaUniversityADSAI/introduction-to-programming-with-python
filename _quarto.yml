@@ -50,6 +50,7 @@ website:
     # Module 1 runs in the browser: First Lines of Python on the page itself (quarto-live),
     # then Variables and Conditionals in Google Colab (02_working_in_colab.qmd says why).
     - section: "1. Getting Started"
+      href: modules/1_getting_started/00_overview.qmd
       contents:
         - href: modules/1_getting_started/01_first_lines_of_python.qmd
           text: "Your First Lines of Python"
@@ -59,6 +60,8 @@ website:
           text: "Variables, Expressions & Statements"
         - href: modules/1_getting_started/04_conditionals.ipynb
           text: "Conditional Execution"
+        - href: modules/1_getting_started/05_review.qmd
+          text: "Review"
 
     # Module 2: an overview of software development besides Python (The Landscape), then the
     # learner's own computer; Modules 3 to 8 run there.
@@ -121,6 +124,8 @@ format:
     css: styles.css
     filters:
       - filters/colab-button.lua
+      # Fills code blocks with include="..." from a file (the DeepSeek-V3 code on the Review pages).
+      - filters/include-code.lua
     toc: true
     number-sections: false
     # Links to other websites open in a new tab (live-html pages repeat this in their front matter).

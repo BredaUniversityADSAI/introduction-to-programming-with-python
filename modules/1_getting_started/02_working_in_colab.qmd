@@ -81,7 +81,7 @@ Colab stops your notebook after some time without activity, and then it forgets 
 
 ## After Module 1
 
-After the last notebook of Module 1, the Next link takes you to Module 2, where you learn about your computer and its tools and then [set up your computer](../2_infrastructure/04_set_up_your_computer.qmd). Your Colab notebooks stay in your Google Drive. The setup page explains how to add them to the course folder on your computer, if you want to keep all your work in one place.
+After the last notebook of Module 1, the [Review](05_review.qmd) sums up the module. Then the Next link takes you to Module 2, where you learn about your computer and its tools and then [set up your computer](../2_infrastructure/04_set_up_your_computer.qmd). Your Colab notebooks stay in your Google Drive. The setup page explains how to add them to the course folder on your computer, if you want to keep all your work in one place.
 
 ## Questions and mistakes
 

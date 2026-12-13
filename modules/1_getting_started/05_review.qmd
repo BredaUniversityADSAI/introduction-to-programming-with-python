@@ -1,0 +1,104 @@
+---
+title: "Module 1 Review"
+# No code runs on this page: without this, Quarto reads the generate.py block as a Python cell and
+# starts a Jupyter kernel, which the website build (CI) doesn't have.
+engine: markdown
+---
+
+You have written your first programs, on a web page and in Colab. This page sums up the module, takes another look at the code of an AI model, and checks the main ideas with a short quiz.
+
+## Summary
+
+- [Your First Lines of Python](01_first_lines_of_python.qmd): `print` shows a value. You calculated with numbers, stored values in variables with `=`, gave a variable a new value, and explained your code with comments that start with `#`. When Python can't run your code, its error message helps you find the mistake.
+- [Working in Colab](02_working_in_colab.qmd): open a course notebook in Colab, save a copy in your Google Drive, turn off the AI features, and run the cells.
+- [Variables, Expressions & Statements](03_variables.ipynb): every value has a type, such as `int`, `float` or `str`. Operators such as `//` and `%` calculate with numbers, and `input` asks the user for text and always gives a string. You read an error message starting from its last line.
+- [Conditional Execution](04_conditionals.ipynb): comparisons such as `==`, `!=` and `>` give `True` or `False`, and `and`, `or` and `not` combine them. `if`, `elif` and `else` run a block of code only when its condition is true; the indentation shows which lines belong to the block. `try` and `except` catch an error.
+
+## Back to DeepSeek-V3
+
+On [Your First Lines of Python](01_first_lines_of_python.qmd#reading-code-written-by-others) you explored `generate.py`, a file of the large language model DeepSeek-V3, and looked for lines with `print`. Look at the file again: now you recognize more of it. The highlighted lines are an `if` statement.
+
+<details class="py-code-file" open data-highlight="134-138">
+<summary>The full file: generate.py</summary>
+
+```{#generate-py .python code-line-numbers="true" include="../../assets/deepseek-v3/generate.py"}
+```
+
+</details>
+
+[This is a copy of `generate.py` as it was on 28 January 2025. You can also see the [original on GitHub](https://github.com/deepseek-ai/DeepSeek-V3/blob/2756e130c2430eedc916ca331f5e360b519ed7ab/inference/generate.py).]{.py-code-credit}
+
+<details class="py-code-license">
+<summary>License of this code: MIT License, Copyright (c) 2023 DeepSeek</summary>
+
+```{include="../../assets/deepseek-v3/LICENSE"}
+```
+
+</details>
+
+<script src="../../assets/code-file.js"></script>
+
+When you chat with the model, the variable `prompt` holds the text that you typed: [line 125](#generate-py-125) gets it with `input`, as in the notebook Variables. Line 134 compares `prompt` with the string `"/exit"` using `==`. If they are equal, Python runs the indented line below it: `break` ends the chat. If not, Python checks the `elif` on line 136: if you typed `"/clear"`, lines 137 and 138 clear the conversation and wait for your next question. If neither condition is true, Python skips both blocks and continues with line 139, which adds your question to the conversation. `break` and `continue` work with loops, which you learn about in Module 3.
+
+## Quiz
+
+These questions are easy if you have worked through the module. Choose an answer to see whether it is right and why.
+
+::: {.quiz data-answer="2"}
+A program runs `age = input("How old are you? ")`, and you type 20. What is the type of `age`?
+
+- `int`, because 20 is a whole number. [`input` always gives a string, also when you type digits. To calculate with it, convert it with `int(age)`.]{.feedback}
+- `str`, a string. [Right. `input` always gives a string. To calculate with it, convert it with `int(age)`.]{.feedback}
+- `float`, because Python stores every number that you type as a floating-point number. [`input` always gives a string, also when you type digits.]{.feedback}
+:::
+
+::: {.quiz data-answer="1"}
+Which of these checks whether `x` is equal to 10?
+
+- `x == 10` [Right. `==` compares two values and gives `True` or `False`.]{.feedback}
+- `x = 10` [This stores the value 10 in `x`: `=` assigns a value, it doesn't compare.]{.feedback}
+- `x != 10` [`!=` means "is not equal to".]{.feedback}
+:::
+
+::: {.quiz data-answer="3"}
+What does this code show?
+
+```python
+x = 3
+if x > 5:
+    print("big")
+print("done")
+```
+
+- `big` and `done` [`x > 5` is `False`, so Python skips the indented line `print("big")`.]{.feedback}
+- Nothing, because the condition is false. [Only the indented line belongs to the `if`. `print("done")` is not indented, so it always runs.]{.feedback}
+- Only `done`. [Right. The condition is `False`, so the indented line is skipped, and the last line, which is not indented, always runs.]{.feedback}
+:::
+
+::: {.quiz data-answer="2"}
+What does this code show?
+
+```python
+temperature = 25
+if temperature > 30:
+    print("hot")
+elif temperature > 20:
+    print("warm")
+else:
+    print("cold")
+```
+
+- `hot` [`25 > 30` is `False`, so the first block doesn't run.]{.feedback}
+- `warm` [Right. The first condition is `False` and the second is `True`. Python runs the first block whose condition is true and skips the rest.]{.feedback}
+- `warm` and `cold` [Only one of the blocks runs. The `else` block runs only when all conditions above it are false.]{.feedback}
+:::
+
+::: {.quiz data-answer="1"}
+Python shows a long error message. Where do you start reading?
+
+- At the last line, which names the error and describes it. [Right. Then you look for the line in your code that caused it.]{.feedback}
+- At the first line, because the error happened at the start of the program. [The first line only says that a traceback follows. The name of the error and its description are on the last line.]{.feedback}
+- At the arrow, because it always points at the exact mistake. [The arrow shows where in the line Python noticed the problem, which helps in the next step. Start with the last line, which says what went wrong.]{.feedback}
+:::
+
+<script src="../../assets/quiz.js"></script>
