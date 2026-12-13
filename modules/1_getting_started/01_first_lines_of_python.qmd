@@ -361,23 +361,15 @@ The code of many large projects is **open source**: anyone can read it, and usua
 **Open source** code is code that anyone can read, and usually also use and change.
 :::
 
-One example is DeepSeek-V3, an AI language model like the models behind chat assistants such as ChatGPT. Its makers published the Python code that runs the model. These two lines come from that code:
+One example is DeepSeek-V3, a large language model behind DeepSeek's chat assistant. Its makers published the Python code that runs the model in a **repository** on GitHub. The code has about 1,400 lines in five Python files. Here you read one of them, `generate.py`, which has 185 lines.
 
-```{=html}
-<pre class="py-showcase-code"><code><span class="py-dim">completion = tokenizer.decode(completion_tokens[0], skip_special_tokens=True)</span><span class="py-hl">print(completion)</span></code></pre>
-```
+::: {.column-margin}
+A **repository**, or repo, is the folder with all files of a project, often stored on GitHub.
+:::
 
-You don't need to understand the first line. It turns the output of the model into text and stores that text in a variable called `completion`. The second line shows the text with `print`: the same instruction as in your first line of code on this page. When you chat with the model, this line shows its answer.
+The aim is to get a feel for real Python code from a large project, not to understand it. Scroll through the file below. You have learned only a little Python so far, but you know `print`: look for lines with `print` in them. By the end of this course, you will understand most of the Python in this file.
 
-### Look at the full file
-
-The two lines are lines 142 and 143 of a file called `generate.py`, which has 185 lines of Python. Click "The full file: generate.py" below to open it, and look through it. Most of the code is new to you, and that is expected. Look for the things that you do recognise:
-
-1. Find the lines that show something with `print`. The number of each line is shown to the left of it.
-2. Go to [line 134](#generate-py-134): `if prompt == "/exit":`. The variable `prompt` holds the text that the person types in the chat. What do you think happens when they type /exit?
-3. Look at [lines 89 to 99](#generate-py-89): text in English between three quotation marks `"""`. This text explains what this part of the code does. Experienced programmers write such explanations so that others can understand their code.
-
-<details class="py-code-file">
+<details class="py-code-file" open>
 <summary>The full file: generate.py</summary>
 
 ```{#generate-py .python code-line-numbers="true" include="../../assets/deepseek-v3/generate.py"}
@@ -389,14 +381,35 @@ The two lines are lines 142 and 143 of a file called `generate.py`, which has 18
 
 <script src="../../assets/code-file.js"></script>
 
-::: {.callout-tip collapse="true"}
-## What you could find
+Were you able to find lines with `print`? For example, [lines 142 and 143](#generate-py-142) are:
 
-1. `print` shows something on lines [114](#generate-py-114), [143](#generate-py-143), [153](#generate-py-153), 154 and 155. Lines 153 and 154 show two values with one `print`, separated by a comma, and `print()` on line 155 shows an empty line. Lines 105 and 107 also contain the word `print`, but they do something else that you don't need now.
-2. The chat stops: [line 135](#generate-py-135), `break`, ends the part of the program that keeps asking for new questions. You learn about `if` in [Conditional Execution](04_conditionals.ipynb) and about repeating code in Module 3.
+```{=html}
+<pre class="py-showcase-code"><code><span class="py-dim">completion = tokenizer.decode(completion_tokens[0], skip_special_tokens=True)</span><span class="py-hl">print(completion)</span></code></pre>
+```
+
+You don't need to understand the first line. It turns the output of the model into text and stores that text in a variable called `completion`. The second line shows the text with `print`: the same instruction as in your first line of code on this page. When you chat with the model, this line shows its answer.
+
+### Explore the repository
+
+`generate.py` is one of the files in the DeepSeek-V3 repository. Open the [repository on GitHub](https://github.com/deepseek-ai/DeepSeek-V3) and click around. The page starts with the folders and files of the project. Click a folder to see what is in it, and click a file to read it. `generate.py` and the other Python files are in the folder `inference`. With the back button of your browser, you return to the previous page.
+
+![The DeepSeek-V3 repository on GitHub: the folders and files of the project, with the folder inference. Below the list, GitHub shows the README.](../../images/reading-code/1_repository.jpg){.gs-shot fig-alt="The DeepSeek-V3 repository page on GitHub: a list of folders (.github, figures, inference) and files (LICENSE-CODE, README.md and others). The folder inference and the README tab below the list are marked."}
+
+Below the list of files, GitHub shows the file `README.md`. A **README** describes a project: what it is, how to install it and how to use it. Almost every repository has one, and it is the first file to read when you open a repository. The README of DeepSeek-V3 describes the model, how well it does on tests, and how to run it.
+
+::: {.column-margin}
+A **README** is a file that describes a project. GitHub shows it below the files of a repository.
 :::
 
-As you learn more Python in this course, you recognise more and more of this file.
+At the top of the README is the link "Paper Link". It opens the scientific paper about the model, the [DeepSeek-V3 Technical Report](https://arxiv.org/abs/2412.19437), on **arXiv**. In the paper, the researchers explain how the model works and how they trained it. The code in the repository runs the model that the paper describes.
+
+::: {.column-margin}
+**arXiv** (pronounced "archive", [arxiv.org](https://arxiv.org/)) is a free website where researchers share scientific papers, often before the papers appear in a journal or at a conference.
+:::
+
+![The top of the README, with the link to the paper on arXiv.](../../images/reading-code/2_readme_paper_link.jpg){.gs-shot width="75%" fig-alt="The top of the DeepSeek-V3 README: badges with links, the marked link Paper Link, and a table of contents."}
+
+The paper is written for researchers, and you don't need to read it now. This course is part of the first year of the [Applied Data Science & AI](https://ai.buas.nl/) programme at Breda University of Applied Sciences. Later in the programme, students learn how large language models such as DeepSeek-V3 work, and they read research papers like this one.
 
 ## 8. Your Python playground
 

@@ -53,6 +53,8 @@ If you changed the material, say so (for example "adapted from").
   `assets/deepseek-v3/` (MIT License, Copyright (c) 2023 DeepSeek, see `assets/deepseek-v3/LICENSE`).
 - Screenshots of Google Colab (`images/getting-started/`, `images/computer-literacy/colab_ram_disk.jpg`):
   the Colab interface belongs to Google.
+- Screenshots of the DeepSeek-V3 repository on GitHub (`images/reading-code/`): the GitHub interface belongs
+  to GitHub, and the repository and its README to DeepSeek.
 - The screenshots linked from external sites (for example the terminal screenshots in Module 6), and
   the websites and APIs that the course links to or uses.
 - The font files in `fonts/` (Source Sans Pro, SIL Open Font License, see `fonts/OFL.txt`).
