@@ -15,6 +15,7 @@ format:
     css: ../../styles.css
     toc: true
     number-sections: false
+    link-external-newwindow: true
 # Fills the code block with the copy of DeepSeek-V3's generate.py (section 7).
 filters:
   - ../../filters/include-code.lua
@@ -76,7 +77,7 @@ print("This is my first program.")
 print("It has three lines.")
 ```
 
-Run the code: every `print` line shows one line of output. A **program** is a series of instructions. In the programs on this page, Python runs the lines one by one, from the top line to the bottom line. Later you learn how a program can skip or repeat lines.
+Run the code: every `print` line shows one line of output. A **program** is a series of instructions. In the simple programs on this page, Python runs the instructions one at a time, from the top line to the bottom line. Later in the course you learn how to control which instructions run, and how often.
 
 ::: {.column-margin}
 A **program** is a series of instructions that the computer carries out.
@@ -115,9 +116,20 @@ print(10 / 2)
 print(2 ** 10)
 ```
 
-Run the code and compare every line with its output. In Python, `*` means multiply, `/` means divide and `**` means "to the power of". Dividing with `/` always gives a decimal number, also when the result is a whole number: `10 / 2` gives `5.0`. Python writes decimal numbers with a point, not a comma: `2.5`, not `2,5`. You type them the same way.
+Run the code and compare every line with its output. In Python, `*` means multiply, `/` means divide and `**` means "to the power of". Python writes decimal numbers with a point, not a comma: `2.5`, not `2,5`. You type them the same way.
 
-As in mathematics, Python calculates `*` and `/` before `+` and `-`. Add the line `print(2 + 3 * 4)` to the box and run it: the output is `14`, not `20`.
+Whole numbers such as `10` and `4` are **integers**. Numbers with a decimal point, such as `2.5`, are **floating-point numbers**. Dividing with `/` always gives a floating-point number, also when the result is a whole number: `10 / 2` gives `5.0`, not `5`.
+
+::: {.column-margin}
+An **integer** is a whole number, such as `10`. A **floating-point number** is a number with a decimal point, such as `2.5` or `5.0`.
+:::
+
+As in mathematics, Python calculates `*` and `/` before `+` and `-`. What does `print(2 + 3 * 4)` show: `20` or `14`? Decide first, then add the line to the box and run it to check your prediction.
+
+::: {.callout-tip collapse="true"}
+## Check your prediction
+The output is `14`. Python first calculates `3 * 4`, which is `12`, and then adds `2`.
+:::
 
 Quotation marks make a difference. Without them, Python calculates `5 + 3`. With them, `"5 + 3"` is a string, and Python shows the text as it is:
 
@@ -177,6 +189,7 @@ A **variable** is a name that refers to a value, such as `age = 25`.
 You can use variables in calculations:
 
 ```{pyodide}
+# Calculate the total price of the tickets
 price = 10
 tickets = 3
 total_price = price * tickets
@@ -184,6 +197,41 @@ print(total_price)
 ```
 
 Change `tickets` to `5` and run the code again: the total changes with it.
+
+The line `total_price = price * tickets` calculates the total and stores it in `total_price`, but it doesn't show anything. A program can calculate and store values without showing them: `print` is the instruction that shows a value on the screen.
+
+The first line starts with `#`: it is a **comment**. Python skips comments when it runs the code. Programmers use comments to explain what their code does, both to themselves and to others who read the code. Change the comment, or add a comment of your own on a new line, and run the code again: the output stays the same.
+
+::: {.column-margin}
+A **comment** is text after a `#` sign. Python doesn't run it: it is an explanation for the people who read the code.
+:::
+
+### A variable can change
+
+What does the code below show? Predict the two lines of output first, then run the code.
+
+```{pyodide}
+score = 10
+print(score)
+score = score + 5
+print(score)
+```
+
+In mathematics, `score = score + 5` would be an equation without a solution. In Python, `=` assigns a value: Python first calculates the right side, `score + 5`, which is `15`, and then stores the result under the name on the left. From then on, `score` refers to `15`. The value of a variable can change while the program runs.
+
+Python carries out one instruction at a time. Predict what this code shows, then run it:
+
+```{pyodide}
+x = 5
+y = x * 2
+x = 10
+print(y)
+```
+
+::: {.callout-tip collapse="true"}
+## Check your prediction
+The output is `10`, not `20`. Python calculated `y` on the second line, when `x` was still `5`, and stored the result. Giving `x` a new value afterwards doesn't calculate `y` again.
+:::
 
 ### Exercise 4: A discount
 
@@ -209,7 +257,7 @@ final_price = price - price * discount / 100
 print(final_price)
 ```
 
-You pay 60 euros. Python prints `60.0` because the calculation uses `/`, and dividing with `/` always gives a decimal number.
+You pay 60 euros. Python prints `60.0` because the calculation uses `/`, and dividing with `/` always gives a floating-point number.
 :::
 
 ## 5. When something goes wrong
@@ -300,7 +348,7 @@ total = accommodation + transport + food
 print(total / people)
 ```
 
-The output is `155.0` and not `155` because dividing with `/` always gives a decimal number.
+The output is `155.0` and not `155` because dividing with `/` always gives a floating-point number.
 :::
 
 ::: {.py-showcase}
@@ -316,58 +364,64 @@ The language you are learning on this page is also used in large scientific and 
 ![](../../images/first-lines-of-python/webb-cosmic-cliffs.jpg){fig-alt="The Cosmic Cliffs in the Carina Nebula: orange clouds of gas and dust under a blue sky full of stars."}
 
 [Exploring the universe]{.py-card-title}
-The software that turns the raw data of the James Webb Space Telescope into images and measurements is written in Python.
+The pipeline that turns the raw data of the James Webb Space Telescope into calibrated images and measurements is written mostly in Python.
+[The JWST pipeline on GitHub](https://github.com/spacetelescope/jwst){.py-card-link}
 :::
 
 ::: {.py-card}
 ![](../../images/first-lines-of-python/cern-atlas.jpg){fig-alt="The ATLAS detector at CERN: a huge round machine with cables, pipes and yellow stairs."}
 
 [Discovering particles]{.py-card-title}
-Physicists at CERN use Python to analyse the particle collisions in the Large Hadron Collider, recorded by detectors such as ATLAS.
+Physicists at CERN analyse the particle collisions in the Large Hadron Collider with Python, next to large programs in C++. Anyone can try this with real data from the ATLAS detector.
+[ATLAS Open Data](https://opendata.atlas.cern/){.py-card-link}
 :::
 
 ::: {.py-card .py-card-contain}
 ![](../../images/first-lines-of-python/alphafold-protein.png){fig-alt="A protein structure predicted by AlphaFold: a blue ribbon folded into spirals and sheets."}
 
 [Understanding life]{.py-card-title}
-AlphaFold, an AI system written in Python, predicts the 3D shape of proteins. This helps research into diseases and new medicines.
+AlphaFold, an AI system from Google DeepMind written in Python, predicts the 3D shape of proteins. This helps research into diseases and new medicines.
+[The AlphaFold code on GitHub](https://github.com/google-deepmind/alphafold){.py-card-link}
 :::
 
 ::: {.py-card}
-![](../../images/first-lines-of-python/ai-neural-network.jpg){fig-alt="An illustration of artificial intelligence: a glowing circuit in the shape of a brain."}
+![](../../images/first-lines-of-python/juwels-booster.jpg){fig-alt="The supercomputer JUWELS Booster in Jülich: rows of tall grey and black cabinets in a large hall, next to a banner with the name JUWELS."}
 
 [Building artificial intelligence]{.py-card-title}
-The AI models behind assistants such as ChatGPT and DeepSeek are developed with Python.
+AI models, including large language models such as the ones behind ChatGPT and DeepSeek, are mostly built with Python libraries such as PyTorch. The heavy calculations run on GPUs, for example in the supercomputer JUWELS Booster in Germany, with 3,744 GPUs.
+[PyTorch](https://pytorch.org/){.py-card-link}
 :::
 
 ::::
 
 The programs behind these projects are much larger, but they are written with the same kind of instructions as the ones on this page.
 
-[Images via Wikimedia Commons: [NASA, ESA, CSA, STScI](https://commons.wikimedia.org/wiki/File:NASA%E2%80%99s_Webb_Reveals_Cosmic_Cliffs,_Glittering_Landscape_of_Star_Birth.jpg) (public domain); [SimonWaldherr](https://commons.wikimedia.org/wiki/File:CERN_LHC_ATLAS_Detector.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); [AlphaFold Protein Structure Database](https://commons.wikimedia.org/wiki/File:AlphaFold_predicted_structure_of_human_G3BP1.png) (public domain); [mikemacmarketing](https://commons.wikimedia.org/wiki/File:Artificial_Neural_Network_with_Chip.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).]{.py-showcase-credits}
+[Images via Wikimedia Commons: [NASA, ESA, CSA, STScI](https://commons.wikimedia.org/wiki/File:NASA%E2%80%99s_Webb_Reveals_Cosmic_Cliffs,_Glittering_Landscape_of_Star_Birth.jpg) (public domain); [SimonWaldherr](https://commons.wikimedia.org/wiki/File:CERN_LHC_ATLAS_Detector.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); [AlphaFold Protein Structure Database](https://commons.wikimedia.org/wiki/File:AlphaFold_predicted_structure_of_human_G3BP1.png) (public domain); [Forschungszentrum Jülich / Ralf-Uwe Limbach](https://commons.wikimedia.org/wiki/File:J%C3%BClich_Wizard_for_European_Leadership_Science_(JUWELS).jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (cropped).]{.py-showcase-credits}
 :::
 
-## 7. Reading code written by others
+## 7. Exploring real-world Python code {#reading-code-written-by-others}
 
-You learn programming mainly by writing code yourself, as you did on this page. Reading code written by others is useful as well. You see how experienced programmers solve problems and organise their code. When you work in a team, you also read the code of your teammates, and they read yours, to find mistakes and suggest improvements before the code becomes part of the project. This is called a **code review**.
+You learn programming mainly by writing code yourself, as you did on this page. Reading code written by others is useful as well: you see how experienced programmers solve problems and organise their code. In a team, programmers also read each other's code to find problems, improve the code and learn from each other. This is called a **code review**.
 
 ::: {.column-margin}
-In a **code review**, another programmer reads your code to find mistakes and suggest improvements before the code becomes part of a project.
+In a **code review**, programmers examine code to find problems, improve its quality and share knowledge.
 :::
 
-The code of many large projects is **open source**: anyone can read it, and usually also use and change it. Open source code is often published on GitHub, a website where programmers store and share their code. You learn to use GitHub yourself in [Git & GitHub](../2_infrastructure/03_git_and_github.qmd).
+The code of many large projects is **open source**: it is published under a licence that allows anyone to read, use, change and share it. Code that you can read on the internet is not always open source: its licence decides what you may do with it. Open-source code is often published on GitHub, a website where programmers store and share their code. You learn to use GitHub yourself in [Git & GitHub](../2_infrastructure/03_git_and_github.qmd).
 
 ::: {.column-margin}
-**Open source** code is code that anyone can read, and usually also use and change.
+**Open-source** software has a licence that allows anyone to read, use, change and share its code.
 :::
 
-One example is DeepSeek-V3, a large language model behind DeepSeek's chat assistant. Its makers published the Python code that runs the model in a **repository** on GitHub. The code has about 1,400 lines in five Python files. Here you read one of them, `generate.py`, which has 185 lines.
+One example is DeepSeek-V3, a large language model behind DeepSeek's chat assistant. Its makers published Python code for running the model in a **repository** on GitHub: about 1,400 lines in five Python files. Here you read one of them, `generate.py`, which has 185 lines. It contains code that runs DeepSeek-V3 and generates answers to the prompts that a user types. It is not the whole DeepSeek application, and the code behind DeepSeek's online service may be different, but it shows an important part: how you can interact with the model.
 
 ::: {.column-margin}
-A **repository**, or repo, is the folder with all files of a project, often stored on GitHub.
+A **repository**, or repo, is a collection of the files of a project. It can also contain documentation and the history of all changes to the files.
 :::
 
-The aim is to get a feel for real Python code from a large project, not to understand it. Scroll through the file below. You have learned only a little Python so far, but you know `print`: look for lines with `print` in them. By the end of this course, you will understand most of the Python in this file.
+The aim is to get a feel for real Python code, not to understand it. You don't need to understand everything in this file. Even experienced programmers regularly read code with libraries and ideas that are new to them. Reading and exploring other people's code, and understanding more of it step by step, is an important programming skill. Scroll through the file below.
+
+[]{#look-at-the-full-file}
 
 <details class="py-code-file" open>
 <summary>The full file: generate.py</summary>
@@ -377,11 +431,41 @@ The aim is to get a feel for real Python code from a large project, not to under
 
 </details>
 
-[This is a copy of `generate.py` as it was on 28 January 2025. You can also see the [original on GitHub](https://github.com/deepseek-ai/DeepSeek-V3/blob/2756e130c2430eedc916ca331f5e360b519ed7ab/inference/generate.py). DeepSeek shares this code under the [MIT License](https://github.com/deepseek-ai/DeepSeek-V3/blob/2756e130c2430eedc916ca331f5e360b519ed7ab/LICENSE-CODE), which allows copying it. Copyright (c) 2023 DeepSeek.]{.py-code-credit}
+[This is a copy of `generate.py` as it was on 28 January 2025. You can also see the [original on GitHub](https://github.com/deepseek-ai/DeepSeek-V3/blob/2756e130c2430eedc916ca331f5e360b519ed7ab/inference/generate.py).]{.py-code-credit}
+
+<details class="py-code-license">
+<summary>License of this code: MIT License, Copyright (c) 2023 DeepSeek</summary>
+
+```{include="../../assets/deepseek-v3/LICENSE"}
+```
+
+</details>
 
 <script src="../../assets/code-file.js"></script>
 
-Were you able to find lines with `print`? For example, [lines 142 and 143](#generate-py-142) are:
+### How much can you already recognise?
+
+You have only just started learning Python, but you can already recognise some parts of the code of a real AI project. Look through the file above and try to find:
+
+- a line with `print`
+- three different variable names
+- a string
+- an explanation written in plain English
+- something you have never seen before
+
+You don't need to know what each line does. The aim is to recognise familiar parts in unfamiliar code.
+
+::: {.callout-tip collapse="true"}
+## Some things you could find
+
+- `print`: on lines [114](#generate-py-114), [143](#generate-py-143) and [153](#generate-py-153) to 155.
+- Variable names: `world_size` on [line 100](#generate-py-100), `messages` on line 122, `prompt` on line 125 and `completion` on line 142. They get their value with `=`, as on this page.
+- Strings: `">>> "` on [line 125](#generate-py-125), `"/exit"` on line 134 and `"Prompt:"` on line 153.
+- Explanations: this file has no comments with `#`. Its explanations are written between three quotation marks `"""`, for example on [lines 89 to 99](#generate-py-89). You learn about this kind of explanation later in the course.
+- Something new: for example `import` on [line 1](#generate-py-1), `def` on line 14 or `if` on line 134. You learn about `if` in [Conditional Execution](04_conditionals.ipynb) and about `def` in Module 3.
+:::
+
+One of the `print` lines deserves a closer look. [Lines 142 and 143](#generate-py-142) are:
 
 ```{=html}
 <pre class="py-showcase-code"><code><span class="py-dim">completion = tokenizer.decode(completion_tokens[0], skip_special_tokens=True)</span><span class="py-hl">print(completion)</span></code></pre>
@@ -389,7 +473,9 @@ Were you able to find lines with `print`? For example, [lines 142 and 143](#gene
 
 You don't need to understand the first line. It turns the output of the model into text and stores that text in a variable called `completion`. The second line shows the text with `print`: the same instruction as in your first line of code on this page. When you chat with the model, this line shows its answer.
 
-### Explore the repository
+The same `print` that you used for your very first program also appears in the code of an advanced AI model. Large programs are built from simple instructions like the ones on this page, together with many others that you learn in this course. By the end of the course, much of the Python in this file will look familiar to you, even if you don't yet know how the AI model itself works.
+
+### Beyond the code: exploring GitHub {#explore-the-repository}
 
 `generate.py` is one of the files in the DeepSeek-V3 repository. Open the [repository on GitHub](https://github.com/deepseek-ai/DeepSeek-V3) and click around. The page starts with the folders and files of the project. Click a folder to see what is in it, and click a file to read it. `generate.py` and the other Python files are in the folder `inference`. With the back button of your browser, you return to the previous page.
 

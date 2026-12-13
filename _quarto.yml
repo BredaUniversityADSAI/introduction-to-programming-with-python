@@ -123,3 +123,5 @@ format:
       - filters/colab-button.lua
     toc: true
     number-sections: false
+    # Links to other websites open in a new tab (live-html pages repeat this in their front matter).
+    link-external-newwindow: true

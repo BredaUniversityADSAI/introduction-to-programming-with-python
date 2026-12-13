@@ -2765,6 +2765,13 @@ body.quarto-dark .py-fact-label {
   font-weight: 700;
 }
 
+/* A link under each card to the real project. */
+.py-card-link {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+}
+
 .py-showcase-code {
   margin: 0.8rem 0 1rem;
   padding: 0.9rem 1rem;
@@ -2932,6 +2939,34 @@ body.quarto-dark details.py-code-file pre.sourceCode > code > span:target {
 
 body.quarto-dark .py-code-credit {
   color: #9aa8b6;
+}
+
+/* Section 7: the collapsed MIT License of the copied DeepSeek-V3 code, under the code credit. */
+details.py-code-license {
+  margin: -0.5rem 0 1rem;
+  color: #667085;
+  font-size: 0.85rem;
+}
+
+details.py-code-license > summary {
+  cursor: pointer;
+}
+
+details.py-code-license pre {
+  margin-top: 0.5rem;
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  background: #f6f8fb;
+  font-size: 0.78rem;
+  white-space: pre-wrap;
+}
+
+body.quarto-dark details.py-code-license {
+  color: #9aa8b6;
+}
+
+body.quarto-dark details.py-code-license pre {
+  background: #18222c;
 }
 
 /* In-page checks on The Landscape: a label instead of a number, so the end-of-page quiz counts from 1. */

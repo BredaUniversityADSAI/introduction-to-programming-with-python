@@ -42,15 +42,17 @@ If you changed the material, say so (for example "adapted from").
   `hdd.jpg`): from Wikimedia Commons under CC BY 4.0 or CC BY-SA 3.0, with author and license in their
   captions on the Computer Literacy page and in `images/computer-literacy/credits.json`.
 - The photo and images in `images/first-lines-of-python/` (`guido-van-rossum.jpg`, `webb-cosmic-cliffs.jpg`,
-  `cern-atlas.jpg`, `alphafold-protein.png`, `ai-neural-network.jpg`): from Wikimedia Commons, in the public
-  domain or under CC BY-SA 4.0 or CC BY 2.0, with author and license on the Your First Lines of Python page and
-  in `images/first-lines-of-python/credits.json`. The background of `alphafold-protein.png` was made transparent.
+  `cern-atlas.jpg`, `alphafold-protein.png`, `juwels-booster.jpg`): from Wikimedia Commons, in the public
+  domain or under CC BY-SA 4.0, with author and license on the Your First Lines of Python page and in
+  `images/first-lines-of-python/credits.json`. The background of `alphafold-protein.png` was made transparent;
+  `juwels-booster.jpg` was cropped.
 - The photos in `images/landscape/` (`linus-torvalds.jpg`, `first-web-server.jpg`, `first-bug.jpg`,
   `data-center.jpg`): from Wikimedia Commons, in the public domain or under CC BY-SA 4.0 or CC BY-SA 3.0, with
   author and license in their captions on The Landscape page and in `images/landscape/credits.json`. The
   diagrams and the chart in that folder are part of the course.
 - The DeepSeek-V3 code on the Your First Lines of Python page: two quoted lines and a copy of `generate.py` in
-  `assets/deepseek-v3/` (MIT License, Copyright (c) 2023 DeepSeek, see `assets/deepseek-v3/LICENSE`).
+  `assets/deepseek-v3/` (MIT License, Copyright (c) 2023 DeepSeek, see `assets/deepseek-v3/LICENSE`; the page
+  shows the full license text below the code).
 - Screenshots of Google Colab (`images/getting-started/`, `images/computer-literacy/colab_ram_disk.jpg`):
   the Colab interface belongs to Google.
 - Screenshots of the DeepSeek-V3 repository on GitHub (`images/reading-code/`): the GitHub interface belongs

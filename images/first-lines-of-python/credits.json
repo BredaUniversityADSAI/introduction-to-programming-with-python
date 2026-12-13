@@ -27,11 +27,12 @@
   "license": "Public domain (as marked on Wikimedia Commons)",
   "license_url": ""
  },
- "ai-neural-network": {
-  "file": "Artificial Neural Network with Chip.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Artificial_Neural_Network_with_Chip.jpg",
-  "author": "mikemacmarketing",
-  "license": "CC BY 2.0",
-  "license_url": "https://creativecommons.org/licenses/by/2.0"
+ "juwels-booster": {
+  "file": "Jülich Wizard for European Leadership Science (JUWELS).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:J%C3%BClich_Wizard_for_European_Leadership_Science_(JUWELS).jpg",
+  "author": "Forschungszentrum Jülich (photo: Ralf-Uwe Limbach)",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "changes": "cropped to 16:10 and resized"
  }
 }
