@@ -25,7 +25,7 @@ This page is your first hands-on experience with Python. You don't need to insta
 
 Each box below is a small editor with Python code in it. Click "Run Code" above a box, and the result appears below it. Change the code, run it again, and see what happens: you can't break anything. "Start Over" brings back the original code of a box.
 
-The first time you run code, the "Run Code" buttons stay grey for a few seconds while your browser loads Python.
+The first time you run code, the "Run Code" buttons stay gray for a few seconds while your browser loads Python.
 
 If you get stuck on an exercise, click "Show Hint". After the hint, the same button shows a solution.
 
@@ -158,7 +158,7 @@ print(60 * 60 * 24 * 7)
 :::
 
 ::: {.py-fact}
-![Photo: [Kushal Das](https://commons.wikimedia.org/wiki/File:Guido_van_Rossum_in_PyConUS24_(cropped).jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via Wikimedia Commons.](../../images/first-lines-of-python/guido-van-rossum.jpg){fig-alt="Portrait of Guido van Rossum: a smiling man with grey hair, glasses and a grey beard."}
+![Photo: [Kushal Das](https://commons.wikimedia.org/wiki/File:Guido_van_Rossum_in_PyConUS24_(cropped).jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via Wikimedia Commons.](../../images/first-lines-of-python/guido-van-rossum.jpg){fig-alt="Portrait of Guido van Rossum: a smiling man with gray hair, glasses and a gray beard."}
 
 ::: {.py-fact-text}
 [Did you know?]{.py-fact-label}
@@ -372,7 +372,7 @@ The pipeline that turns the raw data of the James Webb Space Telescope into cali
 ![](../../images/first-lines-of-python/cern-atlas.jpg){fig-alt="The ATLAS detector at CERN: a huge round machine with cables, pipes and yellow stairs."}
 
 [Discovering particles]{.py-card-title}
-Physicists at CERN analyse the particle collisions in the Large Hadron Collider with Python, next to large programs in C++. Anyone can try this with real data from the ATLAS detector.
+Physicists at CERN analyze the particle collisions in the Large Hadron Collider with Python, next to large programs in C++. Anyone can try this with real data from the ATLAS detector.
 [ATLAS Open Data](https://opendata.atlas.cern/){.py-card-link}
 :::
 
@@ -385,7 +385,7 @@ AlphaFold, an AI system from Google DeepMind written in Python, predicts the 3D 
 :::
 
 ::: {.py-card}
-![](../../images/first-lines-of-python/juwels-booster.jpg){fig-alt="The supercomputer JUWELS Booster in Jülich: rows of tall grey and black cabinets in a large hall, next to a banner with the name JUWELS."}
+![](../../images/first-lines-of-python/juwels-booster.jpg){fig-alt="The supercomputer JUWELS Booster in Jülich: rows of tall gray and black cabinets in a large hall, next to a banner with the name JUWELS."}
 
 [Building artificial intelligence]{.py-card-title}
 AI models, including large language models such as the ones behind ChatGPT and DeepSeek, are mostly built with Python libraries such as PyTorch. The heavy calculations run on GPUs, for example in the supercomputer JUWELS Booster in Germany, with 3,744 GPUs.
@@ -401,16 +401,16 @@ The programs behind these projects are much larger, but they are written with th
 
 ## 7. Exploring real-world Python code {#reading-code-written-by-others}
 
-You learn programming mainly by writing code yourself, as you did on this page. Reading code written by others is useful as well: you see how experienced programmers solve problems and organise their code. In a team, programmers also read each other's code to find problems, improve the code and learn from each other. This is called a **code review**.
+You learn programming mainly by writing code yourself, as you did on this page. Reading code written by others is useful as well: you see how experienced programmers solve problems and organize their code. In a team, programmers also read each other's code to find problems, improve the code and learn from each other. This is called a **code review**.
 
 ::: {.column-margin}
 In a **code review**, programmers examine code to find problems, improve its quality and share knowledge.
 :::
 
-The code of many large projects is **open source**: it is published under a licence that allows anyone to read, use, change and share it. Code that you can read on the internet is not always open source: its licence decides what you may do with it. Open-source code is often published on GitHub, a website where programmers store and share their code. You learn to use GitHub yourself in [Git & GitHub](../2_infrastructure/03_git_and_github.qmd).
+The code of many large projects is **open source**: it is published under a license that allows anyone to read, use, change and share it. Code that you can read on the internet is not always open source: its license decides what you may do with it. Open-source code is often published on GitHub, a website where programmers store and share their code. You learn to use GitHub yourself in [Git & GitHub](../2_infrastructure/03_git_and_github.qmd).
 
 ::: {.column-margin}
-**Open-source** software has a licence that allows anyone to read, use, change and share its code.
+**Open-source** software has a license that allows anyone to read, use, change and share its code.
 :::
 
 One example is DeepSeek-V3, a large language model behind DeepSeek's chat assistant. Its makers published Python code for running the model in a **repository** on GitHub: about 1,400 lines in five Python files. Here you read one of them, `generate.py`, which has 185 lines. It contains code that runs DeepSeek-V3 and generates answers to the prompts that a user types. It is not the whole DeepSeek application, and the code behind DeepSeek's online service may be different, but it shows an important part: how you can interact with the model.
@@ -443,9 +443,9 @@ The aim is to get a feel for real Python code, not to understand it. You don't n
 
 <script src="../../assets/code-file.js"></script>
 
-### How much can you already recognise?
+### How much can you already recognize?
 
-You have only just started learning Python, but you can already recognise some parts of the code of a real AI project. Look through the file above and try to find:
+You have only just started learning Python, but you can already recognize some parts of the code of a real AI project. Look through the file above and try to find:
 
 - a line with `print`
 - three different variable names
@@ -453,7 +453,7 @@ You have only just started learning Python, but you can already recognise some p
 - an explanation written in plain English
 - something you have never seen before
 
-You don't need to know what each line does. The aim is to recognise familiar parts in unfamiliar code.
+You don't need to know what each line does. The aim is to recognize familiar parts in unfamiliar code.
 
 ::: {.callout-tip collapse="true"}
 ## Some things you could find
@@ -495,7 +495,7 @@ At the top of the README is the link "Paper Link". It opens the scientific paper
 
 ![The top of the README, with the link to the paper on arXiv.](../../images/reading-code/2_readme_paper_link.jpg){.gs-shot width="75%" fig-alt="The top of the DeepSeek-V3 README: badges with links, the marked link Paper Link, and a table of contents."}
 
-The paper is written for researchers, and you don't need to read it now. This course is part of the first year of the [Applied Data Science & AI](https://ai.buas.nl/) programme at Breda University of Applied Sciences. Later in the programme, students learn how large language models such as DeepSeek-V3 work, and they read research papers like this one.
+The paper is written for researchers, and you don't need to read it now. This course is part of the first year of the [Applied Data Science & AI](https://ai.buas.nl/) program at Breda University of Applied Sciences. Later in the program, students learn how large language models such as DeepSeek-V3 work, and they read research papers like this one.
 
 ## 8. Your Python playground
 
@@ -508,16 +508,24 @@ You have already written your first Python programs. Now it is your turn to expe
 
 Congratulations 🥳 You wrote your first lines of Python.
 
-Real programs have many more lines. You save them in files, often several files that work together, and you continue working on them another day. This page can't do that: when you reload it, every box shows its original code again.
+Real programs have many more lines, like the file `generate.py` of DeepSeek-V3 that you explored in section 7: 185 lines in one file, which also uses code from other files in the same repository, such as `model.py`. Programmers save their code in files and keep working on them, often for months or years. This page can't do that: when you reload it, every box shows its original code again.
 
-There are several ways to write and run Python. The course uses these:
+There are several ways to write and run Python. You write code in a web browser or in an application installed on your computer. Python runs either on your own computer (**locally**) or on another computer that you reach over the internet (**in the cloud**). In this course you use these programming environments:
 
-| Way | Where Python runs | Your work is saved | In this course |
-|---|---|---|---|
-| A web page like this one | In your browser, on your own computer | No | This page |
-| A notebook in Google Colab | On a computer at Google: your browser only shows the notebook and the results | In your Google Drive | Module 1 |
-| A notebook in VS Code | On your own computer | In a file on your computer | Modules 3, 4, 5 and 7 |
-| A script in a terminal | On your own computer | In a file on your computer | Module 6 |
+::: {.column-margin}
+Code runs **locally** when your own computer runs it, and **in the cloud** when another computer runs it and sends the results to you over the internet.
+:::
+
+| Programming environment | Where you write code | Where Python runs | Where your code is saved | In this course |
+|---|---|---|---|---|
+| Interactive web page | Web browser | Locally, inside your browser | Not saved | This page |
+| Google Colab notebook | Web browser | In the cloud, on a computer at Google | Google Drive | Module 1 |
+| VS Code notebook | VS Code | Locally, on your computer | Notebook file (`.ipynb`) | Modules 3, 4, 5 and 7 |
+| Python script | VS Code | Locally, on your computer, started from a terminal | Python file (`.py`) | Module 6 |
+
+Writing code and running code are two different things. On this page and in Google Colab, you write Python in your browser. On this page, your own computer runs the code. In Colab, a computer at Google runs it and sends the results back to your browser.
+
+The Python language is the same in all four environments. What changes is where you write, run and save your code: Python is a programming language, and you can use it in many different environments.
 
 A **notebook** mixes text and code cells: you run a cell and its result appears below it, as on this page. A **script** is a file with only Python code, which runs from top to bottom. There are more ways, such as typing `python` in a terminal and entering code line by line, or other code editors than VS Code, but you don't need them in this course.
 

@@ -221,7 +221,7 @@ The repository contains all notebooks, scripts and data files of the course, and
 :::: {.ml-footer-copy}
 ## Applied Data Science & AI at BUas
 
-A public look at how we teach programming in the first year of the programme.
+A public look at how we teach programming in the first year of the program.
 ::::
 
 ::: {.ml-footer-action}

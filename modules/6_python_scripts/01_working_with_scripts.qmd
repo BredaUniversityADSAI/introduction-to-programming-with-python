@@ -499,7 +499,7 @@ print(f"Mean: {find_mean(a, b)}")
 print(f"Max: {find_max(a, b)}")
 ```
 
-This behaviour is not always desirable. We usually want to import reusable functions without automatically running the entire program.
+This behavior is not always desirable. We usually want to import reusable functions without automatically running the entire program.
 
 However, we may also want the same file to work as a program when it is run directly.
 
