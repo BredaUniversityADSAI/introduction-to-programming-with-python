@@ -66,6 +66,7 @@ website:
     # Module 2: an overview of software development besides Python (The Landscape), then the
     # learner's own computer; Modules 3 to 8 run there.
     - section: "2. Infrastructure"
+      href: modules/2_infrastructure/00_overview.qmd
       contents:
         - href: modules/2_infrastructure/01_landscape.qmd
           text: "The Landscape"
@@ -75,8 +76,11 @@ website:
           text: "Git & GitHub"
         - href: modules/2_infrastructure/04_set_up_your_computer.qmd
           text: "Set Up Your Computer"
+        - href: modules/2_infrastructure/05_review.qmd
+          text: "Review"
 
     - section: "3. Functions, Loops & Strings"
+      href: modules/3_functions_loops_strings/00_overview.qmd
       contents:
         - href: modules/3_functions_loops_strings/01_functions.ipynb
           text: "Functions"
@@ -84,8 +88,11 @@ website:
           text: "Loops"
         - href: modules/3_functions_loops_strings/03_strings.ipynb
           text: "Strings"
+        - href: modules/3_functions_loops_strings/04_review.qmd
+          text: "Review"
 
     - section: "4. Data Structures"
+      href: modules/4_data_structures/00_overview.qmd
       contents:
         - href: modules/4_data_structures/01_lists.ipynb
           text: "Lists"
@@ -93,23 +100,34 @@ website:
           text: "Dictionaries"
         - href: modules/4_data_structures/03_tuples.ipynb
           text: "Tuples & Sets"
+        - href: modules/4_data_structures/04_review.qmd
+          text: "Review"
 
     - section: "5. Objects & Data"
+      href: modules/5_objects_and_data/00_overview.qmd
       contents:
         - href: modules/5_objects_and_data/01_object_oriented_programming.ipynb
           text: "Object-Oriented Programming"
         - href: modules/5_objects_and_data/02_files_and_apis.ipynb
           text: "Data from Files & APIs"
+        - href: modules/5_objects_and_data/03_review.qmd
+          text: "Review"
 
     - section: "6. Python Scripts"
+      href: modules/6_python_scripts/00_overview.qmd
       contents:
         - href: modules/6_python_scripts/01_working_with_scripts.qmd
           text: "Working with Python Scripts"
+        - href: modules/6_python_scripts/02_review.qmd
+          text: "Review"
 
     - section: "7. NumPy, pandas & Matplotlib"
+      href: modules/7_numpy_pandas_matplotlib/00_overview.qmd
       contents:
         - href: modules/7_numpy_pandas_matplotlib/01_numpy_pandas_matplotlib.ipynb
           text: "NumPy, pandas & Matplotlib"
+        - href: modules/7_numpy_pandas_matplotlib/02_review.qmd
+          text: "Review"
 
     - section: "Extra Practice"
       contents:

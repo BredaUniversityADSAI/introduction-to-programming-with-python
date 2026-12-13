@@ -1,0 +1,25 @@
+---
+title: "Module 6: Python Scripts"
+---
+
+In this module you write Python in `.py` files instead of notebooks, and run them in a terminal. You divide a program across several files and import functions from one file into another. You don't learn new Python syntax in this module: you use what you already know in a new way.
+
+## What you will be able to do
+
+After this module you can:
+
+- run a Python script with `uv`;
+- explain when to use a notebook and when to use a script;
+- divide a program across several files and import functions from another file;
+- explain what `if __name__ == "__main__":` does.
+
+## Activities
+
+Work through the activities in order:
+
+1. [Working with Python Scripts](01_working_with_scripts.qmd): fourteen short scripts, from `step_01_hello.py` to `step_14_understand_name_5.py`, about running scripts, functions, imports and `__name__`.
+2. [Review](02_review.qmd): a summary of the module, another look at the code of DeepSeek-V3, and a short quiz.
+
+## After this module
+
+In Module 7 you calculate with arrays in NumPy, work with tables in pandas and make plots with Matplotlib. It starts with [NumPy, pandas & Matplotlib](../7_numpy_pandas_matplotlib/01_numpy_pandas_matplotlib.ipynb).

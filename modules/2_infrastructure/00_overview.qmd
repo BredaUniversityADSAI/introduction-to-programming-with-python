@@ -1,0 +1,29 @@
+---
+title: "Module 2: Infrastructure"
+---
+
+In this module you look at what is around Python: the computer that runs your programs, the tools that programmers use, and the steps that turn code into software that other people use. At the end of the module you set up your own computer, where you work from Module 3 on.
+
+## What you will be able to do
+
+After this module you can:
+
+- describe what building software involves besides writing Python;
+- explain what the CPU, RAM, storage and GPU of a computer do;
+- find a file by its path and use a few commands in a terminal;
+- install Python, VS Code and Git, and download your own copy of the course;
+- save your work to GitHub at the end of a session.
+
+## Activities
+
+Work through the activities in order:
+
+1. [The Landscape](01_landscape.qmd): Git, hardware, operating systems, networks, databases, testing, deployment, security and teamwork, around one example of a team that builds a study assistant.
+2. [Computer Literacy](02_computer_literacy.qmd): the parts of a computer, the operating system, files, folders and paths, the terminal, and networks.
+3. [Git & GitHub](03_git_and_github.qmd): what Git and GitHub are. This page is not finished yet.
+4. [Set Up Your Computer](04_set_up_your_computer.qmd): install Git, uv and VS Code, make your own copy of the course, install Python and the packages, and save your work.
+5. [Review](05_review.qmd): a summary of the module, a look at what DeepSeek-V3 needs to run, and a short quiz.
+
+## After this module
+
+In Module 3 you write functions and loops and work with strings, in VS Code on your own computer. It starts with [Functions](../3_functions_loops_strings/01_functions.ipynb).

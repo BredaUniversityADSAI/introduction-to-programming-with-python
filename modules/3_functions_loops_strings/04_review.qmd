@@ -1,0 +1,118 @@
+---
+title: "Module 3 Review"
+# No code runs on this page: without this, Quarto reads the generate.py block as a Python cell and
+# starts a Jupyter kernel, which the website build (CI) doesn't have.
+engine: markdown
+---
+
+You have written your own functions, repeated code with loops and worked with strings. This page sums up the module, takes another look at the code of DeepSeek-V3, and checks the main ideas with a short quiz.
+
+## Summary
+
+- [Functions](01_functions.ipynb): you call a function by its name followed by parentheses, such as `len(word)` or `int("42")`. `import` makes the functions of a module available, such as `math.sqrt` or `random.randint`. You define your own function with `def`: its parameters receive the arguments of a call, `return` sends a value back, a default value makes an argument optional, and a docstring explains what the function does. Variables created inside a function exist only inside it.
+- [Loops](02_loops.ipynb): a `while` loop repeats as long as its condition is true, and a `for` loop runs once for every item of a sequence, such as `range(5)`. `break` ends a loop and `continue` skips to the next round. With a loop you can count, sum and find the largest or smallest value.
+- [Strings](03_strings.ipynb): a string is a sequence of characters. `word[0]` is its first character, `word[1:4]` a slice, and `len(word)` its length. Strings can't be changed: methods such as `upper` and `strip` return a new string. An f-string such as `f"{name} is {age}"` puts values into text.
+
+## Back to DeepSeek-V3
+
+Look at `generate.py` again. Two things that you learned in this module are highlighted: a function definition and a loop.
+
+<details class="py-code-file" open data-highlight="14-27,123,135,138">
+<summary>The full file: generate.py</summary>
+
+```{#generate-py .python code-line-numbers="true" include="../../assets/deepseek-v3/generate.py"}
+```
+
+</details>
+
+[This is a copy of `generate.py` as it was on 28 January 2025. You can also see the [original on GitHub](https://github.com/deepseek-ai/DeepSeek-V3/blob/2756e130c2430eedc916ca331f5e360b519ed7ab/inference/generate.py).]{.py-code-credit}
+
+<details class="py-code-license">
+<summary>License of this code: MIT License, Copyright (c) 2023 DeepSeek</summary>
+
+```{include="../../assets/deepseek-v3/LICENSE"}
+```
+
+</details>
+
+<script src="../../assets/code-file.js"></script>
+
+### A function: `sample`
+
+Lines 14 to 27 define the function `sample`, with everything from the notebook Functions:
+
+- two parameters, `logits` and `temperature`;
+- a type hint, `temperature: float`, and a default value, `= 1.0`, so a call may leave out the temperature;
+- a docstring on lines 15 to 24 that explains what the function does, what its arguments are and what it returns;
+- a `return` on line 27 that sends the result back.
+
+You don't need to understand the calculation on lines 25 to 27: the function chooses the next word piece of the answer. What matters is that it is used elsewhere by its name: [line 63](#generate-py-63) calls `sample(logits, temperature)`.
+
+### A loop: `while True`
+
+In the Module 1 [Review](../1_getting_started/05_review.qmd#back-to-deepseek-v3) you read the `if` statement on lines 134 to 138. It is inside the loop that starts on line 123: `while True:`. Its condition is always true, so it would repeat forever: each round asks for your question, gets the model's answer and prints it. The loop needs a way out, and that is `break` on line 135: when you type `/exit`, the loop ends. `continue` on line 138 skips the rest of the round after `/clear`, so the loop goes straight back to line 123 and asks for your next question.
+
+## Quiz
+
+These questions are easy if you have worked through the module. Choose an answer to see whether it is right and why.
+
+::: {.quiz data-answer="1"}
+What does this code show?
+
+```python
+def add(a, b=2):
+    return a + b
+
+print(add(3))
+```
+
+- `5` [Right. The call leaves out `b`, so `b` gets its default value 2.]{.feedback}
+- `3` [`b` has the default value 2, which is added to `a`.]{.feedback}
+- An error, because `add` needs two arguments. [`b` has a default value, so the call may leave it out.]{.feedback}
+:::
+
+::: {.quiz data-answer="2"}
+What does this code show?
+
+```python
+for i in range(3):
+    print(i)
+```
+
+- `1`, `2` and `3` [`range(3)` starts at 0.]{.feedback}
+- `0`, `1` and `2` [Right. `range(3)` gives 0, 1 and 2: three numbers, starting at 0 and stopping before 3.]{.feedback}
+- `0`, `1`, `2` and `3` [`range(3)` stops before 3.]{.feedback}
+:::
+
+::: {.quiz data-answer="3"}
+What does `break` do inside a loop?
+
+- It skips the rest of this round and starts the next round. [That is `continue`.]{.feedback}
+- It stops the whole program. [It only ends the loop. The program continues with the first line after the loop.]{.feedback}
+- It ends the loop at once. [Right. Python continues with the first line after the loop.]{.feedback}
+:::
+
+::: {.quiz data-answer="1"}
+`word = "python"`. What is `word[0:2]`?
+
+- `"py"` [Right. A slice starts at the first index and stops before the second: the characters at index 0 and 1.]{.feedback}
+- `"pyt"` [A slice stops before the second index, so index 2 is not included.]{.feedback}
+- `"yt"` [Indexes start at 0, so index 0 is `p`.]{.feedback}
+:::
+
+::: {.quiz data-answer="2"}
+What is stored in `result`?
+
+```python
+def double(n):
+    print(n * 2)
+
+result = double(4)
+```
+
+- `8` [The function shows 8 with `print`, but it doesn't return it.]{.feedback}
+- `None` [Right. The function has no `return`, so it returns `None`. `print` shows a value; only `return` sends it back to the caller.]{.feedback}
+- `"8"` [`print` shows a value on the screen. It doesn't give it back to the caller.]{.feedback}
+:::
+
+<script src="../../assets/quiz.js"></script>

@@ -50,13 +50,17 @@ If you changed the material, say so (for example "adapted from").
   `data-center.jpg`): from Wikimedia Commons, in the public domain or under CC BY-SA 4.0 or CC BY-SA 3.0, with
   author and license in their captions on The Landscape page and in `images/landscape/credits.json`. The
   diagrams and the chart in that folder are part of the course.
-- The DeepSeek-V3 code on the Your First Lines of Python page: two quoted lines and a copy of `generate.py` in
-  `assets/deepseek-v3/` (MIT License, Copyright (c) 2023 DeepSeek, see `assets/deepseek-v3/LICENSE`; the page
-  shows the full license text below the code).
+- The DeepSeek-V3 code on the Your First Lines of Python page and the module Review pages: quoted lines, the
+  list of packages in `requirements.txt`, and a copy of `generate.py` in `assets/deepseek-v3/` (MIT License,
+  Copyright (c) 2023 DeepSeek, see `assets/deepseek-v3/LICENSE`; the pages show the full license text below
+  the code).
 - Screenshots of Google Colab (`images/getting-started/`, `images/computer-literacy/colab_ram_disk.jpg`):
   the Colab interface belongs to Google.
 - Screenshots of the DeepSeek-V3 repository on GitHub (`images/reading-code/`): the GitHub interface belongs
   to GitHub, and the repository and its README to DeepSeek.
+- The screenshot of the DeepSeek chat (`images/review/deepseek-chat.jpg`): the chat interface belongs to
+  DeepSeek. The API addresses and the format of the API's requests and answers on the Module 5 Review page
+  come from the DeepSeek API documentation.
 - The screenshots linked from external sites (for example the terminal screenshots in Module 6), and
   the websites and APIs that the course links to or uses.
 - The font files in `fonts/` (Source Sans Pro, SIL Open Font License, see `fonts/OFL.txt`).

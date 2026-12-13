@@ -1,0 +1,126 @@
+---
+title: "Module 4 Review"
+# No code runs on this page: without this, Quarto reads the generate.py block as a Python cell and
+# starts a Jupyter kernel, which the website build (CI) doesn't have.
+engine: markdown
+---
+
+You have stored many values in lists, dictionaries, tuples and sets. This page sums up the module, takes another look at the code of DeepSeek-V3, and checks the main ideas with a short quiz.
+
+## Summary
+
+- [Lists](01_lists.ipynb): a list keeps values in order, such as `[10, 20, 30]`, and you can change it: `append` adds a value at the end, and you select values by index or slice, as with strings. A list comprehension, such as `[n * 2 for n in numbers]`, builds a new list in one line. When two names refer to the same list, a change through one name is visible through the other.
+- [Dictionaries](02_dictionaries.ipynb): a dictionary stores pairs of a key and a value, such as `{"Ada": 36}`, and finds a value by its key: `ages["Ada"]`. A dictionary is handy for counting, and `get` gives a default value when a key is missing.
+- [Tuples & Sets](03_tuples.ipynb): a tuple, such as `(51.59, 4.79)`, is like a list that can't be changed. With tuple assignment you assign several variables at once, and `items()` gives the pairs of a dictionary as tuples. A set keeps each value only once.
+
+## Back to DeepSeek-V3
+
+Look at `generate.py` again. The highlighted lines use a list of dictionaries and a list comprehension.
+
+<details class="py-code-file" open data-highlight="122,137,139,144,147">
+<summary>The full file: generate.py</summary>
+
+```{#generate-py .python code-line-numbers="true" include="../../assets/deepseek-v3/generate.py"}
+```
+
+</details>
+
+[This is a copy of `generate.py` as it was on 28 January 2025. You can also see the [original on GitHub](https://github.com/deepseek-ai/DeepSeek-V3/blob/2756e130c2430eedc916ca331f5e360b519ed7ab/inference/generate.py).]{.py-code-credit}
+
+<details class="py-code-license">
+<summary>License of this code: MIT License, Copyright (c) 2023 DeepSeek</summary>
+
+```{include="../../assets/deepseek-v3/LICENSE"}
+```
+
+</details>
+
+<script src="../../assets/code-file.js"></script>
+
+### The conversation: a list of dictionaries
+
+Line 122 creates an empty list, `messages`, which holds the conversation. Line 139 adds your question to it, and line 144 the model's answer. Each message is a dictionary with two keys: `"role"` says who wrote it, and `"content"` holds the text. After one question and answer, the list looks like this:
+
+```python
+[
+    {"role": "user", "content": "What is a variable?"},
+    {"role": "assistant", "content": "A variable is a name for a value."},
+]
+```
+
+`messages[0]["content"]` is your first question: first the list index, then the dictionary key. Line 140 turns the whole list into the input for the model, so the model can answer with the earlier messages in mind. When you type `/clear`, line 137 empties the list with `clear`, a list method, and the model forgets the conversation.
+
+### A list comprehension
+
+Line 147 reads questions from a file, one per line, and removes the spaces and line breaks around each one with `strip`:
+
+```python
+prompts = [line.strip() for line in f.readlines()]
+```
+
+This is a list comprehension: it builds the list `prompts` in one line. The same with a `for` loop takes three lines:
+
+```python
+prompts = []
+for line in f.readlines():
+    prompts.append(line.strip())
+```
+
+## Quiz
+
+These questions are easy if you have worked through the module. Choose an answer to see whether it is right and why.
+
+::: {.quiz data-answer="3"}
+What does this code show?
+
+```python
+numbers = [10, 20, 30]
+numbers.append(40)
+print(len(numbers))
+```
+
+- `3` [`append` adds a value to the list, so it has one more value.]{.feedback}
+- `40` [`len` gives the number of values in the list, not the last value.]{.feedback}
+- `4` [Right. `append` adds 40 at the end, so the list has four values.]{.feedback}
+:::
+
+::: {.quiz data-answer="1"}
+`ages = {"Ada": 36, "Alan": 41}`. What is `ages["Alan"]`?
+
+- `41` [Right. A dictionary finds the value by its key.]{.feedback}
+- `"Alan"` [`"Alan"` is the key. `ages["Alan"]` gives the value that belongs to it.]{.feedback}
+- An error, because a dictionary has no index. [A dictionary has no index, but you select a value by its key, with the same square brackets.]{.feedback}
+:::
+
+::: {.quiz data-answer="2"}
+What does this code show?
+
+```python
+a = [1, 2]
+b = a
+b.append(3)
+print(a)
+```
+
+- `[1, 2]` [`b = a` doesn't make a copy: `a` and `b` refer to the same list.]{.feedback}
+- `[1, 2, 3]` [Right. `a` and `b` are two names for the same list, so the change through `b` is visible through `a`.]{.feedback}
+- An error, because `b` is a copy of `a`. [`b = a` doesn't make a copy, and changing a list is allowed.]{.feedback}
+:::
+
+::: {.quiz data-answer="3"}
+Which of these can't be changed after you create it?
+
+- A list [A list can be changed, for example with `append`.]{.feedback}
+- A dictionary [A dictionary can be changed, for example by assigning a value to a new key.]{.feedback}
+- A tuple [Right. A tuple can't be changed. To change it, you create a new tuple.]{.feedback}
+:::
+
+::: {.quiz data-answer="1"}
+How many values does the set `{1, 2, 2, 3, 3, 3}` contain?
+
+- 3 [Right. A set keeps each value only once: `{1, 2, 3}`.]{.feedback}
+- 6 [A set keeps each value only once, so the duplicates disappear.]{.feedback}
+- 1 [A set removes duplicates, but keeps every different value.]{.feedback}
+:::
+
+<script src="../../assets/quiz.js"></script>

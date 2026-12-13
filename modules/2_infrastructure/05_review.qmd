@@ -1,0 +1,104 @@
+---
+title: "Module 2 Review"
+# No code runs on this page: without this, Quarto reads the generate.py block as a Python cell and
+# starts a Jupyter kernel, which the website build (CI) doesn't have.
+engine: markdown
+---
+
+You have looked at what is around Python and set up your own computer. This page sums up the module, looks at what DeepSeek-V3 needs to run, and checks the main ideas with a short quiz.
+
+## Summary
+
+- [The Landscape](01_landscape.qmd): building software involves more than writing Python: version control with Git, hardware, operating systems, networks, databases, architecture, testing, deployment, security, performance and teamwork. You don't need to master these now, but you know where each one fits.
+- [Computer Literacy](02_computer_literacy.qmd): the CPU runs your code, RAM holds your variables while a program runs, storage keeps your files, and a GPU does many calculations at once. Files are kept in a tree of folders, and a path is the address of a file. In a terminal you give the computer typed commands, such as `cd` to go to a folder and `ls` to list its files.
+- [Git & GitHub](03_git_and_github.qmd): Git records the history of the files in a folder, and GitHub stores that history online.
+- [Set Up Your Computer](04_set_up_your_computer.qmd): you installed Git, uv and VS Code, made your own copy of the course and downloaded it. `uv sync` installed Python and the packages that the course needs. At the end of each session you save your work with a commit and send it to GitHub.
+
+## Back to DeepSeek-V3
+
+On [Your First Lines of Python](../1_getting_started/01_first_lines_of_python.qmd#reading-code-written-by-others) you explored `generate.py`, a file of the large language model DeepSeek-V3. Now look at what the code needs to run: the hardware and the packages.
+
+<details class="py-code-file" open data-highlight="115-116">
+<summary>The full file: generate.py</summary>
+
+```{#generate-py .python code-line-numbers="true" include="../../assets/deepseek-v3/generate.py"}
+```
+
+</details>
+
+[This is a copy of `generate.py` as it was on 28 January 2025. You can also see the [original on GitHub](https://github.com/deepseek-ai/DeepSeek-V3/blob/2756e130c2430eedc916ca331f5e360b519ed7ab/inference/generate.py).]{.py-code-credit}
+
+<details class="py-code-license">
+<summary>License of this code: MIT License, Copyright (c) 2023 DeepSeek</summary>
+
+```{include="../../assets/deepseek-v3/LICENSE"}
+```
+
+</details>
+
+<script src="../../assets/code-file.js"></script>
+
+### The hardware
+
+The highlighted lines create the model inside `torch.device("cuda")`. CUDA is the software that runs calculations on NVIDIA GPUs, so the model is stored in the memory of a GPU instead of in RAM, and the GPU does its calculations. A GPU is used because it does many calculations at once, as you saw in [Computer Literacy](02_computer_literacy.qmd#gpu).
+
+One GPU is not enough for DeepSeek-V3. The [README of the repository](https://github.com/deepseek-ai/DeepSeek-V3/tree/2756e130c2430eedc916ca331f5e360b519ed7ab#6-how-to-run-locally) starts `generate.py` on two computers with eight GPUs each, and it says that this code runs on Linux only, not on Mac or Windows. Your own computer can't run this model, but it can run all the code of this course.
+
+### The packages
+
+`generate.py` uses packages that are not part of Python, such as `torch` and `transformers` on [lines 6 to 9](#generate-py-6). The repository lists them in a file `requirements.txt`, next to `generate.py`:
+
+```text
+torch==2.4.1
+triton==3.0.0
+transformers==4.46.3
+safetensors==0.4.5
+```
+
+Each line names a package and its exact version, so that everyone who runs the code installs the same versions. The course does the same: your course folder lists its packages in the file `pyproject.toml`, the file `uv.lock` records their exact versions, and `uv sync` installs them. The README of DeepSeek-V3 even suggests uv as an easy way to install its packages.
+
+## Quiz
+
+These questions are easy if you have worked through the module. Choose an answer to see whether it is right and why.
+
+::: {.quiz data-answer="2"}
+Your program stores a list of numbers in a variable. Where is that list kept while the program runs?
+
+- In storage, on the SSD. [Storage keeps your files, also when the computer is off. Variables are kept in RAM while the program runs.]{.feedback}
+- In RAM. [Right. RAM is the working memory: it holds your variables while a program runs, and it is emptied when the program stops.]{.feedback}
+- In the CPU. [The CPU runs your code, but the values in your variables are kept in RAM.]{.feedback}
+:::
+
+::: {.quiz data-answer="1"}
+What does the command `cd modules` do in a terminal?
+
+- It goes to the folder `modules`. [Right. `cd` means "change directory": the terminal now works in that folder.]{.feedback}
+- It creates a folder `modules`. [That is `mkdir modules`.]{.feedback}
+- It lists the files in the folder `modules`. [That is `ls modules`.]{.feedback}
+:::
+
+::: {.quiz data-answer="3"}
+What is the difference between Git and GitHub?
+
+- There is none: they are two names for the same tool. [They work together, but they are different things.]{.feedback}
+- Git is a website, and GitHub is a program on your computer. [It is the other way around.]{.feedback}
+- Git records the history of your files, and GitHub stores that history online. [Right. Git runs on your computer, and GitHub is a website where you keep a copy of your work.]{.feedback}
+:::
+
+::: {.quiz data-answer="1"}
+What does `uv sync` do in the course folder?
+
+- It installs Python and the packages that the course needs. [Right. uv creates the course environment, the `.venv` folder, and installs the packages listed in `pyproject.toml`.]{.feedback}
+- It sends your work to GitHub. [You send your work to GitHub with a commit and "Sync Changes" in VS Code. `uv sync` installs packages.]{.feedback}
+- It updates the operating system of your computer. [uv only installs Python and packages, in the course folder.]{.feedback}
+:::
+
+::: {.quiz data-answer="2"}
+You finished a session of exercises. How do you keep your work safe on GitHub?
+
+- Save the files in VS Code. That is enough. [Saving keeps the files on your computer only.]{.feedback}
+- Make a commit with a short message, and send it to GitHub with "Sync Changes". [Right. A commit records your changes, and syncing sends them to your repository on GitHub.]{.feedback}
+- Run `uv sync`. [`uv sync` installs packages. It doesn't save your work.]{.feedback}
+:::
+
+<script src="../../assets/quiz.js"></script>

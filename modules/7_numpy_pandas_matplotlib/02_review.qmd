@@ -1,0 +1,107 @@
+---
+title: "Module 7 Review"
+# No code runs on this page: without this, Quarto reads the generate.py block as a Python cell and
+# starts a Jupyter kernel, which the website build (CI) doesn't have.
+engine: markdown
+---
+
+You have calculated with NumPy arrays, worked with tables in pandas and made plots with Matplotlib. This page sums up the module, takes another look at the code of DeepSeek-V3, and checks the main ideas with a short quiz.
+
+## Summary
+
+- [NumPy, pandas & Matplotlib](01_numpy_pandas_matplotlib.ipynb):
+  - NumPy: an array holds many numbers of the same type. Its shape, such as `(2, 3)`, gives the number of rows and columns, and `reshape` changes it. You select values by index, by slice or with a condition, such as `a[a > 2]`. A calculation such as `a * 2` works on every value at once, without a loop: this is vectorization.
+  - pandas: a DataFrame is a table with named columns, and each column is a Series. `df["age"]` selects a column, and a condition selects rows. `read_csv` loads a table from a file, `dropna` and `fillna` handle missing values, and `merge` combines two tables.
+  - Matplotlib: `plt.plot` draws a line and `plt.scatter` draws points. A title, axis labels and a legend explain what the plot shows.
+
+## Back to DeepSeek-V3
+
+Look at `generate.py` again. It uses `torch`, a package for deep learning. Its tensors are arrays that work much like NumPy arrays, so the highlighted lines look familiar.
+
+<details class="py-code-file" open data-highlight="54-56,67">
+<summary>The full file: generate.py</summary>
+
+```{#generate-py .python code-line-numbers="true" include="../../assets/deepseek-v3/generate.py"}
+```
+
+</details>
+
+[This is a copy of `generate.py` as it was on 28 January 2025. You can also see the [original on GitHub](https://github.com/deepseek-ai/DeepSeek-V3/blob/2756e130c2430eedc916ca331f5e360b519ed7ab/inference/generate.py).]{.py-code-credit}
+
+<details class="py-code-license">
+<summary>License of this code: MIT License, Copyright (c) 2023 DeepSeek</summary>
+
+```{include="../../assets/deepseek-v3/LICENSE"}
+```
+
+</details>
+
+<script src="../../assets/code-file.js"></script>
+
+### Creating an array with a shape
+
+Line 54 creates a tensor `tokens` with `torch.full`. Its first argument is the shape, a tuple: one row per question, `len(prompt_tokens)`, and one column per token position, `total_len`. Every value starts as `-1`. NumPy has the same function, `np.full`, and it works like `np.zeros` and `np.ones` from the notebook, but with a value that you choose:
+
+```python
+import numpy as np
+
+tokens = np.full((2, 5), -1)
+print(tokens)
+```
+
+```{.py-expected}
+[[-1 -1 -1 -1 -1]
+ [-1 -1 -1 -1 -1]]
+```
+
+Two arguments are new: `dtype=torch.long` makes the values integers, and `device="cuda"` stores the tensor on the GPU, which NumPy can't do.
+
+### Selecting rows and columns
+
+Line 56 fills row `i` with the tokens of question `i`: `tokens[i, :len(t)]` selects row `i` and its first `len(t)` columns, as in NumPy, where the index before the comma selects rows and the index after it selects columns. Line 67 writes the next token of every question at once: `tokens[:, cur_pos]` selects the column `cur_pos` in all rows. This is vectorization: one line instead of a loop over the rows.
+
+## Quiz
+
+These questions are easy if you have worked through the module. Choose an answer to see whether it is right and why.
+
+::: {.quiz data-answer="2"}
+`a = np.array([1, 2, 3])`. What is `a * 2`?
+
+- `[1, 2, 3, 1, 2, 3]` [That is what `*` does with a list. With a NumPy array, it multiplies every value.]{.feedback}
+- `[2 4 6]` [Right. The calculation works on every value at once: vectorization.]{.feedback}
+- An error, because you can't multiply an array by a number. [NumPy multiplies every value of the array by the number.]{.feedback}
+:::
+
+::: {.quiz data-answer="1"}
+What is `np.zeros((2, 3)).shape`?
+
+- `(2, 3)` [Right. The array has 2 rows and 3 columns.]{.feedback}
+- `(3, 2)` [The shape gives the rows first, then the columns.]{.feedback}
+- `6` [6 is the number of values, `size`. The shape gives the number of rows and columns.]{.feedback}
+:::
+
+::: {.quiz data-answer="3"}
+`a = np.array([1, 2, 3, 4])`. What is `a[a > 2]`?
+
+- `[False False True True]` [That is `a > 2`. Used as an index, it selects the values where it is `True`.]{.feedback}
+- `[2 3 4]` [2 is not greater than 2.]{.feedback}
+- `[3 4]` [Right. The condition selects the values that are greater than 2.]{.feedback}
+:::
+
+::: {.quiz data-answer="1"}
+`df` is a pandas DataFrame with a column `age`. What does `df["age"]` give?
+
+- The column `age`, as a Series. [Right. Square brackets with a column name select that column.]{.feedback}
+- The row with the label `age`. [Square brackets with a name select a column. You select rows by label with `loc`.]{.feedback}
+- The values of the first row. [Square brackets with a column name select a column, with the values of all rows.]{.feedback}
+:::
+
+::: {.quiz data-answer="2"}
+A DataFrame has some missing values. What does `df.dropna()` do?
+
+- It fills the missing values with 0. [That is `df.fillna(0)`.]{.feedback}
+- It returns the DataFrame without the rows that have a missing value. [Right. It returns a new DataFrame and leaves `df` as it was.]{.feedback}
+- It deletes the columns that have a missing value. [By default `dropna` removes rows.]{.feedback}
+:::
+
+<script src="../../assets/quiz.js"></script>

@@ -1,0 +1,26 @@
+---
+title: "Module 7: NumPy, pandas & Matplotlib"
+---
+
+In this module you use three packages that most data science projects in Python use: NumPy calculates with arrays of numbers, pandas works with tables, and Matplotlib makes plots.
+
+## What you will be able to do
+
+After this module you can:
+
+- create NumPy arrays, change their shape, and select values by index, slice or condition;
+- calculate with whole arrays at once instead of with loops;
+- load a table into a pandas DataFrame, select rows and columns, and handle missing values;
+- combine tables and save them to a file;
+- make line plots and scatter plots with Matplotlib.
+
+## Activities
+
+Work through the activities in order:
+
+1. [NumPy, pandas & Matplotlib](01_numpy_pandas_matplotlib.ipynb): array basics, reshaping, indexing and vectorization in NumPy; Series, DataFrames, missing data and merging in pandas; plots in Matplotlib.
+2. [Review](02_review.qmd): a summary of the module, another look at the code of DeepSeek-V3, and a short quiz.
+
+## After this module
+
+You have finished the modules of the course. The [Practice Exercises](../8_extra_practice/01_practice_exercises.ipynb) let you practice what you have learned in all modules.

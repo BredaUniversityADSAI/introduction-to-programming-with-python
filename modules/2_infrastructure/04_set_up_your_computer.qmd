@@ -192,7 +192,7 @@ The setup works if the cell runs without a red error message. See [Jupyter noteb
 ::: {.callout-tip}
 ## Your setup is complete
 
-You are ready to continue with Module 3, [Functions](../3_functions_loops_strings/01_functions.ipynb), in VS Code. Follow the Next link at the bottom of each page, as before. You only do steps 1 to 8 once.
+You are ready to continue with Module 3, [Functions](../3_functions_loops_strings/01_functions.ipynb), in VS Code, after the [Review](05_review.qmd) of this module. Follow the Next link at the bottom of each page, as before. You only do steps 1 to 8 once.
 :::
 
 ## Your work from Colab {#colab-work}

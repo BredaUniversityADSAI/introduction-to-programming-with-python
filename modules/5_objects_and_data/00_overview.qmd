@@ -1,0 +1,27 @@
+---
+title: "Module 5: Objects & Data"
+---
+
+In this module you define your own classes, and you work with data from outside your program: files on your computer and APIs on the internet. You also check that the data has the structure your program expects.
+
+## What you will be able to do
+
+After this module you can:
+
+- define a class with `__init__`, attributes and methods, and create objects from it;
+- use data classes, inheritance and composition;
+- read and write text and JSON files with `pathlib` and `with`, and choose between text, CSV and JSON;
+- request data from a web API with `requests`;
+- check data with a Pydantic model.
+
+## Activities
+
+Work through the activities in order:
+
+1. [Object-Oriented Programming](01_object_oriented_programming.ipynb): classes, `__init__` and `self`, methods, attributes, special methods, decorators, data classes, composition and inheritance.
+2. [Data from Files & APIs](02_files_and_apis.ipynb): paths, text files, CSV and JSON, APIs and HTTP, a request to a weather API, and validating data with Pydantic.
+3. [Review](03_review.qmd): a summary of the module, a question to DeepSeek through its API, and a short quiz.
+
+## After this module
+
+In Module 6 you move your code from notebooks into Python scripts and divide a program across several files. It starts with [Working with Python Scripts](../6_python_scripts/01_working_with_scripts.qmd).

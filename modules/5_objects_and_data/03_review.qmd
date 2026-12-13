@@ -1,0 +1,184 @@
+---
+title: "Module 5 Review"
+---
+
+You have defined your own classes, read and written files, requested data from an API and checked it with Pydantic. This page sums up the module, asks DeepSeek a question through its API, and checks the main ideas with a short quiz.
+
+## Summary
+
+- [Object-Oriented Programming](01_object_oriented_programming.ipynb): a class describes a kind of object, and you create objects from it. `__init__` sets the attributes of a new object, and `self` is the object that a method works on. A data class writes `__init__` for you. With composition an object contains other objects, and with inheritance a class takes over the attributes and methods of another class.
+- [Data from Files & APIs](02_files_and_apis.ipynb): a path from `pathlib` points to a file, and `with open(...)` closes the file for you when you are done. JSON stores data as text, with objects and arrays that become dictionaries and lists in Python. An API lets a program request data from another program, often over HTTP: `requests.get` sends a request, and `response.json()` turns the JSON in the response into dictionaries and lists. A Pydantic model checks that data has the fields and types that your program expects.
+
+## Back to DeepSeek: the API
+
+In the earlier modules you read `generate.py`, the code that runs DeepSeek-V3. Here you use a different resource of DeepSeek: its API, described in the [DeepSeek API documentation](https://api-docs.deepseek.com/). It lets a Python program ask DeepSeek's models questions, the same way you ask them in the chat on the website.
+
+### In the chat
+
+On [chat.deepseek.com](https://chat.deepseek.com) you type a question and read the answer:
+
+![A question typed in the DeepSeek chat, and the answer: "A variable in Python is a name that refers to an object in memory, created when you assign a value to it." (13 December 2026)](../../images/review/deepseek-chat.jpg){.gs-shot fig-alt="The DeepSeek chat website with the question 'In one sentence, what is a variable in Python?' and DeepSeek's one-sentence answer below it."}
+
+### From Python
+
+The same question from a Python program is an HTTP request to the API, like the request to the weather API in [Data from Files & APIs](02_files_and_apis.ipynb). This time it is a `POST` request, because the program sends data with it: the question.
+
+```python
+import os
+import requests
+
+# The secret API key, kept outside the code
+api_key = os.environ["DEEPSEEK_API_KEY"]
+
+url = "https://api.deepseek.com/chat/completions"
+headers = {"Authorization": f"Bearer {api_key}"}
+body = {
+    "model": "deepseek-flash",
+    "messages": [
+        {"role": "user", "content": "In one sentence, what is a variable in Python?"},
+    ],
+}
+
+response = requests.post(url, headers=headers, json=body, timeout=60)
+data = response.json()
+print(data["choices"][0]["message"]["content"])
+```
+
+- `url` is the address of the API. The documentation lists it, together with the names of the models, such as `"deepseek-flash"`. Model names change from time to time: check the documentation for the current ones.
+- `body` is the data that the program sends: which model to use, and the conversation as a list of messages. Each message is a dictionary with a `"role"` and a `"content"`, the same format that `generate.py` uses on [line 139](https://github.com/deepseek-ai/DeepSeek-V3/blob/2756e130c2430eedc916ca331f5e360b519ed7ab/inference/generate.py#L139). `json=body` sends it as JSON.
+- `headers` carries the API key.
+
+You don't need to run this code. It needs an API key, and DeepSeek charges for every request: the [price](https://api-docs.deepseek.com/quick_start/pricing) depends on the number of tokens, the word pieces, in the question and the answer.
+
+### The API key
+
+An **API key** is a long secret string that identifies you to the API, such as `sk-` followed by letters and digits. You get one when you create an account on the platform of the API. With every request, the program sends the key in the header `Authorization`, so the API knows who sends the request and whom to charge. Without a valid key, the API answers with status code `401` and the message "Authentication Fails".
+
+::: {.column-margin}
+An **API key** is a secret string that a program sends with each request, to identify itself to an API.
+:::
+
+Treat an API key like a password: anyone who has it can use the API at your expense. So don't write it in your code, and don't commit it to Git. The code above reads it from an environment variable, `DEEPSEEK_API_KEY`, which you set in your terminal, outside your code. The DeepSeek documentation tells you to do the same. `generate.py` also reads settings from environment variables, with `os.getenv` on [line 100](https://github.com/deepseek-ai/DeepSeek-V3/blob/2756e130c2430eedc916ca331f5e360b519ed7ab/inference/generate.py#L100).
+
+### The answer in JSON
+
+The API answers in JSON. An answer looks like this, shortened:
+
+```json
+{
+  "id": "88beaa90-17fd-45fc-939c-2ef75e2d913c",
+  "object": "chat.completion",
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "A variable in Python is a name that refers to a value."
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {"prompt_tokens": 14, "completion_tokens": 13, "total_tokens": 27}
+}
+```
+
+`response.json()` turns it into a dictionary. `choices` is a list, and its first item holds the message, so the answer is `data["choices"][0]["message"]["content"]`: a dictionary key, a list index, and two more keys. `usage` counts the tokens that you pay for.
+
+### Chat and API compared
+
+| | Chat on the website | API |
+|---|---|---|
+| Who asks | You, by typing | Your program, with an HTTP request |
+| Who reads the answer | You, on the page | Your program, as JSON |
+| How you identify yourself | You sign in with your account | The program sends your API key |
+| The conversation | The website remembers it | The API remembers nothing: the program sends all earlier messages with every request |
+| What happens to the answer | You read it | Your program can store it, check it or use it in its next step |
+
+The fourth row matters when you build a chat program: the [documentation](https://api-docs.deepseek.com/guides/multi_round_chat) calls the API stateless. To ask a follow-up question, the program adds the answer and the new question to `messages` and sends the whole list, as `generate.py` does on lines 139 and 144.
+
+### Checking the answer with Pydantic
+
+Your program expects the answer to have a list `choices` with a message that has a `content`. A Pydantic model writes that down, and checks it:
+
+```python
+from pydantic import BaseModel
+
+
+class Message(BaseModel):
+    role: str
+    content: str
+
+
+class Choice(BaseModel):
+    index: int
+    message: Message
+    finish_reason: str
+
+
+class ChatResponse(BaseModel):
+    id: str
+    model: str
+    choices: list[Choice]
+
+
+reply = ChatResponse.model_validate(data)
+print(reply.choices[0].message.content)
+```
+
+These are nested models, as in [Data from Files & APIs](02_files_and_apis.ipynb): a `ChatResponse` contains a list of `Choice` objects, and each `Choice` contains a `Message`. Fields that the model doesn't list, such as `usage`, are ignored. If an answer is missing a field, for example `content`, `model_validate` stops with an error that names the field, `choices.0.message.content`, instead of a `KeyError` later in your program. After the check you use dot notation, `reply.choices[0].message.content`, and your editor can suggest the field names.
+
+## Quiz
+
+These questions are easy if you have worked through the module. Choose an answer to see whether it is right and why.
+
+::: {.quiz data-answer="2"}
+Inside a method of a class, what is `self`?
+
+- The class itself. [`self` is one object of the class, not the class.]{.feedback}
+- The object that the method is called on. [Right. In `dog.bark()`, `self` inside `bark` is `dog`.]{.feedback}
+- The first argument that you write in the call. [You don't write `self` in the call: Python passes the object for you.]{.feedback}
+:::
+
+::: {.quiz data-answer="1"}
+Why do you open a file with `with open(path) as f:`?
+
+- `with` closes the file for you when the block ends. [Right. The file is closed also when an error happens inside the block.]{.feedback}
+- Without `with`, Python can't read the file. [`open` works without `with`, but then you must close the file yourself.]{.feedback}
+- `with` makes the file read faster. [`with` is about closing the file, not about speed.]{.feedback}
+:::
+
+::: {.quiz data-answer="3"}
+What does `response.json()` give you after a request to an API?
+
+- The text of the response, as one long string. [That is `response.text`. `response.json()` converts that text.]{.feedback}
+- The status code, such as 200. [That is `response.status_code`.]{.feedback}
+- The JSON of the response as Python dictionaries and lists. [Right. You then select values with keys and indexes.]{.feedback}
+:::
+
+::: {.quiz data-answer="2"}
+You got an API key for a paid API. Where do you keep it?
+
+- In your code, so your program always has it. [Your code ends up on GitHub and with other people, and then your key does too.]{.feedback}
+- In an environment variable that your code reads, outside your code and Git. [Right. Anyone who has the key can use the API at your expense, so keep it out of your code and your repository.]{.feedback}
+- In a code cell of your notebook, which you commit to Git with your work. [Then anyone who sees your repository can use your key.]{.feedback}
+:::
+
+::: {.quiz data-answer="1"}
+What happens here?
+
+```python
+from pydantic import BaseModel
+
+class Reading(BaseModel):
+    value: float
+
+Reading(value="warm")
+```
+
+- Pydantic raises an error, because `"warm"` is not a number. [Right. Pydantic checks the type of each field when it creates the object.]{.feedback}
+- The object is created with `value` equal to `"warm"`. [That would happen with a data class, which doesn't check types. Pydantic does.]{.feedback}
+- The object is created with `value` equal to `0.0`. [Pydantic doesn't replace a wrong value: it raises an error.]{.feedback}
+:::
+
+<script src="../../assets/quiz.js"></script>

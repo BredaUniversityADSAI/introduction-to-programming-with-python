@@ -1,0 +1,29 @@
+---
+title: "Module 4: Data Structures"
+---
+
+In this module you store many values in one variable. A list keeps values in order, a dictionary finds a value by its key, a tuple is a sequence that can't change, and a set keeps each value only once.
+
+## What you will be able to do
+
+After this module you can:
+
+- create a list, change it, loop over it and take slices of it;
+- build a list in one line with a list comprehension;
+- store and look up values by key in a dictionary, and count things with it;
+- use tuples, for example to assign several variables at once or to loop over the items of a dictionary;
+- remove duplicates with a set;
+- explain why two names can refer to the same list.
+
+## Activities
+
+Work through the activities in order:
+
+1. [Lists](01_lists.ipynb): list operations, slices and methods, lists and strings, aliasing, list arguments and list comprehensions.
+2. [Dictionaries](02_dictionaries.ipynb): keys and values, counting with a dictionary, and dictionaries with loops and conditions.
+3. [Tuples & Sets](03_tuples.ipynb): tuples, tuple assignment, dictionaries and tuples, sets and the `collections` module.
+4. [Review](04_review.qmd): a summary of the module, another look at the code of DeepSeek-V3, and a short quiz.
+
+## After this module
+
+In Module 5 you define your own classes, and you read data from files and from APIs on the internet. It starts with [Object-Oriented Programming](../5_objects_and_data/01_object_oriented_programming.ipynb).

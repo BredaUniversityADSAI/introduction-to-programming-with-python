@@ -1,0 +1,96 @@
+---
+title: "Module 6 Review"
+# No code runs on this page: without this, Quarto reads the generate.py block as a Python cell and
+# starts a Jupyter kernel, which the website build (CI) doesn't have.
+engine: markdown
+---
+
+You have written Python scripts, run them in a terminal and divided a program across several files. This page sums up the module, takes another look at the code of DeepSeek-V3, and checks the main ideas with a short quiz.
+
+## Summary
+
+- [Working with Python Scripts](01_working_with_scripts.qmd): a script is a `.py` file that Python runs from the first line to the last, for example with `uv run python step_01_hello.py` in a terminal in the folder `modules/6_python_scripts`. Notebooks suit exploring and showing results, and scripts suit code that you reuse, share and maintain. You divided a program across files and imported functions from one file into another, with `import calculations` or `from calculations import add`. Python sets `__name__` to `"__main__"` in the file that you run, and to the module name in a file that is imported, so code under `if __name__ == "__main__":` runs only when you run the file itself.
+
+## Back to DeepSeek-V3
+
+`generate.py` is a script too: the README of DeepSeek-V3 runs it in a terminal. Look at it again. The highlighted lines are an import from another file of the program and a main guard.
+
+<details class="py-code-file" open data-highlight="11,161,185">
+<summary>The full file: generate.py</summary>
+
+```{#generate-py .python code-line-numbers="true" include="../../assets/deepseek-v3/generate.py"}
+```
+
+</details>
+
+[This is a copy of `generate.py` as it was on 28 January 2025. You can also see the [original on GitHub](https://github.com/deepseek-ai/DeepSeek-V3/blob/2756e130c2430eedc916ca331f5e360b519ed7ab/inference/generate.py).]{.py-code-credit}
+
+<details class="py-code-license">
+<summary>License of this code: MIT License, Copyright (c) 2023 DeepSeek</summary>
+
+```{include="../../assets/deepseek-v3/LICENSE"}
+```
+
+</details>
+
+<script src="../../assets/code-file.js"></script>
+
+### An import from another file
+
+Lines 1 to 9 import modules from the Python Standard Library, such as `os` and `json`, and from packages, such as `torch`. Line 11 is different:
+
+```python
+from model import Transformer, ModelArgs
+```
+
+It imports two classes from `model.py`, a file in the same folder of the [repository](https://github.com/deepseek-ai/DeepSeek-V3/tree/2756e130c2430eedc916ca331f5e360b519ed7ab/inference), as you imported functions from your own files in `step_07_import_1.py` and after. The program is divided over files: `model.py` describes the model, and `generate.py` uses it to chat.
+
+### The main guard
+
+Line 161 is the main guard, `if __name__ == "__main__":`. The lines below it run only when you run `generate.py` itself. They read the options that you type after the file name in the terminal, such as `--interactive`, and line 185 then calls the function `main`, which starts the chat. Another file can import the function `generate` from `generate.py` without starting a chat, because the main guard skips those lines when the file is imported.
+
+## Quiz
+
+These questions are easy if you have worked through the module. Choose an answer to see whether it is right and why.
+
+::: {.quiz data-answer="1"}
+How do you run the script `step_01_hello.py` in the course?
+
+- `uv run python step_01_hello.py` in a terminal, in the folder of the script. [Right. `uv run` uses the course environment, and `python` runs the script from the first line to the last.]{.feedback}
+- `import step_01_hello` in a notebook. [That imports the file as a module. You run a script in a terminal.]{.feedback}
+- Double-click the file in the Explorer of VS Code. [That opens the file to edit it. It doesn't run it.]{.feedback}
+:::
+
+::: {.quiz data-answer="3"}
+You run `uv run python main.py`. What is the value of `__name__` inside `main.py`?
+
+- `"main"` [In the file that you run, `__name__` is always the same special value.]{.feedback}
+- `"main.py"` [`__name__` never contains the extension `.py`.]{.feedback}
+- `"__main__"` [Right. Python sets `__name__` to `"__main__"` in the file that you run.]{.feedback}
+:::
+
+::: {.quiz data-answer="2"}
+`calculations.py` contains a function `add`. Which line lets you call it as `add(2, 3)`?
+
+- `import calculations` [Then you call it as `calculations.add(2, 3)`.]{.feedback}
+- `from calculations import add` [Right. This imports the function itself, so you call it by its name.]{.feedback}
+- `import add from calculations` [This is not Python: the word order is `from ... import ...`.]{.feedback}
+:::
+
+::: {.quiz data-answer="1"}
+A file has code under `if __name__ == "__main__":`. Another file imports it. What happens to that code?
+
+- It doesn't run. [Right. In an imported file, `__name__` is the module name, so the condition is false.]{.feedback}
+- It runs, just like when you run the file. [In an imported file, `__name__` is the module name, not `"__main__"`.]{.feedback}
+- Python raises an error. [The import works. Python only skips the code under the main guard.]{.feedback}
+:::
+
+::: {.quiz data-answer="3"}
+For which of these tasks does a script suit better than a notebook?
+
+- Trying ideas on a new dataset, one step at a time. [Exploring step by step is what notebooks are good at.]{.feedback}
+- Showing a plot together with your explanation of it. [Combining explanations, code and results suits a notebook.]{.feedback}
+- Functions that several programs reuse. [Right. You put reusable functions in a `.py` file and import them where you need them.]{.feedback}
+:::
+
+<script src="../../assets/quiz.js"></script>

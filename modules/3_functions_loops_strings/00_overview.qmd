@@ -1,0 +1,28 @@
+---
+title: "Module 3: Functions, Loops & Strings"
+---
+
+In this module you write your own functions, repeat code with loops, and work with text. From this module on, you work in VS Code on your own computer, as set up in Module 2.
+
+## What you will be able to do
+
+After this module you can:
+
+- call built-in functions and functions from the Python Standard Library, such as `math` and `random`;
+- define functions with parameters, default values, a return value and a docstring;
+- repeat code with `while` and `for` loops, and stop a loop with `break`;
+- count, sum and find the largest or smallest value with a loop;
+- take strings apart with indexes, slices and string methods, and build them with f-strings.
+
+## Activities
+
+Work through the activities in order:
+
+1. [Functions](01_functions.ipynb): built-in functions, type conversion, `import`, defining functions, parameters and arguments, `return`, default values, docstrings, type hints and variable scope.
+2. [Loops](02_loops.ipynb): `while` and `for` loops, infinite loops, `break` and `continue`, loop patterns, nested loops and debugging.
+3. [Strings](03_strings.ipynb): strings as sequences, `len`, slices, the `in` operator, string methods, parsing and f-strings.
+4. [Review](04_review.qmd): a summary of the module, another look at the code of DeepSeek-V3, and a short quiz.
+
+## After this module
+
+In Module 4 you store many values together in lists, dictionaries, tuples and sets. It starts with [Lists](../4_data_structures/01_lists.ipynb).
