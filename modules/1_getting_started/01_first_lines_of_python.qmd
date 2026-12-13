@@ -339,22 +339,51 @@ The AI models behind assistants such as ChatGPT and DeepSeek are developed with 
 
 ::::
 
-[Can you recognise something?]{.py-showcase-title .py-showcase-subtitle}
-
-These two lines are real Python code from DeepSeek-V3, an AI language model:
-
-```{=html}
-<pre class="py-showcase-code"><code><span class="py-dim">completion = tokenizer.decode(completion_tokens[0], skip_special_tokens=True)</span><span class="py-hl">print(completion)</span></code></pre>
-```
-
-You don't need to understand the first line. It turns the output of the model into text and stores that text in a variable called `completion`. The second line shows the text with `print`: the same instruction as in your first line of code on this page. You can find both lines in the [source code of DeepSeek-V3 on GitHub](https://github.com/deepseek-ai/DeepSeek-V3/blob/2756e130c2430eedc916ca331f5e360b519ed7ab/inference/generate.py#L142-L143).
-
 The programs behind these projects are much larger, but they are written with the same kind of instructions as the ones on this page.
 
 [Images via Wikimedia Commons: [NASA, ESA, CSA, STScI](https://commons.wikimedia.org/wiki/File:NASA%E2%80%99s_Webb_Reveals_Cosmic_Cliffs,_Glittering_Landscape_of_Star_Birth.jpg) (public domain); [SimonWaldherr](https://commons.wikimedia.org/wiki/File:CERN_LHC_ATLAS_Detector.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); [AlphaFold Protein Structure Database](https://commons.wikimedia.org/wiki/File:AlphaFold_predicted_structure_of_human_G3BP1.png) (public domain); [mikemacmarketing](https://commons.wikimedia.org/wiki/File:Artificial_Neural_Network_with_Chip.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).]{.py-showcase-credits}
 :::
 
-## 7. Your Python playground
+## 7. Reading code written by others
+
+You learn programming mainly by writing code yourself, as you did on this page. Reading code written by others is useful as well. You see how experienced programmers solve problems and organise their code. When you work in a team, you also read the code of your teammates, and they read yours, to find mistakes and suggest improvements before the code becomes part of the project. This is called a **code review**.
+
+::: {.column-margin}
+In a **code review**, another programmer reads your code to find mistakes and suggest improvements before the code becomes part of a project.
+:::
+
+The code of many large projects is **open source**: anyone can read it, and usually also use and change it. Open source code is often published on GitHub, a website where programmers store and share their code. You learn to use GitHub yourself in [Git & GitHub](../2_infrastructure/03_git_and_github.qmd).
+
+::: {.column-margin}
+**Open source** code is code that anyone can read, and usually also use and change.
+:::
+
+One example is DeepSeek-V3, an AI language model like the models behind chat assistants such as ChatGPT. Its makers published the Python code that runs the model. These two lines come from that code:
+
+```{=html}
+<pre class="py-showcase-code"><code><span class="py-dim">completion = tokenizer.decode(completion_tokens[0], skip_special_tokens=True)</span><span class="py-hl">print(completion)</span></code></pre>
+```
+
+You don't need to understand the first line. It turns the output of the model into text and stores that text in a variable called `completion`. The second line shows the text with `print`: the same instruction as in your first line of code on this page. When you chat with the model, this line shows its answer.
+
+### Look at the full file
+
+The two lines are lines 142 and 143 of a file called `generate.py`, which has 185 lines of Python. Open [generate.py on GitHub](https://github.com/deepseek-ai/DeepSeek-V3/blob/2756e130c2430eedc916ca331f5e360b519ed7ab/inference/generate.py#L142-L143) and look through it. Most of the code is new to you, and that is expected. Look for the things that you do recognise:
+
+1. Find the lines that show something with `print`. GitHub shows the number of each line to the left of it.
+2. Go to [line 134](https://github.com/deepseek-ai/DeepSeek-V3/blob/2756e130c2430eedc916ca331f5e360b519ed7ab/inference/generate.py#L134): `if prompt == "/exit":`. The variable `prompt` holds the text that the person types in the chat. What do you think happens when they type /exit?
+3. Look at [lines 89 to 99](https://github.com/deepseek-ai/DeepSeek-V3/blob/2756e130c2430eedc916ca331f5e360b519ed7ab/inference/generate.py#L89-L99): text in English between three quotation marks `"""`. This text explains what this part of the code does. Experienced programmers write such explanations so that others can understand their code.
+
+::: {.callout-tip collapse="true"}
+## What you could find
+
+1. `print` shows something on lines 114, 143, 153, 154 and 155. Lines 153 and 154 show two values with one `print`, separated by a comma, and `print()` on line 155 shows an empty line. Lines 105 and 107 also contain the word `print`, but they do something else that you don't need now.
+2. The chat stops: line 135, `break`, ends the part of the program that keeps asking for new questions. You learn about `if` in [Conditional Execution](04_conditionals.ipynb) and about repeating code in Module 3.
+:::
+
+As you learn more Python in this course, you recognise more and more of this file.
+
+## 8. Your Python playground
 
 You have already written your first Python programs. Now it is your turn to experiment: write your own code in the box below, try out calculations, combine variables, or see what happens when you change something. There is no task and no expected output.
 
