@@ -9,7 +9,7 @@ adapted version under the same license.
 | What | License |
 |---|---|
 | Course content: the website pages, the text, exercises and figures in the notebooks, and the data files | [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/), full text in [`LICENSE-CC-BY-NC-SA-4.0.txt`](LICENSE-CC-BY-NC-SA-4.0.txt) |
-| Code: code cells in the notebooks, the Python scripts, the Quarto filter and site configuration | [MIT License](LICENSE-MIT.txt) |
+| Code: code cells in the notebooks, the Python scripts, the Quarto filters, page scripts and site configuration | [MIT License](LICENSE-MIT.txt) |
 
 Copyright © 2025–2026 Breda University of Applied Sciences.
 
@@ -49,7 +49,8 @@ If you changed the material, say so (for example "adapted from").
   `data-center.jpg`): from Wikimedia Commons, in the public domain or under CC BY-SA 4.0 or CC BY-SA 3.0, with
   author and license in their captions on The Landscape page and in `images/landscape/credits.json`. The
   diagrams and the chart in that folder are part of the course.
-- The two lines of DeepSeek-V3 code quoted on the Your First Lines of Python page (MIT License, © DeepSeek).
+- The DeepSeek-V3 code on the Your First Lines of Python page: two quoted lines and a copy of `generate.py` in
+  `assets/deepseek-v3/` (MIT License, Copyright (c) 2023 DeepSeek, see `assets/deepseek-v3/LICENSE`).
 - Screenshots of Google Colab (`images/getting-started/`, `images/computer-literacy/colab_ram_disk.jpg`):
   the Colab interface belongs to Google.
 - The screenshots linked from external sites (for example the terminal screenshots in Module 6), and

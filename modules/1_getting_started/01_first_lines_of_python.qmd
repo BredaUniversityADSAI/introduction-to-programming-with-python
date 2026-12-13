@@ -15,6 +15,9 @@ format:
     css: ../../styles.css
     toc: true
     number-sections: false
+# Fills the code block with the copy of DeepSeek-V3's generate.py (section 7).
+filters:
+  - ../../filters/include-code.lua
 ---
 
 This page is your first hands-on experience with Python. You don't need to install anything, you don't need an account, and you don't need any programming experience: everything runs here, in your web browser.
@@ -368,17 +371,29 @@ You don't need to understand the first line. It turns the output of the model in
 
 ### Look at the full file
 
-The two lines are lines 142 and 143 of a file called `generate.py`, which has 185 lines of Python. Open [generate.py on GitHub](https://github.com/deepseek-ai/DeepSeek-V3/blob/2756e130c2430eedc916ca331f5e360b519ed7ab/inference/generate.py#L142-L143) and look through it. Most of the code is new to you, and that is expected. Look for the things that you do recognise:
+The two lines are lines 142 and 143 of a file called `generate.py`, which has 185 lines of Python. Click "The full file: generate.py" below to open it, and look through it. Most of the code is new to you, and that is expected. Look for the things that you do recognise:
 
-1. Find the lines that show something with `print`. GitHub shows the number of each line to the left of it.
-2. Go to [line 134](https://github.com/deepseek-ai/DeepSeek-V3/blob/2756e130c2430eedc916ca331f5e360b519ed7ab/inference/generate.py#L134): `if prompt == "/exit":`. The variable `prompt` holds the text that the person types in the chat. What do you think happens when they type /exit?
-3. Look at [lines 89 to 99](https://github.com/deepseek-ai/DeepSeek-V3/blob/2756e130c2430eedc916ca331f5e360b519ed7ab/inference/generate.py#L89-L99): text in English between three quotation marks `"""`. This text explains what this part of the code does. Experienced programmers write such explanations so that others can understand their code.
+1. Find the lines that show something with `print`. The number of each line is shown to the left of it.
+2. Go to [line 134](#generate-py-134): `if prompt == "/exit":`. The variable `prompt` holds the text that the person types in the chat. What do you think happens when they type /exit?
+3. Look at [lines 89 to 99](#generate-py-89): text in English between three quotation marks `"""`. This text explains what this part of the code does. Experienced programmers write such explanations so that others can understand their code.
+
+<details class="py-code-file">
+<summary>The full file: generate.py</summary>
+
+```{#generate-py .python code-line-numbers="true" include="../../assets/deepseek-v3/generate.py"}
+```
+
+</details>
+
+[This is a copy of `generate.py` as it was on 28 January 2025. You can also see the [original on GitHub](https://github.com/deepseek-ai/DeepSeek-V3/blob/2756e130c2430eedc916ca331f5e360b519ed7ab/inference/generate.py). DeepSeek shares this code under the [MIT License](https://github.com/deepseek-ai/DeepSeek-V3/blob/2756e130c2430eedc916ca331f5e360b519ed7ab/LICENSE-CODE), which allows copying it. Copyright (c) 2023 DeepSeek.]{.py-code-credit}
+
+<script src="../../assets/code-file.js"></script>
 
 ::: {.callout-tip collapse="true"}
 ## What you could find
 
-1. `print` shows something on lines 114, 143, 153, 154 and 155. Lines 153 and 154 show two values with one `print`, separated by a comma, and `print()` on line 155 shows an empty line. Lines 105 and 107 also contain the word `print`, but they do something else that you don't need now.
-2. The chat stops: line 135, `break`, ends the part of the program that keeps asking for new questions. You learn about `if` in [Conditional Execution](04_conditionals.ipynb) and about repeating code in Module 3.
+1. `print` shows something on lines [114](#generate-py-114), [143](#generate-py-143), [153](#generate-py-153), 154 and 155. Lines 153 and 154 show two values with one `print`, separated by a comma, and `print()` on line 155 shows an empty line. Lines 105 and 107 also contain the word `print`, but they do something else that you don't need now.
+2. The chat stops: [line 135](#generate-py-135), `break`, ends the part of the program that keeps asking for new questions. You learn about `if` in [Conditional Execution](04_conditionals.ipynb) and about repeating code in Module 3.
 :::
 
 As you learn more Python in this course, you recognise more and more of this file.

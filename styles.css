@@ -2863,6 +2863,63 @@ body.quarto-dark pre.py-expected code {
   color: #d5dde6;
 }
 
+/* Your First Lines of Python, section 7: the collapsed copy of DeepSeek-V3's generate.py. The code
+   scrolls inside its box; a link to a line opens the box (assets/code-file.js) and marks the line. */
+details.py-code-file {
+  margin: 1rem 0 0.4rem;
+  border: 1px solid #e6e9ef;
+  border-radius: 10px;
+}
+
+details.py-code-file > summary {
+  padding: 0.6rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+details.py-code-file[open] > summary {
+  border-bottom: 1px solid #e6e9ef;
+}
+
+details.py-code-file div.sourceCode {
+  margin: 0;
+  border: 0;
+  border-radius: 0 0 10px 10px;
+}
+
+/* Padding instead of Pandoc's 3em left margin: the line numbers sit left of the code, and the
+   scrolling box would hide them in a margin. */
+details.py-code-file pre.sourceCode {
+  max-height: 32rem;
+  margin: 0;
+  padding-left: 3.6em;
+  overflow: auto;
+}
+
+details.py-code-file pre.sourceCode > code > span:target {
+  background: #fff3bf;
+}
+
+.py-code-credit {
+  display: block;
+  margin-bottom: 1rem;
+  color: #667085;
+  font-size: 0.85rem;
+}
+
+body.quarto-dark details.py-code-file,
+body.quarto-dark details.py-code-file[open] > summary {
+  border-color: #2a3744;
+}
+
+body.quarto-dark details.py-code-file pre.sourceCode > code > span:target {
+  background: #4a3f12;
+}
+
+body.quarto-dark .py-code-credit {
+  color: #9aa8b6;
+}
+
 /* In-page checks on The Landscape: a label instead of a number, so the end-of-page quiz counts from 1. */
 .quiz-check {
   counter-increment: none;
