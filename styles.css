@@ -2864,7 +2864,8 @@ body.quarto-dark pre.py-expected code {
 }
 
 /* Your First Lines of Python, section 7: the collapsed copy of DeepSeek-V3's generate.py. The code
-   scrolls inside its box; a link to a line opens the box (assets/code-file.js) and marks the line. */
+   scrolls up and down inside its box; long lines wrap instead of scrolling sideways. A link to a line
+   opens the box (assets/code-file.js) and marks the line. */
 details.py-code-file {
   margin: 1rem 0 0.4rem;
   border: 1px solid #e6e9ef;
@@ -2894,6 +2895,19 @@ details.py-code-file pre.sourceCode {
   margin: 0;
   padding-left: 3.6em;
   overflow: auto;
+}
+
+/* Wrapped lines continue 4 spaces further in than the line itself: --indent (the line's leading
+   spaces) is set by assets/code-file.js, and 4em is the width of the line number in front of it. */
+details.py-code-file pre.sourceCode > code {
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+details.py-code-file pre.sourceCode > code > span {
+  padding-left: calc(4em + (var(--indent, 0) + 4) * 1ch);
+  text-indent: calc(-4em - (var(--indent, 0) + 4) * 1ch);
 }
 
 details.py-code-file pre.sourceCode > code > span:target {
