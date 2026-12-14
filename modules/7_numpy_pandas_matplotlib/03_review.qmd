@@ -1,11 +1,14 @@
 ---
 title: "Module 7 Review"
+# Redirect from the address the page had before the Algorithms page came in as page 2.
+aliases:
+  - 02_review.html
 # No code runs on this page: without this, Quarto reads the generate.py block as a Python cell and
 # starts a Jupyter kernel, which the website build (CI) doesn't have.
 engine: markdown
 ---
 
-You have calculated with NumPy arrays, worked with tables in pandas and made plots with Matplotlib. This page sums up the module, takes another look at the code of DeepSeek-V3, and checks the main ideas with a short quiz.
+You have calculated with NumPy arrays, worked with tables in pandas, made plots with Matplotlib, and compared algorithms with Big O notation. This page sums up the module, takes another look at the code of DeepSeek-V3, and checks the main ideas with a short quiz.
 
 ## Summary
 
@@ -13,6 +16,7 @@ You have calculated with NumPy arrays, worked with tables in pandas and made plo
   - NumPy: an array holds many numbers of the same type. Its shape, such as `(2, 3)`, gives the number of rows and columns, and `reshape` changes it. You select values by index, by slice or with a condition, such as `a[a > 2]`. A calculation such as `a * 2` works on every value at once, without a loop: this is vectorization.
   - pandas: a DataFrame is a table with named columns, and each column is a Series. `df["age"]` selects a column, and a condition selects rows. `read_csv` loads a table from a file, `dropna` and `fillna` handle missing values, and `merge` combines two tables.
   - Matplotlib: `plt.plot` draws a line and `plt.scatter` draws points. A title, axis labels and a legend explain what the plot shows.
+- [Algorithms](02_algorithms.qmd): an algorithm is a finite series of precise steps that solves a problem. Linear search looks at the values of a list one by one: O(n). Binary search halves a sorted list with every look: O(log n). Measured times differ from run to run, so you repeat a measurement and report, for example, the minimum. The number of steps also depends on the input: the best, average and worst case. Big O notation describes how the number of steps (time complexity) or the extra memory (space complexity) grows with the size of the input n, without constant factors and smaller terms. Dijkstra's algorithm finds the shortest routes on a map.
 
 ## Back to DeepSeek-V3
 

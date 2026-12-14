@@ -170,7 +170,7 @@ Running `.py` files from the terminal, splitting a program over several files, a
 
 ### NumPy, pandas & Matplotlib
 
-Arrays, data frames and plots: the libraries you use for data analysis and machine learning.
+Arrays, data frames and plots: the libraries you use for data analysis and machine learning. Then algorithms: linear and binary search, and Big O notation.
 :::
 
 ::: {.py-module}

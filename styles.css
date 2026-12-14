@@ -3043,3 +3043,577 @@ body.quarto-dark .ls-where {
 .py-fact.py-fact-wide img {
   width: 240px;
 }
+
+/* ------------------------------------------------------------------
+   Algorithms (modules/7_numpy_pandas_matplotlib/02_algorithms.qmd)
+   Figures from assets/algorithms-demo.js. The script adds .fit-demo to
+   each .algo-demo, so the card, slider and button styles above apply.
+   ------------------------------------------------------------------ */
+
+.algo-demo {
+  --algo-c1: #475467;
+  --algo-c2: #138a5e;
+  --algo-c3: #00558c;
+  --algo-c4: #8a3ffc;
+  --algo-c5: #f47a20;
+  --algo-c6: #c0306b;
+  --algo-out: #f1f3f6;
+  --algo-range: #eef5fb;
+  --algo-current: #f47a20;
+  --algo-found: #138a5e;
+}
+
+body.quarto-dark .algo-demo {
+  --algo-c1: #b5c1cd;
+  --algo-c2: #4cc79a;
+  --algo-c3: #5aaee6;
+  --algo-c4: #be95ff;
+  --algo-c5: #f7913f;
+  --algo-c6: #f07aa6;
+  --algo-out: #18212b;
+  --algo-range: #16283a;
+  --algo-current: #f7913f;
+  --algo-found: #4cc79a;
+}
+
+.algo-c1 { --algo-color: var(--algo-c1); }
+.algo-c2 { --algo-color: var(--algo-c2); }
+.algo-c3 { --algo-color: var(--algo-c3); }
+.algo-c4 { --algo-color: var(--algo-c4); }
+.algo-c5 { --algo-color: var(--algo-c5); }
+.algo-c6 { --algo-color: var(--algo-c6); }
+
+.algo-status {
+  margin: 0.75rem 0 0;
+  min-height: 3em;
+  color: var(--fit-ink);
+  font-size: 0.9rem;
+}
+
+.algo-note {
+  margin: 0.5rem 0 0;
+  color: var(--fit-muted);
+  font-size: 0.8rem;
+}
+
+.algo-input {
+  width: 5rem;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--fit-border);
+  border-radius: 8px;
+  background: var(--fit-card);
+  color: var(--fit-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.algo-target {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  color: var(--fit-ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Searches: a lane per search, 16 boxes per row (8 on phones). */
+
+.algo-lanes {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.algo-lane-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.45rem;
+  color: var(--fit-ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.algo-counter {
+  font-variant-numeric: tabular-nums;
+  color: var(--fit-model);
+}
+
+.algo-boxes {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 4px;
+}
+
+@media (max-width: 560px) {
+  .algo-boxes {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+
+.algo-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.3rem 0 0.15rem;
+  border: 1.5px solid var(--fit-border);
+  border-radius: 7px;
+  background: var(--algo-range);
+  color: var(--fit-ink);
+  font: inherit;
+  line-height: 1.1;
+  cursor: pointer;
+  transition: background 0.2s ease, opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.algo-box-value {
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.algo-box-index {
+  color: var(--fit-muted);
+  font-size: 0.62rem;
+}
+
+.algo-box.is-target {
+  border-color: var(--fit-point);
+  border-style: dashed;
+}
+
+.algo-box.is-out {
+  background: var(--algo-out);
+  opacity: 0.4;
+}
+
+.algo-box.is-current {
+  background: var(--algo-current);
+  border-color: var(--algo-current);
+  border-style: solid;
+  color: #fff;
+  opacity: 1;
+}
+
+.algo-box.is-current .algo-box-index {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.algo-box.is-found {
+  background: var(--algo-found);
+  border-color: var(--algo-found);
+}
+
+.algo-box:focus-visible {
+  outline: 2px solid var(--fit-model);
+  outline-offset: 2px;
+}
+
+/* Guessing game: 100 cells, one per number. */
+
+.algo-range {
+  display: grid;
+  grid-template-columns: repeat(100, minmax(0, 1fr));
+  gap: 1px;
+  height: 28px;
+}
+
+.algo-cell {
+  border-radius: 2px;
+  background: var(--algo-c3);
+  opacity: 0.55;
+  transition: opacity 0.25s ease, background 0.25s ease;
+}
+
+.algo-cell.is-out {
+  background: var(--fit-track);
+  opacity: 1;
+}
+
+.algo-cell.is-guess {
+  background: var(--algo-current);
+  opacity: 1;
+}
+
+.algo-cell.is-found {
+  background: var(--algo-found);
+  opacity: 1;
+}
+
+.algo-range-scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.2rem;
+  color: var(--fit-muted);
+  font-size: 0.75rem;
+}
+
+.algo-guesses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  min-height: 1.9rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.algo-guess {
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--fit-border);
+  border-radius: 999px;
+  color: var(--fit-muted);
+  font-size: 0.82rem;
+}
+
+.algo-guess strong {
+  color: var(--fit-ink);
+}
+
+.algo-guess.is-found {
+  border-color: var(--algo-found);
+  color: var(--algo-found);
+}
+
+/* Toggles (radio buttons and check boxes as chips). */
+
+.algo-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.algo-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--fit-border);
+  border-radius: 999px;
+  color: var(--fit-ink);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.algo-toggle input {
+  accent-color: var(--algo-color, var(--fit-model));
+}
+
+.algo-toggle[class*="algo-c"] span {
+  color: var(--algo-color);
+  font-weight: 600;
+}
+
+/* Charts */
+
+.algo-chart {
+  width: 100%;
+  height: auto;
+}
+
+.algo-chart.is-hover {
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.algo-bar {
+  fill: var(--fit-point);
+}
+
+.algo-bar.is-missing {
+  fill: var(--fit-curve);
+}
+
+.algo-bar:hover {
+  fill: var(--algo-current);
+}
+
+.algo-case {
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+
+.algo-case.is-worst { stroke: var(--algo-c6); }
+.algo-case.is-average { stroke: var(--algo-c5); }
+.algo-case.is-best { stroke: var(--algo-c2); }
+
+.algo-case-label {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.algo-case-label.is-worst { fill: var(--algo-c6); }
+.algo-case-label.is-average { fill: var(--algo-c5); }
+.algo-case-label.is-best { fill: var(--algo-c2); }
+
+.algo-curve {
+  fill: none;
+  stroke: var(--algo-color);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.algo-curve-label {
+  fill: var(--algo-color);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.algo-hover-line {
+  stroke: var(--fit-axis);
+  stroke-dasharray: 3 3;
+}
+
+.algo-hover-dot {
+  fill: var(--algo-color);
+  stroke: var(--fit-card);
+  stroke-width: 2;
+}
+
+.algo-key {
+  color: var(--algo-color);
+  font-weight: 700;
+}
+
+.algo-readout {
+  min-height: 1.5em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* From steps to time */
+
+.algo-scale {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.88rem;
+}
+
+.algo-scale-row {
+  display: grid;
+  grid-template-columns: 6.5rem 9rem minmax(4rem, 1fr) 13rem;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--fit-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.algo-scale-head {
+  color: var(--fit-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.algo-scale-head span:nth-child(3) {
+  grid-column: 3 / 5;
+}
+
+.algo-scale-steps {
+  overflow-wrap: anywhere;
+}
+
+.algo-scale-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--fit-track);
+  overflow: hidden;
+}
+
+.algo-scale-bar {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--algo-color);
+  transition: width 0.3s ease;
+}
+
+.algo-scale-bar.is-beyond {
+  background: repeating-linear-gradient(135deg, var(--algo-color) 0 6px, transparent 6px 10px);
+}
+
+@media (max-width: 680px) {
+  .algo-scale-row {
+    grid-template-columns: 5.5rem 1fr;
+    gap: 0.2rem 0.75rem;
+  }
+
+  .algo-scale-track {
+    grid-column: 1 / 3;
+  }
+
+  .algo-scale-time {
+    grid-column: 1 / 3;
+    color: var(--fit-muted);
+  }
+
+  .algo-scale-head {
+    display: none;
+  }
+}
+
+/* Dijkstra's map */
+
+.algo-map {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.algo-road {
+  stroke: var(--fit-axis);
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: stroke 0.3s ease;
+}
+
+.algo-road.is-tree {
+  stroke: var(--fit-point);
+  stroke-width: 3;
+  opacity: 0.45;
+}
+
+.algo-road.is-checked {
+  stroke: var(--algo-current);
+  stroke-width: 3.5;
+  stroke-dasharray: 7 5;
+}
+
+.algo-road.is-route {
+  stroke: var(--algo-current);
+  stroke-width: 5;
+}
+
+.algo-road-km {
+  fill: var(--fit-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  paint-order: stroke;
+  stroke: var(--fit-card);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.algo-city-dot {
+  fill: var(--fit-card);
+  stroke: var(--fit-curve);
+  stroke-width: 2;
+  transition: fill 0.3s ease, stroke 0.3s ease;
+}
+
+.algo-city.is-known .algo-city-dot {
+  stroke: var(--algo-current);
+  stroke-width: 3;
+}
+
+.algo-city.is-finished .algo-city-dot {
+  fill: var(--fit-point);
+  stroke: var(--fit-point);
+}
+
+.algo-city.is-current .algo-city-dot {
+  fill: var(--algo-current);
+  stroke: var(--algo-current);
+}
+
+.algo-city.is-selected .algo-city-dot {
+  fill: var(--algo-current);
+  stroke: var(--algo-current);
+}
+
+.algo-city-name {
+  fill: var(--fit-ink);
+  font-size: 13px;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: var(--fit-card);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.algo-city-dist {
+  fill: var(--fit-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  paint-order: stroke;
+  stroke: var(--fit-card);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.algo-city.is-known .algo-city-dist,
+.algo-city.is-current .algo-city-dist {
+  fill: var(--algo-current);
+  font-weight: 700;
+}
+
+.algo-city.is-finished .algo-city-dist {
+  fill: var(--fit-point);
+  font-weight: 700;
+}
+
+.algo-map.is-complete .algo-city {
+  cursor: pointer;
+}
+
+.algo-map.is-complete .algo-city:hover .algo-city-dot,
+.algo-map .algo-city:focus-visible .algo-city-dot {
+  stroke: var(--algo-current);
+  stroke-width: 4;
+}
+
+.algo-map .algo-city:focus {
+  outline: none;
+}
+
+.algo-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 1.1rem;
+  margin-top: 0.5rem;
+  color: var(--fit-muted);
+  font-size: 0.8rem;
+}
+
+.algo-legend-item::before {
+  content: "";
+  display: inline-block;
+  margin-right: 0.35rem;
+  vertical-align: middle;
+}
+
+.algo-legend-item.is-known::before,
+.algo-legend-item.is-current::before,
+.algo-legend-item.is-finished::before {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.algo-legend-item.is-known::before {
+  border: 3px solid var(--algo-current);
+}
+
+.algo-legend-item.is-finished::before {
+  background: var(--fit-point);
+}
+
+.algo-legend-item.is-current::before {
+  background: var(--algo-current);
+}
+
+.algo-legend-item.is-checked::before,
+.algo-legend-item.is-route::before {
+  width: 18px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--algo-current);
+}
+
+.algo-legend-item.is-checked::before {
+  background: repeating-linear-gradient(90deg, var(--algo-current) 0 6px, transparent 6px 9px);
+}
+
+.algo-legend-item.is-route::before {
+  height: 6px;
+}

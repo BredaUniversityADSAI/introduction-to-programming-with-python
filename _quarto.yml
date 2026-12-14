@@ -126,7 +126,9 @@ website:
       contents:
         - href: modules/7_numpy_pandas_matplotlib/01_numpy_pandas_matplotlib.ipynb
           text: "NumPy, pandas & Matplotlib"
-        - href: modules/7_numpy_pandas_matplotlib/02_review.qmd
+        - href: modules/7_numpy_pandas_matplotlib/02_algorithms.qmd
+          text: "Algorithms"
+        - href: modules/7_numpy_pandas_matplotlib/03_review.qmd
           text: "Review"
 
     - section: "Extra Practice"

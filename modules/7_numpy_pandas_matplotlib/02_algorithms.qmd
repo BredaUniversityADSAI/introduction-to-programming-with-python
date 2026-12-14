@@ -1,0 +1,517 @@
+---
+title: "Algorithms"
+# The code runs in the reader's browser, not at build time: no Jupyter kernel needed.
+engine: markdown
+# live-html (quarto-live extension) runs the {pyodide} blocks in the browser. The site's
+# html options in _quarto.yml don't apply to this format: keep these in step with them.
+format:
+  live-html:
+    theme:
+      light: [cosmo, ../../theme-fonts.scss]
+      dark: [cosmo, ../../theme-fonts.scss, ../../theme-dark.scss]
+    css: ../../styles.css
+    toc: true
+    number-sections: false
+    link-external-newwindow: true
+---
+
+Every program you have written in this course follows a series of steps. This page is about those steps: how to describe a method that solves a problem, and how to tell whether one method is faster than another. You compare two ways to find a value in a list, measure how long they take, and learn Big O notation, which programmers use to describe how the running time of a program grows with the amount of data. At the end you meet Dijkstra's algorithm, which finds the shortest route on a map.
+
+The page has interactive figures and Python code that runs in your browser, as on [Your First Lines of Python](../1_getting_started/01_first_lines_of_python.qmd). The first time you run code, the "Run Code" buttons stay gray for a few seconds while your browser loads Python. Reading the page and trying the figures takes about 30 minutes.
+
+## 1. What is an algorithm?
+
+An **algorithm** is a finite series of precise steps that solves a problem. It takes an input and produces an output. A recipe is close to an algorithm: the input is the ingredients, the output is the dish, and the steps say what to do in which order. A cook understands "add a pinch of salt"; an algorithm has to say exactly how much.
+
+::: {.column-margin}
+An **algorithm** is a finite series of precise steps that solves a problem: it turns an input into an output.
+:::
+
+A method is an algorithm when:
+
+- every step is precise, so that there is no doubt about what to do next;
+- it stops after a finite number of steps;
+- it gives the right output for every valid input, not only for the examples you tried.
+
+An algorithm is not the same as a program. The algorithm is the method, and a program is the method written down in a programming language. You can write the same algorithm in Python, in another programming language, or in plain English.
+
+Most problems can be solved by more than one algorithm. The problem on most of this page is a common one: find a value in a list. For example, a list holds the student numbers of everyone who has registered for an exam, and you want to know whether a student number is on it. The `in` operator and the `index` method of a list do this for you. On this page you look at how such a search works, and why some ways of searching are much faster than others.
+
+::: {.quiz .quiz-check data-answer="2"}
+Which of these descriptions is an algorithm?
+
+- Cook the pasta until it is good. [It stops, but "until it is good" is not precise: two cooks can stop at different times.]{.feedback}
+- To count the words in a text, start a count at 0 and go through the text word by word, adding 1 for each word. At the end of the text, the count is the answer. [Right. Every step is precise, it stops at the end of the text, and it gives the right count for any text.]{.feedback}
+- Start with the number 1 and keep adding 1 to it until it becomes negative. [The steps are precise, but the number never becomes negative, so this never stops.]{.feedback}
+:::
+
+## 2. Linear search
+
+The simplest way to find a value in a list is to look at the values one by one, from the start, until you find it or reach the end of the list. This is **linear search**.
+
+::: {.column-margin}
+**Linear search** looks at the values of a list one by one, from the start, until it finds the value or reaches the end of the list.
+:::
+
+The list in the figure holds 32 numbers, sorted from small to large. Choose a number to search for: click a box, or type a number. Then click "Step" to let linear search look at the next value, or "Run" to watch the whole search. The counter shows how many values the search has looked at so far.
+
+::: {.algo-demo data-demo="linear"}
+:::
+
+When you search for 2, the first number, linear search is done after one look. For 131, the last number, it needs 32 looks. A number that isn't in the list, such as 100, also takes 32 looks, because the search can only be sure that the number is missing after it has seen every value.
+
+In Python, linear search is a `for` loop over the positions of the list. The function `linear_search` below returns the position (the index) of `target` in `numbers`, or `None` if `target` isn't in the list. Python runs this box when the page opens, so that the boxes further down the page can use `linear_search` and `numbers`. Change the targets and run it again.
+
+```{pyodide}
+#| autorun: true
+def linear_search(numbers, target):
+    for index in range(len(numbers)):
+        if numbers[index] == target:
+            return index
+    return None
+
+numbers = [2, 3, 5, 7, 11, 13, 17, 19,
+           23, 29, 31, 37, 41, 43, 47, 53,
+           59, 61, 67, 71, 73, 79, 83, 89,
+           97, 101, 103, 107, 109, 113, 127, 131]
+
+print(linear_search(numbers, 101))
+print(linear_search(numbers, 100))
+```
+
+`target in numbers` and `numbers.index(target)` also do a linear search when `numbers` is a list. Python runs them as compiled code, so each look is faster than in `linear_search`, but the number of looks is the same.
+
+## 3. Binary search
+
+Before the next algorithm, try this game. The computer has chosen a whole number from 1 to 100. Type a guess: after each guess, the computer tells you whether its number is higher or lower. Try to find the number in as few guesses as you can.
+
+::: {.algo-demo data-demo="guess"}
+:::
+
+A good strategy is to guess the middle of the numbers that are still possible: 50 first, then 25 or 75, and so on. Each guess rules out about half of the numbers that are left, so 100 possible numbers become at most 50, 25, 12, 6, 3 and 1, and you never need more than 7 guesses. Click "Let the computer play" to watch this strategy.
+
+**Binary search** uses the same strategy to find a value in a sorted list. It looks at the value in the middle of the list. If that is the target, it is done. If the target is larger than the middle value, it can only be in the right half, because the list is sorted, and if it is smaller, it can only be in the left half. Binary search then does the same with that half, until it finds the target or no values are left.
+
+::: {.column-margin}
+**Binary search** finds a value in a sorted list. It looks at the middle value and continues in the half where the target must be, so each look halves the part of the list that is left.
+:::
+
+Search for the same numbers as before. The light boxes are the part of the list where the target can still be; the faded boxes have been ruled out.
+
+::: {.algo-demo data-demo="binary"}
+:::
+
+For 101, linear search needs 26 looks and binary search 4. For a number that isn't in the list, linear search needs 32 looks and binary search at most 6.
+
+The Python code keeps two positions: `low` and `high` are the first and the last position of the part of the list where the target can still be. `//` divides and rounds down, so `middle` is a whole number between them. When `low` becomes larger than `high`, no values are left and the target isn't in the list. This box also runs when the page opens.
+
+```{pyodide}
+#| autorun: true
+def binary_search(numbers, target):
+    low = 0
+    high = len(numbers) - 1
+    while low <= high:
+        middle = (low + high) // 2
+        if numbers[middle] == target:
+            return middle
+        elif numbers[middle] < target:
+            low = middle + 1
+        else:
+            high = middle - 1
+    return None
+
+print(binary_search(numbers, 101))
+print(binary_search(numbers, 100))
+```
+
+Binary search only works on a sorted list. In an unsorted list, the middle value doesn't tell you in which half the target is. Sorting takes time too, so binary search pays off when you sort a list once and search it many times.
+
+::: {.quiz .quiz-check data-answer="1"}
+Binary search looks at the middle value of a sorted list. That value is 40, and the target is 23. What does binary search do next?
+
+- It continues with the values to the left of 40. [Right. The list is sorted, so 23 can only be among the values that are smaller than 40, to the left of it.]{.feedback}
+- It continues with the values to the right of 40. [The values to the right of 40 are all larger than 40, so 23 can't be there.]{.feedback}
+- It looks at the next value, to the right of 40. [Looking at the next value is what linear search does. Binary search rules out a whole half of the list.]{.feedback}
+:::
+
+## 4. Linear and binary search side by side
+
+In this figure, both searches look for the same number at the same time. Click "Run" and compare the counters.
+
+::: {.algo-demo data-demo="race"}
+:::
+
+With 32 values the difference is small, but it grows quickly with the length of the list. The table shows the largest number of looks that each search needs: linear search for the last value or a value that isn't in the list, and binary search when it has to halve the list until one value is left.
+
+| Values in the list | Linear search | Binary search |
+|---:|---:|---:|
+| 10 | 10 | 4 |
+| 1,000 | 1,000 | 10 |
+| 1,000,000 | 1,000,000 | 20 |
+| 1,000,000,000 | 1,000,000,000 | 30 |
+
+The number of looks of binary search is about the number of times you can halve the length of the list until one value is left. This number is the **logarithm** with base 2 of the length, written log₂ n. For example, log₂ 1,000 is about 10, because 2¹⁰ = 1,024. When the list becomes twice as long, binary search needs only one more look.
+
+::: {.column-margin}
+The **logarithm** with base 2 of n, log₂ n, is the number of times you halve n to reach 1. log₂ 8 = 3, because 8 → 4 → 2 → 1. It is also the power of 2 that gives n: 2³ = 8.
+:::
+
+### Exercise: count the looks
+
+The function below is `binary_search` with a counter, `looks`, which it returns instead of the position. One line is missing: the line that adds 1 to `looks` for every value that the search looks at. Complete it and run the code. `big_list` holds the numbers from 0 to 999,999.
+
+```{pyodide}
+#| exercise: ex_count_looks
+#| setup: true
+big_list = list(range(1_000_000))
+```
+
+```{pyodide}
+#| exercise: ex_count_looks
+def count_looks(numbers, target):
+    looks = 0
+    low = 0
+    high = len(numbers) - 1
+    while low <= high:
+        middle = (low + high) // 2
+        ______
+        if numbers[middle] == target:
+            return looks
+        elif numbers[middle] < target:
+            low = middle + 1
+        else:
+            high = middle - 1
+    return looks
+
+print(count_looks(big_list, 999_999))
+print(count_looks(big_list, -1))
+```
+
+::: {.hint exercise="ex_count_looks"}
+Every time the `while` loop runs, binary search looks at one value, `numbers[middle]`. Replace `______` with a line that adds 1 to `looks`.
+:::
+
+::: {.solution exercise="ex_count_looks"}
+```python
+def count_looks(numbers, target):
+    looks = 0
+    low = 0
+    high = len(numbers) - 1
+    while low <= high:
+        middle = (low + high) // 2
+        looks = looks + 1
+        if numbers[middle] == target:
+            return looks
+        elif numbers[middle] < target:
+            low = middle + 1
+        else:
+            high = middle - 1
+    return looks
+
+print(count_looks(big_list, 999_999))
+print(count_looks(big_list, -1))
+```
+
+The code prints 20 and 19: binary search finds a value among one million values in at most 20 looks. Linear search would need 1,000,000 looks for both targets. `looks += 1` does the same as `looks = looks + 1`.
+:::
+
+::: {.quiz .quiz-check data-answer="2"}
+Binary search needs at most 10 looks for a sorted list of 1,000 values. How many looks does it need at most for a sorted list of 2,000 values?
+
+- 20 [That would be true if the number of looks grew with the length of the list. One extra look halves 2,000 values to 1,000.]{.feedback}
+- 11 [Right. The first look halves the 2,000 values to 1,000, and for those, 10 looks are enough.]{.feedback}
+- 2,000 [That is the largest number of looks of linear search.]{.feedback}
+:::
+
+## 5. Measuring time
+
+Counting looks is one way to compare the two searches. The other way is to measure how long they take. The function `perf_counter` of Python's `time` module reads a precise clock: read it before and after the code, and the difference is the time that the code took, in seconds. The code below searches a list of one million numbers for a number that isn't in it, five times, and prints the time of each run in milliseconds. It uses `linear_search` from section 2.
+
+```{pyodide}
+import time
+
+big_list = list(range(1_000_000))
+
+for run in range(5):
+    start = time.perf_counter()
+    linear_search(big_list, -1)
+    end = time.perf_counter()
+    print(f"Run {run + 1}: {(end - start) * 1000:.1f} ms")
+```
+
+Run the box a few times. The five times are different, and they change every time you run the box, although the code and the input stay the same. The differences come from the computer:
+
+- Other programs, and other tabs in your browser, use the same processor (CPU).
+- The CPU changes its speed, for example to save energy or when it gets warm.
+- The first run is often slower, because the data has to be copied into the CPU's fast memory, the cache, first.
+- Python sometimes pauses the program to clean up memory that is no longer used.
+
+On another computer, all the times are different again. Python on this page also runs inside your web browser, which is slower than Python on your own computer.
+
+For the same code and the same input, the differences come from the computer, not from the code. So you repeat the measurement and summarize the times in one number. A common choice is the fastest time, the minimum, because it is the closest to what the code needs when nothing else interferes. Python's `timeit` module, which is made for timing small pieces of code, repeats the measurement for you, and its documentation recommends the minimum. The median, the middle value of the sorted times, is also used: one very fast or very slow run hardly changes it. Whichever you use, repeat the measurement and report how you measured.
+
+### Best, worst and average case
+
+The time also depends on the input. Linear search for the first value of the list is done after one look, and for a number that isn't in the list it looks at all one million values. So for a list of one million numbers, the time of linear search can be anything from almost nothing to the times you measured above. Three cases describe this:
+
+- The **best case** is the input that needs the fewest steps.
+- The **worst case** is the input that needs the most steps.
+- The **average case** is the average number of steps over all inputs of the same size. For a search, that is the average over all positions of the target.
+
+::: {.column-margin}
+The **best case**, **worst case** and **average case** of an algorithm are the fewest steps, the most steps, and the average number of steps over all inputs of the same size.
+:::
+
+In the figure, each bar is one target in a list of n values: the first value, the second value, and so on. The last bar, set apart, is a number that isn't in the list. The height of a bar is the number of looks. Switch between the two searches, and change n.
+
+::: {.algo-demo data-demo="cases"}
+:::
+
+For linear search, the best case is 1 look, the worst case is n looks, and the average case, for targets that are in the list, is (n + 1) / 2 looks: about half the list. Binary search also has a best case of 1 look, when the target is exactly in the middle, and a worst case of about log₂ n looks.
+
+Which case matters depends on the question:
+
+- The best case is rarely useful: any search is fast when the target happens to be the first value it looks at.
+- The worst case is a guarantee: the algorithm never needs more steps than this. That matters when a slow answer is a problem, for example in the software that controls a car's brakes, or on a website that many people use at the same time.
+- The average case tells you what to expect over many runs, but to calculate it you need to know which inputs are likely.
+
+In practice, programmers mostly use the worst case, and so does the rest of this page.
+
+::: {.quiz .quiz-check data-answer="3"}
+You run a function 5 times with the same input and measure 12.1, 11.8, 30.5, 11.9 and 12.0 milliseconds. Which time describes the speed of the code best?
+
+- 30.5 ms, because that is the worst case. [The worst case is about the input, and the input was the same every time. Something else on the computer slowed down this one run.]{.feedback}
+- The total, 78.3 ms. [The total is the time of five runs. One run takes about 12 ms.]{.feedback}
+- The minimum, 11.8 ms. [Right. With the same input, the differences come from the computer. The minimum is the closest to what the code itself needs, and the median, 12.0 ms, is almost the same.]{.feedback}
+:::
+
+## 6. Time complexity
+
+A time in milliseconds depends on the computer, on what else runs on it, and on the input. To compare the algorithms themselves, you count steps instead of seconds: the number of basic operations, such as comparing two values, as a function of the size of the input, n. This is the **time complexity** of an algorithm. In the worst case, linear search needs n steps and binary search about log₂ n steps, on every computer.
+
+::: {.column-margin}
+The **time complexity** of an algorithm describes how its number of steps grows with the size of the input, n.
+:::
+
+What counts as one step is a choice, and it doesn't change the result much. Each look of binary search does a few operations: it calculates the middle, compares, and changes `low` or `high`. Whether you count that as one step or as four, the number of steps grows like log₂ n. Time complexity is about this growth: what happens to the number of steps when n becomes 10 or 1,000 times larger.
+
+## 7. Big O notation
+
+**Big O notation** is a short way to write how the number of steps grows. Linear search is O(n), which you read as "order n" or "big O of n": its number of steps grows in proportion to n. Binary search is O(log n). To find the Big O of an algorithm, write its number of steps as a function of n, keep only the term that grows fastest, and leave out constant factors:
+
+- 3n + 5 steps is O(n). For large n, the 5 makes no difference, and the 3 depends on what you count as a step.
+- n² + n steps is O(n²). For n = 1,000, n² is 1,000,000 and n is only 1,000.
+- 500 steps, whatever n is, is O(1): constant time.
+
+::: {.column-margin}
+**Big O notation** describes how the number of steps, or the memory, of an algorithm grows with n, without constant factors and smaller terms. O(n) means: it grows in proportion to n.
+:::
+
+Big O describes how the number of steps grows for large n, not the exact time. An O(n) algorithm with many operations per step can be slower than an O(n²) algorithm on a short list, but as n grows, the O(n) algorithm becomes the faster one. Strictly, O gives an upper limit: an O(n) algorithm never grows faster than in proportion to n.
+
+These are the classes you meet most often:
+
+| Big O | Name | Examples in Python |
+|---|---|---|
+| O(1) | constant | `numbers[5]`, a value of a list by its position; a lookup in a dictionary or a set, on average |
+| O(log n) | logarithmic | binary search |
+| O(n) | linear | linear search; `target in numbers` and `sum(numbers)` for a list; one loop over a list |
+| O(n log n) | n log n | sorting, with `sorted(numbers)` |
+| O(n²) | quadratic | two nested loops over the same list, such as comparing every value with every other value |
+| O(2ⁿ) | exponential | trying every combination of n switches that can be on or off |
+
+In the figure, choose the classes to compare and move the slider to change the largest n. Move the pointer over the chart to read the number of steps for each n.
+
+::: {.algo-demo data-demo="growth"}
+:::
+
+For small n, the curves are close together. Up to n = 4, 2ⁿ is not even larger than n². From n = 5 on, 2ⁿ grows past n², and at n = 30 it is more than one billion.
+
+The number of steps becomes a time when you know how long one step takes. In the next figure, one step takes one microsecond, a millionth of a second. Move the slider to change n.
+
+::: {.algo-demo data-demo="scale"}
+:::
+
+For n = 1,000,000, an O(n log n) algorithm takes about 20 seconds and an O(n²) algorithm 11.6 days. An O(2ⁿ) algorithm needs more time than the age of the universe already for n = 100. A faster computer doesn't change this much: on a computer that is 1,000 times faster, the O(n²) algorithm still takes 17 minutes, longer than the O(n log n) algorithm on the slow computer.
+
+### Spotting O(n²)
+
+Big O helps you to find slow code. The function `has_duplicates` below checks whether a value occurs more than once in a list. It compares every value with every value after it, with two nested loops over the same list.
+
+```{pyodide}
+#| autorun: true
+def has_duplicates(values):
+    for i in range(len(values)):
+        for j in range(i + 1, len(values)):
+            if values[i] == values[j]:
+                return True
+    return False
+
+print(has_duplicates([3, 8, 1, 8]))
+print(has_duplicates([3, 8, 1, 5]))
+```
+
+The worst case is a list without duplicates. For n values, the comparison in the inner loop then runs (n − 1) + (n − 2) + … + 1 = n(n − 1) / 2 times. That is about n² / 2 comparisons, so `has_duplicates` is O(n²). For a list of 10,000 values, it makes about 50 million comparisons.
+
+### Exercise: a faster duplicate check
+
+Write a version that is O(n). Go through the list once, and keep the values you have already seen in a set. Looking up a value in a set takes constant time, on average, so each value costs a constant number of steps.
+
+```{pyodide}
+#| exercise: ex_duplicates
+def has_duplicates_set(values):
+    seen = set()
+    for value in values:
+        ______
+    return False
+
+print(has_duplicates_set([3, 8, 1, 8]))
+print(has_duplicates_set([3, 8, 1, 5]))
+```
+
+::: {.hint exercise="ex_duplicates"}
+For each value: if it is already in `seen`, return `True`. If it isn't, add it to the set with `seen.add(value)`. That takes three lines inside the loop.
+:::
+
+::: {.solution exercise="ex_duplicates"}
+```python
+def has_duplicates_set(values):
+    seen = set()
+    for value in values:
+        if value in seen:
+            return True
+        seen.add(value)
+    return False
+
+print(has_duplicates_set([3, 8, 1, 8]))
+print(has_duplicates_set([3, 8, 1, 5]))
+```
+:::
+
+The box below times both functions on a list of 3,000 different numbers, the worst case. It uses the solution of the exercise. Change 3,000 to 6,000 and run it again: the time of `has_duplicates` grows about four times, and the time of `has_duplicates_set` about two times.
+
+```{pyodide}
+import time
+
+def has_duplicates_set(values):
+    seen = set()
+    for value in values:
+        if value in seen:
+            return True
+        seen.add(value)
+    return False
+
+values = list(range(3_000))
+
+start = time.perf_counter()
+has_duplicates(values)
+print(f"Nested loops, O(n²): {(time.perf_counter() - start) * 1000:.1f} ms")
+
+start = time.perf_counter()
+has_duplicates_set(values)
+print(f"Set, O(n):           {(time.perf_counter() - start) * 1000:.1f} ms")
+```
+
+::: {.quiz .quiz-check data-answer="1"}
+An algorithm needs 4n + 100 steps for an input of size n. What is its Big O?
+
+- O(n) [Right. Big O keeps the term that grows fastest, 4n, and leaves out the constant factor 4.]{.feedback}
+- O(4n + 100) [This is the exact number of steps. Big O leaves out the constant factor and the smaller term.]{.feedback}
+- O(1) [The number of steps grows with n, so it isn't constant.]{.feedback}
+:::
+
+## 8. Space complexity
+
+Besides time, an algorithm uses memory. The **space complexity** of an algorithm describes how the memory that it needs grows with the size of the input, n. It usually counts only the extra memory, on top of the input itself, and it uses the same Big O notation.
+
+::: {.column-margin}
+The **space complexity** of an algorithm describes how the extra memory that it needs grows with the size of the input, n.
+:::
+
+`linear_search` and `binary_search` need only a few variables, such as `index`, or `low`, `high` and `middle`, however long the list is: their space complexity is O(1). Other code needs memory that grows with n:
+
+- `[2 * x for x in numbers]` makes a new list of n values: O(n).
+- `has_duplicates_set` keeps a set of up to n values: O(n).
+- A table with the distances between every two of n cities has n × n cells: O(n²).
+
+Often you can trade time for memory, or the other way around. The two duplicate checks show this: `has_duplicates` needs O(n²) time and O(1) extra memory, and `has_duplicates_set` needs O(n) time and O(n) extra memory. For a list of one million numbers, the set version is much faster, and a set of one million numbers fits easily in the memory of a laptop. With billions of values, or on a small device with little memory, the nested loops can be the better choice. [The Landscape](../2_infrastructure/01_landscape.qmd#performance) mentions the same trade-off: answers kept in memory save computing time.
+
+::: {.quiz .quiz-check data-answer="2"}
+A function returns a new list that holds every value of its input list, doubled. What is its space complexity?
+
+- O(1) [The new list has as many values as the input list, so the memory grows with n.]{.feedback}
+- O(n) [Right. The new list holds n values.]{.feedback}
+- O(n²) [The function stores each value once, so the memory grows in proportion to n, not n².]{.feedback}
+:::
+
+## 9. More algorithms: the shortest route
+
+Searching is one of many problems that algorithms solve. There are algorithms for sorting, for compressing files, for encrypting messages, for recommending videos, and for finding the shortest route on a map.
+
+The shortest route is a problem on a **graph**: a set of points, called nodes, connected by lines, called edges. On a road map, the nodes are places and the edges are roads, each with a length. The problem is to find the series of roads from one place to another with the smallest total length. Trying every possible route takes far too long, because the number of routes grows exponentially with the size of the map.
+
+::: {.column-margin}
+A **graph** is a set of nodes connected by edges. On a road map, the nodes are places and the edges are roads, each with a length.
+:::
+
+**Dijkstra's algorithm** solves this problem much faster. It starts at the starting place, at distance 0, and repeats one step: of the places that are not finished yet, it takes the one closest to the start and marks it as finished. Then it checks every road from that place. When a road leads to another place by a shorter route than the best route known so far, it remembers the new distance. Because the algorithm always finishes the closest place first, no shorter route to a finished place can turn up later.
+
+::: {.column-margin}
+**Dijkstra's algorithm** finds the shortest routes from a starting point to all other points of a graph. At each step, it finishes the unfinished point that is closest to the start.
+:::
+
+The map below is a simplified road map of the Netherlands, with distances in kilometers, rounded. Click "Step" to follow Dijkstra's algorithm from Rotterdam. The number at each city is the shortest distance from Rotterdam found so far, and a city turns blue when it is finished. When the algorithm is done, click a city to see the shortest route to it.
+
+::: {.algo-demo data-demo="dijkstra"}
+:::
+
+The algorithm finds the shortest route from Rotterdam to Groningen, 252 km via Utrecht, Amersfoort and Zwolle, and on the way the shortest routes to all other cities. It checks every road from a city only once, when it finishes that city, so it also works on large maps: programmed well, its time complexity is O((V + E) log V) for a map with V places and E roads.
+
+Route planners such as Google Maps solve the same problem for road networks with millions of places. They use faster methods that build on Dijkstra's idea, for example by calculating parts of the routes in advance, because the answer has to appear within a fraction of a second. Dijkstra's algorithm itself is used by routers, the computers that forward data through the internet, to find routes for that data.
+
+::: {.py-fact}
+![Photo: [Hamilton Richards](https://commons.wikimedia.org/wiki/File:Edsger_Wybe_Dijkstra.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), via Wikimedia Commons.](../../images/algorithms/edsger-dijkstra.jpg){fig-alt="Portrait of Edsger Dijkstra in 2002: an elderly man with glasses, a gray beard and little hair."}
+
+::: {.py-fact-text}
+[Did you know?]{.py-fact-label}
+
+[Edsger W. Dijkstra](https://en.wikipedia.org/wiki/Edsger_W._Dijkstra) (1930–2002) was a Dutch computer scientist, born in Rotterdam. In 1956 he was a programmer at the Mathematisch Centrum in Amsterdam, the institute that is now called [CWI](https://www.cwi.nl/). For the presentation of the institute's new computer, the ARMAC, he needed a problem that people without any knowledge of computers could understand. He chose the shortest route between two cities on a simplified map of the Netherlands with 64 cities.
+
+He designed the algorithm one morning while he was shopping in Amsterdam with his fiancée. They sat down on a café terrace for a cup of coffee, and he worked it out in about twenty minutes, without pencil and paper. He published it in 1959, in an article of three pages. In 1972 he received the Turing Award, the most important prize in computer science.
+
+CWI is also the institute where Guido van Rossum started writing Python, in December 1989.
+:::
+:::
+
+## Review
+
+::: {.quiz data-answer="3"}
+A function has a loop over a list of n values, and inside it a second loop over the same list. What is its time complexity?
+
+- O(n) [The inner loop runs n times for each of the n values of the outer loop.]{.feedback}
+- O(2n) [The loops are nested, not one after the other, so the steps multiply. Big O also leaves out constant factors such as 2.]{.feedback}
+- O(n²) [Right. The inner loop runs n times for each of the n values: n × n steps.]{.feedback}
+:::
+
+::: {.quiz data-answer="1"}
+Which search can find a value in the list `[12, 3, 40, 7]`?
+
+- Only linear search. [Right. The list isn't sorted, so the middle value doesn't tell binary search in which half to continue.]{.feedback}
+- Only binary search. [Binary search needs a sorted list. Linear search works on any list.]{.feedback}
+- Both searches. [Binary search needs a sorted list, and this list isn't sorted.]{.feedback}
+:::
+
+::: {.quiz data-answer="2"}
+Algorithm A is O(n) and algorithm B is O(n²). Both solve the same problem. Which one do you expect to be faster for a list of one million values?
+
+- B, because n² is a larger number. [A larger Big O means more steps, so a slower algorithm for large n.]{.feedback}
+- A [Right. For large n, n² grows much faster than n. For a very short list, B could still be faster.]{.feedback}
+- Neither: Big O says nothing about speed. [Big O doesn't give the exact time, but it does say how the number of steps grows with n.]{.feedback}
+:::
+
+## Next
+
+The [Module 7 Review](03_review.qmd) sums up the module and checks the main ideas with a short quiz.
+
+<script src="../../assets/quiz.js"></script>
+<script src="../../assets/algorithms-demo.js"></script>

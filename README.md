@@ -26,7 +26,7 @@ explains how to make a private copy of this repository ("Use this template"), do
 | 4. Data Structures | [`modules/4_data_structures/`](modules/4_data_structures/) | lists, dictionaries, tuples, sets |
 | 5. Objects & Data | [`modules/5_objects_and_data/`](modules/5_objects_and_data/) | classes, files and paths, CSV and JSON, APIs, Pydantic |
 | 6. Python Scripts | [`modules/6_python_scripts/`](modules/6_python_scripts/) | running scripts, imports between files, `__name__` |
-| 7. NumPy, pandas & Matplotlib | [`modules/7_numpy_pandas_matplotlib/`](modules/7_numpy_pandas_matplotlib/) | arrays, data frames, plots |
+| 7. NumPy, pandas & Matplotlib | [`modules/7_numpy_pandas_matplotlib/`](modules/7_numpy_pandas_matplotlib/) | arrays, data frames, plots, algorithms and Big O |
 | Extra Practice | [`modules/8_extra_practice/`](modules/8_extra_practice/) | exercises in three levels, with tests |
 
 ## Building the website
