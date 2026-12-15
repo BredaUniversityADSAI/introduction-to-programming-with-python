@@ -6,10 +6,39 @@ aliases:
   - 03_git_and_github.html
 ---
 
-At the end of [VS Code](04_vs_code.qmd#first-script) you changed the name in `hello.py` and saved the file. The earlier version is gone: saving replaces the file in storage. With one small script that doesn't matter, but in a project of many files you want to see what you changed, and go back to a version that worked. **Git** does this. On this page you install Git and record the history of `my-first-project` with it. You don't need an account or the internet for Git: it runs on your computer. This page takes about 25 minutes.
+Before you install anything, here are three situations that every programmer runs into. Choose what you would do in each.
+
+::: {.quiz data-answer="4"}
+Your script worked yesterday. Today you changed it in many places over a few hours, saving as you went. Now it gives an error, and you don't know which change caused it. You want yesterday's working version back. What do you do?
+
+- Press Ctrl+Z (Cmd+Z on macOS) until the old version is back. [Undo goes back one edit at a time, through hundreds of edits, and nothing shows you where yesterday's version starts. If you closed the file or VS Code in between, the undo history is gone.]{.feedback}
+- Delete the new code and write yesterday's version again from memory. [That takes long, and you can't be sure that you remember every line of the version that worked.]{.feedback}
+- Keep a copy of the file for every version: `script_v1.py`, `script_v2.py`, `script_final.py`. [This works if you remember to make a copy every time. After a few weeks you have dozens of files, and their names don't tell you what changed in each one or which one worked.]{.feedback}
+- Use version control with Git. [Right. Git keeps every version that you record, with a message that says what changed, and brings back any of them with one command. Section 5 shows how.]{.feedback}
+:::
+
+::: {.quiz data-answer="4"}
+You ask an AI coding agent, a program that writes and changes code for you, to add a feature to your project. It changes five files and says that it is done. Before you keep its work, you want to see exactly which lines it changed, and undo all of it if the result is wrong. What do you do?
+
+- Read the five files again from top to bottom. [You don't know exactly what the files looked like before, so you can't tell which lines are new. In long files you easily miss a changed line.]{.feedback}
+- Ask the agent to list the changes it made. [Its summary can be incomplete or wrong. And to undo the work, you depend on the agent to change everything back correctly.]{.feedback}
+- Run the program, and keep the changes if it works. [A program that runs can still contain changes that you didn't want, such as a removed check or a changed number. You only know what you keep when you have seen the changes.]{.feedback}
+- Use version control with Git. [Right. Record your project with Git before the agent starts. Then Git shows every line that the agent added or removed, and one command undoes all of it. Sections 4 and 5 show how.]{.feedback}
+:::
+
+::: {.quiz data-answer="4"}
+Your program gives a different result than it did a month ago. Someone changed a line: perhaps you, perhaps a teammate. You want to know which line changed, when, and why. What do you do?
+
+- Look at the date on which the file was last modified. [The date tells you when the file last changed, not which line changed or why. Every later change also replaces the date.]{.feedback}
+- Ask everyone who works on the project whether they remember. [After a month, nobody remembers every small change, and people who have left the project can't answer.]{.feedback}
+- Compare the file with an old copy that you emailed to yourself. [That shows what changed between two moments, if you have such a copy, but not when each change was made, by whom, or why.]{.feedback}
+- Use version control with Git. [Right. Git keeps the history of the project: every commit records who made it and when, says why in its message, and Git shows the lines that it changed. Sections 3 and 4 show how.]{.feedback}
+:::
+
+In all three situations you need a record of the versions of your files. Keeping that record is **version control**, and **Git** is the version control tool that most programmers use. You have already met the problem: at the end of [VS Code](04_vs_code.qmd#first-script) you changed the name in `hello.py` and saved the file, and the earlier version is gone, because saving replaces the file in storage. On this page you install Git and record the history of `my-first-project` with it. You don't need an account or the internet for Git: it runs on your computer. This page takes about 30 minutes.
 
 ::: {.column-margin}
-**Git** records the history of the files in a folder, so you can see what changed and go back to an earlier version.
+**Version control** is keeping a record of the versions of your files. **Git** is a version control tool: it records the history of the files in a folder, so you can see what changed and go back to an earlier version.
 :::
 
 ## 1. Snapshots of your project {#snapshots}
@@ -212,3 +241,5 @@ Git can do much more, such as working on several versions at once in branches. Y
 - Source Control in VS Code does the same with buttons.
 
 Next: [GitHub](06_github.qmd), where you put the repository online.
+
+<script src="../../assets/quiz.js"></script>
