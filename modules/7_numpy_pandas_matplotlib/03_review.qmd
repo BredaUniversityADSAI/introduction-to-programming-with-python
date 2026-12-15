@@ -16,13 +16,13 @@ You have calculated with NumPy arrays, worked with tables in pandas, made plots 
   - NumPy: an array holds many numbers of the same type. Its shape, such as `(2, 3)`, gives the number of rows and columns, and `reshape` changes it. You select values by index, by slice or with a condition, such as `a[a > 2]`. A calculation such as `a * 2` works on every value at once, without a loop: this is vectorization.
   - pandas: a DataFrame is a table with named columns, and each column is a Series. `df["age"]` selects a column, and a condition selects rows. `read_csv` loads a table from a file, `dropna` and `fillna` handle missing values, and `merge` combines two tables.
   - Matplotlib: `plt.plot` draws a line and `plt.scatter` draws points. A title, axis labels and a legend explain what the plot shows.
-- [Algorithms](02_algorithms.qmd): an algorithm is a finite series of precise steps that solves a problem. Linear search looks at the values of a list one by one: O(n). Binary search halves a sorted list with every look: O(log n). Measured times differ from run to run, so you repeat a measurement and report, for example, the minimum. The number of steps also depends on the input: the best, average and worst case. Big O notation describes how the number of steps (time complexity) or the extra memory (space complexity) grows with the size of the input n, without constant factors and smaller terms. Dijkstra's algorithm finds the shortest routes on a map.
+- [Algorithms](02_algorithms.qmd): an algorithm is a finite series of precise steps that solves a problem. Linear search looks at the values of a list one by one: O(n). Binary search halves a sorted list with every look: O(log n). Measured times differ from run to run, so you repeat a measurement and report, for example, the minimum. The number of steps also depends on the input: the best, average and worst case. Big O notation describes how the number of steps (time complexity) or the extra memory (space complexity) grows with the size of the input n, without constant factors and smaller terms. A faster implementation, such as a NumPy calculation instead of a loop, makes each step faster but keeps the Big O. Dijkstra's algorithm finds the shortest routes on a map.
 
 ## Back to DeepSeek-V3
 
-Look at `generate.py` again. It uses `torch`, a package for deep learning. Its tensors are arrays that work much like NumPy arrays, so the highlighted lines look familiar.
+Look at `generate.py` again. It uses `torch`, a package for deep learning. Its tensors are arrays that work much like NumPy arrays, so lines 54 to 67 look familiar. Lines 75 and 76 work with an ordinary Python list, and you can now say how much work they do.
 
-<details class="py-code-file" open data-highlight="54-56,67">
+<details class="py-code-file" open data-highlight="54-56,67,75-76">
 <summary>The full file: generate.py</summary>
 
 ```{#generate-py .python code-line-numbers="true" include="../../assets/deepseek-v3/generate.py"}
@@ -63,6 +63,38 @@ Two arguments are new: `dtype=torch.long` makes the values integers, and `device
 ### Selecting rows and columns
 
 Line 56 fills row `i` with the tokens of question `i`: `tokens[i, :len(t)]` selects row `i` and its first `len(t)` columns, as in NumPy, where the index before the comma selects rows and the index after it selects columns. Line 67 writes the next token of every question at once: `tokens[:, cur_pos]` selects the column `cur_pos` in all rows. This is vectorization: one line instead of a loop over the rows.
+
+### Searching a list twice
+
+Line 73 turns the tensor `tokens` into a list of lists with `tolist()`, so on lines 75 and 76 `toks` is an ordinary Python list of token numbers: the answer to one question. `eos_id` is the number of the end-of-sequence token, which the model generates when its answer is complete. Line 75 checks whether this token is in the list, and line 76 keeps only the tokens before it, with a slice:
+
+```python
+eos_id = 2
+toks = [15, 7, 42, 2, 9, 9]
+if eos_id in toks:
+    toks = toks[:toks.index(eos_id)]
+print(toks)
+```
+
+```{.py-expected}
+[15, 7, 42]
+```
+
+Both lines do a linear search. `eos_id in toks` looks at the tokens one by one until it finds `eos_id`, and `toks.index(eos_id)` starts again at the beginning to find its position, so the tokens up to `eos_id` are looked at twice. The slice then copies those tokens into a new list. Each of the three steps is O(n) for a list of n tokens, so the two lines together are O(n) as well: searching twice doubles the number of steps, a constant factor that Big O leaves out.
+
+::: {.callout-tip collapse="true"}
+## Can you write it with one search?
+`index` raises a `ValueError` when the value isn't in the list, so you can leave out the `in` check and catch the error instead, with `try` and `except` from the notebook on conditionals:
+
+```python
+try:
+    toks = toks[:toks.index(eos_id)]
+except ValueError:
+    pass
+```
+
+This searches the list once. The DeepSeek version is easier to read, and searching a few thousand tokens takes far less time than generating them with the model, so there is no reason to change it.
+:::
 
 ## Quiz
 

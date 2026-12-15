@@ -121,7 +121,7 @@ website:
         - href: modules/6_python_scripts/02_review.qmd
           text: "Review"
 
-    - section: "7. NumPy, pandas & Matplotlib"
+    - section: "7. Scientific Computing & Algorithms"
       href: modules/7_numpy_pandas_matplotlib/00_overview.qmd
       contents:
         - href: modules/7_numpy_pandas_matplotlib/01_numpy_pandas_matplotlib.ipynb

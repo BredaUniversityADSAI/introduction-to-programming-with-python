@@ -22,4 +22,4 @@ Work through the activities in order:
 
 ## After this module
 
-In Module 7 you calculate with arrays in NumPy, work with tables in pandas and make plots with Matplotlib. It starts with [NumPy, pandas & Matplotlib](../7_numpy_pandas_matplotlib/01_numpy_pandas_matplotlib.ipynb).
+In Module 7, Scientific Computing & Algorithms, you calculate with arrays in NumPy, work with tables in pandas and make plots with Matplotlib, and then compare algorithms with Big O notation. It starts with [NumPy, pandas & Matplotlib](../7_numpy_pandas_matplotlib/01_numpy_pandas_matplotlib.ipynb).

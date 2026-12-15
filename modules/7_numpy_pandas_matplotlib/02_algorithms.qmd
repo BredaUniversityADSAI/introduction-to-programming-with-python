@@ -246,7 +246,7 @@ Run the box a few times. The five times are different, and they change every tim
 - The first run is often slower, because the data has to be copied into the CPU's fast memory, the cache, first.
 - Python sometimes pauses the program to clean up memory that is no longer used.
 
-On another computer, all the times are different again. Python on this page also runs inside your web browser, which is slower than Python on your own computer.
+On another computer, all the times are different again. Python on this page also runs inside your web browser, which is often slower than Python on your own computer; how much slower depends on the code and on the browser.
 
 For the same code and the same input, the differences come from the computer, not from the code. So you repeat the measurement and summarize the times in one number. A common choice is the fastest time, the minimum, because it is the closest to what the code needs when nothing else interferes. Python's `timeit` module, which is made for timing small pieces of code, repeats the measurement for you, and its documentation recommends the minimum. The median, the middle value of the sorted times, is also used: one very fast or very slow run hardly changes it. Whichever you use, repeat the measurement and report how you measured.
 
@@ -256,7 +256,7 @@ The time also depends on the input. Linear search for the first value of the lis
 
 - The **best case** is the input that needs the fewest steps.
 - The **worst case** is the input that needs the most steps.
-- The **average case** is the average number of steps over all inputs of the same size. For a search, that is the average over all positions of the target.
+- The **average case** is the average number of steps over all inputs of the same size. For a search, that is the average over all positions of the target, if every position is equally likely.
 
 ::: {.column-margin}
 The **best case**, **worst case** and **average case** of an algorithm are the fewest steps, the most steps, and the average number of steps over all inputs of the same size.
@@ -267,7 +267,7 @@ In the figure, each bar is one target in a list of n values: the first value, th
 ::: {.algo-demo data-demo="cases"}
 :::
 
-For linear search, the best case is 1 look, the worst case is n looks, and the average case, for targets that are in the list, is (n + 1) / 2 looks: about half the list. Binary search also has a best case of 1 look, when the target is exactly in the middle, and a worst case of about log₂ n looks.
+For linear search, the best case is 1 look, the worst case is n looks, and the average case, for targets that are in the list and equally likely at every position, is (n + 1) / 2 looks: about half the list. Binary search also has a best case of 1 look, when the target is exactly in the middle, and a worst case of about log₂ n looks.
 
 Which case matters depends on the question:
 
@@ -304,10 +304,10 @@ What counts as one step is a choice, and it doesn't change the result much. Each
 - 500 steps, whatever n is, is O(1): constant time.
 
 ::: {.column-margin}
-**Big O notation** describes how the number of steps, or the memory, of an algorithm grows with n, without constant factors and smaller terms. O(n) means: it grows in proportion to n.
+**Big O notation** describes how the number of steps, or the memory, of an algorithm grows with n, without constant factors and smaller terms. O(n) means: it grows at most in proportion to n.
 :::
 
-Big O describes how the number of steps grows for large n, not the exact time. An O(n) algorithm with many operations per step can be slower than an O(n²) algorithm on a short list, but as n grows, the O(n) algorithm becomes the faster one. Strictly, O gives an upper limit: an O(n) algorithm never grows faster than in proportion to n.
+Big O describes how the number of steps grows for large n, not the exact time. An O(n) algorithm with many operations per step can be slower than an O(n²) algorithm on a short list, but as n grows, the O(n) algorithm becomes the faster one. Strictly, Big O gives an upper limit for large n: an O(n) algorithm grows at most in proportion to n. Binary search is therefore also O(n), but O(log n) describes it better, and programmers usually give the smallest class that fits.
 
 These are the classes you meet most often:
 
@@ -325,7 +325,7 @@ In the figure, choose the classes to compare and move the slider to change the l
 ::: {.algo-demo data-demo="growth"}
 :::
 
-For small n, the curves are close together. Up to n = 4, 2ⁿ is not even larger than n². From n = 5 on, 2ⁿ grows past n², and at n = 30 it is more than one billion.
+For small n, the curves are close together. For n = 2, 3 and 4, 2ⁿ is not larger than n²: 4 = 4, 8 < 9 and 16 = 16. From n = 5 on, 2ⁿ grows past n², and at n = 30 it is more than one billion.
 
 The number of steps becomes a time when you know how long one step takes. In the next figure, one step takes one microsecond, a millionth of a second. Move the slider to change n.
 
@@ -355,7 +355,7 @@ The worst case is a list without duplicates. For n values, the comparison in the
 
 ### Exercise: a faster duplicate check
 
-Write a version that is O(n). Go through the list once, and keep the values you have already seen in a set. Looking up a value in a set takes constant time, on average, so each value costs a constant number of steps.
+Write a version that takes O(n) time on average. Go through the list once, and keep the values you have already seen in a set. Looking up a value in a set takes constant time, on average, so each value costs a constant number of steps.
 
 ```{pyodide}
 #| exercise: ex_duplicates
@@ -420,9 +420,24 @@ An algorithm needs 4n + 100 steps for an input of size n. What is its Big O?
 - O(1) [The number of steps grows with n, so it isn't constant.]{.feedback}
 :::
 
+### Faster code with the same Big O
+
+In the [NumPy notebook](01_numpy_pandas_matplotlib.ipynb#vectorization), the BMI calculation on NumPy arrays was much faster than the `for` loop over the lists. Both versions do one calculation for each of the n people, so both are O(n). NumPy runs each step as compiled code, so each step takes less time, but the number of steps stays the same. The same holds for `target in numbers` and `linear_search` in section 2.
+
+Big O leaves out constant factors, and a faster implementation changes only the constant factor. There are four common ways to make code faster:
+
+| Approach | Example | Big O |
+|---|---|---|
+| A better algorithm | linear search → binary search, on a sorted list | O(n) → O(log n) |
+| A better data structure | nested loops → a set, in the duplicate check | O(n²) → O(n) on average |
+| A faster implementation | a loop over a list → a calculation on a NumPy array | stays the same |
+| Faster hardware | a faster CPU, or a GPU for calculations that can run in parallel | stays the same |
+
+The first two change how the time grows with n, so they matter more as the data grows. The last two make every step faster by about the same factor. In practice you often combine them.
+
 ## 8. Space complexity
 
-Besides time, an algorithm uses memory. The **space complexity** of an algorithm describes how the memory that it needs grows with the size of the input, n. It usually counts only the extra memory, on top of the input itself, and it uses the same Big O notation.
+Besides time, an algorithm uses memory. The **space complexity** of an algorithm describes how the memory that it needs grows with the size of the input, n. It usually counts only the extra memory, on top of the input itself, which is also called auxiliary space, and it uses the same Big O notation.
 
 ::: {.column-margin}
 The **space complexity** of an algorithm describes how the extra memory that it needs grows with the size of the input, n.
@@ -434,7 +449,7 @@ The **space complexity** of an algorithm describes how the extra memory that it 
 - `has_duplicates_set` keeps a set of up to n values: O(n).
 - A table with the distances between every two of n cities has n × n cells: O(n²).
 
-Often you can trade time for memory, or the other way around. The two duplicate checks show this: `has_duplicates` needs O(n²) time and O(1) extra memory, and `has_duplicates_set` needs O(n) time and O(n) extra memory. For a list of one million numbers, the set version is much faster, and a set of one million numbers fits easily in the memory of a laptop. With billions of values, or on a small device with little memory, the nested loops can be the better choice. [The Landscape](../2_infrastructure/01_landscape.qmd#performance) mentions the same trade-off: answers kept in memory save computing time.
+Often you can trade time for memory, or the other way around. The two duplicate checks show this: `has_duplicates` needs O(n²) time and O(1) extra memory, and `has_duplicates_set` needs O(n) time on average and O(n) extra memory. For a list of one million numbers, the set version is much faster, and a set of one million numbers fits easily in the memory of a laptop. With billions of values, or on a small device with little memory, the nested loops can be the better choice. [The Landscape](../2_infrastructure/01_landscape.qmd#performance) mentions the same trade-off: answers kept in memory save computing time.
 
 ::: {.quiz .quiz-check data-answer="2"}
 A function returns a new list that holds every value of its input list, doubled. What is its space complexity?
@@ -454,7 +469,7 @@ The shortest route is a problem on a **graph**: a set of points, called nodes, c
 A **graph** is a set of nodes connected by edges. On a road map, the nodes are places and the edges are roads, each with a length.
 :::
 
-**Dijkstra's algorithm** solves this problem much faster. It starts at the starting place, at distance 0, and repeats one step: of the places that are not finished yet, it takes the one closest to the start and marks it as finished. Then it checks every road from that place. When a road leads to another place by a shorter route than the best route known so far, it remembers the new distance. Because the algorithm always finishes the closest place first, no shorter route to a finished place can turn up later.
+**Dijkstra's algorithm** solves this problem much faster. It starts at the starting place, at distance 0, and repeats one step: of the places that are not finished yet, it takes the one closest to the start and marks it as finished. Then it checks every road from that place. When a road leads to another place by a shorter route than the best route known so far, it remembers the new distance. Because the algorithm always finishes the closest place first, no shorter route to a finished place can turn up later. This reasoning needs every edge to have a length of zero or more, which is true for roads. On a graph where some edges have negative values, Dijkstra's algorithm can give wrong answers, and other algorithms are used.
 
 ::: {.column-margin}
 **Dijkstra's algorithm** finds the shortest routes from a starting point to all other points of a graph. At each step, it finishes the unfinished point that is closest to the start.
@@ -483,6 +498,15 @@ CWI is also the institute where Guido van Rossum started writing Python, in Dece
 :::
 :::
 
+### Algorithms in artificial intelligence
+
+The ideas on this page come back when you work on machine learning and AI. You don't need to know the following algorithms yet; they show where the same questions about time and memory appear:
+
+- Nearest-neighbor search finds the observations in a data set that are most similar to a new one, for example to guess the category of the new one from the categories of its neighbors. Comparing the new observation with every observation is a linear search, O(n) for each question, so large data sets use data structures that avoid most of the comparisons.
+- Gradient descent trains most machine learning models, including neural networks. It repeats a small step that lowers the model's error, thousands or millions of times, so the time of one step matters.
+- A\* search is Dijkstra's algorithm with an estimate of the remaining distance, which lets it finish fewer places. Games and robots use it to plan routes.
+- Caching keeps results in memory so that they don't have to be calculated again, the trade of memory for time from section 8. Language models such as DeepSeek-V3 keep intermediate results for the tokens they have already processed, so that each new token doesn't repeat that work.
+
 ## Review
 
 ::: {.quiz data-answer="3"}
@@ -507,6 +531,55 @@ Algorithm A is O(n) and algorithm B is O(n²). Both solve the same problem. Whic
 - B, because n² is a larger number. [A larger Big O means more steps, so a slower algorithm for large n.]{.feedback}
 - A [Right. For large n, n² grows much faster than n. For a very short list, B could still be faster.]{.feedback}
 - Neither: Big O says nothing about speed. [Big O doesn't give the exact time, but it does say how the number of steps grows with n.]{.feedback}
+:::
+
+### Exercise: two numbers that add up to a total
+
+This exercise has no code to complete: you write the whole function yourself. Write a function `has_pair_with_sum(values, total)` that returns `True` when two values at different positions in the list add up to `total`, and `False` otherwise. For `[3, 9, 1, 7]` and a total of 16, the answer is `True`, because 9 + 7 = 16. For a total of 5, it is `False`.
+
+Write a first version with two nested loops, as in `has_duplicates`. Then write a second version that goes through the list only once, with a set, as in `has_duplicates_set`. What is the time complexity of each version?
+
+```{pyodide}
+#| exercise: ex_pair_sum
+def has_pair_with_sum(values, total):
+    # Write your code here
+    return False
+
+print(has_pair_with_sum([3, 9, 1, 7], 16))
+print(has_pair_with_sum([3, 9, 1, 7], 5))
+print(has_pair_with_sum([5], 10))
+print(has_pair_with_sum([5, 5], 10))
+```
+
+::: {.hint exercise="ex_pair_sum"}
+The nested loops can compare every value with every value after it, as `has_duplicates` does, and check whether the two add up to `total`. For the version with a set: when you reach a value, the value that would complete the pair is `total - value`. Check whether that value is in the set of values you have already seen, and then add the current value to the set. The last two lines should print `False` and `True`: a single 5 can't be used twice.
+:::
+
+::: {.solution exercise="ex_pair_sum"}
+```python
+def has_pair_with_sum(values, total):
+    for i in range(len(values)):
+        for j in range(i + 1, len(values)):
+            if values[i] + values[j] == total:
+                return True
+    return False
+
+def has_pair_with_sum_set(values, total):
+    seen = set()
+    for value in values:
+        if total - value in seen:
+            return True
+        seen.add(value)
+    return False
+
+print(has_pair_with_sum([3, 9, 1, 7], 16))
+print(has_pair_with_sum_set([3, 9, 1, 7], 16))
+print(has_pair_with_sum_set([3, 9, 1, 7], 5))
+print(has_pair_with_sum_set([5], 10))
+print(has_pair_with_sum_set([5, 5], 10))
+```
+
+The version with nested loops is O(n²) time and O(1) extra memory. The version with a set is O(n) time on average and O(n) extra memory: the same trade-off as for the two duplicate checks. The set version checks for `total - value` before it adds `value`, so a value is never paired with itself.
 :::
 
 ## Next

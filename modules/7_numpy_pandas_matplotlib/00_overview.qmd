@@ -1,5 +1,5 @@
 ---
-title: "Module 7: NumPy, pandas & Matplotlib"
+title: "Module 7: Scientific Computing & Algorithms"
 ---
 
 In this module you use three packages that most data science projects in Python use: NumPy calculates with arrays of numbers, pandas works with tables, and Matplotlib makes plots. Then you learn how to compare algorithms: how the time and memory that a program needs grow with the amount of data.
