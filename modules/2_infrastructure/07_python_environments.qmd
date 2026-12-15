@@ -1,0 +1,152 @@
+---
+title: "Python Environments & Packages"
+---
+
+Since [VS Code](04_vs_code.qmd#first-script) you have run `hello.py` with `uv run`. This page explains what uv does: it gives each project its own Python with its own packages, and it records which packages a project needs, so that anyone can install the same ones. You add a package to `my-first-project` and commit the files that describe its environment. This page takes about 20 minutes.
+
+## 1. Python and packages {#packages}
+
+Python comes with the **standard library**: modules that every Python installation has, such as `os` and `sys`, which you imported on [Computer Literacy](02_computer_literacy.qmd#cpu). Everything else comes in **packages**: code that other people wrote and published for anyone to use. Most are on [PyPI](https://pypi.org/), the Python Package Index, which holds hundreds of thousands of them. In this course you use, for example, `requests` to get data from the internet (Module 5), and NumPy, pandas and Matplotlib for data (Module 7).
+
+::: {.column-margin}
+The **standard library** comes with Python. A **package** is code that you install in addition, usually from PyPI.
+:::
+
+A package is not part of Python, so you have to install it before you can import it. And packages change: a new version of a package can work differently from the version your code was written for.
+
+## 2. One environment per project {#environments}
+
+Imagine two projects on one computer. One was written for Python 3.12 and an older version of NumPy; the other needs Python 3.14 and a newer NumPy. If all packages were installed in one place, there could only be one version of NumPy, and one of the projects would break.
+
+So each project gets its own **virtual environment**: a folder `.venv` in the project folder, with a Python and the packages of that project. Packages that you install for one project don't change another.
+
+::: {.column-margin}
+A **virtual environment** is a folder (`.venv`) with a Python and the packages of one project.
+:::
+
+```{=html}
+<div class="sd-envs" role="img" aria-label="uv manages two projects. Project A has its own .venv with Python 3.12 and NumPy 1.26; project B has its own .venv with Python 3.14 and NumPy 2.5.">
+  <div class="sd-box sd-box-main sd-envs-uv"><strong>uv</strong></div>
+  <div class="sd-envs-row">
+    <div class="sd-box"><strong>Project A</strong><span>main.py, pyproject.toml, uv.lock</span><div class="sd-venv"><code>.venv</code><br>Python 3.12<br>NumPy 1.26</div></div>
+    <div class="sd-box"><strong>Project B</strong><span>main.py, pyproject.toml, uv.lock</span><div class="sd-venv"><code>.venv</code><br>Python 3.14<br>NumPy 2.5</div></div>
+  </div>
+</div>
+```
+
+uv creates these environments, installs Python and packages into them, and runs your code in the right one. When you type `uv run hello.py` in a project, uv uses the environment of that project.
+
+## 3. Make your folder a project {#uv-init}
+
+In the VS Code terminal, in `my-first-project`:
+
+```bash
+uv init --bare
+```
+
+uv creates one file, `pyproject.toml`, which describes the project. Open it in the editor:
+
+```toml
+[project]
+name = "my-first-project"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = []
+```
+
+`requires-python` says which Python versions the project works with (your number can differ), and `dependencies` lists the packages that the project needs: none yet.
+
+## 4. Add a package {#uv-add}
+
+Create a new file `fetch.py` in the project, with this code, and save it:
+
+```python
+import requests
+
+response = requests.get("https://www.python.org")
+print(response.status_code)
+```
+
+The script uses `requests` to send a request to the server of python.org, as a browser does ([Computer Literacy](02_computer_literacy.qmd#network)), and prints the status code of the response. Run it:
+
+```bash
+uv run fetch.py
+```
+
+```{.py-expected}
+ModuleNotFoundError: No module named 'requests'
+```
+
+The environment of the project has no packages yet. Add `requests`:
+
+```bash
+uv add requests
+uv run fetch.py
+```
+
+`uv add` downloads `requests` and the packages that it needs itself, and installs them in `.venv`. Now the script prints `200`, the code with which a server says that the request worked. `pyproject.toml` now lists the package (your version number can differ):
+
+```toml
+dependencies = [
+    "requests>=2.34.2",
+]
+```
+
+## 5. What to commit {#commit-environment}
+
+uv made three things:
+
+| File or folder | What it holds | In Git? |
+|---|---|---|
+| `pyproject.toml` | the project and the packages it needs | yes |
+| `uv.lock` | the exact version of every package that uv installed | yes |
+| `.venv` | the environment: Python and the installed packages | no |
+
+Run `git status`. It lists `fetch.py`, `pyproject.toml` and `uv.lock`, but not `.venv`. A `.venv` can hold hundreds of megabytes, and it only works on the computer where it was made, so it doesn't belong in Git. uv puts a file `.gitignore` in it, which tells Git to ignore the folder. A **`.gitignore`** file lists files and folders that Git doesn't track. Projects usually have one in the project folder, for files that programs generate and for files with secrets, such as passwords.
+
+::: {.column-margin}
+A **`.gitignore`** file lists the files and folders that Git ignores.
+:::
+
+Commit the three files and push them:
+
+```bash
+git add fetch.py pyproject.toml uv.lock
+git commit -m "Fetch python.org with requests"
+git push
+```
+
+## 6. Recreate the environment {#uv-sync}
+
+`pyproject.toml` and `uv.lock` are enough to make the environment again, on any computer. Try it: delete `.venv` and let uv build it again.
+
+::: {.panel-tabset group="os"}
+
+### <i class="bi bi-windows" aria-hidden="true"></i> Windows
+
+```powershell
+Remove-Item -Recurse .venv
+uv sync
+uv run fetch.py
+```
+
+### <i class="bi bi-apple" aria-hidden="true"></i> macOS and Linux
+
+```bash
+rm -r .venv
+uv sync
+uv run fetch.py
+```
+
+:::
+
+`uv sync` reads `uv.lock` and installs exactly those versions, so the script prints `200` again. This is how a project is shared: the repository holds the code, `pyproject.toml` and `uv.lock`, and everyone who clones it runs `uv sync`. On the next page you do this with the course.
+
+## In short {#summary}
+
+- The standard library comes with Python; packages, from PyPI, you install yourself.
+- Each project has its own virtual environment, `.venv`, with its own Python and packages.
+- `uv add` adds a package to the project, `uv run` runs code in the project's environment, and `uv sync` builds the environment from `uv.lock`.
+- Commit `pyproject.toml` and `uv.lock`, not `.venv`. A `.gitignore` file tells Git which files to ignore.
+
+Next: [Set Up Your Course](08_set_up_your_course.qmd), where you put all the tools of this module together.

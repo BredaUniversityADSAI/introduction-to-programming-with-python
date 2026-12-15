@@ -1,0 +1,140 @@
+---
+title: "VS Code"
+---
+
+In Module 1 you wrote code in Colab notebooks. On this page you install a code editor, VS Code, and uv, a tool that installs and runs Python. Then you open `my-first-project` from [The Terminal](03_terminal.qmd#try-it) in VS Code, write your first Python script in it and run it on your own computer. This page takes about 20 minutes.
+
+## 1. Where people write code {#ways-to-write-code}
+
+There are several kinds of programs for writing code. You have used the first one:
+
+| Kind | Examples | What you get |
+|---|---|---|
+| Notebook | Colab, Jupyter | cells with code, text and output in one document |
+| Text editor | Notepad, TextEdit | plain text files, without any help for code |
+| Code editor | VS Code | files with colored code, error marks, a terminal, and extensions for more |
+| IDE (integrated development environment) | PyCharm | a code editor with all tools for one language built in |
+
+The kinds overlap: VS Code with a few extensions works much like an IDE, and it also opens notebooks, which you do from Module 3 on. Most Python programmers use a code editor or an IDE. This course uses VS Code, which is free and runs on Windows, macOS and Linux.
+
+A code editor is not Python. It edits files and helps you to write them. To run a Python file, you need the Python interpreter, the program that reads your code and carries it out ([Computer Literacy](02_computer_literacy.qmd#os)). Colab had one on its computer; your own computer needs one too. uv installs it for you.
+
+## 2. Install VS Code {#install-vs-code}
+
+Download VS Code from [code.visualstudio.com](https://code.visualstudio.com/download) and install it with the default options, unless it is already on your computer. Then open VS Code to check that it works.
+
+## 3. Install uv {#install-uv}
+
+uv installs Python and runs your scripts with it, so you don't need to install Python yourself. [Python Environments & Packages](07_python_environments.qmd) explains what else it does. Open a terminal, as on [The Terminal](03_terminal.qmd#open-a-terminal), and check whether uv is installed:
+
+```bash
+uv --version
+```
+
+If you see a version number, such as `uv 0.11.7`, uv is installed: go to step 4. If the terminal says that `uv` is not found or not recognized, install it:
+
+::: {.panel-tabset group="os"}
+
+### <i class="bi bi-windows" aria-hidden="true"></i> Windows
+
+In PowerShell:
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+### <i class="bi bi-apple" aria-hidden="true"></i> macOS
+
+In Terminal:
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+### <i class="bi bi-ubuntu" aria-hidden="true"></i> Linux
+
+In the terminal:
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+:::
+
+The installer adds uv to the PATH, so close the terminal, open a new one and check with `uv --version` that uv now works. Other ways to install uv are in the [uv documentation](https://docs.astral.sh/uv/getting-started/installation/).
+
+## 4. Open your project folder {#open-folder}
+
+In VS Code, choose "File" > "Open Folder…" and select `my-first-project` in your home folder. If VS Code asks whether you trust the authors of the files in this folder, click "Yes, I trust the authors": you are the author.
+
+VS Code always works in a folder: your project. These are the parts of its window that you use in this course:
+
+```{=html}
+<figure class="vs-window" aria-label="A drawing of the VS Code window with the folder my-first-project open: the activity bar on the left, the Explorer with hello.py, the editor with two lines of Python, and the terminal below it, where uv run hello.py printed Hello, Ada">
+  <div class="vs-title">my-first-project — Visual Studio Code</div>
+  <div class="vs-body">
+    <div class="vs-activity">
+      <i class="bi bi-files" aria-hidden="true"></i>
+      <span class="vs-icon"><i class="bi bi-diagram-2" aria-hidden="true"></i><b class="vs-num">4</b></span>
+      <span class="vs-icon"><i class="bi bi-grid" aria-hidden="true"></i><b class="vs-num">5</b></span>
+    </div>
+    <div class="vs-explorer">
+      <div class="vs-head">Explorer <b class="vs-num">1</b></div>
+      <div class="vs-folder"><i class="bi bi-chevron-down" aria-hidden="true"></i> MY-FIRST-PROJECT</div>
+      <div class="vs-file"><i class="bi bi-filetype-py" aria-hidden="true"></i> hello.py</div>
+    </div>
+    <div class="vs-main">
+      <div class="vs-editor">
+        <div class="vs-tab">hello.py <b class="vs-num">2</b></div>
+<pre><span class="ln">1</span>name = <span class="s">"Ada"</span>
+<span class="ln">2</span><span class="f">print</span>(<span class="s">"Hello,"</span>, name)</pre>
+      </div>
+      <div class="vs-panel">
+        <div class="vs-head">Terminal <b class="vs-num">3</b></div>
+<pre><span class="p">my-first-project %</span> uv run hello.py
+Hello, Ada</pre>
+      </div>
+    </div>
+  </div>
+</figure>
+```
+
+1. The Explorer shows the files and folders of your project. "View" > "Explorer" opens it.
+2. The editor shows the file you work on. Each open file gets a tab.
+3. The terminal runs commands, in the project folder. "Terminal" > "New Terminal" opens it.
+4. Source Control shows your changes for Git, from the [Git](05_git.qmd) page on.
+5. Extensions add features to VS Code, such as support for notebooks.
+
+## 5. Write and run a script {#first-script}
+
+1. In the Explorer, hover over the project name and click the "New File…" icon. Name the file `hello.py`: the extension `.py` tells VS Code that this is a Python **script**, a file of Python code.
+2. Type the two lines of the drawing above into the editor:
+
+   ```python
+   name = "Ada"
+   print("Hello,", name)
+   ```
+
+3. Save the file with Ctrl+S (Windows, Linux) or Cmd+S (macOS). A white dot on the tab means that the file has unsaved changes.
+4. Open a terminal in VS Code with "Terminal" > "New Terminal". It is the same kind of terminal as on the previous page, and it starts in the project folder: the prompt shows `my-first-project`.
+5. Run the script:
+
+   ```bash
+   uv run hello.py
+   ```
+
+::: {.column-margin}
+A **script** is a file of Python code, with the extension `.py`. You run it from beginning to end.
+:::
+
+If your computer has no Python yet, uv first downloads it, which takes a few seconds. Then the script runs and prints `Hello, Ada`. `uv run` runs the file with Python. Unlike a notebook, a script always runs from the first line to the last.
+
+Now change `"Ada"` into your own name and run `uv run hello.py` again (the Up arrow brings the command back). If the output still says `Ada`, you forgot to save: `uv run` runs the file in storage, not the text in the editor. Save, and run it again.
+
+## In short {#summary}
+
+- A code editor edits files and helps you to write code; the Python interpreter runs them. uv installs Python and runs scripts with it.
+- VS Code works in a project folder: the Explorer shows its files, the editor shows one file, and the terminal runs commands in the folder.
+- Save a file before you run it: `uv run hello.py` runs the saved file.
+
+Next: [Git](05_git.qmd), where you record the versions of `hello.py`.

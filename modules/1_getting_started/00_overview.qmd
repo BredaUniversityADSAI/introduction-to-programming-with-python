@@ -25,4 +25,4 @@ Work through the activities in order:
 
 ## After this module
 
-In Module 2 you learn about your computer and the tools around Python, and you set up your computer for the rest of the course. It starts with [The Landscape](../2_infrastructure/01_landscape.qmd).
+In Module 2 you learn about your computer and the tools of software development, and you set up your own copy of the course, in which you work from Module 3 on. It starts with [The Landscape](../2_infrastructure/01_landscape.qmd).

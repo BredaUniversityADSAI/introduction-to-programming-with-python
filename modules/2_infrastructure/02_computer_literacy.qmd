@@ -6,9 +6,9 @@ aliases:
   - 01_computer_literacy.html
 ---
 
-In Module 1 you wrote your first programs. [The Landscape](01_landscape.qmd) gave you an overview of what building software involves besides Python; this page goes deeper into the first areas on that map: the hardware, the operating system and the network. It explains what happens inside the computer that runs your programs, and the words you need for the rest of the course: in [Set Up Your Computer](04_set_up_your_computer.qmd) you install tools from a terminal, and in Module 5 your programs read files and get data from the internet. You don't need to remember everything at once; come back to this page when you need it.
+In Module 1 you wrote your first programs. [The Landscape](01_landscape.qmd) gave you an overview of what building software involves besides Python; this page goes deeper into the first areas on that map: the hardware, the operating system and the network. It explains what happens inside the computer that runs your programs, and the words you need for the rest of the course: on [The Terminal](03_terminal.qmd) you move through files and folders with typed commands, and in Module 5 your programs read files and get data from the internet. You don't need to remember everything at once; come back to this page when you need it.
 
-You can try the Python examples on this page in a Colab notebook: open one of your notebooks, add a code cell with "+ Code" and paste the example into it. You can try the terminal commands on your own computer.
+You can try the Python examples on this page in a Colab notebook: open one of your notebooks, add a code cell with "+ Code" and paste the example into it.
 
 ## 1. The parts of a computer {#hardware}
 
@@ -134,7 +134,7 @@ The **operating system** is the software that manages the hardware and runs all 
 The **operating system** (Windows, macOS, Linux) manages the hardware and runs the other programs.
 :::
 
-Python is also a program. When you run your code, the Python **interpreter** reads it line by line and asks the operating system and the CPU to do the work. Python runs on Windows, macOS and Linux, and most Python code works the same on all three. The differences you meet in this course are in file paths and in terminal commands, both explained below.
+Python is also a program. When you run your code, the Python **interpreter** reads it line by line and asks the operating system and the CPU to do the work. Python runs on Windows, macOS and Linux, and most Python code works the same on all three. The differences you meet in this course are in file paths, explained below, and in terminal commands, explained on [The Terminal](03_terminal.qmd).
 
 ## 3. Files and folders {#files}
 
@@ -182,7 +182,7 @@ macOS uses forward slashes (`/`) and has no drive letters: there is one tree, wh
 
 :::
 
-Python accepts forward slashes on all operating systems, so the course uses them in code. Paths such as `/Users/ada/Documents/notes.txt` are **absolute**: they start at the top of the tree. In Module 5 you also meet **relative** paths, which start at the folder your program runs in.
+Python accepts forward slashes on all operating systems, so the course uses them in code. Paths such as `/Users/ada/Documents/notes.txt` are **absolute**: they start at the top of the tree. [The Terminal](03_terminal.qmd#working-directory) explains relative paths, which start at the folder you work in.
 
 ### File names and extensions {#extensions}
 
@@ -214,185 +214,7 @@ with open("hello.txt") as file:
 
 The file is saved in the storage of the Colab computer, in the folder `/content`. Click the folder icon in the left bar of Colab to see it. Like your variables, it is deleted when Colab stops your notebook.
 
-## 4. The terminal {#terminal}
-
-### Clicking or typing {#gui-and-terminal}
-
-Usually you work with a computer through a **graphical user interface** (GUI): windows, icons and a mouse. In File Explorer on Windows or Finder on macOS you open a folder by double-clicking it, and make a new folder with a right-click.
-
-A **terminal** (or command line) does the same with typed text. You type a command, press Enter, and the computer answers with text. Both show the same files and folders:
-
-::: {.column-margin}
-A **terminal** is a program in which you control the computer by typing commands.
-:::
-
-```{=html}
-<div class="cl-compare">
-  <figure class="cl-files" aria-label="A file manager showing the folder practice with one file, hello.txt">
-    <div class="cl-window-bar"><span></span><span></span><span></span><em>practice</em></div>
-    <ul>
-      <li><i class="bi bi-file-earmark-text" aria-hidden="true"></i> hello.txt</li>
-      <li><i class="bi bi-file-earmark-code" aria-hidden="true"></i> greeting.py</li>
-      <li><i class="bi bi-folder-fill" aria-hidden="true"></i> data</li>
-    </ul>
-    <figcaption>File Explorer or Finder</figcaption>
-  </figure>
-  <figure class="cl-terminal" aria-label="A terminal listing the same folder">
-    <div class="cl-window-bar"><span></span><span></span><span></span><em>Terminal</em></div>
-<pre><span class="p">practice %</span> <span class="c">ls</span>
-data        greeting.py hello.txt
-<span class="p">practice %</span> </pre>
-    <figcaption>Terminal</figcaption>
-  </figure>
-</div>
-```
-
-Programmers use the terminal a lot, for several reasons:
-
-- Many programming tools have no windows or buttons, only commands. In [Set Up Your Computer](04_set_up_your_computer.qmd) you install and use uv and Git this way.
-- A command is exact and easy to share: a web page can tell you to type `uv sync`, instead of describing ten clicks with screenshots.
-- Commands can be repeated and combined, and programs can run them for you.
-- Servers on the internet, such as the computers Colab lends you, often have no screen at all. You control them with commands.
-
-### What is a command? {#commands}
-
-A **command** is the name of a program, often followed by **arguments**: extra information for the program, separated by spaces. When you press Enter, the program runs, shows its output and stops. Then the terminal shows the **prompt** again: the text before the cursor, which shows that it waits for your next command, and in which folder you are.
-
-::: {.column-margin}
-A **command** is a program name followed by arguments. The **prompt** shows that the terminal waits for a command.
-:::
-
-This works like a function call in Python:
-
-| | Name | Argument |
-|---|---|---|
-| Python | `print` | `("Hello")` |
-| Terminal | `mkdir` | `practice` |
-
-`mkdir practice` runs the program `mkdir` ("make directory") with the argument `practice`: it makes a new folder called practice.
-
-### Open a terminal {#open-a-terminal}
-
-::: {.panel-tabset group="os"}
-
-### <i class="bi bi-windows" aria-hidden="true"></i> Windows
-
-Click Start, type `PowerShell` and open "Windows PowerShell". Use PowerShell, not the older "Command Prompt", which uses other names for the commands below.
-
-### <i class="bi bi-apple" aria-hidden="true"></i> macOS
-
-Press Cmd+Space, type `Terminal` and press Enter.
-
-### <i class="bi bi-ubuntu" aria-hidden="true"></i> Linux
-
-Press Ctrl+Alt+T (on Ubuntu), or search your applications for "Terminal".
-
-:::
-
-The terminal always works in one folder, the **working directory**. When it opens, that is your home folder. Commands that create, list or open files work in the working directory, unless you give a path.
-
-::: {.column-margin}
-The **working directory** is the folder in which the terminal (or a program) works.
-:::
-
-### The commands you need {#must-know-commands}
-
-These commands work in the macOS and Linux terminal and in Windows PowerShell:
-
-| Command | What it does |
-|---|---|
-| `pwd` | print the working directory: where am I? |
-| `ls` | list the files and folders in the working directory |
-| `cd practice` | change directory: go into the folder `practice` |
-| `cd ..` | go up one folder (`..` means the folder above) |
-| `cd ~` | go to your home folder |
-| `mkdir practice` | make a new folder `practice` |
-| `echo "Hi" > notes.txt` | write the text `Hi` into the file `notes.txt` |
-| `cat notes.txt` | show the contents of a file |
-| `rm notes.txt` | remove a file |
-| `clear` | clear the screen |
-
-Some keys save you a lot of typing:
-
-- Tab completes a file or folder name: type `cd pra` and press Tab.
-- The Up arrow brings back your previous commands.
-- Ctrl+C stops a command that runs too long.
-
-::: {.callout-warning}
-## `rm` doesn't use the Recycle Bin or Trash
-
-A file you remove with `rm` is gone immediately. Check the name before you press Enter.
-:::
-
-### Try it {#try-it}
-
-Open a terminal and type the commands below, one at a time: type the text after the prompt and press Enter. You make a folder with a file in it, look at it, and remove both again.
-
-::: {.panel-tabset group="os"}
-
-### <i class="bi bi-windows" aria-hidden="true"></i> Windows
-
-```{=html}
-<figure class="cl-terminal cl-terminal-wide" aria-label="A PowerShell session">
-<div class="cl-window-bar"><span></span><span></span><span></span><em>Windows PowerShell</em></div>
-<pre><span class="p">PS C:\Users\ada&gt;</span> <span class="c">pwd</span>
-
-Path
-----
-C:\Users\ada
-
-<span class="p">PS C:\Users\ada&gt;</span> <span class="c">mkdir practice</span>
-<span class="p">PS C:\Users\ada&gt;</span> <span class="c">cd practice</span>
-<span class="p">PS C:\Users\ada\practice&gt;</span> <span class="c">echo "Hello from the terminal" &gt; hello.txt</span>
-<span class="p">PS C:\Users\ada\practice&gt;</span> <span class="c">ls</span>
-
-    Directory: C:\Users\ada\practice
-
-Mode                 LastWriteTime         Length Name
-----                 -------------         ------ ----
--a----        10-12-2026     15:20             52 hello.txt
-
-<span class="p">PS C:\Users\ada\practice&gt;</span> <span class="c">cat hello.txt</span>
-Hello from the terminal
-<span class="p">PS C:\Users\ada\practice&gt;</span> <span class="c">explorer .</span>
-<span class="p">PS C:\Users\ada\practice&gt;</span> <span class="c">cd ..</span>
-<span class="p">PS C:\Users\ada&gt;</span> <span class="c">rm practice\hello.txt</span>
-<span class="p">PS C:\Users\ada&gt;</span> <span class="c">rmdir practice</span></pre>
-</figure>
-```
-
-(`mkdir` also prints a short table about the new folder; you can ignore it.)
-
-### <i class="bi bi-apple" aria-hidden="true"></i> macOS and Linux
-
-```{=html}
-<figure class="cl-terminal cl-terminal-wide" aria-label="A terminal session on macOS">
-<div class="cl-window-bar"><span></span><span></span><span></span><em>Terminal</em></div>
-<pre><span class="p">ada@laptop ~ %</span> <span class="c">pwd</span>
-/Users/ada
-<span class="p">ada@laptop ~ %</span> <span class="c">mkdir practice</span>
-<span class="p">ada@laptop ~ %</span> <span class="c">cd practice</span>
-<span class="p">ada@laptop practice %</span> <span class="c">echo "Hello from the terminal" &gt; hello.txt</span>
-<span class="p">ada@laptop practice %</span> <span class="c">ls</span>
-hello.txt
-<span class="p">ada@laptop practice %</span> <span class="c">cat hello.txt</span>
-Hello from the terminal
-<span class="p">ada@laptop practice %</span> <span class="c">open .</span>
-<span class="p">ada@laptop practice %</span> <span class="c">cd ..</span>
-<span class="p">ada@laptop ~ %</span> <span class="c">rm practice/hello.txt</span>
-<span class="p">ada@laptop ~ %</span> <span class="c">rmdir practice</span></pre>
-</figure>
-```
-
-On Linux, use `xdg-open .` instead of `open .`.
-
-:::
-
-Some commands print nothing: `cd` and `rm` (and `mkdir` on macOS and Linux) do their work silently, and the prompt appears again. `explorer .` (Windows) and `open .` (macOS) open the working directory (`.` means "this folder") in File Explorer or Finder: there you see the same `hello.txt`, in the graphical interface. `rmdir` removes an empty folder.
-
-In a Colab code cell you can run terminal commands too, on the Colab computer: put an exclamation mark before the command, as in `!pwd` or `!ls`.
-
-## 5. Networks and the internet {#network}
+## 4. Networks and the internet {#network}
 
 A **network** connects computers, so that they can send data to each other: by cable, by Wi-Fi or through the mobile phone network. The **internet** is the network that connects networks all over the world. Every computer on it has an address, its **IP address**, such as `140.82.121.4`, and servers also have names such as `github.com`.
 
@@ -434,7 +256,6 @@ In Module 5 you write Python code that sends such requests and uses the data in 
 - The CPU runs your code; RAM holds your variables while the program runs; storage keeps your files; a GPU does many calculations at once.
 - The operating system manages the hardware; Python is a program that runs on it.
 - Files are kept in a tree of folders; a path is the address of a file.
-- In a terminal, you control the computer with typed commands; `pwd`, `ls`, `cd`, `mkdir`, `cat` and `rm` are the ones to know.
 - On the internet, clients send requests to servers; an API is a server that answers programs.
 
-Next: [Git & GitHub](03_git_and_github.qmd).
+Next: [The Terminal](03_terminal.qmd).

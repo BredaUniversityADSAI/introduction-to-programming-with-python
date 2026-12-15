@@ -1,0 +1,239 @@
+---
+title: "The Terminal"
+---
+
+[Computer Literacy](02_computer_literacy.qmd#files) showed that files are kept in a tree of folders and that a path is the address of a file. In a terminal you move through that tree and work with files by typing commands. You need no new software for this page: every computer has a terminal. The tools of the next pages, VS Code, Git and uv, are all used from a terminal.
+
+At the end of this page you make a folder `my-first-project`. You keep using it on the next four pages: you write a Python script in it, record its history with Git, put it on GitHub and add a package to it. This page takes about 20 minutes.
+
+## 1. Clicking or typing {#gui-and-terminal}
+
+Usually you work with a computer through a **graphical user interface** (GUI): windows, icons and a mouse. In File Explorer on Windows or Finder on macOS you open a folder by double-clicking it, and make a new folder with a right-click.
+
+A **terminal** (or command line) does the same with typed text. You type a command, press Enter, and the computer answers with text. Both show the same files and folders:
+
+::: {.column-margin}
+A **terminal** is a program in which you control the computer by typing commands.
+:::
+
+```{=html}
+<div class="cl-compare">
+  <figure class="cl-files" aria-label="A file manager showing the folder practice with one file, hello.txt">
+    <div class="cl-window-bar"><span></span><span></span><span></span><em>practice</em></div>
+    <ul>
+      <li><i class="bi bi-file-earmark-text" aria-hidden="true"></i> hello.txt</li>
+      <li><i class="bi bi-file-earmark-code" aria-hidden="true"></i> greeting.py</li>
+      <li><i class="bi bi-folder-fill" aria-hidden="true"></i> data</li>
+    </ul>
+    <figcaption>File Explorer or Finder</figcaption>
+  </figure>
+  <figure class="cl-terminal" aria-label="A terminal listing the same folder">
+    <div class="cl-window-bar"><span></span><span></span><span></span><em>Terminal</em></div>
+<pre><span class="p">practice %</span> <span class="c">ls</span>
+data        greeting.py hello.txt
+<span class="p">practice %</span> </pre>
+    <figcaption>Terminal</figcaption>
+  </figure>
+</div>
+```
+
+Programmers use the terminal a lot, for several reasons:
+
+- Many programming tools have no windows or buttons, only commands. On the next pages you install and use uv and Git this way.
+- A command is exact and easy to share: a web page can tell you to type `uv sync`, instead of describing ten clicks with screenshots.
+- Commands can be repeated and combined, and programs can run them for you.
+- Servers on the internet, such as the computers Colab lends you, often have no screen at all. You control them with commands.
+
+## 2. Open a terminal {#open-a-terminal}
+
+::: {.panel-tabset group="os"}
+
+### <i class="bi bi-windows" aria-hidden="true"></i> Windows
+
+Click Start, type `PowerShell` and open "Windows PowerShell". Use PowerShell, not the older "Command Prompt", which uses other names for the commands below.
+
+### <i class="bi bi-apple" aria-hidden="true"></i> macOS
+
+Press Cmd+Space, type `Terminal` and press Enter.
+
+### <i class="bi bi-ubuntu" aria-hidden="true"></i> Linux
+
+Press Ctrl+Alt+T (on Ubuntu), or search your applications for "Terminal".
+
+:::
+
+The text before the cursor is the **prompt**. It shows that the terminal waits for a command, and in which folder it works.
+
+## 3. What is a command? {#commands}
+
+A **command** is the name of a program, often followed by **arguments**: extra information for the program, separated by spaces. When you press Enter, the program runs, shows its output and stops. Then the prompt appears again.
+
+::: {.column-margin}
+A **command** is a program name followed by arguments. The **prompt** shows that the terminal waits for a command.
+:::
+
+This works like a function call in Python:
+
+| | Name | Argument |
+|---|---|---|
+| Python | `print` | `("Hello")` |
+| Terminal | `mkdir` | `practice` |
+
+`mkdir practice` runs the program `mkdir` ("make directory") with the argument `practice`: it makes a new folder called practice.
+
+## 4. Where you are: the working directory {#working-directory}
+
+The terminal always works in one folder, the **working directory**. When it opens, that is your home folder. `pwd` ("print working directory") shows it, and `cd` ("change directory") changes it.
+
+::: {.column-margin}
+The **working directory** is the folder in which the terminal (or a program) works.
+:::
+
+A path that you give to a command can be absolute or relative. An **absolute path** starts at the top of the tree, such as `/Users/ada/Documents` or `C:\Users\ada\Documents`, and means the same folder wherever you are. A **relative path** starts at the working directory: in your home folder, `cd Documents` goes to the folder Documents inside it. Two short names help:
+
+::: {.column-margin}
+An **absolute path** starts at the top of the file system. A **relative path** starts at the working directory.
+:::
+
+- `..` is the folder above the working directory, so `cd ..` goes up one folder.
+- `.` is the working directory itself.
+- `~` is your home folder, so `cd ~` takes you back there from anywhere.
+
+## 5. The commands you need {#must-know-commands}
+
+These commands work in the macOS and Linux terminal and in Windows PowerShell:
+
+| Command | What it does |
+|---|---|
+| `pwd` | print the working directory: where am I? |
+| `ls` | list the files and folders in the working directory |
+| `cd practice` | change directory: go into the folder `practice` |
+| `cd ..` | go up one folder |
+| `cd ~` | go to your home folder |
+| `mkdir practice` | make a new folder `practice` |
+| `echo "Hi" > notes.txt` | write the text `Hi` into the file `notes.txt` |
+| `cat notes.txt` | show the contents of a file |
+| `rm notes.txt` | remove a file |
+| `clear` | clear the screen |
+
+Some keys save you a lot of typing:
+
+- Tab completes a file or folder name: type `cd my-f` and press Tab.
+- The Up arrow brings back your previous commands.
+
+::: {.callout-warning}
+## `rm` doesn't use the Recycle Bin or Trash
+
+A file you remove with `rm` is gone immediately. Check the name before you press Enter.
+:::
+
+## 6. Make your project folder {#try-it}
+
+Open a terminal and type the commands below, one at a time: type the text after the prompt and press Enter. You make the folder `my-first-project` in your home folder, put a file in it, look at it, and remove the file again. Keep the folder: you use it on the next pages.
+
+::: {.panel-tabset group="os"}
+
+### <i class="bi bi-windows" aria-hidden="true"></i> Windows
+
+```{=html}
+<figure class="cl-terminal cl-terminal-wide" aria-label="A PowerShell session">
+<div class="cl-window-bar"><span></span><span></span><span></span><em>Windows PowerShell</em></div>
+<pre><span class="p">PS C:\Users\ada&gt;</span> <span class="c">pwd</span>
+
+Path
+----
+C:\Users\ada
+
+<span class="p">PS C:\Users\ada&gt;</span> <span class="c">mkdir my-first-project</span>
+<span class="p">PS C:\Users\ada&gt;</span> <span class="c">cd my-first-project</span>
+<span class="p">PS C:\Users\ada\my-first-project&gt;</span> <span class="c">echo "Hello from the terminal" &gt; notes.txt</span>
+<span class="p">PS C:\Users\ada\my-first-project&gt;</span> <span class="c">ls</span>
+
+    Directory: C:\Users\ada\my-first-project
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----        15-12-2026     15:20             52 notes.txt
+
+<span class="p">PS C:\Users\ada\my-first-project&gt;</span> <span class="c">cat notes.txt</span>
+Hello from the terminal
+<span class="p">PS C:\Users\ada\my-first-project&gt;</span> <span class="c">explorer .</span>
+<span class="p">PS C:\Users\ada\my-first-project&gt;</span> <span class="c">rm notes.txt</span>
+<span class="p">PS C:\Users\ada\my-first-project&gt;</span> <span class="c">cd ..</span>
+<span class="p">PS C:\Users\ada&gt;</span></pre>
+</figure>
+```
+
+(`mkdir` also prints a short table about the new folder; you can ignore it.)
+
+### <i class="bi bi-apple" aria-hidden="true"></i> macOS and Linux
+
+```{=html}
+<figure class="cl-terminal cl-terminal-wide" aria-label="A terminal session on macOS">
+<div class="cl-window-bar"><span></span><span></span><span></span><em>Terminal</em></div>
+<pre><span class="p">ada@laptop ~ %</span> <span class="c">pwd</span>
+/Users/ada
+<span class="p">ada@laptop ~ %</span> <span class="c">mkdir my-first-project</span>
+<span class="p">ada@laptop ~ %</span> <span class="c">cd my-first-project</span>
+<span class="p">ada@laptop my-first-project %</span> <span class="c">echo "Hello from the terminal" &gt; notes.txt</span>
+<span class="p">ada@laptop my-first-project %</span> <span class="c">ls</span>
+notes.txt
+<span class="p">ada@laptop my-first-project %</span> <span class="c">cat notes.txt</span>
+Hello from the terminal
+<span class="p">ada@laptop my-first-project %</span> <span class="c">open .</span>
+<span class="p">ada@laptop my-first-project %</span> <span class="c">rm notes.txt</span>
+<span class="p">ada@laptop my-first-project %</span> <span class="c">cd ..</span>
+<span class="p">ada@laptop ~ %</span></pre>
+</figure>
+```
+
+On Linux, use `xdg-open .` instead of `open .`.
+
+:::
+
+Some commands print nothing: `cd` and `rm` (and `mkdir` on macOS and Linux) do their work silently, and the prompt appears again. `explorer .` (Windows) and `open .` (macOS) open the working directory in File Explorer or Finder: there you see the same `notes.txt`, in the graphical interface.
+
+## 7. Hidden files {#hidden-files}
+
+Files and folders whose name starts with a dot, such as `.git`, are hidden: `ls`, File Explorer and Finder don't show them. Programs use them for their settings, so that they don't get in your way. On the next pages you meet three of them: `.git`, where Git keeps the history of a project, and `.venv` and `.gitignore`. To see hidden files in the terminal:
+
+::: {.panel-tabset group="os"}
+
+### <i class="bi bi-windows" aria-hidden="true"></i> Windows
+
+```powershell
+ls -Force
+```
+
+### <i class="bi bi-apple" aria-hidden="true"></i> macOS and Linux
+
+```bash
+ls -a
+```
+
+In Finder, Cmd+Shift+. (period) shows and hides them.
+
+:::
+
+Your new folder has no hidden files yet.
+
+## 8. How the terminal finds a program {#path}
+
+When you type `mkdir`, the terminal looks for a program called `mkdir` in a list of folders, called the **PATH**. If it finds no program with that name, it says that the command is "not found" or "not recognized". That happens when you mistype a command, and when the program isn't installed.
+
+::: {.column-margin}
+The **PATH** is the list of folders in which the terminal looks for the programs you name in commands.
+:::
+
+When you install a tool such as uv or Git, the installer adds its folder to the PATH. A terminal reads the PATH only when it starts. So after an installation, close the terminal and open a new one before you use the tool.
+
+A command runs until its program is done. Most commands on this page are done at once. If a program runs longer than you want, or waits for something that doesn't happen, press Ctrl+C: it stops the program and gives you the prompt back.
+
+## In short {#summary}
+
+- In a terminal you control the computer with typed commands. A command is a program name followed by arguments.
+- The terminal works in a working directory. A relative path starts there; an absolute path starts at the top of the file system.
+- `pwd`, `ls`, `cd`, `mkdir`, `cat` and `rm` are the commands to know. `ls -a` (macOS, Linux) or `ls -Force` (Windows) also shows hidden files.
+- "Command not found" means that the program isn't installed or that the terminal was opened before it was installed. Ctrl+C stops a program.
+
+Next: [VS Code](04_vs_code.qmd), where you open `my-first-project` in a code editor and write a Python script in it.

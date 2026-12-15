@@ -1,0 +1,101 @@
+---
+title: "Set Up Your Course"
+# Redirects from the addresses the page had before (Set Up Your Computer).
+aliases:
+  - /setup.html
+  - 03_set_up_your_computer.html
+  - 04_set_up_your_computer.html
+---
+
+In Module 1 you worked in Google Colab. From Module 3 on, you work on your own computer, with the tools of this module: VS Code, Git, GitHub and uv. [Working in Colab](../1_getting_started/02_working_in_colab.qmd#why-colab) explains why the course starts in Colab and moves to your computer now.
+
+The course is a GitHub repository: it holds the notebooks, the scripts and the data files of the course, a `pyproject.toml` and a `uv.lock`. On this page you make your own private copy of it on GitHub, clone it, build its environment with `uv sync` and run a notebook. These are the steps you did with `my-first-project`, now for the course. It takes about 15 minutes.
+
+## 1. Make your own copy of the course
+
+The course repository is a template: GitHub can make a new repository with the same files, which is yours.
+
+1. Open [Create your copy of the course](https://github.com/new?template_owner=BredaUniversityADSAI&template_name=introduction-to-programming-with-python&owner=@me&name=introduction-to-programming-with-python&visibility=private) and sign in to GitHub if it asks you to. The link opens GitHub's "Create a new repository" page with the course as the template.
+2. Check the form: "Owner" is your GitHub username, "Repository name" is `introduction-to-programming-with-python` and the visibility is "Private".
+3. Click "Create repository".
+
+After a few seconds, your copy is at `github.com/<your-username>/introduction-to-programming-with-python`.
+
+If the link doesn't fill in the form, open the [course repository](https://github.com/BredaUniversityADSAI/introduction-to-programming-with-python), click "Use this template" (top right), then "Create a new repository", and fill in the same form.
+
+## 2. Clone your copy
+
+In VS Code:
+
+1. Open the Command Palette ("View" > "Command Palette…"), type `Git: Clone` and press Enter.
+2. Choose "Clone from GitHub", then `<your-username>/introduction-to-programming-with-python` from the list. You signed in to GitHub in VS Code on [GitHub](06_github.qmd#publish); if VS Code asks again, click "Allow" and sign in in your browser.
+3. VS Code asks for a folder. Choose the folder in which you want to keep the course, for example your home folder, next to `my-first-project`. When VS Code asks whether to open the repository, click "Open".
+4. If VS Code asks whether you trust the authors of the files in this folder, click "Yes, I trust the authors".
+5. VS Code offers to install the extensions the course recommends, in a message at the bottom right: Python and Jupyter, which run the notebooks. Click "Install". If you don't see the message, open "View" > "Extensions", search for Python and for Jupyter (both by Microsoft) and install them.
+
+In the Explorer on the left you see the course in the folder `modules/`, one folder per module, with the files numbered in the order you work through them.
+
+## 3. Build the environment
+
+Open a terminal in VS Code ("Terminal" > "New Terminal"). It opens in the course folder: the line where you type shows `introduction-to-programming-with-python`. Then:
+
+```bash
+uv sync
+```
+
+As on [Python Environments & Packages](07_python_environments.qmd#uv-sync), uv reads `uv.lock`, creates the course environment in `.venv` and installs the packages of the course into it, with Python 3.12, which it downloads if needed. Check that it works:
+
+```bash
+uv run python -c "import numpy, pandas, matplotlib, pydantic, requests; print('All set')"
+```
+
+If you see `All set`, the packages are ready.
+
+## 4. Run a notebook
+
+1. In the Explorer, open `modules/3_functions_loops_strings/01_functions.ipynb`, the first notebook of Module 3.
+2. Click "Select Kernel" in the top right and choose "Python Environments". Then choose the course environment, the one with `.venv` in its path. In other notebooks, VS Code usually selects it for you.
+3. Run the first code cell with the run button to its left, or with Shift+Enter.
+
+The setup works if the cell runs without a red error message. See [Jupyter notebooks in VS Code](https://code.visualstudio.com/docs/datascience/jupyter-notebooks) for more about working with notebooks.
+
+::: {.callout-tip}
+## Your setup is complete
+
+You are ready to continue with Module 3, [Functions](../3_functions_loops_strings/01_functions.ipynb), in VS Code, after the [Review](09_review.qmd) of this module. Follow the Next link at the bottom of each page, as before. You only do steps 1 to 4 once.
+:::
+
+## Your work from Colab {#colab-work}
+
+Your notebooks of Module 1 stay in your Google Drive, in the folder "Colab Notebooks", and you can keep them there. If you want all your work in your copy of the course, replace the notebooks of Module 1 with your Colab copies:
+
+1. In Colab, open your copy of a notebook and choose "File" > "Download" > "Download .ipynb".
+2. Rename the downloaded file to the name of the course notebook, without "Copy of": for example `03_variables.ipynb`.
+3. Move it into its module folder in the course folder, for example `modules/1_getting_started/`, and replace the file that is there.
+4. Commit and push, as in [Save your work](#save-your-work).
+
+## Save your work {#save-your-work}
+
+At the end of each session, commit your work and push it to your repository on GitHub, as on [GitHub](06_github.qmd#push):
+
+1. Open Source Control in the bar on the left of VS Code. It lists the files you changed.
+2. Type a short message that says what you did, for example `Module 3: functions exercises`.
+3. Click "Commit". If VS Code asks whether to stage all your changes, choose "Yes".
+4. Click "Sync Changes" to send your commits to GitHub.
+
+## If something goes wrong
+
+- **`uv` or `git`: command not found.** Close and reopen the terminal after installing ([The Terminal](03_terminal.qmd#path) explains why). On Windows, use PowerShell. If VS Code was open during the installation, restart VS Code too.
+- **`ModuleNotFoundError` in a notebook.** The notebook runs in another Python. Click the kernel name in the top right of the notebook and choose the environment with `.venv` in its path.
+- **`FileNotFoundError` for a data file.** Notebooks run in their own folder: check that you opened the course folder in VS Code, not a single notebook.
+- Still stuck? [Open an issue](https://github.com/BredaUniversityADSAI/introduction-to-programming-with-python/issues) and say which operating system you use and paste the full error message.
+
+## Without a GitHub account
+
+You can also download the course without a GitHub account. Install VS Code, uv and Git as on the earlier pages of this module, then in a terminal, in the folder where you keep your projects:
+
+```bash
+git clone https://github.com/BredaUniversityADSAI/introduction-to-programming-with-python.git
+```
+
+Open the new folder in VS Code ("File" > "Open Folder…") and continue with step 2, item 4. You can't save your work to GitHub this way, so make your own backups.

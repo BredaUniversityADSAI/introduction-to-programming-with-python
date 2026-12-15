@@ -1,18 +1,36 @@
 ---
 title: "Module 2 Review"
+# Redirect from the address the page had before the module got its own pages for each tool.
+aliases:
+  - 05_review.html
 # No code runs on this page: without this, Quarto reads the generate.py block as a Python cell and
 # starts a Jupyter kernel, which the website build (CI) doesn't have.
 engine: markdown
 ---
 
-You have looked at what is around Python and set up your own computer. This page sums up the module, looks at what DeepSeek-V3 needs to run, and checks the main ideas with a short quiz.
+You have learned the tools that programmers use around Python, and set up your own computer with them. This page sums up the module, gives you the whole workflow to practice on your own, looks at what DeepSeek-V3 needs to run, and checks the main ideas with a short quiz.
 
 ## Summary
 
 - [The Landscape](01_landscape.qmd): building software involves more than writing Python: version control with Git, hardware, operating systems, networks, databases, architecture, testing, deployment, security, performance and teamwork. You don't need to master these now, but you know where each one fits.
-- [Computer Literacy](02_computer_literacy.qmd): the CPU runs your code, RAM holds your variables while a program runs, storage keeps your files, and a GPU does many calculations at once. Files are kept in a tree of folders, and a path is the address of a file. In a terminal you give the computer typed commands, such as `cd` to go to a folder and `ls` to list its files.
-- [Git & GitHub](03_git_and_github.qmd): Git records the history of the files in a folder, and GitHub stores that history online.
-- [Set Up Your Computer](04_set_up_your_computer.qmd): you installed Git, uv and VS Code, made your own copy of the course and downloaded it. `uv sync` installed Python and the packages that the course needs. At the end of each session you save your work with a commit and send it to GitHub.
+- [Computer Literacy](02_computer_literacy.qmd): the CPU runs your code, RAM holds your variables while a program runs, storage keeps your files, and a GPU does many calculations at once. Files are kept in a tree of folders, and a path is the address of a file. On the internet, clients send requests to servers.
+- [The Terminal](03_terminal.qmd): you give the computer typed commands, such as `cd` to go to a folder and `ls` to list its files. Commands work in the working directory, and relative paths start there. "Command not found" means that the terminal can't find the program on its PATH.
+- [VS Code](04_vs_code.qmd): a code editor for the files of a project folder, with a terminal inside it. `uv run hello.py` runs a saved script with Python, which uv installs.
+- [Git](05_git.qmd): Git records the history of a folder in commits. `git add` stages changes, `git commit` records them, `git status`, `git diff` and `git log` show what changed, and `git restore` brings back an earlier version.
+- [GitHub](06_github.qmd): GitHub stores repositories online. `git push` sends your commits to GitHub and `git pull` gets new commits from it; a clone downloads a repository.
+- [Python Environments & Packages](07_python_environments.qmd): each project has its own environment, `.venv`, with its own Python and packages. `uv add` adds a package, `pyproject.toml` and `uv.lock` record the packages and their versions, and `uv sync` builds the environment again from them.
+- [Set Up Your Course](08_set_up_your_course.qmd): you made a private copy of the course, cloned it and built its environment with `uv sync`. At the end of each session you commit your work and push it to GitHub.
+
+## Practice: the whole workflow {#practice}
+
+Do the whole workflow of this module once more, without looking back at the pages. Look back only when you are stuck, and then do the step again without help.
+
+1. In a terminal, make a new folder `practice-project` in your home folder, and open it in VS Code.
+2. Write a script `greet.py` that prints a greeting, and run it with uv.
+3. Make the folder a Git repository and commit the script.
+4. Make it a uv project, add the package `requests`, and commit the files that describe the environment. Which file do you leave out, and why?
+5. Publish the repository to GitHub as a private repository.
+6. Delete `.venv`, build the environment again, and run the script.
 
 ## Back to DeepSeek-V3
 
@@ -55,7 +73,7 @@ transformers==4.46.3
 safetensors==0.4.5
 ```
 
-Each line names a package and its exact version, so that everyone who runs the code installs the same versions. The course does the same: your course folder lists its packages in the file `pyproject.toml`, the file `uv.lock` records their exact versions, and `uv sync` installs them. The README of DeepSeek-V3 even suggests uv as an easy way to install its packages.
+Each line names a package and its exact version, so that everyone who runs the code installs the same versions. The course does the same, as you saw on [Python Environments & Packages](07_python_environments.qmd): your course folder lists its packages in the file `pyproject.toml`, the file `uv.lock` records their exact versions, and `uv sync` installs them. The README of DeepSeek-V3 even suggests uv as an easy way to install its packages.
 
 ## Quiz
 
@@ -85,12 +103,12 @@ What is the difference between Git and GitHub?
 - Git records the history of your files, and GitHub stores that history online. [Right. Git runs on your computer, and GitHub is a website where you keep a copy of your work.]{.feedback}
 :::
 
-::: {.quiz data-answer="1"}
-What does `uv sync` do in the course folder?
+::: {.quiz data-answer="3"}
+Which of these files and folders of a uv project do you leave out of Git?
 
-- It installs Python and the packages that the course needs. [Right. uv creates the course environment, the `.venv` folder, and installs the packages listed in `pyproject.toml`.]{.feedback}
-- It sends your work to GitHub. [You send your work to GitHub with a commit and "Sync Changes" in VS Code. `uv sync` installs packages.]{.feedback}
-- It updates the operating system of your computer. [uv only installs Python and packages, in the course folder.]{.feedback}
+- `pyproject.toml` [Commit it: it lists the packages that the project needs.]{.feedback}
+- `uv.lock` [Commit it: it records the exact versions, so that `uv sync` installs the same ones on every computer.]{.feedback}
+- `.venv` [Right. The environment is large and works only on the computer where it was made. `uv sync` builds it again from `pyproject.toml` and `uv.lock`.]{.feedback}
 :::
 
 ::: {.quiz data-answer="2"}

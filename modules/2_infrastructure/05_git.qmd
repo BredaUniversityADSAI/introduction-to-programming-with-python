@@ -1,0 +1,214 @@
+---
+title: "Git"
+# Redirects from the addresses of the earlier Git & GitHub page.
+aliases:
+  - 02_git_and_github.html
+  - 03_git_and_github.html
+---
+
+At the end of [VS Code](04_vs_code.qmd#first-script) you changed the name in `hello.py` and saved the file. The earlier version is gone: saving replaces the file in storage. With one small script that doesn't matter, but in a project of many files you want to see what you changed, and go back to a version that worked. **Git** does this. On this page you install Git and record the history of `my-first-project` with it. You don't need an account or the internet for Git: it runs on your computer. This page takes about 25 minutes.
+
+::: {.column-margin}
+**Git** records the history of the files in a folder, so you can see what changed and go back to an earlier version.
+:::
+
+## 1. Snapshots of your project {#snapshots}
+
+Git doesn't record every save. You decide when your files are in a state worth keeping, and then you make a **commit**: a snapshot of the files, with a short message that says what changed. The commits together are the history of the project. A folder whose history Git keeps is a **repository** (or repo). Git stores the history in a hidden folder `.git` inside it.
+
+::: {.column-margin}
+A **commit** is a snapshot of the files with a message. A **repository** is a folder whose history Git keeps.
+:::
+
+A commit takes two steps. First you choose which changes go into the next commit: you add them to the **staging area**. Then you commit everything in the staging area. The two steps let you commit some changes and keep working on others.
+
+::: {.column-margin}
+The **staging area** holds the changes for the next commit.
+:::
+
+```{=html}
+<div class="sd-flow" role="img" aria-label="Changes go from the project folder with git add to the staging area, and with git commit into the history.">
+  <div class="sd-box"><strong>Project folder</strong><span>the files you edit and save</span></div>
+  <div class="sd-arrow"><code>git add</code></div>
+  <div class="sd-box"><strong>Staging area</strong><span>the changes for the next commit</span></div>
+  <div class="sd-arrow"><code>git commit</code></div>
+  <div class="sd-box sd-box-main"><strong>History</strong><span>all commits, in <code>.git</code></span></div>
+</div>
+```
+
+## 2. Install Git {#install-git}
+
+Open the terminal in VS Code ("Terminal" > "New Terminal"), with `my-first-project` open.
+
+::: {.panel-tabset group="os"}
+
+### <i class="bi bi-windows" aria-hidden="true"></i> Windows
+
+Check whether Git is installed:
+
+```powershell
+git --version
+```
+
+If you see a version number, such as `git version 2.56.1.windows.1`, Git is installed: go on below the tabs.
+
+If PowerShell says that `git` is not recognized, install Git:
+
+```powershell
+winget install --id Git.Git -e --source winget
+```
+
+If PowerShell says that `winget` is not recognized either, download the installer from [git-scm.com](https://git-scm.com/install/windows) instead, run it and keep the default options.
+
+Close VS Code, open it again and check with `git --version` in a new terminal that Git now works.
+
+### <i class="bi bi-apple" aria-hidden="true"></i> macOS
+
+Check whether Git is installed:
+
+```bash
+git --version
+```
+
+If you see a version number, such as `git version 2.50.1 (Apple Git-155)`, Git is installed: go on below the tabs.
+
+If a window asks you to install the command line developer tools, click "Install". These tools from Apple include Git. If no window opens and the terminal says that `git` is not found, start the installation yourself:
+
+```bash
+xcode-select --install
+```
+
+When the installation is done, check with `git --version` that Git now works.
+
+### <i class="bi bi-ubuntu" aria-hidden="true"></i> Linux
+
+Check whether Git is installed:
+
+```bash
+git --version
+```
+
+If you see a version number, such as `git version 2.43.0`, Git is installed: go on below the tabs.
+
+If the terminal says that `git` is not found, install it with the package manager of your distribution. On Ubuntu and Debian:
+
+```bash
+sudo apt update
+sudo apt install git
+```
+
+On Fedora:
+
+```bash
+sudo dnf install git
+```
+
+For other distributions, see [git-scm.com](https://git-scm.com/install/linux). Then check with `git --version` that Git now works.
+
+:::
+
+Every commit records who made it. Tell Git your name and email address once, with the email address that you will use for GitHub on the [next page](06_github.qmd):
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+```
+
+## 3. Your first commit {#first-commit}
+
+Type these commands in the VS Code terminal, in `my-first-project`. `git init` makes the folder a repository: it creates the hidden folder `.git` (check with `ls -a`, or `ls -Force` on Windows).
+
+```bash
+git init
+git status
+```
+
+`git status` tells you what Git sees. It is the command you use most: run it whenever you are not sure what state your files are in.
+
+```{.py-expected}
+On branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	hello.py
+```
+
+`hello.py` is untracked: Git sees the file but doesn't keep its history yet. Your Git may say `master` instead of `main`: that is the name of the line of commits, and either is fine. Add the file to the staging area and commit it, with a message that says what the commit does:
+
+```bash
+git add hello.py
+git commit -m "Say hello"
+git log --oneline
+```
+
+`git log --oneline` lists the commits, newest first, each with a short id that Git made for it:
+
+```{.py-expected}
+d56348d Say hello
+```
+
+## 4. Change, compare, commit {#change-and-commit}
+
+In the editor, change the name in `hello.py` into another name, for example `"Grace"`, and save. Then ask Git what changed:
+
+```bash
+git status
+git diff
+```
+
+`git status` now says `modified: hello.py`, and `git diff` shows the change line by line: a line with `-` is removed and a line with `+` is added. If you changed `Ada` into `Grace`, it shows:
+
+```{.py-expected}
+-name = "Ada"
++name = "Grace"
+ print("Hello,", name)
+```
+
+Commit this version too, and look at the history:
+
+```bash
+git add hello.py
+git commit -m "Say hello to Grace"
+git log --oneline
+```
+
+## 5. Go back {#go-back}
+
+Git can bring back any version of a file:
+
+- Change `hello.py` without committing, save, and run `git restore hello.py`. Your change is undone: the file is back as it was in the last commit.
+- To get the file of an earlier commit, give its id from `git log`: `git restore --source d56348d hello.py`, with your own id instead of `d56348d`. The old version is now in the folder, as a change that you can commit.
+
+A commit is safe once you have made it. Save and commit often, with messages that say what you did.
+
+## 6. The same in VS Code {#source-control}
+
+Click Source Control in the bar on the left of VS Code (the icon with three circles connected by lines). It shows the same repository as the terminal: VS Code runs Git for you.
+
+| In the terminal | In Source Control |
+|---|---|
+| `git init` | "Initialize Repository" |
+| `git status` | the list of changed files |
+| `git diff` | click a changed file: old and new side by side |
+| `git add hello.py` | the + next to the file |
+| `git commit -m "..."` | type the message, click "Commit" |
+| `git log` | the Graph at the bottom of Source Control |
+
+Change `hello.py` again, save, and make a commit in Source Control this time. Then run `git log --oneline` in the terminal: your new commit is there. Use whichever way you like; the terminal shows more clearly what happens, and Source Control is quicker for every day.
+
+::: {.callout-tip}
+## More about Git
+
+Git can do much more, such as working on several versions at once in branches. You don't need that in this course. To learn more, try the interactive [Learn Git Branching](https://learngitbranching.js.org/), or read the [Software Carpentry lesson on Git](https://swcarpentry.github.io/git-novice/).
+:::
+
+## In short {#summary}
+
+- Git records the history of a folder, the repository, in commits: snapshots with a message. It runs on your computer.
+- `git add` puts changes in the staging area, and `git commit` records them. `git status` and `git diff` show what changed, and `git log` shows the history.
+- `git restore` brings back the last committed version of a file, or with `--source` the version of an earlier commit.
+- Source Control in VS Code does the same with buttons.
+
+Next: [GitHub](06_github.qmd), where you put the repository online.

@@ -63,20 +63,28 @@ website:
         - href: modules/1_getting_started/05_review.qmd
           text: "Review"
 
-    # Module 2: an overview of software development besides Python (The Landscape), then the
-    # learner's own computer; Modules 3 to 8 run there.
-    - section: "2. Infrastructure"
+    # Module 2: an overview of software development (The Landscape), the computer, then one tool
+    # per page on a small project (my-first-project), then the course setup; Modules 3 to 8 run there.
+    - section: "2. Software Development Essentials"
       href: modules/2_infrastructure/00_overview.qmd
       contents:
         - href: modules/2_infrastructure/01_landscape.qmd
           text: "The Landscape"
         - href: modules/2_infrastructure/02_computer_literacy.qmd
           text: "Computer Literacy"
-        - href: modules/2_infrastructure/03_git_and_github.qmd
-          text: "Git & GitHub"
-        - href: modules/2_infrastructure/04_set_up_your_computer.qmd
-          text: "Set Up Your Computer"
-        - href: modules/2_infrastructure/05_review.qmd
+        - href: modules/2_infrastructure/03_terminal.qmd
+          text: "The Terminal"
+        - href: modules/2_infrastructure/04_vs_code.qmd
+          text: "VS Code"
+        - href: modules/2_infrastructure/05_git.qmd
+          text: "Git"
+        - href: modules/2_infrastructure/06_github.qmd
+          text: "GitHub"
+        - href: modules/2_infrastructure/07_python_environments.qmd
+          text: "Python Environments & Packages"
+        - href: modules/2_infrastructure/08_set_up_your_course.qmd
+          text: "Set Up Your Course"
+        - href: modules/2_infrastructure/09_review.qmd
           text: "Review"
 
     - section: "3. Functions, Loops & Strings"

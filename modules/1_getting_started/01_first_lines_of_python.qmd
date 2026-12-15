@@ -407,7 +407,7 @@ You learn programming mainly by writing code yourself, as you did on this page. 
 In a **code review**, programmers examine code to find problems, improve its quality and share knowledge.
 :::
 
-The code of many large projects is **open source**: it is published under a license that allows anyone to read, use, change and share it. Code that you can read on the internet is not always open source: its license decides what you may do with it. Open-source code is often published on GitHub, a website where programmers store and share their code. You learn to use GitHub yourself in [Git & GitHub](../2_infrastructure/03_git_and_github.qmd).
+The code of many large projects is **open source**: it is published under a license that allows anyone to read, use, change and share it. Code that you can read on the internet is not always open source: its license decides what you may do with it. Open-source code is often published on GitHub, a website where programmers store and share their code. You learn to use GitHub yourself in Module 2, on [GitHub](../2_infrastructure/06_github.qmd).
 
 ::: {.column-margin}
 **Open-source** software has a license that allows anyone to read, use, change and share its code.

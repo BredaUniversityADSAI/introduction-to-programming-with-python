@@ -1,0 +1,92 @@
+---
+title: "GitHub"
+---
+
+The history of `my-first-project` is now in Git, but only on your computer. If your laptop breaks, the project and its history are gone, and you can't work on it from another computer or with someone else. **GitHub** solves this: it is a website that stores Git repositories online. On this page you make a GitHub account, put your project on GitHub, and send changes in both directions. This page takes about 20 minutes.
+
+::: {.column-margin}
+**GitHub** is a website that stores Git repositories online. Git runs on your computer; GitHub is a service on the internet.
+:::
+
+## 1. Local and remote {#local-and-remote}
+
+The repository in your project folder is the **local** repository. A copy of it on GitHub is a **remote** repository. The two don't update each other by themselves: you send your new commits to GitHub with a **push**, and get new commits from GitHub with a **pull**.
+
+::: {.column-margin}
+A **remote** repository is a copy of a repository on another computer, such as GitHub. **Push** sends your commits to it; **pull** gets its commits.
+:::
+
+```{=html}
+<div class="sd-flow sd-flow-two" role="img" aria-label="Your computer with the local repository, and GitHub with the remote repository. git push sends commits to GitHub, git pull gets commits from GitHub.">
+  <div class="sd-box"><strong>Your computer</strong><span>local repository</span></div>
+  <div class="sd-arrow sd-arrow-both"><code>git push</code> →<br>← <code>git pull</code></div>
+  <div class="sd-box sd-box-main"><strong>GitHub</strong><span>remote repository</span></div>
+</div>
+```
+
+Only commits travel. A change that you saved but didn't commit stays on your computer, and so does a change that you didn't save.
+
+A repository on GitHub is **public** or **private**. Anyone can see a public repository, such as the [repository of this course](https://github.com/BredaUniversityADSAI/introduction-to-programming-with-python) or [DeepSeek-V3](https://github.com/deepseek-ai/DeepSeek-V3). Only you, and the people you invite, can see a private one. Your work for this course goes in private repositories.
+
+## 2. Create a GitHub account {#account}
+
+Sign up at [github.com](https://github.com/signup), with the email address that you gave Git on the [previous page](05_git.qmd#install-git). The free plan is all you need. If you already have an account, you can use it.
+
+## 3. Publish your project {#publish}
+
+1. In VS Code, with `my-first-project` open, click Source Control in the bar on the left, then "Publish Branch".
+2. The first time, VS Code asks to sign in to GitHub: click "Allow", sign in in your browser, allow VS Code access, and go back to VS Code. You never type your GitHub password into the terminal; VS Code handles the sign-in for Git.
+3. Choose "Publish to GitHub private repository". The name is the folder name, `my-first-project`.
+
+VS Code creates the repository on GitHub and pushes your commits to it. Open `github.com/<your-username>/my-first-project` in your browser: you see `hello.py`, and under the commits link (the clock icon) the commits you made on the Git page, with your messages.
+
+## 4. Push {#push}
+
+Change `hello.py` in VS Code, save it and commit it, in the terminal or in Source Control. The commit is only in your local repository. Send it to GitHub:
+
+```bash
+git push
+```
+
+In Source Control, "Sync Changes" does the same. Reload the page on GitHub: your change is there.
+
+## 5. Pull {#pull}
+
+Now the other direction. A change can also come to GitHub from somewhere else: from a teammate, from another computer of yours, or from GitHub itself.
+
+1. On the page of your repository on GitHub, click "Add a README". A **README** is the file that introduces a project: GitHub shows it below the list of files.
+2. Write one line about the project, for example `My first Python project.`, and click "Commit changes…", then "Commit changes" again. GitHub makes a commit, on GitHub only.
+3. In the VS Code terminal, get the commit:
+
+   ```bash
+   git pull
+   ```
+
+`README.md` appears in the Explorer, and `git log --oneline` shows the commit you made on GitHub. A file that ends in `.md` is written in Markdown, the same text format as the text cells of your notebooks.
+
+::: {.column-margin}
+A **README** introduces a project. GitHub shows it on the page of the repository.
+:::
+
+## 6. Clone {#clone}
+
+You made `my-first-project` on your computer and then put it on GitHub. Often it goes the other way: the repository already exists on GitHub, and you download it with its whole history. That is a **clone**. On [Set Up Your Course](08_set_up_your_course.qmd) you clone your own copy of this course.
+
+::: {.column-margin}
+To **clone** a repository is to download it from GitHub, with its whole history.
+:::
+
+::: {.callout-tip}
+## Working together on GitHub
+
+Teams use more of GitHub: issues to report problems and plan work, and pull requests to propose a change that a teammate reviews before it is added, as in the code review on [The Landscape](01_landscape.qmd#teamwork). You don't need them in this course. GitHub's free course [Introduction to GitHub](https://github.com/skills/introduction-to-github) lets you try them in less than an hour.
+:::
+
+## In short {#summary}
+
+- GitHub stores Git repositories online. Your project folder is the local repository; the copy on GitHub is the remote.
+- `git push` (or "Sync Changes") sends your commits to GitHub; `git pull` gets commits from GitHub. Only commits travel.
+- "Publish Branch" in VS Code puts a local repository on GitHub; a clone downloads a repository from GitHub.
+- Your course work goes in private repositories.
+
+Next: [Python Environments & Packages](07_python_environments.qmd), where you add a package to `my-first-project`.

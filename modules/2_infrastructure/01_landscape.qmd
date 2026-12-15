@@ -36,7 +36,7 @@ For the study assistant, your team uses Git to:
 
 ![Part of the history of the study assistant. Every circle is a commit. Lin tries a smaller AI model on a branch and merges it into the main line when it works.](../../images/landscape/git-history.svg){.ls-figure fig-alt="A line of commits from left to right with messages such as Add the upload page and Add search. A branch called try-other-model leaves the line, has two commits, and joins the line again."}
 
-[<i class="bi bi-signpost-split" aria-hidden="true"></i> In this course: [Git & GitHub](03_git_and_github.qmd), and from [Set Up Your Computer](04_set_up_your_computer.qmd) on you save your own work with Git.]{.ls-where}
+[<i class="bi bi-signpost-split" aria-hidden="true"></i> In this course: [Git](05_git.qmd) and [GitHub](06_github.qmd), and from [Set Up Your Course](08_set_up_your_course.qmd) on you save your own work with Git.]{.ls-where}
 
 ::: {.py-fact}
 ![Photo: Krd, cropped by Von Sprat, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:LinuxCon_Europe_Linus_Torvalds_03_(cropped).jpg).](../../images/landscape/linus-torvalds.jpg){fig-alt="Portrait of Linus Torvalds speaking at a conference."}
@@ -88,7 +88,7 @@ For the study assistant:
 - On the server, you install and start the study assistant by typing commands in a terminal.
 - You set up the server so that it starts the study assistant again after a restart.
 
-[<i class="bi bi-signpost-split" aria-hidden="true"></i> In this course: [Computer Literacy](02_computer_literacy.qmd#os) (the operating system, files, paths and the terminal), and in Module 6 you run Python scripts from a terminal.]{.ls-where}
+[<i class="bi bi-signpost-split" aria-hidden="true"></i> In this course: [Computer Literacy](02_computer_literacy.qmd#os) (the operating system, files and paths) and [The Terminal](03_terminal.qmd), and in Module 6 you run Python scripts from a terminal.]{.ls-where}
 
 ## 4. Networks and the internet {#network}
 
@@ -141,7 +141,7 @@ For the study assistant:
 - Tom has an older version of the PDF package than Sara, and the upload works on Sara's laptop but not on Tom's. With uv, the whole team and the server install the same versions.
 - Everybody in the team uses the same editor settings, so that the code looks the same, whoever wrote it.
 
-[<i class="bi bi-signpost-split" aria-hidden="true"></i> In this course: [Set Up Your Computer](04_set_up_your_computer.qmd), where you install VS Code and uv, and uv installs the packages of the course.]{.ls-where}
+[<i class="bi bi-signpost-split" aria-hidden="true"></i> In this course: [VS Code](04_vs_code.qmd), where you install VS Code and uv, and [Python Environments & Packages](07_python_environments.qmd), where uv installs packages.]{.ls-where}
 
 ## 6. Databases and data storage {#databases}
 
@@ -323,11 +323,11 @@ Before Tom's change goes into the main version, Lin reads it and suggests improv
 
 | Area | In the study assistant | Where you learn it |
 |---|---|---|
-| 1. Git | the team works on the same code and can go back | Module 2: Git & GitHub, Set Up Your Computer |
+| 1. Git | the team works on the same code and can go back | Module 2: Git, GitHub |
 | 2. Hardware | the AI model needs a large GPU | Module 2: Computer Literacy |
-| 3. Operating systems | the server runs Linux | Module 2: Computer Literacy; Module 6 |
+| 3. Operating systems | the server runs Linux | Module 2: Computer Literacy, The Terminal; Module 6 |
 | 4. Networks | students reach the server over the internet | Module 2: Computer Literacy; Module 5 |
-| 5. Development tools | everyone has the same packages | Module 2: Set Up Your Computer |
+| 5. Development tools | everyone has the same packages | Module 2: VS Code, Python Environments & Packages |
 | 6. Databases | users, notes, questions and answers | Module 5 (files); later courses |
 | 7. Architecture | four parts, each with one job | Modules 3, 5 and 6; later courses |
 | 8. Testing and debugging | where does a wrong answer come from? | every module; later courses |
