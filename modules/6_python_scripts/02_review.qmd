@@ -9,7 +9,7 @@ You have written Python scripts, run them in a terminal and divided a program ac
 
 ## Summary
 
-- [Working with Python Scripts](01_working_with_scripts.qmd): a script is a `.py` file that Python runs from the first line to the last, for example with `uv run python step_01_hello.py` in a terminal in the folder `modules/6_python_scripts`. Notebooks suit exploring and showing results, and scripts suit code that you reuse, share and maintain. You divided a program across files and imported functions from one file into another, with `import calculations` or `from calculations import add`. Python sets `__name__` to `"__main__"` in the file that you run, and to the module name in a file that is imported, so code under `if __name__ == "__main__":` runs only when you run the file itself.
+- [Working with Python Scripts](01_working_with_scripts.qmd): a script is a `.py` file that Python runs from the first line to the last, for example with `uv run step_01_hello.py` in a terminal in the folder `modules/6_python_scripts`. Notebooks suit exploring and showing results, and scripts suit code that you reuse, share and maintain. You divided a program across files and imported functions from one file into another, with `import calculations` or `from calculations import add`. Python sets `__name__` to `"__main__"` in the file that you run, and to the module name in a file that is imported, so code under `if __name__ == "__main__":` runs only when you run the file itself.
 
 ## Back to DeepSeek-V3
 
@@ -56,13 +56,13 @@ These questions are easy if you have worked through the module. Choose an answer
 ::: {.quiz data-answer="1"}
 How do you run the script `step_01_hello.py` in the course?
 
-- `uv run python step_01_hello.py` in a terminal, in the folder of the script. [Right. `uv run` uses the course environment, and `python` runs the script from the first line to the last.]{.feedback}
+- `uv run step_01_hello.py` in a terminal, in the folder of the script. [Right. `uv run` uses the course environment, and `python` runs the script from the first line to the last.]{.feedback}
 - `import step_01_hello` in a notebook. [That imports the file as a module. You run a script in a terminal.]{.feedback}
 - Double-click the file in the Explorer of VS Code. [That opens the file to edit it. It doesn't run it.]{.feedback}
 :::
 
 ::: {.quiz data-answer="3"}
-You run `uv run python main.py`. What is the value of `__name__` inside `main.py`?
+You run `uv run main.py`. What is the value of `__name__` inside `main.py`?
 
 - `"main"` [In the file that you run, `__name__` is always the same special value.]{.feedback}
 - `"main.py"` [`__name__` never contains the extension `.py`.]{.feedback}

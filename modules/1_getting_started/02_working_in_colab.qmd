@@ -8,7 +8,7 @@ aliases:
 You work through Module 1 in your web browser, without installing anything. [Your First Lines of Python](01_first_lines_of_python.qmd) runs Python on the page itself. The two notebooks of Module 1, on variables and conditionals, run in Google Colab: this page explains how. In Module 2 you set up your own computer, and you work there from Module 3 on.
 
 1. Module 1 in your browser: Your First Lines of Python, then the notebooks Variables and Conditionals in Google Colab.
-2. Module 2 about your computer and the tools of software development: after [The Landscape](../2_infrastructure/01_landscape.qmd) and [Computer Literacy](../2_infrastructure/02_computer_literacy.qmd), you learn the terminal, VS Code, Git, GitHub and uv one at a time on a small project of your own, and then [set up your course](../2_infrastructure/08_set_up_your_course.qmd) with them.
+2. Module 2 about your computer and the tools of software development: after [The Landscape](../2_infrastructure/01_landscape.qmd) and [Computer Literacy](../2_infrastructure/02_computer_literacy.qmd), you learn the terminal, VS Code, Git, GitHub and uv one at a time on a small project of your own, and then [set up your course](../2_infrastructure/09_set_up_your_course.qmd) with them.
 3. Modules 3 to 7 and the Extra Practice on your own computer.
 
 The order of the menu on the left is the order of the course: follow the Next link at the bottom of each page.
@@ -81,7 +81,7 @@ Colab stops your notebook after some time without activity, and then it forgets 
 
 ## After Module 1
 
-After the last notebook of Module 1, the [Review](05_review.qmd) sums up the module. Then the Next link takes you to Module 2, where you learn about your computer and its tools and then [set up your course](../2_infrastructure/08_set_up_your_course.qmd). Your Colab notebooks stay in your Google Drive. The setup page explains how to add them to the course folder on your computer, if you want to keep all your work in one place.
+After the last notebook of Module 1, the [Review](05_review.qmd) sums up the module. Then the Next link takes you to Module 2, where you learn about your computer and its tools and then [set up your course](../2_infrastructure/09_set_up_your_course.qmd). Your Colab notebooks stay in your Google Drive. The setup page explains how to add them to the course folder on your computer, if you want to keep all your work in one place.
 
 ## Questions and mistakes
 

@@ -14,13 +14,17 @@ After this module you can:
 - request data from a web API with `requests`;
 - check data with a Pydantic model.
 
-## Activities
+## Self-study
 
-Work through the activities in order:
+Work through the Self-study in order:
 
 1. [Object-Oriented Programming](01_object_oriented_programming.ipynb): classes, `__init__` and `self`, methods, attributes, special methods, decorators, data classes, composition and inheritance.
 2. [Data from Files & APIs](02_files_and_apis.ipynb): paths, text files, CSV and JSON, APIs and HTTP, a request to a weather API, and validating data with Pydantic.
 3. [Review](03_review.qmd): a summary of the module, a question to DeepSeek through its API, and a short quiz.
+
+## DataLab: Iteration 5
+
+After the Review, you apply what you learned in [Iteration 5: Give Your Chatbot Intelligence](04_datalab.qmd). The largest iteration: your chatbot gets its answers from a real language model through the OpenRouter API, with its free models. You keep the API key in a `.env` file, check each answer with a Pydantic model, handle errors with `try` and `except`, and save the conversation in `history.json`, so that the chatbot remembers it after a restart.
 
 ## After this module
 

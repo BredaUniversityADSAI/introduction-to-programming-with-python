@@ -88,7 +88,7 @@ A **README** introduces a project. GitHub shows it on the page of the repository
 
 ## 6. Clone {#clone}
 
-You made `my-first-project` on your computer and then put it on GitHub. Often it goes the other way: the repository already exists on GitHub, and you download it with its whole history. That is a **clone**. On [Set Up Your Course](08_set_up_your_course.qmd) you clone your own copy of this course.
+You made `my-first-project` on your computer and then put it on GitHub. Often it goes the other way: the repository already exists on GitHub, and you download it with its whole history. That is a **clone**. On [Set Up Your Course](09_set_up_your_course.qmd) you clone your own copy of this course.
 
 ::: {.column-margin}
 To **clone** a repository is to download it from GitHub, with its whole history.

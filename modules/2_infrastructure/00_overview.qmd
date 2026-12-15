@@ -14,14 +14,15 @@ After this module you can:
 - explain what the CPU, RAM, storage and GPU of a computer do;
 - move through folders and work with files in a terminal, with absolute and relative paths;
 - write a Python script in VS Code and run it with uv;
+- run Python in the terminal, as a script and in a notebook, and explain how they differ;
 - record the history of a project with Git, and look at and restore earlier versions;
 - publish a project to GitHub, and push and pull changes;
 - explain what a virtual environment is, add a package with uv, and rebuild an environment from `pyproject.toml` and `uv.lock`;
 - set up your own copy of the course and save your work to GitHub at the end of a session.
 
-## Activities
+## Self-study
 
-Work through the activities in order:
+Work through the Self-study in order:
 
 1. [The Landscape](01_landscape.qmd): Git, hardware, operating systems, networks, databases, testing, deployment, security and teamwork, around one example of a team that builds a study assistant.
 2. [Computer Literacy](02_computer_literacy.qmd): the parts of a computer, the operating system, files, folders and paths, and networks.
@@ -30,10 +31,15 @@ Work through the activities in order:
 5. [Git](05_git.qmd): install Git, commit, compare versions and go back to an earlier one, in the terminal and in VS Code.
 6. [GitHub](06_github.qmd): create an account, publish your project, push and pull.
 7. [Python Environments & Packages](07_python_environments.qmd): packages, virtual environments, `pyproject.toml`, `uv.lock` and `uv sync`.
-8. [Set Up Your Course](08_set_up_your_course.qmd): make your own copy of the course, clone it, build its environment and run a notebook.
-9. [Review](09_review.qmd): a summary of the module, the whole workflow to practice on your own, a look at what DeepSeek-V3 needs to run, and a short quiz.
+8. [Ways to Run Python](08_ways_to_run_python.qmd): Python in the terminal, a script and a notebook in VS Code, and how they differ.
+9. [Set Up Your Course](09_set_up_your_course.qmd): make your own copy of the course, clone it, build its environment and run a notebook.
+10. [Review](10_review.qmd): a summary of the module, the whole workflow to practice on your own, a look at what DeepSeek-V3 needs to run, and a short quiz.
 
 The pages from The Terminal on take about 20 minutes each.
+
+## DataLab: Iteration 2
+
+After the Review, you apply what you learned in [Iteration 2: Give Your Chatbot a Home](11_datalab.qmd). You move your chatbot from the web page into a project of its own on your computer: a folder `my-ai-chatbot` with `chatbot.py`, run with uv, tracked with Git and published on GitHub. The chatbot doesn't change: you set it up with the tools of this module.
 
 ## After this module
 

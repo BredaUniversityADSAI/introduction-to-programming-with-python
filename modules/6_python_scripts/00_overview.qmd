@@ -13,12 +13,16 @@ After this module you can:
 - divide a program across several files and import functions from another file;
 - explain what `if __name__ == "__main__":` does.
 
-## Activities
+## Self-study
 
-Work through the activities in order:
+Work through the Self-study in order:
 
 1. [Working with Python Scripts](01_working_with_scripts.qmd): fourteen short scripts, from `step_01_hello.py` to `step_14_understand_name_5.py`, about running scripts, functions, imports and `__name__`.
 2. [Review](02_review.qmd): a summary of the module, another look at the code of DeepSeek-V3, and a short quiz.
+
+## DataLab: Iteration 6
+
+After the Review, you apply what you learned in [Iteration 6: Build Your Chatbot Application](03_datalab.qmd). You organize `chatbot.py` into a clean application, with a `main()` function and a main guard, and test it from start to end against a checklist.
 
 ## After this module
 

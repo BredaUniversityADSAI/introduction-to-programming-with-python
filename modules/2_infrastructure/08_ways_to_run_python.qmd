@@ -1,0 +1,159 @@
+---
+title: "Ways to Run Python"
+---
+
+You have already run Python in several places: in an editor on a web page ([Your First Lines of Python](../1_getting_started/01_first_lines_of_python.qmd)), in notebooks in Google Colab, and on your own computer with `uv run hello.py`. The language is the same everywhere. What differs is where Python runs, how you give it your code, and what you see. On this page you try the three ways that you use on your own computer from now on: Python in the terminal, a script and a notebook in VS Code. You work in `my-first-project` again. This page takes about 20 minutes.
+
+## 1. One language, many places {#overview}
+
+| Way | Where you write the code | Where Python runs | What you see | In this course |
+|---|---|---|---|---|
+| A web page | an editor on the page | in your browser | the output under the editor | Your First Lines of Python, Algorithms, DataLab Iteration 1 |
+| A notebook in Colab | cells in a notebook | on a server of Google | the output under each cell | Module 1 |
+| Python in the terminal | one line at a time, after `>>>` | on your computer | the value of each line, at once | quick checks |
+| A script | a `.py` file | on your computer | only what the program prints | Module 6, and the DataLab from Iteration 2 |
+| A notebook in VS Code | cells in an `.ipynb` file | on your computer | the output under each cell | the Self-study of Modules 3, 4, 5 and 7 |
+
+The first two need no installation, which is why the course started with them. The last three run Python on your own computer, with the environment that uv made for the project.
+
+## 2. Python in the terminal {#terminal}
+
+Open `my-first-project` in VS Code and open its terminal. Type `uv run python` without a file name. Python starts in **interactive mode**: it shows its version and a prompt, `>>>`, and waits for a line of Python. Type the lines after `>>>` one at a time, and press Enter after each:
+
+::: {.column-margin}
+In **interactive mode**, Python runs each line as soon as you type it, and shows its value. It is also called the REPL: read, evaluate, print, loop.
+:::
+
+```{=html}
+<figure class="cl-terminal cl-terminal-wide chat-term" aria-label="An interactive Python session: 2 + 3 gives 5, name = Ada shows nothing, name shows &#x27;Ada&#x27; with quotes, print shows Hello, Ada, and exit() ends the session.">
+<div class="cl-window-bar"><span></span><span></span><span></span><em>Terminal</em></div>
+<pre><span class="p">$</span> <span class="c">uv run python</span>
+Python 3.14.4 (main, Apr 14 2026, 14:46:33) [Clang 22.1.3 ] on darwin
+Type &quot;help&quot;, &quot;copyright&quot;, &quot;credits&quot; or &quot;license&quot; for more information.
+<span class="p">&gt;&gt;&gt;</span> <span class="c">2 + 3</span>
+5
+<span class="p">&gt;&gt;&gt;</span> <span class="c">name = &quot;Ada&quot;</span>
+<span class="p">&gt;&gt;&gt;</span> <span class="c">name</span>
+&#x27;Ada&#x27;
+<span class="p">&gt;&gt;&gt;</span> <span class="c">print(&quot;Hello,&quot;, name)</span>
+Hello, Ada
+<span class="p">&gt;&gt;&gt;</span> <span class="c">exit()</span>
+<span class="p">$</span></pre>
+</figure>
+```
+
+Your first lines differ: they show your version of Python and your operating system. In the terminal of VS Code you can also see a line about the "Native REPL" of VS Code, which you can ignore.
+
+- Python answers each line at once. For an expression such as `2 + 3` or `name`, it shows the value, without `print`.
+- An assignment such as `name = "Ada"` shows nothing: it only stores a value.
+- `name` shows `'Ada'` with quotes, the way Python writes a string value. `print` shows the text itself, without quotes. You saw the same difference in Colab ([Variables, Expressions & Statements](../1_getting_started/03_variables.ipynb#to-print-or-not-to-print)).
+- `exit()` ends the session, and the terminal prompt comes back. Everything that you typed is gone: nothing is saved.
+
+Interactive mode is useful to check something quickly, such as what `"hello".upper()` returns, without making a file.
+
+## 3. A script {#script}
+
+On [VS Code](04_vs_code.qmd#first-script) you ran your first script, `hello.py`. A script behaves differently from the terminal in three ways.
+
+It shows only what you print. Create a file `calc.py` with these two lines, save it and run it:
+
+```python
+price = 4
+price * 3
+```
+
+```bash
+uv run calc.py
+```
+
+The script prints nothing. Python calculates `price * 3`, but in a script a value is only shown if you print it. Change the second line to `print(price * 3)`, save, and run it again: now it prints `12`.
+
+It starts from nothing, every time. A script runs from its first line to its last, and then Python stops. When you run it again, it starts again from the first line, with no variables from the run before.
+
+It reports an error with a traceback in the terminal. In `hello.py`, change `name` in the `print` line into `nme`, save and run it:
+
+```{=html}
+<figure class="cl-terminal cl-terminal-wide chat-term" aria-label="Running hello.py with a typo gives a traceback that ends with NameError: name &#x27;nme&#x27; is not defined. Did you mean: &#x27;name&#x27;?">
+<div class="cl-window-bar"><span></span><span></span><span></span><em>Terminal</em></div>
+<pre><span class="p">$</span> <span class="c">uv run hello.py</span>
+Traceback (most recent call last):
+  File &quot;/Users/ada/my-first-project/hello.py&quot;, line 2, in &lt;module&gt;
+    print(&quot;Hello,&quot;, nme)
+                    ^^^
+NameError: name &#x27;nme&#x27; is not defined. Did you mean: &#x27;name&#x27;?</pre>
+</figure>
+```
+
+Read it as you learned in Colab ([Debugging](../1_getting_started/03_variables.ipynb#debugging)): the last line says what went wrong, and the line above it says in which file and on which line. Here Python even suggests the right name. Fix the typo, save and run it again.
+
+A script can also wait for you. When a script calls `input()`, the terminal waits until you type an answer and press Enter. If a script runs longer than you want, for example in a loop that never ends, press Ctrl+C to stop it ([The Terminal](03_terminal.qmd#path)).
+
+## 4. A notebook in VS Code {#notebook}
+
+VS Code also opens notebooks, `.ipynb` files with the same cells as in Colab. To run their code with the environment of your project, the project needs the package `ipykernel`, which connects a notebook to Python:
+
+```bash
+uv add ipykernel
+```
+
+1. In VS Code, choose "File" > "New File…" > "Jupyter Notebook". If VS Code asks to install the Jupyter or Python extension, install it.
+2. Save the notebook in `my-first-project` as `explore.ipynb`.
+3. Click "Select Kernel" in the top right, choose "Python Environments", and choose the environment with `.venv` in its path.
+4. In the first cell, type `price = 4`, and run the cell with Shift+Enter. A second cell appears below it.
+5. In the second cell, type `price * 3`, and run it. `12` appears under the cell. As in interactive mode, a notebook shows the value of the last line of a cell without `print`.
+
+The Python that runs your cells is the **kernel**. It keeps running between cells, so the variables of one cell stay available in the next cell, until you restart the kernel. Try it:
+
+::: {.column-margin}
+The **kernel** of a notebook is the running Python that executes its cells and keeps their variables.
+:::
+
+1. Change the first cell into `price = 5`, but don't run it. Run only the second cell: it still shows `12`. The kernel has `price = 4`, because that is the last value that it ran.
+2. Run the first cell, then the second: now it shows `15`.
+3. Click "Restart" at the top of the notebook, and run only the second cell: `NameError: name 'price' is not defined`. A restart empties the memory of the kernel.
+4. Click "Run All": the cells run from top to bottom, and it shows `15` again.
+
+The order in which you ran the cells counts, not their order on the page. If a notebook behaves strangely, restart the kernel and run all cells from the top. On the [next page](09_set_up_your_course.qmd) you open the notebooks of the course in the same way.
+
+## 5. The same two lines, three ways {#compare}
+
+| `price = 4` and `price * 3` | Python in the terminal | A script | A notebook |
+|---|---|---|---|
+| Is `12` shown? | yes, after the second line | no, only with `print` | yes, under the cell |
+| How long is `price` kept? | until `exit()` | only during one run | until the kernel restarts |
+| What runs? | each line that you type | the whole file, from top to bottom | the cells that you run, in the order that you run them |
+
+## 6. Which one to use {#which}
+
+- Python in the terminal, to try one or two lines quickly.
+- A notebook, to explore and learn step by step, with explanations, code and results together. You learn the Python of Modules 3, 4, 5 and 7 in notebooks.
+- A script, for a program that you run as a whole, again and again. From [DataLab Iteration 2](11_datalab.qmd) on, your chatbot is a script, `chatbot.py`, and [Module 6](../6_python_scripts/00_overview.qmd) goes deeper into scripts.
+
+In Modules 3 to 5 you learn in notebooks and build your chatbot in a script. When you move code from a notebook into `chatbot.py`, remember section 5: add `print` where you want to see a value, and remember that the script starts from nothing every time you run it.
+
+`calc.py` and `explore.ipynb` were only for trying things out. You can commit them, with `pyproject.toml` and `uv.lock`, or delete them.
+
+::: {.quiz .quiz-check data-answer="2"}
+A script contains the two lines `total = 10 + 5` and `total`. What does `uv run` print?
+
+- `15` [That is what interactive mode and a notebook show. A script only shows what you print.]{.feedback}
+- Nothing. [Right. Python calculates the value, but a script only shows it with `print(total)`.]{.feedback}
+- `total` [Python works with the value of the variable, not its name, and in a script it shows neither without `print`.]{.feedback}
+:::
+
+::: {.quiz .quiz-check data-answer="3"}
+In a notebook, the first cell is `x = 1` and the second cell is `x = x + 1` followed by `x`. You run the first cell once, and then the second cell three times. What does the second cell show after its third run?
+
+- `2` [That is what it shows after its first run. The kernel keeps `x`, so each run adds 1 to the last value.]{.feedback}
+- `3` [That is after its second run.]{.feedback}
+- `4` [Right. The kernel keeps `x` between runs: 1, then 2, 3 and 4.]{.feedback}
+:::
+
+## In short {#summary}
+
+- Python is the same language on a web page, in Colab, in the terminal, in a script and in a notebook. What differs is where it runs, how you give it code and what you see.
+- `uv run python` starts interactive mode: Python runs each line at once and shows its value. Nothing is saved.
+- `uv run file.py` runs a script from top to bottom, from nothing, and shows only what it prints. Errors appear as a traceback in the terminal.
+- A notebook in VS Code needs `ipykernel` in the project. Its kernel keeps the variables between cells, so the order in which you run cells matters.
+
+<script src="../../assets/quiz.js"></script>

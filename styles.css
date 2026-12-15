@@ -3905,3 +3905,336 @@ body.quarto-dark .sd-arrow code {
   background: #1b2631;
   color: #ffb27a;
 }
+
+/* =========================================================
+   DataLab: Building Your AI Chatbot (the seven NN_datalab.qmd pages and the homepage)
+   ========================================================= */
+
+/* Chat in a terminal window: a .cl-terminal with long lines wrapped instead of scrolled. */
+.chat-term pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.chat-term .you { color: #ffffff; font-weight: 600; }
+.chat-term .bot { color: #7cc4ff; font-weight: 600; }
+.chat-term .dim { color: #8b9bab; font-style: italic; }
+
+/* Two terminals of one story (first run, second run), one below the other: the text column is
+   too narrow to put them side by side. */
+.chat-pair {
+  display: grid;
+  gap: 0.8rem;
+  margin: 1rem 0 1.5rem 0;
+}
+
+.chat-pair .cl-terminal-wide {
+  margin: 0;
+}
+
+/* Progress bar at the top of each DataLab page: modules/_datalab_progress.qmd, inside
+   ::: {.dl-progress-wrap .at-N}. Earlier iterations are done, iteration N is the current one. */
+.dl-progress {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.35rem;
+  margin: 0.5rem 0 1.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dl-progress li {
+  margin: 0;
+}
+
+.dl-progress a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.45rem 0.2rem;
+  border-radius: 8px;
+  border-top: 4px solid #d7dde5;
+  background: #f4f6f9;
+  color: #667085;
+  font-size: 0.72rem;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+}
+
+.dl-progress .n {
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.dl-progress-wrap .dl-progress a:hover {
+  color: #00558c;
+}
+
+.at-2 .dl-progress li:nth-child(-n+1) a,
+.at-3 .dl-progress li:nth-child(-n+2) a,
+.at-4 .dl-progress li:nth-child(-n+3) a,
+.at-5 .dl-progress li:nth-child(-n+4) a,
+.at-6 .dl-progress li:nth-child(-n+5) a,
+.at-7 .dl-progress li:nth-child(-n+6) a {
+  border-top-color: #00558c;
+  color: #00558c;
+}
+
+.at-1 .dl-progress li:nth-child(1) a,
+.at-2 .dl-progress li:nth-child(2) a,
+.at-3 .dl-progress li:nth-child(3) a,
+.at-4 .dl-progress li:nth-child(4) a,
+.at-5 .dl-progress li:nth-child(5) a,
+.at-6 .dl-progress li:nth-child(6) a,
+.at-7 .dl-progress li:nth-child(7) a {
+  border-top-color: #f47a20;
+  background: #fff3e8;
+  color: #9a4300;
+  font-weight: 700;
+}
+
+@media (max-width: 700px) {
+  .dl-progress .t {
+    display: none;
+  }
+}
+
+body.quarto-dark .dl-progress a {
+  background: #18222c;
+  border-top-color: #3b4f63;
+  color: #9aa8b6;
+}
+
+body.quarto-dark .at-2 .dl-progress li:nth-child(-n+1) a,
+body.quarto-dark .at-3 .dl-progress li:nth-child(-n+2) a,
+body.quarto-dark .at-4 .dl-progress li:nth-child(-n+3) a,
+body.quarto-dark .at-5 .dl-progress li:nth-child(-n+4) a,
+body.quarto-dark .at-6 .dl-progress li:nth-child(-n+5) a,
+body.quarto-dark .at-7 .dl-progress li:nth-child(-n+6) a {
+  border-top-color: #6cb4ee;
+  color: #6cb4ee;
+}
+
+body.quarto-dark .at-1 .dl-progress li:nth-child(1) a,
+body.quarto-dark .at-2 .dl-progress li:nth-child(2) a,
+body.quarto-dark .at-3 .dl-progress li:nth-child(3) a,
+body.quarto-dark .at-4 .dl-progress li:nth-child(4) a,
+body.quarto-dark .at-5 .dl-progress li:nth-child(5) a,
+body.quarto-dark .at-6 .dl-progress li:nth-child(6) a,
+body.quarto-dark .at-7 .dl-progress li:nth-child(7) a {
+  border-top-color: #f47a20;
+  background: #2b2118;
+  color: #ffb27a;
+}
+
+/* "This iteration" box at the top of each DataLab page. */
+.dl-brief {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+  margin: 0 0 1.5rem 0;
+}
+
+.dl-brief > div {
+  padding: 0.8rem 1rem;
+  border: 1px solid #e6e9ef;
+  border-radius: 10px;
+  background: #f8fafc;
+  font-size: 0.9rem;
+}
+
+.dl-brief > div > p:first-child {
+  margin-bottom: 0.3rem;
+  color: #00558c;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.dl-brief p,
+.dl-brief ul {
+  margin-bottom: 0;
+}
+
+.dl-brief ul {
+  padding-left: 1.1rem;
+}
+
+@media (max-width: 800px) {
+  .dl-brief {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.quarto-dark .dl-brief > div {
+  background: #18222c;
+  border-color: #2a3744;
+}
+
+body.quarto-dark .dl-brief > div > p:first-child {
+  color: #6cb4ee;
+}
+
+/* The seven iterations as a timeline, 1 to 7 from top to bottom (DataLab Iteration 1 and the homepage).
+   Each row: number | module + title | what the chatbot can do. A line connects the numbers. */
+.dl-journey {
+  margin: 1rem 0 1.5rem 0;
+  padding: 0.3rem 1.2rem;
+  border: 1px solid #e6e9ef;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.dl-stop {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.8rem minmax(12rem, 17rem) 1fr;
+  grid-template-areas:
+    "n m d"
+    "n t d";
+  column-gap: 1.1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #eef1f5;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.dl-stop:last-child {
+  border-bottom: 0;
+}
+
+.dl-stop .n {
+  grid-area: n;
+  align-self: center;
+  position: relative;
+  z-index: 1;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: #00558c;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.85rem;
+  line-height: 1.8rem;
+  text-align: center;
+}
+
+.dl-stop:last-child .n {
+  background: #f47a20;
+}
+
+/* The line from this number to the next one. */
+.dl-stop:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: calc(0.9rem - 1px);
+  top: 50%;
+  height: 100%;
+  width: 2px;
+  background: #c9d6e3;
+}
+
+.dl-stop .m {
+  grid-area: m;
+  color: #667085;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.dl-stop strong {
+  grid-area: t;
+  color: #12263f;
+}
+
+.dl-stop .d {
+  grid-area: d;
+  align-self: center;
+  color: #475467;
+}
+
+.dl-stop a {
+  text-decoration: none;
+}
+
+@media (max-width: 700px) {
+  .dl-stop {
+    grid-template-columns: 1.8rem 1fr;
+    grid-template-areas:
+      "n m"
+      "n t"
+      "n d";
+  }
+
+  .dl-stop .n {
+    align-self: start;
+  }
+
+  .dl-stop:not(:last-child)::before {
+    top: 1.5rem;
+  }
+}
+
+body.quarto-dark .dl-journey {
+  background: #18222c;
+  border-color: #2a3744;
+}
+
+body.quarto-dark .dl-stop {
+  border-bottom-color: #2a3744;
+}
+
+body.quarto-dark .dl-stop:not(:last-child)::before {
+  background: #3b4f63;
+}
+
+body.quarto-dark .dl-stop strong {
+  color: #e6edf3;
+}
+
+body.quarto-dark .dl-stop .m {
+  color: #9aa8b6;
+}
+
+body.quarto-dark .dl-stop .d {
+  color: #c3ccd6;
+}
+
+/* Inline code in the timeline and the brief box: the dark chip of the page, not a white one. */
+body.quarto-dark .dl-stop code,
+body.quarto-dark .dl-brief code {
+  background: #0f1a24;
+  color: #ffb27a;
+}
+
+/* Homepage: the project section, the story on the left and the finished chatbot on the right. */
+.py-project {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+@media (max-width: 1000px) {
+  .py-project {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Module cards on the homepage: the DataLab iteration of the module. */
+.py-module .py-dl {
+  margin-top: 0.7rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed var(--line);
+  color: var(--buas-blue);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+body.quarto-dark .py-module .py-dl {
+  border-top-color: #2a3744;
+  color: #6cb4ee;
+}

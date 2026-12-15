@@ -1,0 +1,283 @@
+---
+title: "DataLab Iteration 7: Understand Your Conversations"
+---
+
+::: {.dl-progress-wrap .at-7}
+{{< include ../_datalab_progress.qmd >}}
+:::
+
+A chatbot doesn't only produce text. Every conversation is also data: a list of messages in `history.json`, with a role and a text each. In this last iteration you analyze that data with the libraries of this module, and you add a search with the algorithm that you studied on [Algorithms](02_algorithms.qmd). Your chatbot gets two commands, `/stats` and `/search`, and neither of them sends a request to the language model. You get less guidance than before: the tasks say what to build, and the hints and solutions are there when you need them. This page takes about 90 minutes.
+
+::: {.dl-brief}
+::: {}
+This iteration
+
+Two commands: `/stats` shows statistics and a plot of the conversation, `/search` finds earlier messages.
+:::
+::: {}
+You need
+
+`chatbot.py` from [Iteration 6](../6_python_scripts/03_datalab.qmd), and [NumPy, pandas & Matplotlib](01_numpy_pandas_matplotlib.ipynb) and [Algorithms](02_algorithms.qmd).
+:::
+::: {}
+You apply
+
+- a pandas DataFrame
+- NumPy for a mean
+- a Matplotlib plot
+- linear search and Big O
+:::
+:::
+
+::: {.callout-note collapse="true" title="Starting code: the chatbot after Iteration 6"}
+If your `chatbot.py` doesn't work, replace its contents with this version, or [download it](../../assets/chatbot/iteration_6.py){download="chatbot.py"}. You also need the `.env` file and the packages of [Iteration 5, Part B](../5_objects_and_data/04_datalab.qmd#setup).
+
+```{.python include="../../assets/chatbot/iteration_6.py"}
+```
+:::
+
+Have a few conversations with your chatbot first, so that `history.json` contains some messages to analyze.
+
+## Part A: Conversation statistics {#stats}
+
+When the user types `/stats`, your chatbot shows a few numbers about the conversation, and a plot of the length of each message:
+
+```{.py-expected}
+You: /stats
+Total messages: 8
+User messages: 4
+Assistant messages: 4
+Average words per message: 5.9
+```
+
+![The plot that `/stats` shows for the example conversation of this page: the number of words of each of the 8 messages.](../../images/datalab/message_lengths.png){width="520"}
+
+### 1. Install the libraries {#install}
+
+```bash
+uv add numpy pandas matplotlib
+```
+
+Add the imports at the top of `chatbot.py`, with the other packages, in the form that you know from [NumPy, pandas & Matplotlib](01_numpy_pandas_matplotlib.ipynb):
+
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+```
+
+### 2. Write `show_stats(history)` {#show-stats}
+
+Write a function `show_stats(history)` that does the following, in this order:
+
+1. If the history is empty, print `There are no messages yet.` and return: there is nothing to analyze.
+2. Make a DataFrame from the history: `df = pd.DataFrame(history)`. Each message becomes a row, and the keys `role` and `content` become columns.
+3. Count the words of each message with a loop, and add the counts as a new column:
+
+   ```python
+   word_counts = []
+
+   for message in history:
+       words = message["content"].split()
+       word_counts.append(len(words))
+
+   df["word_count"] = word_counts
+   ```
+
+   `.split()` divides a text at its spaces into a list of words, so `len()` of that list is the number of words.
+
+4. Select the rows of the user and of the assistant, as on [NumPy, pandas & Matplotlib](01_numpy_pandas_matplotlib.ipynb): `df[df["role"] == "user"]`.
+5. Calculate the average number of words per message with `np.mean`.
+6. Print the four numbers, as in the example above. `round(average_words, 1)` rounds the average to one decimal.
+7. Plot the column `word_count` with `plt.plot`, add the labels and the title of the example, and show the plot with `plt.show()`.
+
+::: {.callout-tip collapse="true" title="Hint"}
+`len(df)` is the number of rows of a DataFrame, and `len(user_messages)` the number of rows of the selection. `np.mean(df["word_count"])` returns the mean of a column. `plt.xlabel`, `plt.ylabel` and `plt.title` add the labels.
+:::
+
+::: {.callout-tip collapse="true" title="Solution"}
+```python
+def show_stats(history):
+    if len(history) == 0:
+        print("There are no messages yet.")
+        return
+
+    df = pd.DataFrame(history)
+
+    word_counts = []
+    for message in history:
+        words = message["content"].split()
+        word_counts.append(len(words))
+    df["word_count"] = word_counts
+
+    user_messages = df[df["role"] == "user"]
+    assistant_messages = df[df["role"] == "assistant"]
+    average_words = np.mean(df["word_count"])
+
+    print("Total messages:", len(df))
+    print("User messages:", len(user_messages))
+    print("Assistant messages:", len(assistant_messages))
+    print("Average words per message:", round(average_words, 1))
+
+    plt.plot(df["word_count"])
+    plt.xlabel("Message index")
+    plt.ylabel("Number of words")
+    plt.title("Conversation message lengths")
+    plt.show()
+```
+:::
+
+### 3. Add the `/stats` command {#stats-command}
+
+In `main()`, after the check for `/exit`, check for `/stats`: call `show_stats(history)`, print an empty line, and go on with the next question with `continue`. The check must come before the request, so that `/stats` is never sent to the language model.
+
+In a script, `plt.show()` opens the plot in a separate window, and the program waits until you close that window. Close it to go on chatting.
+
+The plot of a real conversation shows a pattern: the answers of a language model are usually much longer than the questions, so the line jumps up and down. In the example on this page, all messages are short, because the example answers were shortened.
+
+## Part B: Search the conversation {#search}
+
+When the user types `/search`, your chatbot asks for a keyword and shows every message that contains it, without capital letters mattering:
+
+```{.py-expected}
+You: /search
+Keyword: Mars
+user: My favorite planet is Mars.
+assistant: Mars is a fascinating planet!
+assistant: Mars appears red because its surface contains iron oxide.
+assistant: Your favorite planet is Mars.
+```
+
+### 1. Write `search_history(history, keyword)` {#search-history}
+
+Write a function that returns a list of all messages whose content contains the keyword. Make the comparison ignore capital letters, as in [Iteration 3](../3_functions_loops_strings/05_datalab.qmd#clean).
+
+::: {.callout-tip collapse="true" title="Hint"}
+Start with an empty list `results`, loop over the history, and append each message for which `keyword.lower() in message["content"].lower()` is `True`. `in` checks whether a string contains another string.
+:::
+
+::: {.callout-tip collapse="true" title="Solution"}
+```python
+def search_history(history, keyword):
+    results = []
+
+    for message in history:
+        if keyword.lower() in message["content"].lower():
+            results.append(message)
+
+    return results
+```
+:::
+
+### 2. Add the `/search` command {#search-command}
+
+In `main()`, add a check for `/search`, also before the request. Ask for the keyword with `input("Keyword: ")`, call `search_history`, and print each result as its role, a colon and its content, as in [Iteration 4](../4_data_structures/05_datalab.qmd#show). If there are no results, print `No messages found.`
+
+Finally, tell the user about the new commands: change the welcome line to `Type /exit to quit, /search to search, /stats for statistics.`
+
+### 3. The algorithm {#linear-search}
+
+`search_history` is a linear search, as on [Algorithms](02_algorithms.qmd): it looks at the messages one at a time, from the first to the last.
+
+- To find all matches, it must look at every message: a match can be anywhere, also in the last one. It can't stop early, as `linear_search` on the Algorithms page does when it has found its target.
+- If you count one step per message, its time complexity is O(n), with n the number of messages. Each step also compares texts, so long messages take more time than short ones.
+- [Binary search](02_algorithms.qmd) doesn't help here. It needs a sorted list and looks for one exact value. Your history is sorted by time, not by content, and the keyword can be anywhere inside a message.
+- The list `results` takes extra memory: at most n messages, if every message matches.
+
+::: {.callout-tip collapse="true" title="Predict: 100, 1,000 or 100,000 messages"}
+Your search takes a fraction of a millisecond for a history of 100 messages. How would the time change for 1,000 and for 100,000 messages of the same kind?
+
+About 10 times longer for 1,000 messages, and about 1,000 times longer for 100,000: the work grows in proportion to the number of messages, because the search looks at each of them once. Even then it takes well under a second. Search engines and chat services with millions of messages use an index instead, prepared in advance, much like the index at the back of a book.
+:::
+
+## The finished chatbot {#finished}
+
+Test your chatbot one last time:
+
+- [ ] `/stats` shows four numbers and opens a plot; with an empty history it prints `There are no messages yet.`;
+- [ ] `/search` finds a keyword with and without capital letters, and prints `No messages found.` for a word that you never used;
+- [ ] neither command sends a request: they also work offline;
+- [ ] a normal conversation, `/exit` and a restart work as in [Iteration 6](../6_python_scripts/03_datalab.qmd#test).
+
+Commit and push your finished chatbot:
+
+```bash
+git add chatbot.py pyproject.toml uv.lock
+git commit -m "Add /stats and /search"
+git push
+```
+
+In the first iteration you saw what your chatbot would become. This is it, now with your own code behind every line:
+
+```{=html}
+<figure class="cl-terminal cl-terminal-wide chat-term" aria-label="The finished chatbot: it loads 6 previous messages, remembers the favorite planet Mars, finds four messages with the keyword Mars, and shows statistics of 8 messages.">
+<div class="cl-window-bar"><span></span><span></span><span></span><em>Terminal</em></div>
+<pre><span class="p">$</span> <span class="c">uv run chatbot.py</span>
+Welcome to PyBot!
+Loaded 6 previous messages.
+Type /exit to quit, /search to search, /stats for statistics.
+You:<span class="you"> What is my favorite planet?</span>
+<span class="bot">PyBot:</span> Your favorite planet is Mars.
+
+You:<span class="you"> /search</span>
+Keyword:<span class="you"> Mars</span>
+user: My favorite planet is Mars.
+assistant: Mars is a fascinating planet!
+assistant: Mars appears red because its surface contains iron oxide.
+assistant: Your favorite planet is Mars.
+
+You:<span class="you"> /stats</span>
+Total messages: 8
+User messages: 4
+Assistant messages: 4
+Average words per message: 5.9
+<span class="dim">[A window shows the plot of the message lengths]</span>
+
+You:<span class="you"> /exit</span>
+Goodbye!</pre>
+</figure>
+```
+
+This example uses made-up, shortened answers. With a real language model the answers are longer, so your statistics will be different.
+
+::: {.callout-tip collapse="true" title="Solution: the complete chatbot.py"}
+The reference solution of the whole project: 113 lines of code, without the empty lines. You can also [download it](../../assets/chatbot/chatbot.py){download="chatbot.py"}.
+
+```{.python include="../../assets/chatbot/chatbot.py"}
+```
+:::
+
+## How far you have come {#journey}
+
+In the first DataLab, your chatbot was a few variables, `print` statements and an `if` statement. You have now built a complete Python application that communicates with a real language model, manages data, saves and loads information, analyzes conversations and implements a search algorithm.
+
+Each concept of the course has a place in it:
+
+| Concept | In your chatbot |
+|---|---|
+| Variables and strings | questions, answers and settings |
+| Conditionals | the commands and the check for the API key |
+| Loops | the conversation, the word counts and the search |
+| Functions | `load_history`, `save_history`, `get_response`, `show_stats`, `search_history` and `main` |
+| Lists and dictionaries | the conversation history and each message |
+| Classes and objects | the Pydantic model `Message` |
+| Files and JSON | `history.json` |
+| APIs and environment variables | the request to OpenRouter, with the key from `.env` |
+| Exceptions | one `try` block around the request |
+| Scripts | `main()` and the main guard |
+| NumPy, pandas and Matplotlib | `/stats` |
+| Algorithms | the linear search of `/search` |
+| The terminal, uv, Git and GitHub | how you run, manage and store it all |
+
+The individual concepts may have seemed small when you first learned them. Together, they make a real application.
+
+## Ideas to go further {#further}
+
+If you want to keep working on your chatbot, here are a few ideas. None of them needs a new library:
+
+- Give your chatbot a personality with a system message, as in [Iteration 5, Part G](../5_objects_and_data/04_datalab.qmd#knowledge).
+- Add a command `/clear` that empties the history and the file.
+- Show in `/stats` which word the user uses most often, with a dictionary that counts words.
+- Send only the last 20 messages to the model, so that long conversations stay fast.
+
+Commit each idea separately. And if something breaks, you know how to go back.

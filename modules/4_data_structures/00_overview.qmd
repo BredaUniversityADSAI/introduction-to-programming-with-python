@@ -15,14 +15,18 @@ After this module you can:
 - remove duplicates with a set;
 - explain why two names can refer to the same list.
 
-## Activities
+## Self-study
 
-Work through the activities in order:
+Work through the Self-study in order:
 
 1. [Lists](01_lists.ipynb): list operations, slices and methods, lists and strings, aliasing, list arguments and list comprehensions.
 2. [Dictionaries](02_dictionaries.ipynb): keys and values, counting with a dictionary, and dictionaries with loops and conditions.
 3. [Tuples & Sets](03_tuples.ipynb): tuples, tuple assignment, dictionaries and tuples, sets and the `collections` module.
 4. [Review](04_review.qmd): a summary of the module, another look at the code of DeepSeek-V3, and a short quiz.
+
+## DataLab: Iteration 4
+
+After the Review, you apply what you learned in [Iteration 4: Give Your Chatbot Memory](05_datalab.qmd). Your chatbot stores the conversation in a list of dictionaries, one per message, with a role and a content: the format that real AI applications use, and that you send to a language model in the next iteration.
 
 ## After this module
 

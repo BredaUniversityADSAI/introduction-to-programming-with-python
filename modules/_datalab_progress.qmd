@@ -1,0 +1,15 @@
+<!-- Included at the top of every DataLab page, inside ::: {.dl-progress-wrap .at-N}.
+     All DataLab pages are two folders deep, so these relative links work from each of them. -->
+```{=html}
+<nav aria-label="DataLab iterations">
+<ol class="dl-progress">
+  <li><a href="../1_getting_started/06_datalab.html"><span class="n">1</span><span class="t">First Words</span></a></li>
+  <li><a href="../2_infrastructure/11_datalab.html"><span class="n">2</span><span class="t">A Home</span></a></li>
+  <li><a href="../3_functions_loops_strings/05_datalab.html"><span class="n">3</span><span class="t">Conversation</span></a></li>
+  <li><a href="../4_data_structures/05_datalab.html"><span class="n">4</span><span class="t">Memory</span></a></li>
+  <li><a href="../5_objects_and_data/04_datalab.html"><span class="n">5</span><span class="t">Intelligence</span></a></li>
+  <li><a href="../6_python_scripts/03_datalab.html"><span class="n">6</span><span class="t">Application</span></a></li>
+  <li><a href="../7_numpy_pandas_matplotlib/04_datalab.html"><span class="n">7</span><span class="t">Analysis</span></a></li>
+</ol>
+</nav>
+```

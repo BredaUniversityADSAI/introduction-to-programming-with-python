@@ -1,0 +1,156 @@
+---
+title: "DataLab Iteration 6: Build Your Chatbot Application"
+---
+
+::: {.dl-progress-wrap .at-6}
+{{< include ../_datalab_progress.qmd >}}
+:::
+
+Your chatbot works, but its code grew over five iterations: functions, constants and the program itself are mixed in one file, in the order in which you added them. In this iteration you turn `chatbot.py` into a clean, organized application, as you learned in this module, and you test it from start to end. The chatbot doesn't get new features: after this iteration it does the same, but its code is easier to read, to test and to extend. This page takes about 60 minutes.
+
+::: {.dl-brief}
+::: {}
+This iteration
+
+One organized script with a `main()` function and a main guard, tested from start to end.
+:::
+::: {}
+You need
+
+`chatbot.py` from [Iteration 5](../5_objects_and_data/04_datalab.qmd), and [Working with Python Scripts](01_working_with_scripts.qmd).
+:::
+::: {}
+You apply
+
+- the structure of a script
+- a `main()` function
+- `if __name__ == "__main__":`
+- testing a program by hand
+:::
+:::
+
+::: {.callout-note collapse="true" title="Starting code: the chatbot after Iteration 5"}
+If your `chatbot.py` doesn't work, replace its contents with this version, or [download it](../../assets/chatbot/iteration_5.py){download="chatbot.py"}. You also need the `.env` file and the packages of [Iteration 5, Part B](../5_objects_and_data/04_datalab.qmd#setup).
+
+```{.python include="../../assets/chatbot/iteration_5.py"}
+```
+:::
+
+## One file is enough {#one-file}
+
+On [Working with Python Scripts](01_working_with_scripts.qmd) you divided a program across several files. Your chatbot stays in one file. It has fewer than a hundred lines, and every function belongs to the chatbot: no other program reuses them. Splitting a program across files pays off when it grows, or when several programs use the same functions. A small application can stay in one file, as long as that file is well organized.
+
+## The structure {#structure}
+
+Organize `chatbot.py` in this order, from top to bottom:
+
+1. Imports. First the modules of the standard library (`json`, `os`, `pathlib`), then the installed packages (`requests`, `dotenv`, `pydantic`).
+2. Constants. `API_URL`, `MODEL` and `HISTORY_FILE`: the settings that you might change, in one place.
+3. The class. `Message`, the Pydantic model.
+4. Functions. `load_history`, `save_history` and `get_response`: each one has one job.
+5. `main()`. The program itself: load the key and the history, show the welcome, and run the conversation loop.
+6. The main guard. It calls `main()` when you run the file.
+
+In outline:
+
+```python
+import json
+...
+
+API_URL = "https://openrouter.ai/api/v1/chat/completions"
+...
+
+
+class Message(BaseModel):
+    ...
+
+
+def load_history():
+    ...
+
+
+def save_history(history):
+    ...
+
+
+def get_response(messages, api_key):
+    ...
+
+
+def main():
+    ...
+
+
+if __name__ == "__main__":
+    main()
+```
+
+Python reads a file from top to bottom. Definitions only define: nothing runs until the last two lines call `main()`. By then, everything that `main()` uses is defined.
+
+## 1. Move the program into `main()` {#main}
+
+Everything that is not an import, a constant, the class or a function is the program itself: loading the key, loading the history, the welcome message, the loop and `Goodbye!`. Move all of it into a function `main()`, indented by one level.
+
+Inside a function, use `return` instead of `exit()` to stop when there is no API key: `return` ends `main()`, and with it the program.
+
+## 2. Add the main guard {#guard}
+
+At the end of the file, add:
+
+```python
+if __name__ == "__main__":
+    main()
+```
+
+As on [Working with Python Scripts](01_working_with_scripts.qmd#the-main-guard), `__name__` is `"__main__"` when you run the file, so `uv run chatbot.py` starts the chatbot. When another file imports `chatbot.py`, for example to use `load_history`, the conversation doesn't start by itself.
+
+## 3. Clean up {#clean-up}
+
+Read your file from top to bottom, as if someone else wrote it:
+
+- Remove code that you no longer use: the rules of the old `get_response`, test lines with `print`, and imports that nothing uses. Delete `first_request.py` from Iteration 5 if it's still there.
+- Check the names. Could someone who has never seen your code guess what `history`, `messages`, `user_message` and `answer` contain? Rename vague names, such as `x` or `data2`.
+- Check that each function does what its name says, and only that. Don't add functions just to have more: a function is useful when it has a clear job.
+- Keep the empty lines that separate the parts: two empty lines between functions, one between steps inside a function.
+
+::: {.callout-tip collapse="true" title="Solution: the complete chatbot.py"}
+```{.python include="../../assets/chatbot/iteration_6.py"}
+```
+:::
+
+## 4. Test your application {#test}
+
+A real application gets tested before each release. Your chatbot has no automated tests, so you test it by hand, against a checklist. Always start it in the folder `my-ai-chatbot`: `HISTORY_FILE` is `Path("history.json")`, a relative path, so Python looks for the file in the folder where you are ([The Terminal](../2_infrastructure/03_terminal.qmd#working-directory)). uv also uses the environment of the project in that folder.
+
+```bash
+cd ~/my-ai-chatbot
+uv run chatbot.py
+```
+
+Work through the checklist:
+
+- [ ] A conversation. Ask a question and a follow-up question. Both get an answer, and the follow-up is understood.
+- [ ] Exit. `/exit` prints `Goodbye!` and ends the program.
+- [ ] Persistence. Start the chatbot again: it prints how many messages it loaded, and remembers the conversation.
+- [ ] An empty start. Rename `history.json` to `history_backup.json` and start the chatbot: it starts without `Loaded ...`, and creates a new `history.json` after the first answer. Then rename the backup back if you want to keep your old conversation.
+- [ ] An API error. Put a wrong key in `.env` and ask a question: the chatbot prints an error and asks for the next question. `history.json` doesn't contain the failed question. Put the right key back.
+- [ ] No key. Rename `.env` to `env_backup` and start the chatbot: it prints `No API key found...` and stops. Rename it back to `.env`.
+- [ ] Git. `git status` doesn't list `.env`, `history.json` or any backup copies. Delete the backup files when you are done.
+
+If a test fails, compare your code with the solution above, one part at a time.
+
+Then commit and push:
+
+```bash
+git add chatbot.py
+git commit -m "Organize the chatbot into a main function"
+git push
+```
+
+## Checkpoint {#checkpoint}
+
+You now have one complete, organized Python application: a chatbot that runs from the terminal, talks to a language model, remembers conversations and handles the common errors. Its main functionality is finished.
+
+## Next: Understand Your Conversations {#next}
+
+Your chatbot doesn't only produce answers: every conversation also produces data, in `history.json`. In Module 7 you learn NumPy, pandas, Matplotlib and algorithms. In [Iteration 7](../7_numpy_pandas_matplotlib/04_datalab.qmd) you use them to analyze and search your own conversations.

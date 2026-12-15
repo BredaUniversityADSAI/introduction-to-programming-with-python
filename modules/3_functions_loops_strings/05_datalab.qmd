@@ -1,0 +1,231 @@
+---
+title: "DataLab Iteration 3: Have a Conversation"
+---
+
+::: {.dl-progress-wrap .at-3}
+{{< include ../_datalab_progress.qmd >}}
+:::
+
+Until now, your chatbot answers one question that you wrote in the code, and then it stops. In this iteration it becomes an interactive program: it reads what you type, answers, and keeps going until you type `/exit`. You use the three topics of this module: a function makes the answer, a loop repeats the conversation, and string methods make the matching more forgiving. This page takes about 60 minutes.
+
+::: {.dl-brief}
+::: {}
+This iteration
+
+A chatbot that you can talk to in the terminal, until you type `/exit`.
+:::
+::: {}
+You need
+
+`chatbot.py` from [Iteration 2](../2_infrastructure/11_datalab.qmd), and [Functions](01_functions.ipynb), [Loops](02_loops.ipynb) and [Strings](03_strings.ipynb).
+:::
+::: {}
+You apply
+
+- a function with a parameter and `return`
+- `input()`
+- a `while` loop with `break`
+- `.lower()` and `.strip()`
+:::
+:::
+
+::: {.callout-note collapse="true" title="Starting code: the chatbot after Iteration 2"}
+If your `chatbot.py` doesn't work, replace its contents with this version, or [download it](../../assets/chatbot/iteration_2.py){download="chatbot.py"}. It has one question of its own, `"who made you"`: put yours back in.
+
+```{.python include="../../assets/chatbot/iteration_2.py"}
+```
+:::
+
+At the end of this iteration, a conversation looks like this:
+
+```{=html}
+<figure class="cl-terminal cl-terminal-wide chat-term" aria-label="A conversation with the chatbot of Iteration 3: hello, What is Python with extra spaces, Who made you, what is java, then /exit.">
+<div class="cl-window-bar"><span></span><span></span><span></span><em>Terminal</em></div>
+<pre><span class="p">$</span> <span class="c">uv run chatbot.py</span>
+Welcome to PyBot!
+Type /exit to quit.
+You:<span class="you"> hello</span>
+<span class="bot">PyBot:</span> Hello! How can I help you?
+
+You:<span class="you">   What is Python</span>
+<span class="bot">PyBot:</span> Python is a programming language.
+
+You:<span class="you"> Who made you</span>
+<span class="bot">PyBot:</span> A student who is learning Python.
+
+You:<span class="you"> what is java</span>
+<span class="bot">PyBot:</span> I do not know the answer yet.
+
+You:<span class="you"> /exit</span>
+Goodbye!</pre>
+</figure>
+```
+
+Open your project folder `my-ai-chatbot` in VS Code and work in `chatbot.py`. After each step, run it with `uv run chatbot.py` in the terminal of VS Code. You learned the Python of this module in notebooks, and your chatbot is a script: a script only shows what you print, and starts from nothing at every run ([Ways to Run Python](../2_infrastructure/08_ways_to_run_python.qmd#compare)). This page writes PyBot: if your chatbot has another name, use that name.
+
+## 1. Move the answer into a function {#function}
+
+In Iteration 1, the `if` statement chooses the answer for one question. A conversation has many questions, and each one needs the same `if` statement. That is the job of a function: you write the code once and call it as often as you need.
+
+Write a function `get_response` that takes a question as its parameter and returns the answer. Replace the `if` statement in your chatbot with it. Start from this outline:
+
+```python
+def get_response(question):
+    if question == "hello":
+        return "Hello! How can I help you?"
+    # your elif and else branches, each with a return
+
+
+question = "hello"
+print("You:", question)
+print("PyBot:", get_response(question))
+```
+
+Each branch now returns its answer instead of storing it in `answer`. A `return` ends the function, so the function never runs more than one of them.
+
+::: {.callout-tip collapse="true" title="Solution"}
+```python
+def get_response(question):
+    if question == "hello":
+        return "Hello! How can I help you?"
+    elif question == "what is python":
+        return "Python is a programming language."
+    elif question == "who made you":
+        return "A student who is learning Python."
+    else:
+        return "I do not know the answer yet."
+
+
+question = "hello"
+print("You:", question)
+print("PyBot:", get_response(question))
+```
+:::
+
+## 2. Test the function {#test-function}
+
+A function can be tested on its own, without the rest of the program. Below the function, temporarily replace the last three lines with:
+
+```python
+print(get_response("hello"))
+print(get_response("what is python"))
+print(get_response("what is java"))
+print(get_response("Hello"))
+```
+
+Expected output, if you kept the answers of Iteration 1:
+
+```{.py-expected}
+Hello! How can I help you?
+Python is a programming language.
+I do not know the answer yet.
+I do not know the answer yet.
+```
+
+The last line shows the problem of [Iteration 1](../1_getting_started/06_datalab.qmd#test): `"Hello"` with a capital H gets the default answer.
+
+## 3. Ignore capital letters and extra spaces {#clean}
+
+People type `Hello`, `HELLO` or `hello ` and mean the same. Before the function compares the question, it should make a cleaned copy: in lowercase, and without spaces at the start and end. The string methods from [Strings](03_strings.ipynb) do exactly this:
+
+- `.lower()` returns a copy of the string in lowercase: `"Hello".lower()` is `"hello"`;
+- `.strip()` returns a copy without spaces at the start and the end: `" hello ".strip()` is `"hello"`.
+
+Add a line at the start of `get_response` that stores the cleaned question in a variable `cleaned`, and compare `cleaned` instead of `question` in every branch. Run the four tests of step 2 again: now `"Hello"` gets the greeting.
+
+::: {.callout-tip collapse="true" title="Hint"}
+You can call the two methods one after the other: `question.lower().strip()`. `.lower()` returns a new string, and `.strip()` is called on that string.
+:::
+
+::: {.callout-tip collapse="true" title="Solution"}
+```python
+def get_response(question):
+    cleaned = question.lower().strip()
+
+    if cleaned == "hello":
+        return "Hello! How can I help you?"
+    elif cleaned == "what is python":
+        return "Python is a programming language."
+    elif cleaned == "who made you":
+        return "A student who is learning Python."
+    else:
+        return "I do not know the answer yet."
+```
+:::
+
+The cleaned copy is only for comparing. The original question stays unchanged in `question`: string methods return a new string and never change the old one. That matters later. In Iteration 4 your chatbot stores the questions as they were typed, and in Iteration 5 it sends them to a language model, which understands capital letters, punctuation and spaces, and can use them. A question mark or a name with capitals carries meaning for the model. Only your rule-based matching needs the simplified copy.
+
+## 4. Ask the user {#input}
+
+Remove the test lines. Instead of a fixed question, let the user type it. You know `input()` from [Variables, Expressions & Statements](../1_getting_started/03_variables.ipynb): it shows a prompt, waits until the user presses Enter, and returns what they typed as a string.
+
+```python
+question = input("You: ")
+answer = get_response(question)
+print("PyBot:", answer)
+```
+
+Run the chatbot and type a question in the terminal. It answers once, and the program ends.
+
+## 5. Repeat the conversation {#loop}
+
+A conversation goes on: ask, answer, ask again. Put the three lines of step 4 in a `while True:` loop, as on [Loops](02_loops.ipynb). Print the welcome message once, before the loop, and an empty line after each answer to separate the turns:
+
+```python
+print("Welcome to PyBot!")
+
+while True:
+    question = input("You: ")
+    answer = get_response(question)
+    print("PyBot:", answer)
+    print()
+```
+
+Run it and have a short conversation. To stop the program, press Ctrl+C: `while True` never ends by itself. Python stops with a `KeyboardInterrupt` message, which you can ignore.
+
+## 6. Add a way out {#exit}
+
+Pressing Ctrl+C is not a friendly way to end a conversation. Let the user type `/exit` instead.
+
+1. After the welcome message, print `Type /exit to quit.`
+2. In the loop, right after `input`, check whether the question is `"/exit"`. If it is, end the loop with `break`.
+3. After the loop, print `Goodbye!`.
+
+The check comes before `get_response`, so the chatbot doesn't answer `/exit` as if it were a question. The slash makes clear that `/exit` is a command for the program and not a question for the chatbot. In Iteration 7 you add two more commands, `/search` and `/stats`.
+
+::: {.callout-tip collapse="true" title="Hint"}
+`break` ends the loop at once, and Python goes on with the first line after the loop. Compare `question`, not the cleaned copy: the command is exactly `/exit`.
+:::
+
+::: {.callout-tip collapse="true" title="Solution: the complete chatbot.py"}
+```{.python include="../../assets/chatbot/iteration_3.py"}
+```
+:::
+
+## 7. Test your chatbot {#test}
+
+Run `uv run chatbot.py` and check:
+
+- [ ] `hello`, `Hello` and `  HELLO  ` all get the greeting;
+- [ ] each of your own questions gets its answer, also with capitals or extra spaces;
+- [ ] a question that the chatbot doesn't know gets the default answer;
+- [ ] `/exit` prints `Goodbye!` and ends the program;
+- [ ] the conversation looks like the example at the top of this page.
+
+Then commit and push, as at the end of [Iteration 2](../2_infrastructure/11_datalab.qmd#checkpoint):
+
+```bash
+git add chatbot.py
+git commit -m "Have a conversation in a loop"
+git push
+```
+
+## Checkpoint {#checkpoint}
+
+You can now have a conversation with your rule-based chatbot in the terminal. Your program has the shape of every chat program: a loop that reads a message, makes an answer and shows it, until the user stops.
+
+The chatbot still has no memory: each answer depends only on the last question. Ask "what is python", and then "why is it popular": the chatbot doesn't know what "it" is. It also doesn't use a language model yet.
+
+## Next: Give Your Chatbot Memory {#next}
+
+In Module 4 you learn lists and dictionaries. In [Iteration 4](../4_data_structures/05_datalab.qmd) your chatbot uses them to remember the conversation while it runs.

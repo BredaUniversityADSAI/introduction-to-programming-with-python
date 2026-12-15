@@ -36,7 +36,7 @@ For the study assistant, your team uses Git to:
 
 ![Part of the history of the study assistant. Every circle is a commit. Lin tries a smaller AI model on a branch and merges it into the main line when it works.](../../images/landscape/git-history.svg){.ls-figure fig-alt="A line of commits from left to right with messages such as Add the upload page and Add search. A branch called try-other-model leaves the line, has two commits, and joins the line again."}
 
-[<i class="bi bi-signpost-split" aria-hidden="true"></i> In this course: [Git](05_git.qmd) and [GitHub](06_github.qmd), and from [Set Up Your Course](08_set_up_your_course.qmd) on you save your own work with Git.]{.ls-where}
+[<i class="bi bi-signpost-split" aria-hidden="true"></i> In this course: [Git](05_git.qmd) and [GitHub](06_github.qmd), and from [Set Up Your Course](09_set_up_your_course.qmd) on you save your own work with Git.]{.ls-where}
 
 ::: {.py-fact}
 ![Photo: Krd, cropped by Von Sprat, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:LinuxCon_Europe_Linus_Torvalds_03_(cropped).jpg).](../../images/landscape/linus-torvalds.jpg){fig-alt="Portrait of Linus Torvalds speaking at a conference."}

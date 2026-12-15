@@ -4,6 +4,8 @@ title: "Module 1: Getting Started"
 
 In this module you write your first Python programs, without installing anything: first on a web page that runs Python in your browser, then in notebooks in Google Colab. You learn how a program stores values in variables and calculates with them, how it makes decisions with `if`, and how to read the error messages that Python shows.
 
+Like every module, it has two parts. In the Self-study you learn the concepts, and in the DataLab you apply them to the project of the course: your own AI chatbot, built in seven iterations.
+
 ## What you will be able to do
 
 After this module you can:
@@ -13,15 +15,19 @@ After this module you can:
 - read an error message and use it to find the mistake in your code;
 - let a program make decisions with `if`, `elif` and `else`.
 
-## Activities
+## Self-study
 
-Work through the activities in order:
+Work through the Self-study in order:
 
 1. [Your First Lines of Python](01_first_lines_of_python.qmd): your first programs, right on the page: `print`, calculations, variables, comments and error messages, and a look at the code of a real AI model.
 2. [Working in Colab](02_working_in_colab.qmd): how to open, save and run the course notebooks in Google Colab, with its AI features turned off.
 3. [Variables, Expressions & Statements](03_variables.ipynb): values and their types, operators, input from the user, and how to read an error message step by step.
 4. [Conditional Execution](04_conditionals.ipynb): comparisons, `and`, `or` and `not`, decisions with `if`, `elif` and `else`, and catching errors with `try` and `except`.
 5. [Review](05_review.qmd): a summary of the module, another look at the code of the AI model, and a short quiz.
+
+## DataLab: Iteration 1
+
+After the Review, you apply what you learned in [Iteration 1: Your Chatbot's First Words](06_datalab.qmd). You start the project of the course: a chatbot that you build in seven iterations, one per module. The page first shows what the finished chatbot can do. Then you write its first version on the web page itself, with variables, `print` and `if`: a rule-based chatbot that answers a few questions.
 
 ## After this module
 

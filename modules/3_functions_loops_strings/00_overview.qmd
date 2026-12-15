@@ -14,14 +14,18 @@ After this module you can:
 - count, sum and find the largest or smallest value with a loop;
 - take strings apart with indexes, slices and string methods, and build them with f-strings.
 
-## Activities
+## Self-study
 
-Work through the activities in order:
+Work through the Self-study in order:
 
 1. [Functions](01_functions.ipynb): built-in functions, type conversion, `import`, defining functions, parameters and arguments, `return`, default values, docstrings, type hints and variable scope.
 2. [Loops](02_loops.ipynb): `while` and `for` loops, infinite loops, `break` and `continue`, loop patterns, nested loops and debugging.
 3. [Strings](03_strings.ipynb): strings as sequences, `len`, slices, the `in` operator, string methods, parsing and f-strings.
 4. [Review](04_review.qmd): a summary of the module, another look at the code of DeepSeek-V3, and a short quiz.
+
+## DataLab: Iteration 3
+
+After the Review, you apply what you learned in [Iteration 3: Have a Conversation](05_datalab.qmd). Your chatbot becomes interactive: a function makes the answer, `input()` reads what you type, and a `while` loop keeps the conversation going until you type `/exit`. String methods make it ignore capital letters and extra spaces.
 
 ## After this module
 

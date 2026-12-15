@@ -1,8 +1,10 @@
 ---
 title: "Module 2 Review"
-# Redirect from the address the page had before the module got its own pages for each tool.
+# Redirects from the addresses the page had before (05: before the module got its own pages for each tool;
+# 09: before Ways to Run Python was added).
 aliases:
   - 05_review.html
+  - 09_review.html
 # No code runs on this page: without this, Quarto reads the generate.py block as a Python cell and
 # starts a Jupyter kernel, which the website build (CI) doesn't have.
 engine: markdown
@@ -19,7 +21,8 @@ You have learned the tools that programmers use around Python, and set up your o
 - [Git](05_git.qmd): Git records the history of a folder in commits. `git add` stages changes, `git commit` records them, `git status`, `git diff` and `git log` show what changed, and `git restore` brings back an earlier version.
 - [GitHub](06_github.qmd): GitHub stores repositories online. `git push` sends your commits to GitHub and `git pull` gets new commits from it; a clone downloads a repository.
 - [Python Environments & Packages](07_python_environments.qmd): each project has its own environment, `.venv`, with its own Python and packages. `uv add` adds a package, `pyproject.toml` and `uv.lock` record the packages and their versions, and `uv sync` builds the environment again from them.
-- [Set Up Your Course](08_set_up_your_course.qmd): you made a private copy of the course, cloned it and built its environment with `uv sync`. At the end of each session you commit your work and push it to GitHub.
+- [Ways to Run Python](08_ways_to_run_python.qmd): `uv run python` starts interactive mode, which shows the value of each line at once. A script runs from top to bottom, from nothing, and shows only what it prints. The kernel of a notebook keeps its variables between cells, so the order in which you run cells matters.
+- [Set Up Your Course](09_set_up_your_course.qmd): you made a private copy of the course, cloned it and built its environment with `uv sync`. At the end of each session you commit your work and push it to GitHub.
 
 ## Practice: the whole workflow {#practice}
 

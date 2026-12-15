@@ -36,6 +36,9 @@ website:
 
   # The sidebar defines both the visual hierarchy and the previous/next order.
   # Folders and file numbers in modules/ follow this order: keep them in step.
+  # Each module has a Self-study (the lessons and the Review) and one DataLab page, NN_datalab.qmd,
+  # after the Review: Building Your AI Chatbot, one chatbot built in seven iterations. The code of
+  # each iteration is in assets/chatbot/ (iteration_N.py, and chatbot.py for the final version).
   sidebar:
     style: floating
     collapse-level: 1
@@ -52,92 +55,137 @@ website:
     - section: "1. Getting Started"
       href: modules/1_getting_started/00_overview.qmd
       contents:
-        - href: modules/1_getting_started/01_first_lines_of_python.qmd
-          text: "Your First Lines of Python"
-        - href: modules/1_getting_started/02_working_in_colab.qmd
-          text: "Working in Colab"
-        - href: modules/1_getting_started/03_variables.ipynb
-          text: "Variables, Expressions & Statements"
-        - href: modules/1_getting_started/04_conditionals.ipynb
-          text: "Conditional Execution"
-        - href: modules/1_getting_started/05_review.qmd
-          text: "Review"
+        - section: "Self-study"
+          contents:
+            - href: modules/1_getting_started/01_first_lines_of_python.qmd
+              text: "Your First Lines of Python"
+            - href: modules/1_getting_started/02_working_in_colab.qmd
+              text: "Working in Colab"
+            - href: modules/1_getting_started/03_variables.ipynb
+              text: "Variables, Expressions & Statements"
+            - href: modules/1_getting_started/04_conditionals.ipynb
+              text: "Conditional Execution"
+            - href: modules/1_getting_started/05_review.qmd
+              text: "Review"
+        - section: "DataLab: Iteration 1"
+          contents:
+            - href: modules/1_getting_started/06_datalab.qmd
+              text: "Your Chatbot's First Words"
 
     # Module 2: an overview of software development (The Landscape), the computer, then one tool
-    # per page on a small project (my-first-project), then the course setup; Modules 3 to 8 run there.
+    # per page on a small project (my-first-project), the ways to run Python, then the course setup;
+    # Modules 3 to 8 run there.
     - section: "2. Software Development Essentials"
       href: modules/2_infrastructure/00_overview.qmd
       contents:
-        - href: modules/2_infrastructure/01_landscape.qmd
-          text: "The Landscape"
-        - href: modules/2_infrastructure/02_computer_literacy.qmd
-          text: "Computer Literacy"
-        - href: modules/2_infrastructure/03_terminal.qmd
-          text: "The Terminal"
-        - href: modules/2_infrastructure/04_vs_code.qmd
-          text: "VS Code"
-        - href: modules/2_infrastructure/05_git.qmd
-          text: "Git"
-        - href: modules/2_infrastructure/06_github.qmd
-          text: "GitHub"
-        - href: modules/2_infrastructure/07_python_environments.qmd
-          text: "Python Environments & Packages"
-        - href: modules/2_infrastructure/08_set_up_your_course.qmd
-          text: "Set Up Your Course"
-        - href: modules/2_infrastructure/09_review.qmd
-          text: "Review"
+        - section: "Self-study"
+          contents:
+            - href: modules/2_infrastructure/01_landscape.qmd
+              text: "The Landscape"
+            - href: modules/2_infrastructure/02_computer_literacy.qmd
+              text: "Computer Literacy"
+            - href: modules/2_infrastructure/03_terminal.qmd
+              text: "The Terminal"
+            - href: modules/2_infrastructure/04_vs_code.qmd
+              text: "VS Code"
+            - href: modules/2_infrastructure/05_git.qmd
+              text: "Git"
+            - href: modules/2_infrastructure/06_github.qmd
+              text: "GitHub"
+            - href: modules/2_infrastructure/07_python_environments.qmd
+              text: "Python Environments & Packages"
+            - href: modules/2_infrastructure/08_ways_to_run_python.qmd
+              text: "Ways to Run Python"
+            - href: modules/2_infrastructure/09_set_up_your_course.qmd
+              text: "Set Up Your Course"
+            - href: modules/2_infrastructure/10_review.qmd
+              text: "Review"
+        - section: "DataLab: Iteration 2"
+          contents:
+            - href: modules/2_infrastructure/11_datalab.qmd
+              text: "Give Your Chatbot a Home"
 
     - section: "3. Functions, Loops & Strings"
       href: modules/3_functions_loops_strings/00_overview.qmd
       contents:
-        - href: modules/3_functions_loops_strings/01_functions.ipynb
-          text: "Functions"
-        - href: modules/3_functions_loops_strings/02_loops.ipynb
-          text: "Loops"
-        - href: modules/3_functions_loops_strings/03_strings.ipynb
-          text: "Strings"
-        - href: modules/3_functions_loops_strings/04_review.qmd
-          text: "Review"
+        - section: "Self-study"
+          contents:
+            - href: modules/3_functions_loops_strings/01_functions.ipynb
+              text: "Functions"
+            - href: modules/3_functions_loops_strings/02_loops.ipynb
+              text: "Loops"
+            - href: modules/3_functions_loops_strings/03_strings.ipynb
+              text: "Strings"
+            - href: modules/3_functions_loops_strings/04_review.qmd
+              text: "Review"
+        - section: "DataLab: Iteration 3"
+          contents:
+            - href: modules/3_functions_loops_strings/05_datalab.qmd
+              text: "Have a Conversation"
 
     - section: "4. Data Structures"
       href: modules/4_data_structures/00_overview.qmd
       contents:
-        - href: modules/4_data_structures/01_lists.ipynb
-          text: "Lists"
-        - href: modules/4_data_structures/02_dictionaries.ipynb
-          text: "Dictionaries"
-        - href: modules/4_data_structures/03_tuples.ipynb
-          text: "Tuples & Sets"
-        - href: modules/4_data_structures/04_review.qmd
-          text: "Review"
+        - section: "Self-study"
+          contents:
+            - href: modules/4_data_structures/01_lists.ipynb
+              text: "Lists"
+            - href: modules/4_data_structures/02_dictionaries.ipynb
+              text: "Dictionaries"
+            - href: modules/4_data_structures/03_tuples.ipynb
+              text: "Tuples & Sets"
+            - href: modules/4_data_structures/04_review.qmd
+              text: "Review"
+        - section: "DataLab: Iteration 4"
+          contents:
+            - href: modules/4_data_structures/05_datalab.qmd
+              text: "Give Your Chatbot Memory"
 
     - section: "5. Objects & Data"
       href: modules/5_objects_and_data/00_overview.qmd
       contents:
-        - href: modules/5_objects_and_data/01_object_oriented_programming.ipynb
-          text: "Object-Oriented Programming"
-        - href: modules/5_objects_and_data/02_files_and_apis.ipynb
-          text: "Data from Files & APIs"
-        - href: modules/5_objects_and_data/03_review.qmd
-          text: "Review"
+        - section: "Self-study"
+          contents:
+            - href: modules/5_objects_and_data/01_object_oriented_programming.ipynb
+              text: "Object-Oriented Programming"
+            - href: modules/5_objects_and_data/02_files_and_apis.ipynb
+              text: "Data from Files & APIs"
+            - href: modules/5_objects_and_data/03_review.qmd
+              text: "Review"
+        - section: "DataLab: Iteration 5"
+          contents:
+            - href: modules/5_objects_and_data/04_datalab.qmd
+              text: "Give Your Chatbot Intelligence"
 
     - section: "6. Python Scripts"
       href: modules/6_python_scripts/00_overview.qmd
       contents:
-        - href: modules/6_python_scripts/01_working_with_scripts.qmd
-          text: "Working with Python Scripts"
-        - href: modules/6_python_scripts/02_review.qmd
-          text: "Review"
+        - section: "Self-study"
+          contents:
+            - href: modules/6_python_scripts/01_working_with_scripts.qmd
+              text: "Working with Python Scripts"
+            - href: modules/6_python_scripts/02_review.qmd
+              text: "Review"
+        - section: "DataLab: Iteration 6"
+          contents:
+            - href: modules/6_python_scripts/03_datalab.qmd
+              text: "Build Your Chatbot Application"
 
     - section: "7. Scientific Computing & Algorithms"
       href: modules/7_numpy_pandas_matplotlib/00_overview.qmd
       contents:
-        - href: modules/7_numpy_pandas_matplotlib/01_numpy_pandas_matplotlib.ipynb
-          text: "NumPy, pandas & Matplotlib"
-        - href: modules/7_numpy_pandas_matplotlib/02_algorithms.qmd
-          text: "Algorithms"
-        - href: modules/7_numpy_pandas_matplotlib/03_review.qmd
-          text: "Review"
+        - section: "Self-study"
+          contents:
+            - href: modules/7_numpy_pandas_matplotlib/01_numpy_pandas_matplotlib.ipynb
+              text: "NumPy, pandas & Matplotlib"
+            - href: modules/7_numpy_pandas_matplotlib/02_algorithms.qmd
+              text: "Algorithms"
+            - href: modules/7_numpy_pandas_matplotlib/03_review.qmd
+              text: "Review"
+        - section: "DataLab: Iteration 7"
+          contents:
+            - href: modules/7_numpy_pandas_matplotlib/04_datalab.qmd
+              text: "Understand Your Conversations"
 
     - section: "Extra Practice"
       contents:

@@ -1,0 +1,343 @@
+---
+title: "DataLab Iteration 1: Your Chatbot's First Words"
+# Like Your First Lines of Python, this page runs Python in the browser (quarto-live).
+engine: markdown
+format:
+  live-html:
+    theme:
+      light: [cosmo, ../../theme-fonts.scss]
+      dark: [cosmo, ../../theme-fonts.scss, ../../theme-dark.scss]
+    css: ../../styles.css
+    toc: true
+    number-sections: false
+    link-external-newwindow: true
+---
+
+::: {.dl-progress-wrap .at-1}
+{{< include ../_datalab_progress.qmd >}}
+:::
+
+Each module of this course has two parts. In the **Self-study** you learn the programming concepts. In the **DataLab** you apply them to one project that grows during the whole course: your own AI chatbot. This page is the first of seven DataLab iterations, and it takes about 45 minutes.
+
+## Where you are going {#destination}
+
+This is what your chatbot can do at the end of the course. You run it in a terminal, you type a message, and a large language model answers. When you close the chatbot and start it again, it still remembers the conversation.
+
+::: {.chat-pair}
+```{=html}
+<figure class="cl-terminal cl-terminal-wide chat-term" aria-label="An example session with the finished chatbot. The user asks which planet is the largest, says that their favorite planet is Mars, asks why it is red, and types /exit.">
+<div class="cl-window-bar"><span></span><span></span><span></span><em>Terminal: first run</em></div>
+<pre><span class="p">$</span> <span class="c">uv run chatbot.py</span>
+Welcome to PyBot!
+Type /exit to quit, /search to search, /stats for statistics.
+You:<span class="you"> What is the largest planet?</span>
+<span class="bot">PyBot:</span> Jupiter is the largest planet in our solar system.
+
+You:<span class="you"> My favorite planet is Mars.</span>
+<span class="bot">PyBot:</span> Mars is a fascinating planet!
+
+You:<span class="you"> Why is it red?</span>
+<span class="bot">PyBot:</span> Mars appears red because its surface contains iron oxide.
+
+You:<span class="you"> /exit</span>
+Goodbye!</pre>
+</figure>
+```
+
+```{=html}
+<figure class="cl-terminal cl-terminal-wide chat-term" aria-label="The chatbot is started again. It loads 6 previous messages, and when the user asks for their favorite planet, it answers Mars.">
+<div class="cl-window-bar"><span></span><span></span><span></span><em>Terminal: the next day</em></div>
+<pre><span class="p">$</span> <span class="c">uv run chatbot.py</span>
+Welcome to PyBot!
+Loaded 6 previous messages.
+Type /exit to quit, /search to search, /stats for statistics.
+You:<span class="you"> What is my favorite planet?</span>
+<span class="bot">PyBot:</span> Your favorite planet is Mars.
+
+You:<span class="you"> /exit</span>
+Goodbye!</pre>
+</figure>
+```
+:::
+
+This is an illustration of the finished application, not something you can run yet. The answers come from a language model, so your chatbot will word them differently, and usually at more length.
+
+This may look complicated now, but by the end of the course you will understand every line of the Python code behind it. Each DataLab iteration adds one new capability to your chatbot.
+
+Today you don't need an AI model, an API or even a Python installation. You start by teaching your chatbot how to respond to a few simple questions, with the Python of Module 1: variables, `print` and `if`.
+
+## Seven iterations {#iterations}
+
+You build the same chatbot in seven iterations, one at the end of each module. It starts as a program that follows rules that you write yourself, and it ends as an application that uses a real language model.
+
+```{=html}
+<div class="dl-journey">
+  <div class="dl-stop"><span class="n">1</span><span class="m">Getting Started</span><strong>Your Chatbot's First Words</strong><span class="d">Answers a few questions with <code>if</code> and <code>else</code>.</span></div>
+  <div class="dl-stop"><span class="n">2</span><span class="m">Software Development</span><strong>Give Your Chatbot a Home</strong><span class="d">Runs on your computer, tracked with Git, stored on GitHub.</span></div>
+  <div class="dl-stop"><span class="n">3</span><span class="m">Functions, Loops &amp; Strings</span><strong>Have a Conversation</strong><span class="d">Keeps answering until you type <code>/exit</code>.</span></div>
+  <div class="dl-stop"><span class="n">4</span><span class="m">Data Structures</span><strong>Give Your Chatbot Memory</strong><span class="d">Stores the conversation in a list of messages.</span></div>
+  <div class="dl-stop"><span class="n">5</span><span class="m">Objects &amp; Data</span><strong>Give Your Chatbot Intelligence</strong><span class="d">Asks a real language model, and saves the conversation to a file.</span></div>
+  <div class="dl-stop"><span class="n">6</span><span class="m">Python Scripts</span><strong>Build Your Chatbot Application</strong><span class="d">One clean script with a <code>main()</code> function.</span></div>
+  <div class="dl-stop"><span class="n">7</span><span class="m">Scientific Computing</span><strong>Understand Your Conversations</strong><span class="d">Statistics, a plot and a search with <code>/stats</code> and <code>/search</code>.</span></div>
+</div>
+```
+
+In the first iterations you get detailed instructions. In each later iteration you get less help and decide more yourself, as you learn more.
+
+::: {.dl-brief}
+::: {}
+This iteration
+
+A chatbot that answers one question with rules that you write.
+:::
+::: {}
+You need
+
+[Your First Lines of Python](01_first_lines_of_python.qmd) and [Conditional Execution](04_conditionals.ipynb). Nothing to install.
+:::
+::: {}
+You apply
+
+- variables and strings
+- `print`
+- `if`, `elif` and `else`
+:::
+:::
+
+Each box below is an editor, as on [Your First Lines of Python](01_first_lines_of_python.qmd). Each exercise starts with the code of the exercise before it, so you can keep building. If you get stuck, click "Show Hint", and after the hint the same button shows a solution.
+
+## 1. A name and a welcome {#name}
+
+Every chatbot needs a name. Store the name in a variable `chatbot_name`, and print a welcome message that uses the variable. Use the name PyBot, or choose your own.
+
+Expected output (with the name PyBot):
+
+```{.py-expected}
+Welcome to PyBot
+```
+
+```{pyodide}
+#| exercise: ex_welcome
+chatbot_name = "PyBot"
+
+```
+
+::: {.hint exercise="ex_welcome"}
+`print` can show several values: separate them with commas, and `print` puts a space between them. For example, `print("Hello", "there")` prints `Hello there`.
+:::
+
+::: {.solution exercise="ex_welcome"}
+```python
+chatbot_name = "PyBot"
+
+print("Welcome to", chatbot_name)
+```
+:::
+
+## 2. A question {#question}
+
+Your chatbot can't read what you type yet: that comes in Iteration 3. For now, you write the question in the code. Store the question `"hello"` in a variable `question`, and print it after `You:`, as if someone typed it.
+
+Expected output:
+
+```{.py-expected}
+Welcome to PyBot
+You: hello
+```
+
+```{pyodide}
+#| exercise: ex_question
+chatbot_name = "PyBot"
+
+print("Welcome to", chatbot_name)
+```
+
+::: {.hint exercise="ex_question"}
+Add a line `question = "hello"`, and print it with `print("You:", question)`.
+:::
+
+::: {.solution exercise="ex_question"}
+```python
+chatbot_name = "PyBot"
+question = "hello"
+
+print("Welcome to", chatbot_name)
+print("You:", question)
+```
+:::
+
+## 3. A first answer {#first-answer}
+
+Now the chatbot answers. If the question is `"hello"`, store the answer `"Hello! How can I help you?"` in a variable `answer`. Then print the answer after the name of the chatbot and a colon.
+
+Expected output:
+
+```{.py-expected}
+Welcome to PyBot
+You: hello
+PyBot: Hello! How can I help you?
+```
+
+```{pyodide}
+#| exercise: ex_first_answer
+chatbot_name = "PyBot"
+question = "hello"
+
+print("Welcome to", chatbot_name)
+print("You:", question)
+```
+
+::: {.hint exercise="ex_first_answer"}
+Compare the question with `==`, as on [Conditional Execution](04_conditionals.ipynb): `if question == "hello":`, and below it an indented line that stores the answer. To print `PyBot:` without a space before the colon, join the name and the colon with `+`: `chatbot_name + ":"`.
+:::
+
+::: {.solution exercise="ex_first_answer"}
+```python
+chatbot_name = "PyBot"
+question = "hello"
+
+print("Welcome to", chatbot_name)
+print("You:", question)
+
+if question == "hello":
+    answer = "Hello! How can I help you?"
+
+print(chatbot_name + ":", answer)
+```
+:::
+
+The answer is stored in a variable first and printed on its own line, because later iterations get the answer in other ways, but print it in the same way.
+
+## 4. More answers and a default {#default}
+
+Change the question to `"what is java"` and run the code from Exercise 3. Python stops with a `NameError`: no `if` matched, so the variable `answer` was never made.
+
+Add an answer for the question `"what is python"` with `elif`, and an `else` that stores `"I do not know the answer yet."` for every other question. Test the code with the three questions `"hello"`, `"what is python"` and `"what is java"`.
+
+Expected output, for `"what is java"`:
+
+```{.py-expected}
+Welcome to PyBot
+You: what is java
+PyBot: I do not know the answer yet.
+```
+
+```{pyodide}
+#| exercise: ex_default
+chatbot_name = "PyBot"
+question = "what is java"
+
+print("Welcome to", chatbot_name)
+print("You:", question)
+
+if question == "hello":
+    answer = "Hello! How can I help you?"
+
+print(chatbot_name + ":", answer)
+```
+
+::: {.hint exercise="ex_default"}
+Add `elif question == "what is python":` after the `if`, then `else:`. Each one gets an indented line that stores a value in `answer`. The `print` stays after the whole `if` statement, without indentation.
+:::
+
+::: {.solution exercise="ex_default"}
+```python
+chatbot_name = "PyBot"
+question = "what is java"
+
+print("Welcome to", chatbot_name)
+print("You:", question)
+
+if question == "hello":
+    answer = "Hello! How can I help you?"
+elif question == "what is python":
+    answer = "Python is a programming language."
+else:
+    answer = "I do not know the answer yet."
+
+print(chatbot_name + ":", answer)
+```
+:::
+
+## 5. Your own questions {#your-questions}
+
+Give your chatbot at least two more questions and answers of your own, such as `"who made you"` or `"what is your favorite color"`. Write the questions in lowercase, without a question mark. Test each one by changing `question`.
+
+```{pyodide}
+#| exercise: ex_own
+chatbot_name = "PyBot"
+question = "who made you"
+
+print("Welcome to", chatbot_name)
+print("You:", question)
+
+if question == "hello":
+    answer = "Hello! How can I help you?"
+elif question == "what is python":
+    answer = "Python is a programming language."
+else:
+    answer = "I do not know the answer yet."
+
+print(chatbot_name + ":", answer)
+```
+
+::: {.hint exercise="ex_own"}
+Each new question is one more `elif` with an indented line below it. Put them before the `else`: Python checks the conditions from top to bottom, and the `else` is for when none of them matched.
+:::
+
+::: {.solution exercise="ex_own"}
+One possible solution:
+
+```python
+chatbot_name = "PyBot"
+question = "who made you"
+
+print("Welcome to", chatbot_name)
+print("You:", question)
+
+if question == "hello":
+    answer = "Hello! How can I help you?"
+elif question == "what is python":
+    answer = "Python is a programming language."
+elif question == "who made you":
+    answer = "A student who is learning Python."
+else:
+    answer = "I do not know the answer yet."
+
+print(chatbot_name + ":", answer)
+```
+:::
+
+## 6. Test your chatbot {#test}
+
+Run your chatbot from Exercise 5 with these questions, and before each run, predict the answer:
+
+1. `"hello"`
+2. `"Hello"`
+3. `"hello "`, with a space at the end
+
+Only the first one gets the greeting. For Python, `"Hello"` and `"hello"` are different strings, and so are `"hello"` and `"hello "`: `==` compares strings character by character. A person sees the same question three times. In Iteration 3 you make the chatbot ignore capital letters and extra spaces.
+
+## Rules, not intelligence {#rules}
+
+Your chatbot doesn't use artificial intelligence. It can only answer the questions that you wrote down, and only when they are typed exactly as you wrote them. This kind of program is a **rule-based** chatbot: the programmer wrote every answer in advance. Early chatbots worked like this, and many customer-service menus still do.
+
+::: {.column-margin}
+A **rule-based** chatbot answers with rules that a programmer wrote, such as "if the question is X, answer Y".
+:::
+
+A language model works differently: it writes a new answer for each question, also for questions that nobody wrote down. In Iteration 5 your chatbot gets its answers from a language model. The rest of the program, which shows a welcome, reads a question and prints an answer, stays much the same.
+
+## Checkpoint {#checkpoint}
+
+You have finished this iteration when:
+
+- [ ] your chatbot has a name and prints a welcome message;
+- [ ] it answers `"hello"`, `"what is python"` and at least two questions of your own;
+- [ ] it gives a default answer to every other question.
+
+Keep your code from Exercise 5: copy it into a text file or a note. The editors on this page don't keep your changes when you close the page. In Iteration 2 you move the code into a file `chatbot.py` on your own computer. If you lose it, Iteration 2 gives you a copy to start from.
+
+## Next: Give Your Chatbot a Home {#next}
+
+In Module 2 you learn the tools that software developers use: the terminal, VS Code, Git, GitHub and uv. In [Iteration 2](../2_infrastructure/11_datalab.qmd) you use them to give your chatbot a home on your own computer and on GitHub. The chatbot itself doesn't change.

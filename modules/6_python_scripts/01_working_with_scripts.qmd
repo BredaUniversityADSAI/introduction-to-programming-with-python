@@ -47,19 +47,11 @@ After completing this lesson, you should be able to:
 
 ### Running scripts with `uv`
 
-A Python script can normally be run with:
+You have run scripts since [VS Code](../2_infrastructure/04_vs_code.qmd#first-script) in Module 2, and your chatbot is one: in the terminal, `uv run` followed by the name of the file. `uv run` uses the Python and the packages of the project's environment. [Ways to Run Python](../2_infrastructure/08_ways_to_run_python.qmd) compares scripts with notebooks and with Python in the terminal. In this lesson you run each script in the same way:
 
 ```bash
-python filename.py
+uv run filename.py
 ```
-
-In this course, you will use:
-
-```bash
-uv run python filename.py
-```
-
-`uv` runs the script using the Python version and project environment associated with the project. This makes it easier for everyone working on a project to use the same environment and dependencies.
 
 All commands in this lesson assume that your terminal is inside the `modules/6_python_scripts` folder.
 
@@ -78,7 +70,7 @@ print("Hello World!")
 Run it from the terminal:
 
 ```bash
-uv run python step_01_hello.py
+uv run step_01_hello.py
 ```
 
 You should see:
@@ -100,7 +92,7 @@ This file is initially empty. Write a simple program into this file. Make sure i
 Save the file and run it:
 
 ```bash
-uv run python step_02_your_turn.py
+uv run step_02_your_turn.py
 ```
 
 Every time you modify a script, you must save it and run it again to see the new result. After you run the file, verify that you see the expected output.
@@ -120,7 +112,7 @@ The file contains three function definitions:
 Run the file:
 
 ```bash
-uv run python step_03_functions_1.py
+uv run step_03_functions_1.py
 ```
 
 You should not see any output.
@@ -162,7 +154,7 @@ It then calls the functions and prints their returned values.
 Run the script:
 
 ```bash
-uv run python step_04_functions_2.py
+uv run step_04_functions_2.py
 ```
 
 You should see:
@@ -220,7 +212,7 @@ In the previous script, you had to edit `a` and `b` every time you wanted to cal
 Inspect `step_05_functions_3.py`. Remember we learned the `input()` function previously. Run `step_05_functions_3.py`. Type the commands instead of copy pasting, there are no shortcuts to learning.
 
 ```bash
-uv run python step_05_functions_3.py
+uv run step_05_functions_3.py
 ```
 
 The program will pause and display:
@@ -238,7 +230,7 @@ Run the script several times with different values. Notice that you can now reus
 Now run the script again, instead of numbers enter text. It will give an error:
 
 ```python
-6_python_scripts % uv run python step_05_functions_3.py
+6_python_scripts % uv run step_05_functions_3.py
 Enter a:hey
 Enter b:hello
 Traceback (most recent call last):
@@ -251,7 +243,7 @@ ValueError: could not convert string to float: 'hey'
 To prevent this, modify the code and add input validation. If the user enters invalid input, show them a message, without letting the program to fail. Try to obtain a similar output:
 
 ```python
-6_python_scripts % uv run python step_05_functions_3.py
+6_python_scripts % uv run step_05_functions_3.py
 Enter a:hey
 Enter b:hello
 Error: could not convert string to float: 'hey'
@@ -299,7 +291,7 @@ Do not put the complete calculation directly inside the `print()` instructions. 
 Run your program with:
 
 ```bash
-uv run python step_06_your_turn.py
+uv run step_06_your_turn.py
 ```
 
 An example interaction is:
@@ -334,7 +326,7 @@ This file imports the functions from `step_03_functions_1.py`. Inspect the file.
 Run:
 
 ```bash
-uv run python step_07_import_1.py
+uv run step_07_import_1.py
 ```
 
 You should see:
@@ -398,7 +390,7 @@ Python provides different ways to import modules and functions. Inspect the file
 Run:
 
 ```bash
-uv run python step_08_import_2.py
+uv run step_08_import_2.py
 ```
 
 You should see:
@@ -475,7 +467,7 @@ Inspect `step_09_import_3.py`. Before running the file, predict what will happen
 Now run:
 
 ```bash
-uv run python step_09_import_3.py
+uv run step_09_import_3.py
 ```
 
 You should see:
@@ -600,7 +592,7 @@ This file imports `step_12_understand_name_3`.
 Run:
 
 ```bash
-uv run python step_13_understand_name_4.py
+uv run step_13_understand_name_4.py
 ```
 
 You should see:
@@ -657,7 +649,7 @@ if __name__ == "__main__":
 Run the file directly:
 
 ```bash
-uv run python step_14_understand_name_5.py
+uv run step_14_understand_name_5.py
 ```
 
 You should see:
@@ -681,7 +673,7 @@ import step_14_understand_name_5
 Run `step_13_understand_name_4.py` again:
 
 ```bash
-uv run python step_13_understand_name_4.py
+uv run step_13_understand_name_4.py
 ```
 
 You should see no output.

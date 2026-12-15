@@ -1,0 +1,169 @@
+---
+title: "DataLab Iteration 2: Give Your Chatbot a Home"
+---
+
+::: {.dl-progress-wrap .at-2}
+{{< include ../_datalab_progress.qmd >}}
+:::
+
+In Iteration 1 your chatbot lived in an editor on a web page. In this iteration you give it a home: a project folder on your own computer, where you run it from the terminal, track its history with Git and keep a copy on GitHub. Your chatbot doesn't get smarter in this iteration. You set it up with the tools that developers use for real software, so that every later iteration builds on it. This page takes about 45 minutes.
+
+::: {.dl-brief}
+::: {}
+This iteration
+
+The same chatbot, now in `chatbot.py` on your computer, tracked with Git and published on GitHub.
+:::
+::: {}
+You need
+
+Your code from [Iteration 1](../1_getting_started/06_datalab.qmd), and VS Code, uv and Git installed as in this module.
+:::
+::: {}
+You apply
+
+- the terminal and VS Code
+- `uv init` and `uv run`
+- Git, `.gitignore` and GitHub
+:::
+:::
+
+::: {.callout-note collapse="true" title="Starting code: the chatbot after Iteration 1"}
+If you don't have your code from Iteration 1 anymore, start from this version, or [download it as chatbot.py](../../assets/chatbot/iteration_1.py){download="chatbot.py"}.
+
+```{.python include="../../assets/chatbot/iteration_1.py"}
+```
+:::
+
+## Each tool has a job {#tools}
+
+In this module you learned one tool per page. For your chatbot, each of them has a job:
+
+| Tool | Its job for your chatbot |
+|---|---|
+| VS Code | where you write the chatbot |
+| Python | what runs the chatbot |
+| The terminal | where you start the chatbot |
+| uv | what manages its Python and its packages |
+| Git | what records every version of it |
+| GitHub | where you store a copy of it online |
+
+You do the same steps as with `my-first-project` on the pages of this module. Where you need more detail, follow the links back to those pages.
+
+## 1. Make the project folder {#folder}
+
+Your chatbot gets its own folder, `my-ai-chatbot`, in your home folder, next to `my-first-project`. Don't put it inside the folder of the course (`introduction-to-programming-with-python`): that folder is already a Git repository, and your chatbot gets a repository of its own.
+
+Open a terminal ([The Terminal](03_terminal.qmd#open-a-terminal)) and type, on Windows, macOS and Linux:
+
+```bash
+cd ~
+mkdir my-ai-chatbot
+cd my-ai-chatbot
+```
+
+`cd ~` takes you to your home folder, wherever you were.
+
+## 2. Open it in VS Code {#vs-code}
+
+In VS Code, choose "File" > "Open Folder…" and select `my-ai-chatbot` in your home folder, as on [VS Code](04_vs_code.qmd#open-folder). Open the terminal inside VS Code with "Terminal" > "New Terminal". It starts in the project folder, so from now on you can type every command there.
+
+## 3. Make it a uv project {#uv}
+
+In the terminal of VS Code, type:
+
+```bash
+uv init --bare
+```
+
+uv creates `pyproject.toml`, the file that describes your project ([Python Environments & Packages](07_python_environments.qmd#uv-init)). Your chatbot doesn't need any packages yet. It will in Iteration 5.
+
+## 4. Move your chatbot into `chatbot.py` {#chatbot-py}
+
+Create a file `chatbot.py` in the project folder: in the Explorer of VS Code, click the "New File" icon next to the folder name, or choose "File" > "New File…". Paste your code from Iteration 1 into it and save the file (Ctrl+S, or Cmd+S on a Mac).
+
+Then run it:
+
+```bash
+uv run chatbot.py
+```
+
+The first time, uv makes the environment of the project in `.venv`, with a version of Python that can differ from the one below. Then your chatbot runs:
+
+```{=html}
+<figure class="cl-terminal cl-terminal-wide chat-term" aria-label="uv run chatbot.py creates the virtual environment and prints the welcome, the question and the answer of the chatbot.">
+<div class="cl-window-bar"><span></span><span></span><span></span><em>Terminal</em></div>
+<pre><span class="p">$</span> <span class="c">uv run chatbot.py</span>
+Using CPython 3.14.4
+Creating virtual environment at: .venv
+Welcome to PyBot
+You:<span class="you"> hello</span>
+<span class="bot">PyBot:</span> Hello! How can I help you?</pre>
+</figure>
+```
+
+It prints the same as on the web page in Iteration 1, but now Python runs on your own computer. Change `question` in `chatbot.py`, save, and run it again to check that it still answers all your questions.
+
+::: {.callout-tip title="Run your chatbot from its folder"}
+Always run `uv run chatbot.py` in the folder `my-ai-chatbot`. uv uses the environment of the project in the folder where you are. In later iterations, your chatbot also reads and writes files in that folder.
+:::
+
+## 5. Tell Git what to ignore {#gitignore}
+
+Before you make the first commit, decide which files Git should not track. In later iterations your chatbot gets two files that must never go to GitHub:
+
+- `.env`, in Iteration 5, holds your personal API key: a secret, like a password;
+- `history.json`, also in Iteration 5, holds your conversations, which can be private.
+
+Create a file `.gitignore` in the project folder (the name starts with a dot) with these four lines, and save it:
+
+```text
+.env
+history.json
+.venv/
+__pycache__/
+```
+
+A `.gitignore` lists the files and folders that Git ignores ([Python Environments & Packages](07_python_environments.qmd#commit-environment)). The first two don't exist yet. You list them now, so that they can't end up in a commit by accident later. `.venv/` is the environment that uv makes, and `__pycache__/` is a folder that Python makes when one file imports another, which you see in Module 6.
+
+## 6. Make the first commit {#commit}
+
+Turn the folder into a Git repository and look at what Git sees, as on [Git](05_git.qmd#first-commit):
+
+```bash
+git init
+git status
+```
+
+`git status` lists four untracked files: `.gitignore`, `chatbot.py`, `pyproject.toml` and `uv.lock`. `.venv` is not in the list: Git ignores it. If you see a file that shouldn't be there, check your `.gitignore` first.
+
+Then commit the four files:
+
+```bash
+git add .
+git commit -m "Rule-based chatbot from Iteration 1"
+```
+
+`git log --oneline` now shows your first commit.
+
+## 7. Publish it on GitHub {#publish}
+
+Put your repository on GitHub as on [GitHub](06_github.qmd#publish): in the Source Control view of VS Code, click "Publish Branch" and choose a private repository named `my-ai-chatbot`. Open the repository on GitHub and check that you see `chatbot.py`, `.gitignore`, `pyproject.toml` and `uv.lock`, and no `.venv` folder.
+
+## Checkpoint {#checkpoint}
+
+You have finished this iteration when:
+
+- [ ] the folder `my-ai-chatbot` is in your home folder, not inside the folder of the course;
+- [ ] `uv run chatbot.py` in that folder runs your chatbot;
+- [ ] `.gitignore` lists `.env`, `history.json`, `.venv/` and `__pycache__/`;
+- [ ] `git log --oneline` shows your first commit;
+- [ ] the repository `my-ai-chatbot` is on GitHub, private.
+
+Your chatbot answers the same as in Iteration 1. The difference is where it lives: on your computer, with its own environment and its own history.
+
+From now on, finish every iteration with a commit and a push. Then each iteration is a version that you can always go back to with Git, as on [Git](05_git.qmd#go-back).
+
+## Next: Have a Conversation {#next}
+
+In Module 3 you learn to write functions, repeat code with loops and work with text. In [Iteration 3](../3_functions_loops_strings/05_datalab.qmd) your chatbot reads what you type and keeps answering until you type `/exit`.

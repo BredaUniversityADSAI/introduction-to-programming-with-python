@@ -140,7 +140,7 @@ uv run fetch.py
 
 :::
 
-`uv sync` reads `uv.lock` and installs exactly those versions, so the script prints `200` again. This is how a project is shared: the repository holds the code, `pyproject.toml` and `uv.lock`, and everyone who clones it runs `uv sync`. On the next page you do this with the course.
+`uv sync` reads `uv.lock` and installs exactly those versions, so the script prints `200` again. This is how a project is shared: the repository holds the code, `pyproject.toml` and `uv.lock`, and everyone who clones it runs `uv sync`. On [Set Up Your Course](09_set_up_your_course.qmd) you do this with the course.
 
 ## In short {#summary}
 
@@ -149,4 +149,4 @@ uv run fetch.py
 - `uv add` adds a package to the project, `uv run` runs code in the project's environment, and `uv sync` builds the environment from `uv.lock`.
 - Commit `pyproject.toml` and `uv.lock`, not `.venv`. A `.gitignore` file tells Git which files to ignore.
 
-Next: [Set Up Your Course](08_set_up_your_course.qmd), where you put all the tools of this module together.
+Next: [Set Up Your Course](09_set_up_your_course.qmd), where you put all the tools of this module together.

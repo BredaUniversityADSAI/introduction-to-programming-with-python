@@ -16,13 +16,17 @@ After this module you can:
 - explain what an algorithm is, and how linear search and binary search find a value in a list;
 - describe with Big O notation how the time and the memory of an algorithm grow with the size of the input.
 
-## Activities
+## Self-study
 
-Work through the activities in order:
+Work through the Self-study in order:
 
 1. [NumPy, pandas & Matplotlib](01_numpy_pandas_matplotlib.ipynb): array basics, reshaping, indexing and vectorization in NumPy; Series, DataFrames, missing data and merging in pandas; plots in Matplotlib.
 2. [Algorithms](02_algorithms.qmd): linear and binary search, measuring time, best, average and worst case, time and space complexity, Big O notation, and Dijkstra's algorithm for the shortest route, with interactive figures and code that runs in your browser (about 30 minutes).
 3. [Review](03_review.qmd): a summary of the module, another look at the code of DeepSeek-V3, and a short quiz.
+
+## DataLab: Iteration 7
+
+After the Review, you apply what you learned in [Iteration 7: Understand Your Conversations](04_datalab.qmd). The last iteration: your chatbot analyzes its own conversations. `/stats` shows statistics with pandas and NumPy and a plot with Matplotlib, and `/search` finds earlier messages with a linear search. The page ends with the complete chatbot.
 
 ## After this module
 

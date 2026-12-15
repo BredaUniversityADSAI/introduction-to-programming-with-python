@@ -1,0 +1,174 @@
+---
+title: "DataLab Iteration 4: Give Your Chatbot Memory"
+---
+
+::: {.dl-progress-wrap .at-4}
+{{< include ../_datalab_progress.qmd >}}
+:::
+
+Your chatbot forgets each question as soon as it has answered it. In this iteration it keeps the whole conversation in a **conversation history**: a list of messages, in which each message is a dictionary. This is the same structure that real AI applications use, and in Iteration 5 you send it to a language model. This page takes about 45 minutes.
+
+::: {.column-margin}
+The **conversation history** is the list of all messages of a conversation, in the order in which they were written.
+:::
+
+::: {.dl-brief}
+::: {}
+This iteration
+
+A chatbot that stores the conversation in a list while it runs, and shows it at the end.
+:::
+::: {}
+You need
+
+`chatbot.py` from [Iteration 3](../3_functions_loops_strings/05_datalab.qmd), and [Lists](01_lists.ipynb) and [Dictionaries](02_dictionaries.ipynb).
+:::
+::: {}
+You apply
+
+- a list and `.append()`
+- dictionaries with keys
+- a `for` loop over a list
+- `len()`
+:::
+:::
+
+::: {.callout-note collapse="true" title="Starting code: the chatbot after Iteration 3"}
+If your `chatbot.py` doesn't work, replace its contents with this version, or [download it](../../assets/chatbot/iteration_3.py){download="chatbot.py"}.
+
+```{.python include="../../assets/chatbot/iteration_3.py"}
+```
+:::
+
+## How to store a conversation {#structure}
+
+A conversation is a sequence of messages. Each message has two properties: who wrote it, and what it says. This is how your chatbot stores a conversation of two messages:
+
+```python
+history = [
+    {
+        "role": "user",
+        "content": "Hello"
+    },
+    {
+        "role": "assistant",
+        "content": "Hello! How can I help you?"
+    }
+]
+```
+
+Each choice in this structure has a reason:
+
+- A conversation has many messages, so the history is a list.
+- The order of the messages matters: "Why is it red?" means something else before or after "My favorite planet is Mars." A list keeps its items in the order in which you add them.
+- Each message has named properties, so a message is a dictionary.
+- The key `"role"` says who wrote the message: `"user"` for the person, `"assistant"` for the chatbot.
+- The key `"content"` holds the text of the message.
+
+These are not names that this course made up. The language model that you use in Iteration 5 expects exactly this format, and so do the APIs of most AI companies. DeepSeek-V3 builds the same list in its own code: see the [Module 4 Review](04_review.qmd).
+
+## 1. Start with an empty history {#empty}
+
+Before the loop, create an empty list `history`. It must be outside the loop: a line inside the loop would make a new, empty list at every turn.
+
+## 2. Store the user's message {#user-message}
+
+In the loop, after the check for `/exit`, make a dictionary for the user's message and append it to the history:
+
+```python
+user_message = {
+    "role": "user",
+    "content": question
+}
+history.append(user_message)
+```
+
+The content is `question`, the text exactly as the user typed it, and not the cleaned copy of [Iteration 3](../3_functions_loops_strings/05_datalab.qmd#clean).
+
+## 3. Store the chatbot's answer {#assistant-message}
+
+After the chatbot prints its answer, make a dictionary `assistant_message` for the answer in the same way, with the role `"assistant"`, and append it to the history.
+
+::: {.callout-tip collapse="true" title="Solution"}
+```python
+    answer = get_response(question)
+    print("PyBot:", answer)
+    print()
+
+    assistant_message = {
+        "role": "assistant",
+        "content": answer
+    }
+    history.append(assistant_message)
+```
+:::
+
+## 4. Look inside the history {#inspect}
+
+Add a temporary line `print(history)` at the end of the loop, inside it, and have a conversation of two questions. After each answer you see the list grow by two messages:
+
+```{.py-expected}
+You: hello
+PyBot: Hello! How can I help you?
+
+[{'role': 'user', 'content': 'hello'}, {'role': 'assistant', 'content': 'Hello! How can I help you?'}]
+You: What is Python
+PyBot: Python is a programming language.
+
+[{'role': 'user', 'content': 'hello'}, {'role': 'assistant', 'content': 'Hello! How can I help you?'}, {'role': 'user', 'content': 'What is Python'}, {'role': 'assistant', 'content': 'Python is a programming language.'}]
+```
+
+Python prints a dictionary with single quotes, but it is the same data. Remove the line when you have seen it.
+
+## 5. Show the conversation at the end {#show}
+
+When the user types `/exit`, show the whole conversation before `Goodbye!`. After the loop, write a `for` loop over `history` that prints each message as its role, a colon and its content. Before it, print how many messages the conversation had, with `len()`.
+
+Expected output, after the conversation of step 4:
+
+```{.py-expected}
+You: /exit
+
+This conversation had 4 messages:
+user: hello
+assistant: Hello! How can I help you?
+user: What is Python
+assistant: Python is a programming language.
+Goodbye!
+```
+
+::: {.callout-tip collapse="true" title="Hint"}
+In `for message in history:`, `message` is one dictionary at a time. `message["role"]` and `message["content"]` give its two values. To print the role directly followed by a colon, join them with `+`: `message["role"] + ":"`.
+:::
+
+::: {.callout-tip collapse="true" title="Solution: the complete chatbot.py"}
+```{.python include="../../assets/chatbot/iteration_4.py"}
+```
+:::
+
+## 6. Test your chatbot {#test}
+
+Run `uv run chatbot.py` and check:
+
+- [ ] after a conversation of three questions, `/exit` reports 6 messages;
+- [ ] the messages are shown in the order in which they were written, alternating `user` and `assistant`;
+- [ ] the user's messages are shown exactly as you typed them, with capitals;
+- [ ] `/exit` right at the start reports 0 messages and doesn't show any.
+
+Then commit and push:
+
+```bash
+git add chatbot.py
+git commit -m "Store the conversation history"
+git push
+```
+
+## Checkpoint {#checkpoint}
+
+Your chatbot now stores the conversation while the program runs. But storing information and using it are two different things. Tell your chatbot "My favorite planet is Mars", then ask "What is my favorite planet?". The message is in `history`, but the chatbot doesn't use it: `get_response` only looks at the last question, and its rules don't understand what the messages mean.
+
+There is a second limitation. Close the chatbot and start it again: the history is empty. The list exists only in the memory of the running program, and when the program ends, the conversation is lost.
+
+## Next: Give Your Chatbot Intelligence {#next}
+
+In Module 5 you learn about classes and objects, and about data in files and from web APIs. In [Iteration 5](../5_objects_and_data/04_datalab.qmd) you send this conversation history to a real language model, so that it can answer follow-up questions, and you save the history in a file, so that your chatbot remembers it the next day.

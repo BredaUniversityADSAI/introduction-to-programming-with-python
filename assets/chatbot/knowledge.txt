@@ -1,0 +1,6 @@
+Course: Introduction to Programming with Python
+Institution: Breda University of Applied Sciences
+Programming language: Python
+Number of modules: 7
+Previous programming experience: Not required
+Project: a terminal chatbot, built in seven DataLab iterations

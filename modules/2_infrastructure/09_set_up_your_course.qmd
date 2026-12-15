@@ -5,6 +5,7 @@ aliases:
   - /setup.html
   - 03_set_up_your_computer.html
   - 04_set_up_your_computer.html
+  - 08_set_up_your_course.html
 ---
 
 In Module 1 you worked in Google Colab. From Module 3 on, you work on your own computer, with the tools of this module: VS Code, Git, GitHub and uv. [Working in Colab](../1_getting_started/02_working_in_colab.qmd#why-colab) explains why the course starts in Colab and moves to your computer now.
@@ -62,7 +63,7 @@ The setup works if the cell runs without a red error message. See [Jupyter noteb
 ::: {.callout-tip}
 ## Your setup is complete
 
-You are ready to continue with Module 3, [Functions](../3_functions_loops_strings/01_functions.ipynb), in VS Code, after the [Review](09_review.qmd) of this module. Follow the Next link at the bottom of each page, as before. You only do steps 1 to 4 once.
+You are ready to continue with Module 3, [Functions](../3_functions_loops_strings/01_functions.ipynb), in VS Code, after the [Review](10_review.qmd) of this module. Follow the Next link at the bottom of each page, as before. You only do steps 1 to 4 once.
 :::
 
 ## Your work from Colab {#colab-work}
