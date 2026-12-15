@@ -30,7 +30,25 @@ A repository on GitHub is **public** or **private**. Anyone can see a public rep
 
 ## 2. Create a GitHub account {#account}
 
-Sign up at [github.com](https://github.com/signup), with the email address that you gave Git on the [previous page](05_git.qmd#install-git). The free plan is all you need. If you already have an account, you can use it.
+How you sign up depends on whether you study in the [Applied Data Science & AI](https://ai.buas.nl/) program at Breda University of Applied Sciences (BUas). The free plan is all you need in both cases.
+
+::: {.panel-tabset}
+## BUas students
+
+Sign up at [github.com](https://github.com/signup) with these requirements:
+
+- Use your BUas email address, `StudentNumber@buas.nl`.
+- Your username must have the form `FirstNameLastNameStudentNumber`.
+- Don't use spaces, special characters such as hyphens and underscores, or accented letters such as ö, é and à.
+
+For example, a student named Edirlei Soares de Lima with student number 123456 uses the username `EdirleiSoaresdeLima123456`.
+
+If you already have a GitHub account, you can use it: change its username to this form under Settings, Account, and add your BUas email address under Settings, Emails. If you gave Git another email address on the [previous page](05_git.qmd#install-git), run the `git config --global user.email` command again with your BUas address.
+
+## Everyone else
+
+Sign up at [github.com](https://github.com/signup), with the email address that you gave Git on the [previous page](05_git.qmd#install-git). If you already have an account, you can use it.
+:::
 
 ## 3. Publish your project {#publish}
 

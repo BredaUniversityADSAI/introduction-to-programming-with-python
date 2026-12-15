@@ -136,7 +136,7 @@ For other distributions, see [git-scm.com](https://git-scm.com/install/linux). T
 
 :::
 
-Every commit records who made it. Tell Git your name and email address once, with the email address that you will use for GitHub on the [next page](06_github.qmd):
+Every commit records who made it. Tell Git your name and email address once, with the email address that you will use for GitHub on the [next page](06_github.qmd). If you are a BUas student, this is your BUas address, `StudentNumber@buas.nl`.
 
 ```bash
 git config --global user.name "Your Name"
