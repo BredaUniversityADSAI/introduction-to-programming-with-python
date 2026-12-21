@@ -448,6 +448,8 @@ Teams use more of GitHub: issues to report problems and plan work, and pull requ
 3. [Communicate using Markdown](https://github.com/skills/communicate-using-markdown): headings, task lists, code examples and images in Markdown, the format of `README.md`.
 
 Each takes less than an hour. To start one, click "Copy Exercise" on its page, which makes a copy in your account. Wait about 20 seconds and refresh the page of your copy: the instructions appear there, in an issue. GitHub recommends a public copy; it holds only the exercise, none of your own work.
+
+If you are a BUas student, you use Git and GitHub for much more than code. Every block you get a private repository in the program's GitHub organization. You hand in your deliverables there: code, Markdown files such as your learning log, and other files, and they are graded there. The learning environment of the program, [adsai.buas.nl](https://adsai.buas.nl/), is a GitHub Pages site that you open with your GitHub account, and the program's website, [ai.buas.nl](https://ai.buas.nl/), is one too. So what these courses repeat, you use in every course of the program.
 :::
 
 ## In short {#summary}
