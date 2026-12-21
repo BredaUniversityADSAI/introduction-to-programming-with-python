@@ -107,6 +107,7 @@
       class: "cc-switch",
       role: "button",
       tabindex: "0",
+      style: "outline: none;",
       "aria-pressed": closed ? "true" : "false",
       "aria-label": `Switch ${name}: ${closed ? "closed, 1" : "open, 0"}. Click to ${closed ? "open" : "close"} it.`,
     }, svg);
@@ -118,18 +119,18 @@
     s("circle", { cx: x2, cy: y, r: 6, class: "cc-terminal" }, g);
     s("text", { x: x1 + 30, y: labelBelow ? y + 30 : y - 34, class: "cc-label", "text-anchor": "middle" }, g)
       .textContent = `${name} = ${closed ? 1 : 0}`;
-    g.addEventListener("click", toggle);
+    g.addEventListener("click", () => toggle(false));
     g.addEventListener("keydown", (event) => {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
-        toggle();
+        toggle(true);
       }
     });
     return g;
   }
 
   function draw(kind, v, toggle) {
-    const svg = s("svg", { viewBox: "0 0 540 225", class: "cc-svg", role: "group",
+    const svg = s("svg", { viewBox: "0 -12 540 237", class: "cc-svg", role: "group",
       style: "display: block; width: 100%; height: auto; max-width: 34rem;",
       "aria-label": `Circuit for ${CIRCUITS[kind].title}` });
     const on = Boolean(CIRCUITS[kind].light(v));
@@ -143,13 +144,13 @@
     if (kind === "bit") {
       wire(svg, [[bx, 50], [215, 50]], on);
       wire(svg, [[275, 50], [lx, 50]], on);
-      switchAt(svg, "A", 215, 50, v.A, false, () => toggle("A"));
+      switchAt(svg, "A", 215, 50, v.A, false, (fromKey) => toggle("A", fromKey));
     } else if (kind === "and") {
       wire(svg, [[bx, 50], [150, 50]], on);
       wire(svg, [[210, 50], [290, 50]], on);
       wire(svg, [[350, 50], [lx, 50]], on);
-      switchAt(svg, "A", 150, 50, v.A, false, () => toggle("A"));
-      switchAt(svg, "B", 290, 50, v.B, false, () => toggle("B"));
+      switchAt(svg, "A", 150, 50, v.A, false, (fromKey) => toggle("A", fromKey));
+      switchAt(svg, "B", 290, 50, v.B, false, (fromKey) => toggle("B", fromKey));
     } else {
       // Two branches between the junctions at x = 140 and x = 380.
       wire(svg, [[bx, 50], [140, 50]], on);
@@ -160,8 +161,8 @@
       wire(svg, [[290, 130], [380, 130], [380, 50]], v.B);
       s("circle", { cx: 140, cy: 50, r: 5, class: on ? "cc-node is-on" : "cc-node" }, svg);
       s("circle", { cx: 380, cy: 50, r: 5, class: on ? "cc-node is-on" : "cc-node" }, svg);
-      switchAt(svg, "A", 230, 50, v.A, false, () => toggle("A"));
-      switchAt(svg, "B", 230, 130, v.B, true, () => toggle("B"));
+      switchAt(svg, "A", 230, 50, v.A, false, (fromKey) => toggle("A", fromKey));
+      switchAt(svg, "B", 230, 130, v.B, true, (fromKey) => toggle("B", fromKey));
     }
     lamp(svg, lx, on);
     return svg;
@@ -194,9 +195,11 @@
     const circuit = h("div", { class: "cc-circuit", style: "flex: 1 1 20rem; min-width: 0;" });
     const table = h("div", { class: "cc-truth", style: "flex: 0 0 auto;" });
 
-    function toggle(name) {
+    // Only a keyboard toggle moves the focus to the redrawn switch, so a mouse click
+    // leaves no focus box behind.
+    function toggle(name, fromKey) {
       v[name] = v[name] ? 0 : 1;
-      render(name);
+      render(fromKey ? name : null);
     }
 
     function render(focusName) {

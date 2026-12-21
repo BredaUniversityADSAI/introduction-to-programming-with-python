@@ -4502,14 +4502,19 @@ body.quarto-dark .py-module .py-dl {
   font-size: 0.92rem;
 }
 
-.cc-switch {
+.cc-switch,
+.cc-switch:focus,
+.cc-switch:focus-visible {
   cursor: pointer;
   outline: none;
 }
 
-.cc-switch:hover .cc-hit,
+.cc-switch:hover .cc-hit {
+  fill-opacity: 0.05;
+}
+
 .cc-switch:focus-visible .cc-hit {
-  fill-opacity: 0.06;
+  fill-opacity: 0.05;
   stroke: #0f9d8a;
   stroke-width: 2;
   stroke-dasharray: 5 4;
