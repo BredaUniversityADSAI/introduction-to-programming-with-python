@@ -1,5 +1,15 @@
 ---
 title: "GitHub"
+resources:
+  - ../../images/github/new-repository.png
+  - ../../images/github/empty-repository.png
+  - ../../images/github/term-push-u.png
+  - ../../images/github/pushed.png
+  - ../../images/github/term-push.png
+  - ../../images/github/hello-on-github.png
+  - ../../images/github/add-readme.png
+  - ../../images/github/readme-commit.png
+  - ../../images/github/term-pull.png
 ---
 
 Before you make an account, here are three questions about what GitHub is for. Choose an answer in each.
@@ -143,31 +153,123 @@ If it shows another account than the one you made in section 2, run `gh auth log
 
 Your project has commits on your computer. To put it on GitHub, you make an empty repository on GitHub, tell Git where it is, and push your commits to it.
 
-1. Go to [github.com/new](https://github.com/new). Type the name `my-first-project`, choose "Private", and leave everything else as it is: don't add a README, a `.gitignore` or a license. The repository must be empty, because its contents come from your computer. Click "Create repository".
-2. GitHub shows the address of the new repository, such as `https://github.com/<your-username>/my-first-project.git`. In the VS Code terminal, in `my-first-project`, add it as the remote with the name `origin`, the usual name for the copy on GitHub:
+### Create an empty repository
 
-   ```bash
-   git remote add origin https://github.com/<your-username>/my-first-project.git
-   git remote -v
-   ```
+Go to [github.com/new](https://github.com/new). "Owner" is your account.
 
-   Use your own username. `git remote -v` shows the address twice, once for fetch (getting commits) and once for push.
+```{=html}
+<figure class="cl-annotated git-shot" style="margin: 1.25rem 0 1.5rem;">
+<svg viewBox="0 0 985 1140" role="img" aria-label="The page Create a new repository on GitHub, with numbered arrows" style="display: block; width: 100%; height: auto;">
+  <defs><marker id="gh-arrow-1" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47a20"/></marker></defs>
+  <image href="../../images/github/new-repository.png" x="0" y="0" width="985" height="1140"/>
+  <line x1="533" y1="229" x2="447" y2="229" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#gh-arrow-1)"/>
+  <circle cx="560" cy="229" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="560" y="238" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">1</text>
+  <line x1="727" y1="535" x2="780" y2="535" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#gh-arrow-1)"/>
+  <circle cx="700" cy="535" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="700" y="544" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">2</text>
+  <line x1="747" y1="742" x2="828" y2="742" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#gh-arrow-1)"/>
+  <circle cx="720" cy="742" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="720" y="751" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">3</text>
+  <line x1="677" y1="1101" x2="764" y2="1101" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#gh-arrow-1)"/>
+  <circle cx="650" cy="1101" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="650" y="1110" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">4</text>
+</svg>
+<figcaption>Creating the repository on GitHub. This screenshot shows "Public"; choose "Private" for yours.</figcaption>
+</figure>
+```
 
-3. Push your commits:
+1. Type the name `my-first-project`.
+2. Choose "Private".
+3. Leave the rest as it is: no README, no `.gitignore` and no license. The repository must be empty, because its contents come from your computer.
+4. Click "Create repository".
 
-   ```bash
-   git push -u origin main
-   ```
+GitHub shows the page of the new repository. It is empty, and it tells you its address.
 
-   ```{.py-expected}
-   To https://github.com/<your-username>/my-first-project.git
-    * [new branch]      main -> main
-   branch 'main' set up to track 'origin/main'.
-   ```
+```{=html}
+<figure class="cl-annotated git-shot" style="margin: 1.25rem 0 1.5rem;">
+<svg viewBox="0 0 1497 190" role="img" aria-label="The page of the new, empty repository on GitHub, with numbered arrows" style="display: block; width: 100%; height: auto;">
+  <defs><marker id="gh-arrow-2" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47a20"/></marker></defs>
+  <image href="../../images/github/empty-repository.png" x="0" y="0" width="1497" height="190"/>
+  <line x1="1073" y1="112" x2="985" y2="112" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#gh-arrow-2)"/>
+  <circle cx="1100" cy="112" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="1100" y="121" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">1</text>
+  <line x1="1417" y1="67" x2="1417" y2="90" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#gh-arrow-2)"/>
+  <circle cx="1417" cy="40" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="1417" y="49" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">2</text>
+</svg>
+<figcaption>The new repository is empty. GitHub shows its address.</figcaption>
+</figure>
+```
 
-   `-u origin main` tells Git that your branch `main` belongs with `main` on `origin`. You give it only this first time: from now on, `git push` and `git pull` are enough. If `git status` says `On branch master`, first run `git branch -M main`, which renames the branch to `main`.
+1. The address of the repository, `https://github.com/<your-username>/my-first-project.git`. "HTTPS" must be selected, not "SSH".
+2. Copy the address with this button.
 
-Reload the page of the repository on GitHub: you see `hello.py`, and under the commits link (the clock icon) the commits you made on the Git page, with your messages.
+### Connect your project and push
+
+In the VS Code terminal, in `my-first-project`, add the address as the remote with the name `origin`, the usual name for the copy on GitHub. Then push your commits:
+
+```bash
+git remote add origin https://github.com/<your-username>/my-first-project.git
+git remote -v
+git push -u origin main
+```
+
+Use your own address: paste the one you copied. If `git status` says `On branch master`, first run `git branch -M main`, which renames the branch to `main`.
+
+```{=html}
+<figure class="cl-annotated git-shot" style="margin: 1.25rem 0 1.5rem;">
+<svg viewBox="0 30 1730 893" role="img" aria-label="The VS Code terminal after git remote add, git remote -v and git push -u origin main, with numbered arrows" style="display: block; width: 100%; height: auto;">
+  <defs><marker id="gh-arrow-3" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47a20"/></marker></defs>
+  <image href="../../images/github/term-push-u.png" x="0" y="0" width="1730" height="993"/>
+  <line x1="1483" y1="436" x2="1441" y2="436" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#gh-arrow-3)"/>
+  <circle cx="1510" cy="436" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="1510" y="445" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">1</text>
+  <line x1="1063" y1="486" x2="995" y2="486" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#gh-arrow-3)"/>
+  <circle cx="1090" cy="486" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="1090" y="495" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">2</text>
+  <line x1="983" y1="550" x2="829" y2="538" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#gh-arrow-3)"/>
+  <circle cx="1010" cy="552" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="1010" y="561" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">3</text>
+  <line x1="913" y1="736" x2="865" y2="736" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#gh-arrow-3)"/>
+  <circle cx="940" cy="736" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="940" y="745" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">4</text>
+  <line x1="773" y1="786" x2="721" y2="786" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#gh-arrow-3)"/>
+  <circle cx="800" cy="786" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="800" y="795" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">5</text>
+</svg>
+<figcaption>Connecting the project to GitHub and pushing the commits.</figcaption>
+</figure>
+```
+
+1. `git remote add` gives the address the name `origin`. It shows no output.
+2. `git remote -v` shows the address twice, once for fetch (getting commits) and once for push.
+3. `git push -u origin main` sends your commits. `-u origin main` tells Git that your branch `main` belongs with `main` on `origin`. You give it only this first time: from now on, `git push` and `git pull` are enough.
+4. The commits went to your repository on GitHub, where a new branch `main` was made.
+5. Your branch `main` now tracks `origin/main`, the branch on GitHub.
+
+Reload the page of the repository on GitHub.
+
+```{=html}
+<figure class="cl-annotated git-shot" style="margin: 1.25rem 0 1.5rem;">
+<svg viewBox="0 0 1100 300" role="img" aria-label="The page of the repository on GitHub after the push, with numbered arrows" style="display: block; width: 100%; height: auto;">
+  <defs><marker id="gh-arrow-4" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47a20"/></marker></defs>
+  <image href="../../images/github/pushed.png" x="0" y="0" width="1100" height="300"/>
+  <line x1="223" y1="262" x2="168" y2="262" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#gh-arrow-4)"/>
+  <circle cx="250" cy="262" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="250" y="271" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">1</text>
+  <line x1="874" y1="251" x2="950" y2="215" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#gh-arrow-4)"/>
+  <circle cx="850" cy="262" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="850" y="271" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">2</text>
+</svg>
+<figcaption>The repository on GitHub after the push.</figcaption>
+</figure>
+```
+
+1. `hello.py`, with the message of the last commit that changed it.
+2. The commits link opens the history: the commits you made on the Git page, with your messages. Here there are four.
+
+The screenshots on this page show "Public" next to the name of the repository; yours says "Private".
 
 If the push fails:
 
@@ -177,31 +279,156 @@ If the push fails:
 
 ## 5. Push {#push}
 
-Change `hello.py` in VS Code, save it and commit it, in the terminal or in Source Control. The commit is only in your local repository. Send it to GitHub:
+Change the name in `hello.py` to `"GitHub"` and save. Commit the change and send it to GitHub:
 
 ```bash
+git add hello.py
+git commit -m "change name to github"
 git push
 ```
 
-In Source Control, "Sync Changes" does the same. Reload the page on GitHub: your change is there.
+```{=html}
+<figure class="cl-annotated git-shot" style="margin: 1.25rem 0 1.5rem;">
+<svg viewBox="0 30 1730 893" role="img" aria-label="VS Code with the changed hello.py and the terminal after git add, git commit and git push, with numbered arrows" style="display: block; width: 100%; height: auto;">
+  <defs><marker id="gh-arrow-5" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47a20"/></marker></defs>
+  <image href="../../images/github/term-push.png" x="0" y="0" width="1730" height="993"/>
+  <line x1="513" y1="233" x2="459" y2="233" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#gh-arrow-5)"/>
+  <circle cx="540" cy="233" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="540" y="242" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">1</text>
+  <line x1="1053" y1="461" x2="1009" y2="461" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#gh-arrow-5)"/>
+  <circle cx="1080" cy="461" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="1080" y="470" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">2</text>
+  <line x1="763" y1="548" x2="649" y2="537" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#gh-arrow-5)"/>
+  <circle cx="790" cy="550" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="790" y="559" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">3</text>
+  <line x1="623" y1="695" x2="589" y2="689" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#gh-arrow-5)"/>
+  <circle cx="650" cy="700" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="650" y="709" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">4</text>
+</svg>
+<figcaption>A change committed and pushed.</figcaption>
+</figure>
+```
+
+1. The change in `hello.py`.
+2. The commit is only in your local repository.
+3. `git push` sends it to GitHub.
+4. `main` on GitHub moved from the commit before to the new one, `c7949bb` here.
+
+In Source Control, "Sync Changes" does the same as `git push`. Reload the page on GitHub and open `hello.py`.
+
+```{=html}
+<figure class="cl-annotated git-shot" style="margin: 1.25rem 0 1.5rem;">
+<svg viewBox="0 0 1497 300" role="img" aria-label="hello.py on GitHub after the push, with numbered arrows" style="display: block; width: 100%; height: auto;">
+  <defs><marker id="gh-arrow-6" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47a20"/></marker></defs>
+  <image href="../../images/github/hello-on-github.png" x="0" y="0" width="1497" height="300"/>
+  <line x1="443" y1="102" x2="381" y2="102" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#gh-arrow-6)"/>
+  <circle cx="470" cy="102" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="470" y="111" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">1</text>
+  <line x1="1102" y1="102" x2="1160" y2="102" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#gh-arrow-6)"/>
+  <circle cx="1075" cy="102" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="1075" y="111" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">2</text>
+  <line x1="343" y1="230" x2="283" y2="230" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#gh-arrow-6)"/>
+  <circle cx="370" cy="230" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="370" y="239" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">3</text>
+</svg>
+<figcaption>hello.py on GitHub after the push.</figcaption>
+</figure>
+```
+
+1. The last commit that changed the file.
+2. Its id, the same as in your terminal.
+3. The new contents of the file.
 
 ## 6. Pull {#pull}
 
-Now the other direction. A change can also come to GitHub from somewhere else: from a teammate, from another computer of yours, or from GitHub itself.
+Now the other direction. A change can also come to GitHub from somewhere else: from a teammate, from another computer of yours, or from GitHub itself. You make one on GitHub.
 
-1. On the page of your repository on GitHub, click "Add a README". A **README** is the file that introduces a project: GitHub shows it below the list of files.
-2. Write one line about the project, for example `My first Python project.`, and click "Commit changes…", then "Commit changes" again. GitHub makes a commit, on GitHub only.
-3. In the VS Code terminal, get the commit:
-
-   ```bash
-   git pull
-   ```
-
-`README.md` appears in the Explorer, and `git log --oneline` shows the commit you made on GitHub. A file that ends in `.md` is written in Markdown, the same text format as the text cells of your notebooks.
+On the page of your repository on GitHub, click "Add a README". A **README** is the file that introduces a project: GitHub shows it below the list of files.
 
 ::: {.column-margin}
 A **README** introduces a project. GitHub shows it on the page of the repository.
 :::
+
+```{=html}
+<figure class="cl-annotated git-shot" style="margin: 1.25rem 0 1.5rem;">
+<svg viewBox="0 0 1094 615" role="img" aria-label="The page of the repository on GitHub with the button Add a README, with a numbered arrow" style="display: block; width: 100%; height: auto;">
+  <defs><marker id="gh-arrow-7" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47a20"/></marker></defs>
+  <image href="../../images/github/add-readme.png" x="0" y="0" width="1094" height="615"/>
+  <line x1="713" y1="540" x2="644" y2="540" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#gh-arrow-7)"/>
+  <circle cx="740" cy="540" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="740" y="549" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">1</text>
+</svg>
+<figcaption>A repository without a README.</figcaption>
+</figure>
+```
+
+GitHub opens an editor for the new file `README.md`.
+
+```{=html}
+<figure class="cl-annotated git-shot" style="margin: 1.25rem 0 1.5rem;">
+<svg viewBox="0 0 1513 720" role="img" aria-label="The README editor on GitHub with the Commit changes dialog open, with numbered arrows" style="display: block; width: 100%; height: auto;">
+  <defs><marker id="gh-arrow-8" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47a20"/></marker></defs>
+  <image href="../../images/github/readme-commit.png" x="0" y="0" width="1513" height="720"/>
+  <line x1="363" y1="285" x2="317" y2="285" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#gh-arrow-8)"/>
+  <circle cx="390" cy="285" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="390" y="294" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">1</text>
+  <line x1="1266" y1="278" x2="1330" y2="192" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#gh-arrow-8)"/>
+  <circle cx="1250" cy="300" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="1250" y="309" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">2</text>
+  <line x1="733" y1="215" x2="664" y2="215" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#gh-arrow-8)"/>
+  <circle cx="760" cy="215" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="760" y="224" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">3</text>
+  <line x1="853" y1="531" x2="799" y2="531" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#gh-arrow-8)"/>
+  <circle cx="880" cy="531" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="880" y="540" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">4</text>
+  <line x1="1083" y1="668" x2="1045" y2="668" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#gh-arrow-8)"/>
+  <circle cx="1110" cy="668" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="1110" y="677" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">5</text>
+</svg>
+<figcaption>Committing the README on GitHub.</figcaption>
+</figure>
+```
+
+1. Write one line about the project, for example `My first Python project.`
+2. Click "Commit changes…". A window opens.
+3. GitHub suggests the commit message `Create README.md`. Keep it.
+4. Leave "Commit directly to the `main` branch" selected.
+5. Click "Commit changes". GitHub makes the commit, on GitHub only.
+
+In the VS Code terminal, get the commit:
+
+```bash
+git pull
+```
+
+```{=html}
+<figure class="cl-annotated git-shot" style="margin: 1.25rem 0 1.5rem;">
+<svg viewBox="0 30 1730 893" role="img" aria-label="VS Code after git pull, with README.md in the Explorer, with numbered arrows" style="display: block; width: 100%; height: auto;">
+  <defs><marker id="gh-arrow-9" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47a20"/></marker></defs>
+  <image href="../../images/github/term-pull.png" x="0" y="0" width="1730" height="993"/>
+  <line x1="983" y1="436" x2="943" y2="436" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#gh-arrow-9)"/>
+  <circle cx="1010" cy="436" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="1010" y="445" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">1</text>
+  <line x1="1083" y1="611" x2="1039" y2="611" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#gh-arrow-9)"/>
+  <circle cx="1110" cy="611" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="1110" y="620" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">2</text>
+  <line x1="853" y1="677" x2="680" y2="686" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#gh-arrow-9)"/>
+  <circle cx="880" cy="676" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="880" y="685" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">3</text>
+  <line x1="285" y1="312" x2="270" y2="288" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#gh-arrow-9)"/>
+  <circle cx="300" cy="335" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="300" y="344" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">4</text>
+</svg>
+<figcaption>The README commit pulled from GitHub.</figcaption>
+</figure>
+```
+
+1. `git pull` gets the new commits from GitHub.
+2. `main` moved from your last commit to the commit made on GitHub.
+3. One file changed: `README.md`, with one line added.
+4. `README.md` appears in the Explorer.
+
+`git log --oneline` shows the commit you made on GitHub. A file that ends in `.md` is written in Markdown, the same text format as the text cells of your notebooks.
 
 ## 7. Clone {#clone}
 
