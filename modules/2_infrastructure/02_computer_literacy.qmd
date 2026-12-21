@@ -108,36 +108,36 @@ Remove the fans and the cooler of a graphics card, and you see its board. This i
   <title id="gpu-board-title">The board of an NVIDIA GeForce RTX 3090, with its main parts labeled</title>
   <desc id="gpu-board-desc">A black circuit board seen from the front. In the middle is the GPU chip, surrounded by memory chips. To the left and right of them are columns of power delivery parts. At the top right are the power connectors, at the left edge the display outputs, and at the bottom edge the gold contacts of the PCIe connector.</desc>
   <image href="../../images/computer-literacy/rtx3090-board.jpg" x="160" y="130" width="1180" height="565"/>
-  <line class="cl-ann-halo" x1="348" y1="84" x2="348" y2="232"/>
-  <line class="cl-ann-line" x1="348" y1="84" x2="348" y2="232"/>
-  <circle class="cl-ann-dot" cx="348" cy="232" r="9"/>
-  <line class="cl-ann-halo" x1="605" y1="84" x2="605" y2="262"/>
-  <line class="cl-ann-line" x1="605" y1="84" x2="605" y2="262"/>
-  <circle class="cl-ann-dot" cx="605" cy="262" r="9"/>
-  <line class="cl-ann-halo" x1="1200" y1="84" x2="1200" y2="175"/>
-  <line class="cl-ann-line" x1="1200" y1="84" x2="1200" y2="175"/>
-  <circle class="cl-ann-dot" cx="1200" cy="175" r="9"/>
-  <line class="cl-ann-halo" x1="925" y1="435" x2="668" y2="435"/>
-  <line class="cl-ann-line" x1="925" y1="435" x2="668" y2="435"/>
-  <circle class="cl-ann-dot" cx="668" cy="435" r="9"/>
-  <line class="cl-ann-halo" x1="200" y1="761" x2="200" y2="590"/>
-  <line class="cl-ann-line" x1="200" y1="761" x2="200" y2="590"/>
-  <circle class="cl-ann-dot" cx="200" cy="590" r="9"/>
-  <line class="cl-ann-halo" x1="600" y1="761" x2="600" y2="670"/>
-  <line class="cl-ann-line" x1="600" y1="761" x2="600" y2="670"/>
-  <circle class="cl-ann-dot" cx="600" cy="670" r="9"/>
-  <rect class="cl-ann-box" x="223" y="36" width="250" height="48" rx="10"/>
-  <text class="cl-ann-text" x="348" y="70" text-anchor="middle">Power delivery</text>
-  <rect class="cl-ann-box" x="490" y="36" width="230" height="48" rx="10"/>
-  <text class="cl-ann-text" x="605" y="70" text-anchor="middle">Memory chips</text>
-  <rect class="cl-ann-box" x="1060" y="36" width="280" height="48" rx="10"/>
-  <text class="cl-ann-text" x="1200" y="70" text-anchor="middle">Power connectors</text>
-  <rect class="cl-ann-box" x="925" y="411" width="170" height="48" rx="10"/>
-  <text class="cl-ann-text" x="1010" y="445" text-anchor="middle">GPU chip</text>
-  <rect class="cl-ann-box" x="75" y="761" width="250" height="48" rx="10"/>
-  <text class="cl-ann-text" x="200" y="795" text-anchor="middle">Display outputs</text>
-  <rect class="cl-ann-box" x="475" y="761" width="250" height="48" rx="10"/>
-  <text class="cl-ann-text" x="600" y="795" text-anchor="middle">PCIe connector</text>
+  <line class="cl-ann-halo" stroke="#ffffff" stroke-width="9" stroke-opacity="0.85" x1="348" y1="84" x2="348" y2="232"/>
+  <line class="cl-ann-line" stroke="#f47a20" stroke-width="4" x1="348" y1="84" x2="348" y2="232"/>
+  <circle class="cl-ann-dot" fill="#f47a20" stroke="#ffffff" stroke-width="3" cx="348" cy="232" r="9"/>
+  <line class="cl-ann-halo" stroke="#ffffff" stroke-width="9" stroke-opacity="0.85" x1="605" y1="84" x2="605" y2="262"/>
+  <line class="cl-ann-line" stroke="#f47a20" stroke-width="4" x1="605" y1="84" x2="605" y2="262"/>
+  <circle class="cl-ann-dot" fill="#f47a20" stroke="#ffffff" stroke-width="3" cx="605" cy="262" r="9"/>
+  <line class="cl-ann-halo" stroke="#ffffff" stroke-width="9" stroke-opacity="0.85" x1="1200" y1="84" x2="1200" y2="175"/>
+  <line class="cl-ann-line" stroke="#f47a20" stroke-width="4" x1="1200" y1="84" x2="1200" y2="175"/>
+  <circle class="cl-ann-dot" fill="#f47a20" stroke="#ffffff" stroke-width="3" cx="1200" cy="175" r="9"/>
+  <line class="cl-ann-halo" stroke="#ffffff" stroke-width="9" stroke-opacity="0.85" x1="925" y1="435" x2="668" y2="435"/>
+  <line class="cl-ann-line" stroke="#f47a20" stroke-width="4" x1="925" y1="435" x2="668" y2="435"/>
+  <circle class="cl-ann-dot" fill="#f47a20" stroke="#ffffff" stroke-width="3" cx="668" cy="435" r="9"/>
+  <line class="cl-ann-halo" stroke="#ffffff" stroke-width="9" stroke-opacity="0.85" x1="200" y1="761" x2="200" y2="590"/>
+  <line class="cl-ann-line" stroke="#f47a20" stroke-width="4" x1="200" y1="761" x2="200" y2="590"/>
+  <circle class="cl-ann-dot" fill="#f47a20" stroke="#ffffff" stroke-width="3" cx="200" cy="590" r="9"/>
+  <line class="cl-ann-halo" stroke="#ffffff" stroke-width="9" stroke-opacity="0.85" x1="600" y1="761" x2="600" y2="670"/>
+  <line class="cl-ann-line" stroke="#f47a20" stroke-width="4" x1="600" y1="761" x2="600" y2="670"/>
+  <circle class="cl-ann-dot" fill="#f47a20" stroke="#ffffff" stroke-width="3" cx="600" cy="670" r="9"/>
+  <rect class="cl-ann-box" fill="#ffffff" stroke="#f47a20" stroke-width="3" x="223" y="36" width="250" height="48" rx="10"/>
+  <text class="cl-ann-text" fill="#1f2937" font-size="28" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif" x="348" y="70" text-anchor="middle">Power delivery</text>
+  <rect class="cl-ann-box" fill="#ffffff" stroke="#f47a20" stroke-width="3" x="490" y="36" width="230" height="48" rx="10"/>
+  <text class="cl-ann-text" fill="#1f2937" font-size="28" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif" x="605" y="70" text-anchor="middle">Memory chips</text>
+  <rect class="cl-ann-box" fill="#ffffff" stroke="#f47a20" stroke-width="3" x="1060" y="36" width="280" height="48" rx="10"/>
+  <text class="cl-ann-text" fill="#1f2937" font-size="28" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif" x="1200" y="70" text-anchor="middle">Power connectors</text>
+  <rect class="cl-ann-box" fill="#ffffff" stroke="#f47a20" stroke-width="3" x="925" y="411" width="170" height="48" rx="10"/>
+  <text class="cl-ann-text" fill="#1f2937" font-size="28" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif" x="1010" y="445" text-anchor="middle">GPU chip</text>
+  <rect class="cl-ann-box" fill="#ffffff" stroke="#f47a20" stroke-width="3" x="75" y="761" width="250" height="48" rx="10"/>
+  <text class="cl-ann-text" fill="#1f2937" font-size="28" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif" x="200" y="795" text-anchor="middle">Display outputs</text>
+  <rect class="cl-ann-box" fill="#ffffff" stroke="#f47a20" stroke-width="3" x="475" y="761" width="250" height="48" rx="10"/>
+  <text class="cl-ann-text" fill="#1f2937" font-size="28" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif" x="600" y="795" text-anchor="middle">PCIe connector</text>
 </svg>
 <figcaption>The board of an NVIDIA GeForce RTX 3090, a graphics card from 2020, with the cooler removed. Photo: <a href="https://commons.wikimedia.org/wiki/File:Tests_und_Benchmarks_der_GALAX_RTX_3090_Gamer_OC_(%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan)_16.png">极客湾Geekerwan</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, via Wikimedia Commons; cropped, labels added.</figcaption>
 </figure>
@@ -223,19 +223,27 @@ Inside a chip, a bit is an electric signal: current on means 1, current off mean
 A **transistor** is a tiny electric switch. A **logic gate** combines a few transistors into a circuit that follows a rule, such as AND or OR.
 :::
 
-Gates can calculate. Two of them together add two bits, as the half adder below shows. Try all four combinations of the switches:
+A switch in an electric circuit works the same way. Below are three circuits with a battery, switches and a light bulb. Click the switches to open and close them: a closed switch is a 1, an open switch a 0, and the bulb shows the output.
 
-::: {.gates-demo}
+::: {.circuit-demo data-circuit="bit"}
 :::
 
-With 1 + 1, the result is `10`: the number two in binary, the number system with only the digits 0 and 1. Chain enough adders, with a few more gates for the carries, and the circuit adds numbers of 64 bits at once. A CPU is built from circuits like this one, and so is every calculation that your Python code asks for.
+::: {.circuit-demo data-circuit="and"}
+:::
 
-::: {.quiz .quiz-check data-answer="3"}
-Both switches, A and B, are on. Which output gates are on?
+::: {.circuit-demo data-circuit="or"}
+:::
 
-- Only XOR. [XOR is 1 when exactly one input is 1. With two 1s, it gives 0.]{.feedback}
-- All four. [NOT A gives the opposite of A, so with A = 1 it gives 0. XOR gives 0 too.]{.feedback}
-- AND and OR. [Right. AND needs both inputs to be 1, OR at least one. XOR and NOT A give 0, so the half adder shows carry 1, sum 0: `10`, which is 2.]{.feedback}
+In the AND circuit the two switches are in a row, so the current must pass through both. In the OR circuit each switch has its own path, so one closed switch is enough. A chip does the same with transistors instead of switches you click, and the output of one gate becomes the input of the next.
+
+Combined, gates can calculate. Two gates together add two bits, and a chain of such adders adds numbers of 64 bits at once. Other combinations compare numbers, choose between values and store bits in memory. Everything a computer does, from playing a video to running your Python code, comes down to billions of such gates that switch on and off billions of times per second.
+
+::: {.quiz .quiz-check data-answer="2"}
+In the OR circuit, switch A is open and switch B is closed. Is the light on?
+
+- No, because both switches must be closed. [That is the AND circuit. In the OR circuit, each switch has its own path to the bulb.]{.feedback}
+- Yes, because the current can flow through the path with switch B. [Right. OR gives 1 if at least one input is 1.]{.feedback}
+- No, because switch A blocks the current. [Switch A only blocks its own path. The current takes the path with switch B.]{.feedback}
 :::
 
 ### What does your computer have? {#your-computer}

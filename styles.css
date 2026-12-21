@@ -4471,170 +4471,102 @@ body.quarto-dark .py-module .py-dl {
 }
 
 /* ---------------------------------------------------------------
-   Logic gates (assets/logic-gates-demo.js, Computer Literacy)
+   Circuits (assets/logic-gates-demo.js, Computer Literacy). Light colors are set
+   in the script as SVG attributes; these rules add the layout and dark mode.
    --------------------------------------------------------------- */
 
-.gates-demo {
-  --gates-off: #c3ccd7;
-  --gates-on: #f47a20;
-  --gates-lamp-off: #eef1f5;
+.circuit-demo {
+  margin: 1rem 0 1.25rem;
 }
 
-body.quarto-dark .gates-demo {
-  --gates-off: #3a4856;
-  --gates-on: #f7913f;
-  --gates-lamp-off: #1f2a35;
-}
-
-.gates-hint {
-  margin: 0 0 0.75rem;
-  color: var(--fit-muted);
-  font-size: 0.9rem;
-}
-
-.gates-switches {
+.cc-head {
   display: flex;
-  gap: 0.75rem;
-  margin-bottom: 1rem;
-}
-
-.gates-switch {
-  display: grid;
-  grid-template-columns: auto auto;
-  align-items: center;
-  column-gap: 0.6rem;
-  padding: 0.45rem 0.9rem;
-  border: 2px solid var(--gates-off);
-  border-radius: 12px;
-  background: var(--fit-card);
-  color: var(--fit-ink);
-  cursor: pointer;
-}
-
-.gates-switch.is-on {
-  border-color: var(--gates-on);
-}
-
-.gates-switch-label {
-  font-weight: 700;
-}
-
-.gates-switch-value {
-  font-family: var(--bs-font-monospace, monospace);
-  font-size: 1.3rem;
-  font-weight: 700;
-}
-
-.gates-switch.is-on .gates-switch-value {
-  color: var(--gates-on);
-}
-
-.gates-switch small {
-  grid-column: 1 / -1;
-  color: var(--fit-muted);
-  font-size: 0.7rem;
-}
-
-.gates-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-  gap: 0.75rem;
-}
-
-.gates-card,
-.gates-adder {
-  padding: 0.6rem 0.75rem;
-  border: 1px solid var(--fit-border);
-  border-radius: 12px;
-}
-
-.gates-adder {
-  margin-top: 0.75rem;
-}
-
-.gates-card-head {
-  display: flex;
-  justify-content: space-between;
   align-items: baseline;
+  gap: 0.6rem;
 }
 
-.gates-out {
-  color: var(--fit-muted);
-  font-size: 0.8rem;
-}
-
-.gates-svg {
-  display: block;
-  width: 100%;
-  max-width: 220px;
-  margin: 0.35rem 0;
-}
-
-.gates-wire {
-  stroke: var(--gates-off);
-  stroke-width: 4;
-  stroke-linecap: round;
-}
-
-.gates-wire.is-on {
-  stroke: var(--gates-on);
-}
-
-.gates-shape {
-  fill: var(--fit-card);
-  stroke: var(--fit-ink);
-  stroke-width: 2.5;
-}
-
-.gates-shape-line {
-  fill: none;
-}
-
-.gates-lamp {
-  fill: var(--gates-lamp-off);
-  stroke: var(--gates-off);
-  stroke-width: 2;
-}
-
-.gates-lamp.is-on {
-  fill: #ffd166;
-  stroke: var(--gates-on);
-}
-
-.gates-rule {
-  margin: 0;
-  color: var(--fit-muted);
-  font-size: 0.85rem;
-}
-
-.gates-sum {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 0.75rem;
-  margin-top: 0.6rem;
+.cc-num {
+  color: #0f9d8a;
   font-family: var(--bs-font-monospace, monospace);
-  font-size: 1.2rem;
+  font-size: 0.85rem;
+  font-weight: 700;
 }
 
-.gates-sum-part {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.cc-title {
+  font-size: 1.05rem;
 }
 
-.gates-sum-part small {
-  font-family: var(--bs-body-font-family, sans-serif);
-  color: var(--fit-muted);
-  font-size: 0.7rem;
+.cc-text {
+  margin: 0.2rem 0 0.5rem;
+  color: #4b5563;
+  font-size: 0.92rem;
 }
 
-.gates-sum-eq {
-  color: var(--fit-muted);
+.cc-switch {
+  cursor: pointer;
+  outline: none;
 }
 
-.gates-bit.is-on {
-  color: var(--gates-on);
+.cc-switch:hover .cc-hit,
+.cc-switch:focus-visible .cc-hit {
+  fill-opacity: 0.06;
+  stroke: #0f9d8a;
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+
+.cc-table {
+  width: auto;
+  min-width: 9rem;
+  margin: 0;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.cc-table th,
+.cc-table td {
+  padding: 0.2rem 0.75rem;
+}
+
+body.quarto-dark .cc-text {
+  color: #9aa8b6;
+}
+
+body.quarto-dark .cc-title,
+body.quarto-dark .cc-table {
+  --bs-table-color: #e5e7eb;
+  --bs-table-bg: transparent;
+  color: #e5e7eb;
+}
+
+body.quarto-dark .cc-wire:not(.is-on),
+body.quarto-dark .cc-blade:not(.is-closed),
+body.quarto-dark .cc-plate,
+body.quarto-dark .cc-filament {
+  stroke: #6b7a8a;
+}
+
+body.quarto-dark .cc-node:not(.is-on) {
+  fill: #6b7a8a;
+}
+
+body.quarto-dark .cc-terminal,
+body.quarto-dark .cc-bulb:not(.is-on) {
+  fill: #1f2a35;
+  stroke: #8b98a6;
+}
+
+body.quarto-dark .cc-label,
+body.quarto-dark .cc-sign {
+  fill: #e5e7eb;
+}
+
+body.quarto-dark .cc-state:not(.is-on) {
+  fill: #9aa8b6;
+}
+
+body.quarto-dark .cc-state.is-on {
+  fill: #fde047;
 }
 
 /* Annotated graphics card and the chip chain (Computer Literacy) */
