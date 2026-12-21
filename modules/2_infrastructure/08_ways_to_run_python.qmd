@@ -86,7 +86,7 @@ NameError: name &#x27;nme&#x27; is not defined. Did you mean: &#x27;name&#x27;?<
 
 Read it as you learned in Colab ([Debugging](../1_getting_started/03_variables.ipynb#debugging)): the last line says what went wrong, and the line above it says in which file and on which line. Here Python even suggests the right name. Fix the typo, save and run it again.
 
-A script can also wait for you. When a script calls `input()`, the terminal waits until you type an answer and press Enter. If a script runs longer than you want, for example in a loop that never ends, press Ctrl+C to stop it ([The Terminal](03_terminal.qmd#path)).
+A script can also wait for you. When a script calls `input()`, the terminal waits until you type an answer and press Enter. If a script runs longer than you want, for example in a loop that never ends, press Ctrl+C to stop it ([The Terminal](03_terminal.qmd#ping)).
 
 ## 4. A notebook in VS Code {#notebook}
 

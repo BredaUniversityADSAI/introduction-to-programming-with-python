@@ -4,7 +4,7 @@ title: "The Terminal"
 
 [Computer Literacy](02_computer_literacy.qmd#files) showed that files are kept in a tree of folders and that a path is the address of a file. In a terminal you move through that tree and work with files by typing commands. You need no new software for this page: every computer has a terminal. The tools of the next pages, VS Code, Git and uv, are all used from a terminal.
 
-At the end of this page you make a folder `my-first-project`. You keep using it on the next four pages: you write a Python script in it, record its history with Git, put it on GitHub and add a package to it. This page takes about 20 minutes.
+At the end of this page you make a folder `my-first-project`. You keep using it on the next four pages: you write a Python script in it, record its history with Git, put it on GitHub and add a package to it. This page takes about 30 minutes.
 
 ## 1. Clicking or typing {#gui-and-terminal}
 
@@ -64,6 +64,121 @@ Press Ctrl+Alt+T (on Ubuntu), or search your applications for "Terminal".
 
 The text before the cursor is the **prompt**. It shows that the terminal waits for a command, and in which folder it works.
 
+### Your first command: `ls` {#ls}
+
+Type `ls` and press Enter. `ls` ("list") shows the files and folders in the folder where the terminal works. A new terminal starts in your home folder, so you see folders such as Desktop, Documents and Downloads. Your list is different from the one below, because it shows your own files:
+
+::: {.panel-tabset group="os"}
+
+### <i class="bi bi-windows" aria-hidden="true"></i> Windows
+
+```{=html}
+<figure class="cl-terminal cl-terminal-wide" aria-label="A PowerShell window: ls lists the folders in the home folder">
+<div class="cl-window-bar"><span></span><span></span><span></span><em>Windows PowerShell</em></div>
+<pre><span class="p">PS C:\Users\ada&gt;</span> <span class="c">ls</span>
+
+    Directory: C:\Users\ada
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-r---        10-12-2026     09:12                Contacts
+d-r---        21-12-2026     14:02                Desktop
+d-r---        18-12-2026     16:40                Documents
+d-r---        20-12-2026     11:25                Downloads
+d-r---        10-12-2026     09:12                Favorites
+d-r---        10-12-2026     09:12                Music
+d-r---        10-12-2026     09:12                OneDrive
+d-r---        15-12-2026     13:05                Pictures
+d-r---        10-12-2026     09:12                Videos
+
+<span class="p">PS C:\Users\ada&gt;</span> </pre>
+</figure>
+```
+
+PowerShell shows a table. A `d` at the start of the Mode column marks a folder; files have no `d`.
+
+### <i class="bi bi-apple" aria-hidden="true"></i> macOS and Linux
+
+```{=html}
+<figure class="cl-terminal cl-terminal-wide" aria-label="A terminal window on macOS: ls lists the folders in the home folder">
+<div class="cl-window-bar"><span></span><span></span><span></span><em>Terminal</em></div>
+<pre><span class="p">ada@laptop ~ %</span> <span class="c">ls</span>
+Applications  Documents  Library  Music     Public
+Desktop       Downloads  Movies   Pictures
+<span class="p">ada@laptop ~ %</span> </pre>
+</figure>
+```
+
+`ls` shows only the names, of folders and files alike. On Linux the list is similar, with folders such as Desktop, Documents and Downloads.
+
+:::
+
+Now open your home folder in File Explorer or Finder: you see the same folders. The terminal and the file manager are two views of the same files.
+
+### Your second command: `ping` {#ping}
+
+Type the command below and press Enter. `ping` sends a small message over the internet to the server `google.com` and waits for its answer, again and again:
+
+::: {.panel-tabset group="os"}
+
+### <i class="bi bi-windows" aria-hidden="true"></i> Windows
+
+```{=html}
+<figure class="cl-terminal cl-terminal-wide" aria-label="A PowerShell window: ping -t google.com shows five replies and stops after Ctrl+C">
+<div class="cl-window-bar"><span></span><span></span><span></span><em>Windows PowerShell</em></div>
+<pre><span class="p">PS C:\Users\ada&gt;</span> <span class="c">ping -t google.com</span>
+
+Pinging google.com [142.250.179.174] with 32 bytes of data:
+Reply from 142.250.179.174: bytes=32 time=13ms TTL=117
+Reply from 142.250.179.174: bytes=32 time=12ms TTL=117
+Reply from 142.250.179.174: bytes=32 time=14ms TTL=117
+Reply from 142.250.179.174: bytes=32 time=12ms TTL=117
+Reply from 142.250.179.174: bytes=32 time=13ms TTL=117
+
+Ping statistics for 142.250.179.174:
+    Packets: Sent = 5, Received = 5, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 12ms, Maximum = 14ms, Average = 12ms
+Control-C
+^C
+<span class="p">PS C:\Users\ada&gt;</span> </pre>
+</figure>
+```
+
+On Windows, `ping google.com` sends four messages and stops by itself. The `-t` makes it continue until you stop it.
+
+### <i class="bi bi-apple" aria-hidden="true"></i> macOS and Linux
+
+```{=html}
+<figure class="cl-terminal cl-terminal-wide" aria-label="A terminal window on macOS: ping google.com shows five replies and stops after Ctrl+C">
+<div class="cl-window-bar"><span></span><span></span><span></span><em>Terminal</em></div>
+<pre><span class="p">ada@laptop ~ %</span> <span class="c">ping google.com</span>
+PING google.com (142.250.179.174): 56 data bytes
+64 bytes from 142.250.179.174: icmp_seq=0 ttl=117 time=13.208 ms
+64 bytes from 142.250.179.174: icmp_seq=1 ttl=117 time=12.473 ms
+64 bytes from 142.250.179.174: icmp_seq=2 ttl=117 time=14.051 ms
+64 bytes from 142.250.179.174: icmp_seq=3 ttl=117 time=12.690 ms
+64 bytes from 142.250.179.174: icmp_seq=4 ttl=117 time=12.915 ms
+^C
+--- google.com ping statistics ---
+5 packets transmitted, 5 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 12.473/13.067/14.051/0.556 ms
+<span class="p">ada@laptop ~ %</span> </pre>
+</figure>
+```
+
+:::
+
+The first line shows that the name `google.com` was translated into the [IP address](02_computer_literacy.qmd#network) of a Google server, here `142.250.179.174`. Each next line is one answer from that server, and `time` is the round trip: how long the message took to get there and back, in milliseconds (ms). A dozen milliseconds is fast; across an ocean it takes about a hundred.
+
+This command doesn't stop by itself. Press Ctrl+C (also on macOS: Control, not Cmd) to stop it. The terminal shows `^C`, `ping` prints a summary of the answers, and the prompt appears again. Ctrl+C works for every program that runs in a terminal: whenever a command runs longer than you want, or seems stuck, press Ctrl+C.
+
+::: {.column-margin}
+**Ctrl+C** stops the program that runs in the terminal and gives you the prompt back.
+:::
+
+If you only see lines such as "Request timed out", the network you use blocks `ping` messages, as some company and school networks do. Press Ctrl+C anyway: you have seen how to stop a program.
+
 ## 3. What is a command? {#commands}
 
 A **command** is the name of a program, often followed by **arguments**: extra information for the program, separated by spaces. When you press Enter, the program runs, shows its output and stops. Then the prompt appears again.
@@ -83,13 +198,102 @@ This works like a function call in Python:
 
 ## 4. Where you are: the working directory {#working-directory}
 
-The terminal always works in one folder, the **working directory**. When it opens, that is your home folder. `pwd` ("print working directory") shows it, and `cd` ("change directory") changes it.
+The terminal always works in one folder, the **working directory**. When it opens, that is your home folder: that's why `ls` showed Desktop, Documents and Downloads. `pwd` ("print working directory") shows where you are, and `cd` ("change directory") moves you to another folder.
 
 ::: {.column-margin}
 The **working directory** is the folder in which the terminal (or a program) works.
 :::
 
-A path that you give to a command can be absolute or relative. An **absolute path** starts at the top of the tree, such as `/Users/ada/Documents` or `C:\Users\ada\Documents`, and means the same folder wherever you are. A **relative path** starts at the working directory: in your home folder, `cd Documents` goes to the folder Documents inside it. Two short names help:
+### Move around {#move-around}
+
+Try it in your terminal. Type each command and press Enter, and look at the prompt after each one: it shows the folder you are in.
+
+1. Type `pwd`. It prints the path of your home folder, such as `/Users/ada` on macOS, `/home/ada` on Linux or `C:\Users\ada` on Windows.
+2. Type `cd Downloads` to go into the folder Downloads. Type `pwd` again: the path now ends in `Downloads`.
+3. Type `mkdir terminal-test`. `mkdir` ("make directory") makes a new folder, here called terminal-test, in the working directory. Type `ls`: the new folder is in the list.
+4. Open your Downloads folder in File Explorer or Finder. The folder terminal-test is there.
+5. Back in the terminal, type `rmdir terminal-test`. `rmdir` ("remove directory") removes an empty folder. Look in File Explorer or Finder again: the folder is gone.
+6. Type `cd ..` to go up one folder, back to your home folder. Type `pwd` to check.
+
+Your terminal now looks like this. Your Downloads folder holds other files than `report.pdf`, so your `ls` shows a different list:
+
+::: {.panel-tabset group="os"}
+
+### <i class="bi bi-windows" aria-hidden="true"></i> Windows
+
+```{=html}
+<figure class="cl-terminal cl-terminal-wide" aria-label="A PowerShell session: pwd, cd Downloads, mkdir and rmdir terminal-test, cd ..">
+<div class="cl-window-bar"><span></span><span></span><span></span><em>Windows PowerShell</em></div>
+<pre><span class="p">PS C:\Users\ada&gt;</span> <span class="c">pwd</span>
+
+Path
+----
+C:\Users\ada
+
+<span class="p">PS C:\Users\ada&gt;</span> <span class="c">cd Downloads</span>
+<span class="p">PS C:\Users\ada\Downloads&gt;</span> <span class="c">pwd</span>
+
+Path
+----
+C:\Users\ada\Downloads
+
+<span class="p">PS C:\Users\ada\Downloads&gt;</span> <span class="c">mkdir terminal-test</span>
+
+    Directory: C:\Users\ada\Downloads
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----        21-12-2026     14:35                terminal-test
+
+<span class="p">PS C:\Users\ada\Downloads&gt;</span> <span class="c">ls</span>
+
+    Directory: C:\Users\ada\Downloads
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----        21-12-2026     14:35                terminal-test
+-a----        19-12-2026     10:12         245780 report.pdf
+
+<span class="p">PS C:\Users\ada\Downloads&gt;</span> <span class="c">rmdir terminal-test</span>
+<span class="p">PS C:\Users\ada\Downloads&gt;</span> <span class="c">cd ..</span>
+<span class="p">PS C:\Users\ada&gt;</span> <span class="c">pwd</span>
+
+Path
+----
+C:\Users\ada
+
+<span class="p">PS C:\Users\ada&gt;</span> </pre>
+</figure>
+```
+
+### <i class="bi bi-apple" aria-hidden="true"></i> macOS and Linux
+
+```{=html}
+<figure class="cl-terminal cl-terminal-wide" aria-label="A terminal session on macOS: pwd, cd Downloads, mkdir and rmdir terminal-test, cd ..">
+<div class="cl-window-bar"><span></span><span></span><span></span><em>Terminal</em></div>
+<pre><span class="p">ada@laptop ~ %</span> <span class="c">pwd</span>
+/Users/ada
+<span class="p">ada@laptop ~ %</span> <span class="c">cd Downloads</span>
+<span class="p">ada@laptop Downloads %</span> <span class="c">pwd</span>
+/Users/ada/Downloads
+<span class="p">ada@laptop Downloads %</span> <span class="c">mkdir terminal-test</span>
+<span class="p">ada@laptop Downloads %</span> <span class="c">ls</span>
+report.pdf     terminal-test
+<span class="p">ada@laptop Downloads %</span> <span class="c">rmdir terminal-test</span>
+<span class="p">ada@laptop Downloads %</span> <span class="c">cd ..</span>
+<span class="p">ada@laptop ~ %</span> <span class="c">pwd</span>
+/Users/ada
+<span class="p">ada@laptop ~ %</span> </pre>
+</figure>
+```
+
+:::
+
+If `cd Downloads` says that the folder doesn't exist, type `ls` to see the folders in your home folder, and use one of those names instead. Capital letters matter on macOS and Linux: `cd downloads` doesn't work there.
+
+### Absolute and relative paths {#paths}
+
+A path that you give to a command can be absolute or relative. The path that `pwd` prints is an **absolute path**: it starts at the top of the tree, such as `/Users/ada/Downloads` or `C:\Users\ada\Downloads`, and means the same folder wherever you are. In `cd Downloads` you used a **relative path**: it starts at the working directory, so it works only in a folder that contains Downloads. Three short names help:
 
 ::: {.column-margin}
 An **absolute path** starts at the top of the file system. A **relative path** starts at the working directory.
@@ -111,6 +315,7 @@ These commands work in the macOS and Linux terminal and in Windows PowerShell:
 | `cd ..` | go up one folder |
 | `cd ~` | go to your home folder |
 | `mkdir practice` | make a new folder `practice` |
+| `rmdir practice` | remove the empty folder `practice` |
 | `echo "Hi" > notes.txt` | write the text `Hi` into the file `notes.txt` |
 | `cat notes.txt` | show the contents of a file |
 | `rm notes.txt` | remove a file |
@@ -227,13 +432,13 @@ The **PATH** is the list of folders in which the terminal looks for the programs
 
 When you install a tool such as uv or Git, the installer adds its folder to the PATH. A terminal reads the PATH only when it starts. So after an installation, close the terminal and open a new one before you use the tool.
 
-A command runs until its program is done. Most commands on this page are done at once. If a program runs longer than you want, or waits for something that doesn't happen, press Ctrl+C: it stops the program and gives you the prompt back.
+A command runs until its program is done. Most commands on this page are done at once; `ping` runs until you press [Ctrl+C](#ping), which stops any program in the terminal.
 
 ## In short {#summary}
 
 - In a terminal you control the computer with typed commands. A command is a program name followed by arguments.
 - The terminal works in a working directory. A relative path starts there; an absolute path starts at the top of the file system.
-- `pwd`, `ls`, `cd`, `mkdir`, `cat` and `rm` are the commands to know. `ls -a` (macOS, Linux) or `ls -Force` (Windows) also shows hidden files.
+- `pwd`, `ls`, `cd`, `mkdir`, `rmdir`, `cat` and `rm` are the commands to know. `ls -a` (macOS, Linux) or `ls -Force` (Windows) also shows hidden files.
 - "Command not found" means that the program isn't installed or that the terminal was opened before it was installed. Ctrl+C stops a program.
 
 Next: [VS Code](04_vs_code.qmd), where you open `my-first-project` in a code editor and write a Python script in it.
