@@ -156,4 +156,6 @@ In a notebook, the first cell is `x = 1` and the second cell is `x = x + 1` foll
 - `uv run file.py` runs a script from top to bottom, from nothing, and shows only what it prints. Errors appear as a traceback in the terminal.
 - A notebook in VS Code needs `ipykernel` in the project. Its kernel keeps the variables between cells, so the order in which you run cells matters.
 
+Next: [Set Up Your Course](09_set_up_your_course.qmd), where you put all the tools of this module together.
+
 <script src="../../assets/quiz.js"></script>

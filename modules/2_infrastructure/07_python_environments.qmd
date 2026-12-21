@@ -2,23 +2,56 @@
 title: "Python Environments & Packages"
 ---
 
-Since [VS Code](04_vs_code.qmd#first-script) you have run `hello.py` with `uv run`. This page explains what uv does: it gives each project its own Python with its own packages, and it records which packages a project needs, so that anyone can install the same ones. You add a package to `my-first-project` and commit the files that describe its environment. This page takes about 20 minutes.
+Since [VS Code](04_vs_code.qmd#first-script) you have run `hello.py` with `uv run`. This page explains why you need a tool like uv. Python code uses code that others wrote, in packages, and Python and packages come in versions that don't always work together. You see what goes wrong when projects need different versions, how virtual environments solve it, and what uv does. Then you add a package to `my-first-project` and commit the files that describe its environment. This page takes about 30 minutes.
 
-## 1. Python and packages {#packages}
+## 1. Packages and versions {#packages}
 
-Python comes with the **standard library**: modules that every Python installation has, such as `os` and `sys`, which you imported on [Computer Literacy](02_computer_literacy.qmd#cpu). Everything else comes in **packages**: code that other people wrote and published for anyone to use. Most are on [PyPI](https://pypi.org/), the Python Package Index, which holds hundreds of thousands of them. In this course you use, for example, `requests` to get data from the internet (Module 5), and NumPy, pandas and Matplotlib for data (Module 7).
+### Code that others wrote
+
+You don't write everything yourself. Python comes with the **standard library**: modules for common tasks that every Python installation has, such as `math` for mathematics, `random` for random numbers and `os` and `sys` for working with the computer ([Computer Literacy](02_computer_literacy.qmd#cpu) used these two). The `import` statement makes a module available in your code, and you use its contents with the name of the module, a dot and a name. Save this as `check.py` in `my-first-project` and run it with `uv run check.py`:
+
+```python
+import math
+import platform
+
+print(math.sqrt(16))
+print(platform.python_version())
+```
+
+```{.py-expected}
+4.0
+3.14.4
+```
+
+`math.sqrt` is the square root function of the module `math`, and `platform.python_version()` gives the version of the Python that runs your code (yours can differ).
+
+Everything else comes in **packages**: code that other people wrote and published for anyone to use, such as NumPy for calculating with large tables of numbers, pandas for data and `requests` for getting data from the internet. Most are on [PyPI](https://pypi.org/), the Python Package Index, which holds hundreds of thousands of them. A package is not part of Python, so you have to install it before you can import it. The installer that comes with Python is **pip**: `pip install numpy` downloads NumPy from PyPI and installs it into the Python that pip belongs to. In this course you use uv instead, which does the same and more, as you see below.
 
 ::: {.column-margin}
-The **standard library** comes with Python. A **package** is code that you install in addition, usually from PyPI.
+The **standard library** comes with Python. A **package** is code that you install in addition, usually from PyPI, with a tool such as **pip** or uv.
 :::
 
-A package is not part of Python, so you have to install it before you can import it. And packages change: a new version of a package can work differently from the version your code was written for.
+### Versions
 
-## 2. One environment per project {#environments}
+Python and packages change over time, and each release has a version number, such as Python 3.14.4. The three parts are the major version (3), the minor version (14) and the patch (4). A patch fixes mistakes. A minor version adds features. A new major version may change or remove things, so code written for the old one can stop working.
 
-Imagine two projects on one computer. One was written for Python 3.12 and an older version of NumPy; the other needs Python 3.14 and a newer NumPy. If all packages were installed in one place, there could only be one version of NumPy, and one of the projects would break.
+Python itself had such a change. In Python 2, `print "Hello"` printed Hello. Python 3, released in 2008, made print a function, so you write `print("Hello")`, and the old line gives a `SyntaxError`. Programs written for Python 2 had to be changed before they ran on Python 3; Python 2 stopped receiving updates in 2020. Packages change the same way: NumPy 2.0 (2024) removed some old names, so some code written for NumPy 1 stopped working.
 
-So each project gets its own **virtual environment**: a folder `.venv` in the project folder, with a Python and the packages of that project. Packages that you install for one project don't change another.
+So a project doesn't just need NumPy: it needs a version of NumPy that its code works with, and a Python version that NumPy works with.
+
+### The problem: version conflicts {#conflicts}
+
+Imagine two projects on your computer. Project A was written last year, for Python 3.12 and NumPy 1.26. Project B is new and needs Python 3.14 and NumPy 2. With pip, packages are installed into one Python, and that Python can have only one version of NumPy at a time. Install NumPy 2 for project B, and project A breaks; go back to NumPy 1.26, and project B breaks. This is a **version conflict**.
+
+::: {.column-margin}
+A **version conflict**: two projects need different versions of the same package or of Python.
+:::
+
+How would you work on both? You could uninstall and install packages every time you switch projects: slow, and easy to get wrong, and with ten packages per project it quickly becomes impossible. You could buy a computer for each project. Or you give each project an environment of its own.
+
+## 2. Virtual environments {#environments}
+
+A **virtual environment** works like a separate computer for each project, except that it is only a folder. The folder, usually called `.venv`, sits in the project folder and holds a Python and the packages of that project. When you run code in the environment, it uses that Python and those packages. Packages that you install for one project don't change another, so project A keeps NumPy 1.26 and project B gets NumPy 2.
 
 ::: {.column-margin}
 A **virtual environment** is a folder (`.venv`) with a Python and the packages of one project.
@@ -34,7 +67,23 @@ A **virtual environment** is a folder (`.venv`) with a Python and the packages o
 </div>
 ```
 
-uv creates these environments, installs Python and packages into them, and runs your code in the right one. When you type `uv run hello.py` in a project, uv uses the environment of that project.
+Python has a tool for this, `venv`, which you use together with pip. You create the environment, switch it on (activate it) before you work, install the packages with pip and keep a list of them yourself, so that others can install the same versions. That is several tools and steps, and it is easy to install a package into the wrong environment.
+
+### uv: one tool for all of it {#uv}
+
+**uv** does all of this with one tool:
+
+- it installs Python, in the version a project needs;
+- it creates the virtual environment of a project;
+- it installs packages from PyPI, like pip;
+- it records which packages and versions a project needs, in `pyproject.toml` and `uv.lock`, so that anyone can make the same environment;
+- `uv run` runs your code in the right environment, without activating anything.
+
+uv is also fast: its makers measure it as 10 to 100 times faster than pip. When you type `uv run hello.py` in a project, uv uses the environment of that project. In the rest of this page you make `my-first-project` such a project.
+
+::: {.column-margin}
+**uv** installs Python and packages, creates virtual environments, records a project's packages and runs code in the project's environment.
+:::
 
 ## 3. Make your folder a project {#uv-init}
 
@@ -102,17 +151,17 @@ uv made three things:
 | `uv.lock` | the exact version of every package that uv installed | yes |
 | `.venv` | the environment: Python and the installed packages | no |
 
-Run `git status`. It lists `fetch.py`, `pyproject.toml` and `uv.lock`, but not `.venv`. A `.venv` can hold hundreds of megabytes, and it only works on the computer where it was made, so it doesn't belong in Git. uv puts a file `.gitignore` in it, which tells Git to ignore the folder. A **`.gitignore`** file lists files and folders that Git doesn't track. Projects usually have one in the project folder, for files that programs generate and for files with secrets, such as passwords.
+Run `git status`. It lists `check.py`, `fetch.py`, `pyproject.toml` and `uv.lock`, but not `.venv`. A `.venv` can hold hundreds of megabytes, and it only works on the computer where it was made, so it doesn't belong in Git. uv puts a file `.gitignore` in it, which tells Git to ignore the folder. A **`.gitignore`** file lists files and folders that Git doesn't track. Projects usually have one in the project folder, for files that programs generate and for files with secrets, such as passwords.
 
 ::: {.column-margin}
 A **`.gitignore`** file lists the files and folders that Git ignores.
 :::
 
-Commit the three files and push them:
+Commit the four files and push them:
 
 ```bash
-git add fetch.py pyproject.toml uv.lock
-git commit -m "Fetch python.org with requests"
+git add check.py fetch.py pyproject.toml uv.lock
+git commit -m "Check the Python version and fetch python.org"
 git push
 ```
 
@@ -144,9 +193,11 @@ uv run fetch.py
 
 ## In short {#summary}
 
-- The standard library comes with Python; packages, from PyPI, you install yourself.
-- Each project has its own virtual environment, `.venv`, with its own Python and packages.
+- The standard library comes with Python; packages, from PyPI, you install yourself, with pip or uv. `import` makes a module available in your code.
+- Python and packages have versions (major.minor.patch). A new major version can break code, and two projects that need different versions have a version conflict.
+- Each project has its own virtual environment, `.venv`, with its own Python and packages, like a separate computer for each project.
+- uv installs Python and packages, creates environments, records a project's packages and runs code in the right environment, quickly.
 - `uv add` adds a package to the project, `uv run` runs code in the project's environment, and `uv sync` builds the environment from `uv.lock`.
 - Commit `pyproject.toml` and `uv.lock`, not `.venv`. A `.gitignore` file tells Git which files to ignore.
 
-Next: [Set Up Your Course](09_set_up_your_course.qmd), where you put all the tools of this module together.
+Next: [Ways to Run Python](08_ways_to_run_python.qmd), where you run Python in the terminal, as a script and in a notebook.
