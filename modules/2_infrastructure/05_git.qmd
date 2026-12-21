@@ -4,6 +4,9 @@ title: "Git"
 aliases:
   - 02_git_and_github.html
   - 03_git_and_github.html
+resources:
+  - ../../images/git/init-and-status.png
+  - ../../images/git/add-commit-log.png
 ---
 
 Before you install anything, here are three situations that every programmer runs into. Choose what you would do in each.
@@ -145,26 +148,47 @@ git config --global user.email "you@example.com"
 
 ## 3. Your first commit {#first-commit}
 
-Type these commands in the VS Code terminal, in `my-first-project`. `git init` makes the folder a repository: it creates the hidden folder `.git` (check with `ls -a`, or `ls -Force` on Windows).
+Open `my-first-project` in VS Code and open its terminal ("Terminal" > "New Terminal"), as on the [VS Code](04_vs_code.qmd#first-script) page. Type these two commands, one at a time:
 
 ```bash
 git init
 git status
 ```
 
-`git status` tells you what Git sees. It is the command you use most: run it whenever you are not sure what state your files are in.
+Your VS Code now looks like this:
 
-```{.py-expected}
-On branch main
-
-No commits yet
-
-Untracked files:
-  (use "git add <file>..." to include in what will be committed)
-	hello.py
+```{=html}
+<figure class="cl-annotated git-shot" style="margin: 1.25rem 0 1.5rem;">
+<svg viewBox="0 30 1605 830" role="img" aria-label="VS Code after git init and git status, with five numbered arrows" style="display: block; width: 100%; height: auto;">
+  <defs><marker id="git-arrow-1" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47a20"/></marker></defs>
+  <image href="../../images/git/init-and-status.png" x="0" y="0" width="1605" height="912"/>
+  <line x1="1318" y1="429" x2="957" y2="429" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#git-arrow-1)"/>
+  <circle cx="1345" cy="429" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="1345" y="438" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">1</text>
+  <line x1="1318" y1="484" x2="981" y2="479" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#git-arrow-1)"/>
+  <circle cx="1345" cy="484" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="1345" y="493" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">2</text>
+  <line x1="773" y1="665" x2="693" y2="655" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#git-arrow-1)"/>
+  <circle cx="800" cy="668" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="800" y="677" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">3</text>
+  <line x1="320" y1="311" x2="394" y2="240" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#git-arrow-1)"/>
+  <circle cx="300" cy="330" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="300" y="339" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">4</text>
+  <line x1="224" y1="458" x2="124" y2="318" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#git-arrow-1)"/>
+  <circle cx="240" cy="480" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="240" y="489" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">5</text>
+</svg>
+<figcaption>VS Code after <code>git init</code> and <code>git status</code>.</figcaption>
+</figure>
 ```
 
-`hello.py` is untracked: Git sees the file but doesn't keep its history yet. Your Git may say `master` instead of `main`: that is the name of the line of commits, and either is fine. Add the file to the staging area and commit it, with a message that says what the commit does:
+1. `git init` makes the folder a repository. It creates the hidden folder `.git`, in which Git keeps the history (check with `ls -a`, or `ls -Force` on Windows).
+2. `git status` tells you what Git sees. It is the command you use most: run it whenever you are not sure what state your files are in.
+3. `hello.py` is listed as untracked, in red: Git sees the file but doesn't keep its history yet.
+4. VS Code shows the same with a `U`, for untracked, next to the file in the Explorer and on its tab.
+5. The Source Control icon shows `1`: one file with changes that are not committed. Section [6](#source-control) explains this view.
+
+Your Git may say `master` instead of `main`: that is the name of the line of commits, and either is fine. Now add the file to the staging area and commit it, with a message that says what the commit does. Then look at the history:
 
 ```bash
 git add hello.py
@@ -172,11 +196,36 @@ git commit -m "Say hello"
 git log --oneline
 ```
 
-`git log --oneline` lists the commits, newest first, each with a short id that Git made for it:
-
-```{.py-expected}
-d56348d Say hello
+```{=html}
+<figure class="cl-annotated git-shot" style="margin: 1.25rem 0 1.5rem;">
+<svg viewBox="0 30 1605 830" role="img" aria-label="VS Code after git add, git commit and git log, with five numbered arrows" style="display: block; width: 100%; height: auto;">
+  <defs><marker id="git-arrow-2" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47a20"/></marker></defs>
+  <image href="../../images/git/add-commit-log.png" x="0" y="0" width="1605" height="912"/>
+  <line x1="1223" y1="429" x2="1054" y2="429" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#git-arrow-2)"/>
+  <circle cx="1250" cy="429" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="1250" y="438" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">1</text>
+  <line x1="1303" y1="468" x2="1161" y2="455" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#git-arrow-2)"/>
+  <circle cx="1330" cy="470" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="1330" y="479" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">2</text>
+  <line x1="1173" y1="554" x2="1066" y2="554" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#git-arrow-2)"/>
+  <circle cx="1200" cy="554" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="1200" y="563" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">3</text>
+  <line x1="983" y1="593" x2="872" y2="581" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#git-arrow-2)"/>
+  <circle cx="1010" cy="596" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="1010" y="605" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">4</text>
+  <line x1="300" y1="303" x2="300" y2="242" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#git-arrow-2)"/>
+  <circle cx="300" cy="330" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="300" y="339" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">5</text>
+</svg>
+<figcaption>VS Code after <code>git add</code>, <code>git commit</code> and <code>git log --oneline</code>.</figcaption>
+</figure>
 ```
+
+1. `git add hello.py` puts the file in the staging area. Like many commands, it prints nothing when it works.
+2. `git commit -m "Say hello"` makes the commit. Git reports `root-commit`, the first commit of the repository, and `2 insertions`: two new lines.
+3. `git log --oneline` lists the commits, newest first.
+4. Each line of the log is one commit, with its message and a short id that Git made for it, here `cd820cc`. Your id is different, because Git computes it from the contents, your name and the time. `HEAD -> main` marks the commit you are on.
+5. The `U` is gone: `hello.py` is committed and has no new changes.
 
 ## 4. Change, compare, commit {#change-and-commit}
 
@@ -208,7 +257,7 @@ git log --oneline
 Git can bring back any version of a file:
 
 - Change `hello.py` without committing, save, and run `git restore hello.py`. Your change is undone: the file is back as it was in the last commit.
-- To get the file of an earlier commit, give its id from `git log`: `git restore --source d56348d hello.py`, with your own id instead of `d56348d`. The old version is now in the folder, as a change that you can commit.
+- To get the file of an earlier commit, give its id from `git log`: `git restore --source cd820cc hello.py`, with your own id instead of `cd820cc`. The old version is now in the folder, as a change that you can commit.
 
 A commit is safe once you have made it. Save and commit often, with messages that say what you did.
 
