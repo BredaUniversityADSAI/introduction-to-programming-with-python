@@ -372,13 +372,52 @@ print(chatbot_name + ":", answer)
 
 ## 6. Test your chatbot {#test}
 
-Run your chatbot from Exercise 5 with these questions, and before each run, predict the answer:
+The editor below has the chatbot from Exercise 5, with the questions of the e-bike shop. Run it with each of these three questions in place of `______`, and before each run, predict the answer:
 
 1. `"hello"`
 2. `"Hello"`
 3. `"hello "`, with a space at the end
 
-Only the first one gets the greeting. For Python, `"Hello"` and `"hello"` are different strings, and so are `"hello"` and `"hello "`: `==` compares strings character by character. A person sees the same question three times. In Iteration 3 you make the chatbot ignore capital letters and extra spaces.
+```{pyodide}
+#| exercise: ex_test
+chatbot_name = "PyBot"
+question = "______"
+
+print("Welcome to", chatbot_name)
+print("You:", question)
+
+if question == "hello":
+    answer = "Hello! How can I help you?"
+elif question == "what are your opening hours":
+    answer = "We are open Tuesday to Saturday, from 9:00 to 18:00."
+elif question == "do you offer test rides":
+    answer = "Yes, test rides are free during our opening hours."
+else:
+    answer = "I do not know the answer yet."
+
+print(chatbot_name + ":", answer)
+```
+
+::: {.hint exercise="ex_test"}
+Replace `______` with the question and keep the quotation marks around it: `question = "Hello"`. For the third question, type a space after `hello`, before the closing quotation mark: `question = "hello "`. Run the code after each change.
+:::
+
+::: {.solution exercise="ex_test"}
+The three lines to try, one at a time, with the answer that each one gets:
+
+```python
+question = "hello"   # PyBot: Hello! How can I help you?
+question = "Hello"   # PyBot: I do not know the answer yet.
+question = "hello "  # PyBot: I do not know the answer yet.
+```
+:::
+
+::: {.callout-tip collapse="true"}
+## Check your predictions
+Only the first question gets the greeting. For Python, `"Hello"` and `"hello"` are different strings, and so are `"hello"` and `"hello "`: `==` compares strings character by character, and a capital H or a space is a different character. A person sees the same question three times.
+:::
+
+If you wrote questions of your own in Exercise 5, paste your code into the editor and try one of them with a capital letter as well. In Iteration 3 you make the chatbot ignore capital letters and extra spaces.
 
 ## Rules, not intelligence {#rules}
 
