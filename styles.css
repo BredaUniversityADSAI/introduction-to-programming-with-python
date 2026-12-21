@@ -1987,7 +1987,8 @@ body.quarto-dark .fit-demo {
    Multiple-choice questions (assets/quiz.js)
    ========================================================= */
 
-body {
+body,
+section.level2 {
   counter-reset: quiz;
 }
 

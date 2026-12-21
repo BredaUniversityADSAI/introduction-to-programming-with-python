@@ -419,7 +419,7 @@ Then run `git log --oneline` in the terminal: your new commit "Say hello to Alan
 ::: {.callout-tip}
 ## More about Git
 
-Git can do much more, such as working on several versions at once in branches. You don't need that in this course. To learn more, try the interactive [Learn Git Branching](https://learngitbranching.js.org/), or read the [Software Carpentry lesson on Git](https://swcarpentry.github.io/git-novice/).
+Git can do much more, such as working on several versions of a project at once in branches. This course teaches the Git that you need for this course: commit, look at the history, go back, and, on the next page, put a repository on GitHub. Later courses, such as those of the ADS&AI program, teach more of Git. If you are interested now, try the interactive [Learn Git Branching](https://learngitbranching.js.org/), or read the [Software Carpentry lesson on Git](https://swcarpentry.github.io/git-novice/).
 :::
 
 ## In short {#summary}
@@ -428,6 +428,32 @@ Git can do much more, such as working on several versions at once in branches. Y
 - `git add` puts changes in the staging area, and `git commit` records them. `git status` and `git diff` show what changed, and `git log` shows the history.
 - `git restore` brings back the last committed version of a file, or with `--source` the version of an earlier commit. The history doesn't change: commit the old version to make it the newest one.
 - Source Control in VS Code does the same with buttons.
+
+## Quiz {#quiz}
+
+::: {.quiz data-answer="2"}
+You changed `hello.py` and saved it. Which command shows the changes line by line?
+
+- `git log --oneline` [`git log` shows the commits, not the changes that you haven't committed yet.]{.feedback}
+- `git diff` [Right. It shows each removed line with `-` and each added line with `+`.]{.feedback}
+- `git add hello.py` [`git add` puts the change in the staging area, but it shows nothing.]{.feedback}
+:::
+
+::: {.quiz data-answer="3"}
+In which order do you record a change?
+
+- `git commit`, then `git add` [The other way around: a commit records what is in the staging area, so you add first.]{.feedback}
+- Only `git status` [`git status` shows the state of your files, but it doesn't record anything.]{.feedback}
+- `git add`, then `git commit` [Right. `git add` puts the change in the staging area, and `git commit` records it in the history.]{.feedback}
+:::
+
+::: {.quiz data-answer="1"}
+You run `git restore --source cd820cc hello.py` to bring back an old version. What happens to the history?
+
+- Nothing: the old version is now a change in your folder, which you can commit. [Right. The newer commits stay, and committing the old version makes it the newest one.]{.feedback}
+- The commits after `cd820cc` are deleted. [Git doesn't delete them: `git log` still shows every commit.]{.feedback}
+- Git makes a new commit with the old version. [`git restore` only changes the file in your folder. You make the commit yourself.]{.feedback}
+:::
 
 Next: [GitHub](06_github.qmd), where you put the repository online.
 
