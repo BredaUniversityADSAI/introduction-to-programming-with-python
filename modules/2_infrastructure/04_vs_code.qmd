@@ -2,7 +2,13 @@
 title: "VS Code"
 ---
 
-In Module 1 you wrote code in Colab notebooks. On this page you install a code editor, VS Code, and uv, a tool that installs and runs Python. Then you open `my-first-project` from [The Terminal](03_terminal.qmd#try-it) in VS Code, write your first Python script in it and run it on your own computer. This page takes about 20 minutes.
+In Module 1 you wrote and ran Python in the browser: on a web page and in Colab notebooks. That code ran on a computer somewhere else. As [What comes next](../1_getting_started/01_first_lines_of_python.qmd#what-comes-next) in Module 1 showed, there are other ways to run Python, and the most important one is on your own computer. On this page you set up your computer for that.
+
+You start with a **script**: a file with the extension `.py` that contains Python code. A script is just a text file; the extension tells programs that the text is Python. You install a code editor, VS Code, and uv, a tool that installs and runs Python. Then you open `my-first-project` from [The Terminal](03_terminal.qmd#try-it) in VS Code, write your first script in it and run it. Notebooks (`.ipynb` files), like the ones in Colab, also run on your own computer: [Ways to Run Python](08_ways_to_run_python.qmd#notebook) shows how. This page takes about 20 minutes.
+
+::: {.column-margin}
+A **script** is a text file of Python code, with the extension `.py`. You run it from beginning to end.
+:::
 
 ## 1. Where people write code {#ways-to-write-code}
 
@@ -107,7 +113,7 @@ Hello, Ada</pre>
 
 ## 5. Write and run a script {#first-script}
 
-1. In the Explorer, hover over the project name and click the "New File…" icon. Name the file `hello.py`: the extension `.py` tells VS Code that this is a Python **script**, a file of Python code.
+1. In the Explorer, hover over the project name and click the "New File…" icon. Name the file `hello.py`: the extension `.py` tells VS Code that this is a Python script.
 2. Type the two lines of the drawing above into the editor:
 
    ```python
@@ -116,18 +122,18 @@ Hello, Ada</pre>
    ```
 
 3. Save the file with Ctrl+S (Windows, Linux) or Cmd+S (macOS). A white dot on the tab means that the file has unsaved changes.
-4. Open a terminal in VS Code with "Terminal" > "New Terminal". It is the same kind of terminal as on the previous page, and it starts in the project folder: the prompt shows `my-first-project`.
+4. Open the terminal inside VS Code: in the menu bar of VS Code, choose "Terminal" > "New Terminal" (or press Ctrl+\`, on macOS too). A terminal panel opens at the bottom of the VS Code window, under the editor, as in the screenshot below. You don't need the separate Terminal or PowerShell app from the previous page: VS Code has the same kind of terminal built in, and it already starts in the project folder. Check that the prompt shows `my-first-project`.
 5. Run the script:
 
    ```bash
    uv run hello.py
    ```
 
-::: {.column-margin}
-A **script** is a file of Python code, with the extension `.py`. You run it from beginning to end.
-:::
+If your computer has no Python yet, uv first downloads it, which takes a few seconds. Then the script runs and prints `Hello, Ada` in the terminal panel:
 
-If your computer has no Python yet, uv first downloads it, which takes a few seconds. Then the script runs and prints `Hello, Ada`. `uv run` runs the file with Python. Unlike a notebook, a script always runs from the first line to the last.
+![`hello.py` in VS Code on macOS: the Explorer on the left, the editor at the top and, below it, the terminal panel in which `uv run hello.py` printed `Hello, Ada`. On Windows the prompt looks like `PS C:\Users\ada\my-first-project>`.](../../images/vs-code/hello-in-vs-code.png){fig-alt="Screenshot of VS Code with the folder my-first-project open. The editor shows hello.py with two lines of code. Below it, the terminal panel shows the command uv run hello.py and the output Hello, Ada."}
+
+`uv run` runs the file with Python. Unlike a notebook, a script always runs from the first line to the last.
 
 Now change `"Ada"` into your own name and run `uv run hello.py` again (the Up arrow brings the command back). If the output still says `Ada`, you forgot to save: `uv run` runs the file in storage, not the text in the editor. Save, and run it again.
 
