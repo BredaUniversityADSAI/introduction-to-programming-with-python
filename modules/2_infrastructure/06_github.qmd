@@ -2,7 +2,32 @@
 title: "GitHub"
 ---
 
-The history of `my-first-project` is now in Git, but only on your computer. If your laptop breaks, the project and its history are gone, and you can't work on it from another computer or with someone else. **GitHub** solves this: it is a website that stores Git repositories online. On this page you make a GitHub account, put your project on GitHub, and send changes in both directions. This page takes about 20 minutes.
+Before you make an account, here are three questions about what GitHub is for. Choose an answer in each.
+
+::: {.quiz data-answer="2"}
+Git and GitHub: are they the same thing?
+
+- Yes, they both have Git in the name. [The names are alike, but they are two different things. Git is a program; GitHub is a website.]{.feedback}
+- No, they are different things. [Right. Git is the version control tool that records the history of your project, on your computer. GitHub is a website that stores Git repositories online, a Git hosting platform. There are others, such as GitLab and Bitbucket.]{.feedback}
+:::
+
+::: {.quiz data-answer="2"}
+Your project is in Git. Is that enough as a backup?
+
+- Yes, Git keeps every version of the project. [Git keeps the versions in the hidden folder `.git`, inside your project folder on your computer. If your laptop breaks or gets lost, the project and its whole history are gone together.]{.feedback}
+- No, the history is only on your computer. [Right. A backup is a copy somewhere else. A copy of the repository on a Git hosting platform such as GitHub is one: you can get it back on any computer.]{.feedback}
+:::
+
+::: {.quiz data-answer="4"}
+You want to work on a project together with others. What is the best way to share the code?
+
+- Email the files to each other. [After a few rounds, everyone has other versions in their inbox, and nobody knows which one is the newest or who changed what.]{.feedback}
+- Put the files in a shared Google Drive folder. [That works for documents, but when two people change the same file, one overwrites the work of the other. You also don't see which lines changed, or why.]{.feedback}
+- Send them by post on a USB stick. [It works, but each change takes days to arrive, and you still have to find out yourself what changed.]{.feedback}
+- Use a Git hosting platform such as GitHub. [Right. Everyone works with the same repository: each person pushes their commits to it and pulls the commits of the others, and the history shows who changed what, when and why.]{.feedback}
+:::
+
+The history of `my-first-project` is now in Git, but only on your computer. If your laptop breaks, the project and its history are gone, and you can't work on it from another computer or with someone else. **GitHub** solves this: it is a website that stores Git repositories online, a Git hosting platform. GitLab and Bitbucket are similar platforms; this course uses GitHub, the most widely used one. On this page you make a GitHub account, put your project on GitHub, and send changes in both directions. This page takes about 20 minutes.
 
 ::: {.column-margin}
 **GitHub** is a website that stores Git repositories online. Git runs on your computer; GitHub is a service on the internet.
@@ -108,3 +133,5 @@ Teams use more of GitHub: issues to report problems and plan work, and pull requ
 - Your course work goes in private repositories.
 
 Next: [Python Environments & Packages](07_python_environments.qmd), where you add a package to `my-first-project`.
+
+<script src="../../assets/quiz.js"></script>
