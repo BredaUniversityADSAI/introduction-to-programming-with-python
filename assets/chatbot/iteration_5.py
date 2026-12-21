@@ -9,6 +9,10 @@ from pydantic import BaseModel, ValidationError
 API_URL = "https://openrouter.ai/api/v1/chat/completions"
 MODEL = "openrouter/free"
 HISTORY_FILE = Path("history.json")
+KNOWLEDGE_FILE = Path("knowledge.txt")
+INSTRUCTIONS = """You are the assistant of an e-bike shop.
+Answer questions with the information below.
+If the answer is not in the information, say that you do not know."""
 
 
 class Message(BaseModel):
@@ -50,6 +54,16 @@ if api_key is None:
     print("No API key found. Add OPENROUTER_API_KEY to the .env file.")
     exit()
 
+if not KNOWLEDGE_FILE.exists():
+    print("No knowledge base found. Create the file knowledge.txt.")
+    exit()
+
+knowledge = KNOWLEDGE_FILE.read_text(encoding="utf-8")
+system_message = {
+    "role": "system",
+    "content": INSTRUCTIONS + "\n\n" + knowledge
+}
+
 history = load_history()
 
 print("Welcome to PyBot!")
@@ -67,7 +81,7 @@ while True:
         "role": "user",
         "content": question
     }
-    messages = history + [user_message]
+    messages = [system_message] + history + [user_message]
 
     try:
         answer = get_response(messages, api_key)

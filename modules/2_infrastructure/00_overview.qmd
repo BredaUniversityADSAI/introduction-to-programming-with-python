@@ -24,7 +24,7 @@ After this module you can:
 
 Work through the Self-study in order:
 
-1. [The Landscape](01_landscape.qmd): Git, hardware, operating systems, networks, databases, testing, deployment, security and teamwork, around one example of a team that builds a study assistant.
+1. [The Landscape](01_landscape.qmd): Git, hardware, operating systems, networks, databases, testing, deployment, security and teamwork, around one example: a team that builds a full-scale version of the DataLab chatbot for a company.
 2. [Computer Literacy](02_computer_literacy.qmd): the parts of a computer, the operating system, files, folders and paths, and networks.
 3. [The Terminal](03_terminal.qmd): commands, the working directory, paths, hidden files and the PATH. You make the folder `my-first-project`.
 4. [VS Code](04_vs_code.qmd): install VS Code and uv, open your project, and write and run your first script.

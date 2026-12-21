@@ -30,7 +30,7 @@ You apply
 :::
 
 ::: {.callout-note collapse="true" title="Starting code: the chatbot after Iteration 2"}
-If your `chatbot.py` doesn't work, replace its contents with this version, or [download it](../../assets/chatbot/iteration_2.py){download="chatbot.py"}. It has one question of its own, `"who made you"`: put yours back in.
+If your `chatbot.py` doesn't work, replace its contents with this version, or [download it](../../assets/chatbot/iteration_2.py){download="chatbot.py"}. It has the questions of the e-bike shop, the worked example: put the questions of your own use case back in.
 
 ```{.python include="../../assets/chatbot/iteration_2.py"}
 ```
@@ -39,7 +39,7 @@ If your `chatbot.py` doesn't work, replace its contents with this version, or [d
 At the end of this iteration, a conversation looks like this:
 
 ```{=html}
-<figure class="cl-terminal cl-terminal-wide chat-term" aria-label="A conversation with the chatbot of Iteration 3: hello, What is Python with extra spaces, Who made you, what is java, then /exit.">
+<figure class="cl-terminal cl-terminal-wide chat-term" aria-label="A conversation with the chatbot of Iteration 3: hello, What are your opening hours with extra spaces, Do you offer test rides, do you sell cargo bikes, then /exit.">
 <div class="cl-window-bar"><span></span><span></span><span></span><em>Terminal</em></div>
 <pre><span class="p">$</span> <span class="c">uv run chatbot.py</span>
 Welcome to PyBot!
@@ -47,13 +47,13 @@ Type /exit to quit.
 You:<span class="you"> hello</span>
 <span class="bot">PyBot:</span> Hello! How can I help you?
 
-You:<span class="you">   What is Python</span>
-<span class="bot">PyBot:</span> Python is a programming language.
+You:<span class="you">   What are your opening hours</span>
+<span class="bot">PyBot:</span> We are open Tuesday to Saturday, from 9:00 to 18:00.
 
-You:<span class="you"> Who made you</span>
-<span class="bot">PyBot:</span> A student who is learning Python.
+You:<span class="you"> Do you offer test rides</span>
+<span class="bot">PyBot:</span> Yes, test rides are free during our opening hours.
 
-You:<span class="you"> what is java</span>
+You:<span class="you"> do you sell cargo bikes</span>
 <span class="bot">PyBot:</span> I do not know the answer yet.
 
 You:<span class="you"> /exit</span>
@@ -88,10 +88,10 @@ Each branch now returns its answer instead of storing it in `answer`. A `return`
 def get_response(question):
     if question == "hello":
         return "Hello! How can I help you?"
-    elif question == "what is python":
-        return "Python is a programming language."
-    elif question == "who made you":
-        return "A student who is learning Python."
+    elif question == "what are your opening hours":
+        return "We are open Tuesday to Saturday, from 9:00 to 18:00."
+    elif question == "do you offer test rides":
+        return "Yes, test rides are free during our opening hours."
     else:
         return "I do not know the answer yet."
 
@@ -108,16 +108,16 @@ A function can be tested on its own, without the rest of the program. Below the 
 
 ```python
 print(get_response("hello"))
-print(get_response("what is python"))
-print(get_response("what is java"))
+print(get_response("what are your opening hours"))
+print(get_response("do you sell cargo bikes"))
 print(get_response("Hello"))
 ```
 
-Expected output, if you kept the answers of Iteration 1:
+Expected output, with the answers of the worked example:
 
 ```{.py-expected}
 Hello! How can I help you?
-Python is a programming language.
+We are open Tuesday to Saturday, from 9:00 to 18:00.
 I do not know the answer yet.
 I do not know the answer yet.
 ```
@@ -144,16 +144,16 @@ def get_response(question):
 
     if cleaned == "hello":
         return "Hello! How can I help you?"
-    elif cleaned == "what is python":
-        return "Python is a programming language."
-    elif cleaned == "who made you":
-        return "A student who is learning Python."
+    elif cleaned == "what are your opening hours":
+        return "We are open Tuesday to Saturday, from 9:00 to 18:00."
+    elif cleaned == "do you offer test rides":
+        return "Yes, test rides are free during our opening hours."
     else:
         return "I do not know the answer yet."
 ```
 :::
 
-The cleaned copy is only for comparing. The original question stays unchanged in `question`: string methods return a new string and never change the old one. That matters later. In Iteration 4 your chatbot stores the questions as they were typed, and in Iteration 5 it sends them to a language model, which understands capital letters, punctuation and spaces, and can use them. A question mark or a name with capitals carries meaning for the model. Only your rule-based matching needs the simplified copy.
+The cleaned copy is only for comparing. The original question stays unchanged in `question`: string methods return a new string and never change the old one. That matters later. In Iteration 4 your chatbot stores the questions as they were typed, and in Iteration 5 it sends them to a language model, which understands capital letters, punctuation and spaces, and can use them. A question mark or a product name with capitals carries meaning for the model. Only your rule-based matching needs the simplified copy.
 
 ## 4. Ask the user {#input}
 
@@ -224,7 +224,7 @@ git push
 
 You can now have a conversation with your rule-based chatbot in the terminal. Your program has the shape of every chat program: a loop that reads a message, makes an answer and shows it, until the user stops.
 
-The chatbot still has no memory: each answer depends only on the last question. Ask "what is python", and then "why is it popular": the chatbot doesn't know what "it" is. It also doesn't use a language model yet.
+The chatbot still has no memory: each answer depends only on the last question. Ask "do you offer test rides", and then "how long does it take": the chatbot doesn't know what "it" is. It also doesn't use a language model yet, and it knows only the answers that you wrote.
 
 ## Next: Give Your Chatbot Memory {#next}
 

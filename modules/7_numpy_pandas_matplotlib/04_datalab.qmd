@@ -6,7 +6,7 @@ title: "DataLab Iteration 7: Understand Your Conversations"
 {{< include ../_datalab_progress.qmd >}}
 :::
 
-A chatbot doesn't only produce text. Every conversation is also data: a list of messages in `history.json`, with a role and a text each. In this last iteration you analyze that data with the libraries of this module, and you add a search with the algorithm that you studied on [Algorithms](02_algorithms.qmd). Your chatbot gets two commands, `/stats` and `/search`, and neither of them sends a request to the language model. You get less guidance than before: the tasks say what to build, and the hints and solutions are there when you need them. This page takes about 90 minutes.
+A chatbot doesn't only produce text. Every conversation is also data: a list of messages in `history.json`, with a role and a text each. For a company, this data shows what its customers or employees ask about, and where the knowledge base falls short. In this last iteration you analyze that data with the libraries of this module, and you add a search with the algorithm that you studied on [Algorithms](02_algorithms.qmd). Your chatbot gets two commands, `/stats` and `/search`, and neither of them sends a request to the language model. You get less guidance than before: the tasks say what to build, and the hints and solutions are there when you need them. This page takes about 90 minutes.
 
 ::: {.dl-brief}
 ::: {}
@@ -30,7 +30,7 @@ You apply
 :::
 
 ::: {.callout-note collapse="true" title="Starting code: the chatbot after Iteration 6"}
-If your `chatbot.py` doesn't work, replace its contents with this version, or [download it](../../assets/chatbot/iteration_6.py){download="chatbot.py"}. You also need the `.env` file and the packages of [Iteration 5, Part B](../5_objects_and_data/04_datalab.qmd#setup).
+If your `chatbot.py` doesn't work, replace its contents with this version, or [download it](../../assets/chatbot/iteration_6.py){download="chatbot.py"}. You also need the `.env` file and the packages of [Iteration 5, Part B](../5_objects_and_data/04_datalab.qmd#setup), and your `knowledge.txt` from [Part D](../5_objects_and_data/04_datalab.qmd#knowledge-file).
 
 ```{.python include="../../assets/chatbot/iteration_6.py"}
 ```
@@ -47,7 +47,7 @@ You: /stats
 Total messages: 8
 User messages: 4
 Assistant messages: 4
-Average words per message: 5.9
+Average words per message: 8.0
 ```
 
 ![The plot that `/stats` shows for the example conversation of this page: the number of words of each of the 8 messages.](../../images/datalab/message_lengths.png){width="520"}
@@ -133,7 +133,7 @@ In `main()`, after the check for `/exit`, check for `/stats`: call `show_stats(h
 
 In a script, `plt.show()` opens the plot in a separate window, and the program waits until you close that window. Close it to go on chatting.
 
-The plot of a real conversation shows a pattern: the answers of a language model are usually much longer than the questions, so the line jumps up and down. In the example on this page, all messages are short, because the example answers were shortened.
+The plot of a real conversation shows a pattern: the answers of a language model are usually much longer than the questions, so the line jumps up and down. In the example on this page, the answers are about as short as the questions, because the example answers were shortened.
 
 ## Part B: Search the conversation {#search}
 
@@ -141,11 +141,11 @@ When the user types `/search`, your chatbot asks for a keyword and shows every m
 
 ```{.py-expected}
 You: /search
-Keyword: Mars
-user: My favorite planet is Mars.
-assistant: Mars is a fascinating planet!
-assistant: Mars appears red because its surface contains iron oxide.
-assistant: Your favorite planet is Mars.
+Keyword: city 500
+user: I have a City 500. How far can it go?
+assistant: The City 500 has a range of up to 80 km.
+assistant: The battery of the City 500 charges in 4 hours.
+assistant: You have a City 500.
 ```
 
 ### 1. Write `search_history(history, keyword)` {#search-history}
@@ -210,27 +210,27 @@ git push
 In the first iteration you saw what your chatbot would become. This is it, now with your own code behind every line:
 
 ```{=html}
-<figure class="cl-terminal cl-terminal-wide chat-term" aria-label="The finished chatbot: it loads 6 previous messages, remembers the favorite planet Mars, finds four messages with the keyword Mars, and shows statistics of 8 messages.">
+<figure class="cl-terminal cl-terminal-wide chat-term" aria-label="The finished chatbot: it loads 6 previous messages, remembers that the user has a City 500, finds four messages with the keyword City 500, and shows statistics of 8 messages.">
 <div class="cl-window-bar"><span></span><span></span><span></span><em>Terminal</em></div>
 <pre><span class="p">$</span> <span class="c">uv run chatbot.py</span>
 Welcome to PyBot!
 Loaded 6 previous messages.
 Type /exit to quit, /search to search, /stats for statistics.
-You:<span class="you"> What is my favorite planet?</span>
-<span class="bot">PyBot:</span> Your favorite planet is Mars.
+You:<span class="you"> Which bike do I have?</span>
+<span class="bot">PyBot:</span> You have a City 500.
 
 You:<span class="you"> /search</span>
-Keyword:<span class="you"> Mars</span>
-user: My favorite planet is Mars.
-assistant: Mars is a fascinating planet!
-assistant: Mars appears red because its surface contains iron oxide.
-assistant: Your favorite planet is Mars.
+Keyword:<span class="you"> City 500</span>
+user: I have a City 500. How far can it go?
+assistant: The City 500 has a range of up to 80 km.
+assistant: The battery of the City 500 charges in 4 hours.
+assistant: You have a City 500.
 
 You:<span class="you"> /stats</span>
 Total messages: 8
 User messages: 4
 Assistant messages: 4
-Average words per message: 5.9
+Average words per message: 8.0
 <span class="dim">[A window shows the plot of the message lengths]</span>
 
 You:<span class="you"> /exit</span>
@@ -241,7 +241,7 @@ Goodbye!</pre>
 This example uses made-up, shortened answers. With a real language model the answers are longer, so your statistics will be different.
 
 ::: {.callout-tip collapse="true" title="Solution: the complete chatbot.py"}
-The reference solution of the whole project: 113 lines of code, without the empty lines. You can also [download it](../../assets/chatbot/chatbot.py){download="chatbot.py"}.
+The reference solution of the whole project, for the e-bike shop: 125 lines of code, without the empty lines. It needs the file `knowledge.txt` of [Iteration 5](../5_objects_and_data/04_datalab.qmd#knowledge-file). You can also [download it](../../assets/chatbot/chatbot.py){download="chatbot.py"}.
 
 ```{.python include="../../assets/chatbot/chatbot.py"}
 ```
@@ -249,7 +249,7 @@ The reference solution of the whole project: 113 lines of code, without the empt
 
 ## How far you have come {#journey}
 
-In the first DataLab, your chatbot was a few variables, `print` statements and an `if` statement. You have now built a complete Python application that communicates with a real language model, manages data, saves and loads information, analyzes conversations and implements a search algorithm.
+In the first DataLab, your chatbot was a few variables, `print` statements and an `if` statement. You have now built a complete Python application for your client: it answers questions with a real language model and the client's knowledge base, manages data, saves and loads information, analyzes conversations and implements a search algorithm.
 
 Each concept of the course has a place in it:
 
@@ -261,7 +261,7 @@ Each concept of the course has a place in it:
 | Functions | `load_history`, `save_history`, `get_response`, `show_stats`, `search_history` and `main` |
 | Lists and dictionaries | the conversation history and each message |
 | Classes and objects | the Pydantic model `Message` |
-| Files and JSON | `history.json` |
+| Files and JSON | `knowledge.txt` and `history.json` |
 | APIs and environment variables | the request to OpenRouter, with the key from `.env` |
 | Exceptions | one `try` block around the request |
 | Scripts | `main()` and the main guard |
@@ -275,7 +275,7 @@ The individual concepts may have seemed small when you first learned them. Toget
 
 If you want to keep working on your chatbot, here are a few ideas. None of them needs a new library:
 
-- Give your chatbot a personality with a system message, as in [Iteration 5, Part G](../5_objects_and_data/04_datalab.qmd#knowledge).
+- Change `INSTRUCTIONS`: give your chatbot a personality that fits your client, or let it answer in the language of the question.
 - Add a command `/clear` that empties the history and the file.
 - Show in `/stats` which word the user uses most often, with a dictionary that counts words.
 - Send only the last 20 messages to the model, so that long conversations stay fast.

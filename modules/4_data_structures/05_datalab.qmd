@@ -60,7 +60,7 @@ history = [
 Each choice in this structure has a reason:
 
 - A conversation has many messages, so the history is a list.
-- The order of the messages matters: "Why is it red?" means something else before or after "My favorite planet is Mars." A list keeps its items in the order in which you add them.
+- The order of the messages matters: "How far can it go?" only makes sense after "I have a City 500." A list keeps its items in the order in which you add them.
 - Each message has named properties, so a message is a dictionary.
 - The key `"role"` says who wrote the message: `"user"` for the person, `"assistant"` for the chatbot.
 - The key `"content"` holds the text of the message.
@@ -112,10 +112,10 @@ You: hello
 PyBot: Hello! How can I help you?
 
 [{'role': 'user', 'content': 'hello'}, {'role': 'assistant', 'content': 'Hello! How can I help you?'}]
-You: What is Python
-PyBot: Python is a programming language.
+You: What are your opening hours
+PyBot: We are open Tuesday to Saturday, from 9:00 to 18:00.
 
-[{'role': 'user', 'content': 'hello'}, {'role': 'assistant', 'content': 'Hello! How can I help you?'}, {'role': 'user', 'content': 'What is Python'}, {'role': 'assistant', 'content': 'Python is a programming language.'}]
+[{'role': 'user', 'content': 'hello'}, {'role': 'assistant', 'content': 'Hello! How can I help you?'}, {'role': 'user', 'content': 'What are your opening hours'}, {'role': 'assistant', 'content': 'We are open Tuesday to Saturday, from 9:00 to 18:00.'}]
 ```
 
 Python prints a dictionary with single quotes, but it is the same data. Remove the line when you have seen it.
@@ -132,8 +132,8 @@ You: /exit
 This conversation had 4 messages:
 user: hello
 assistant: Hello! How can I help you?
-user: What is Python
-assistant: Python is a programming language.
+user: What are your opening hours
+assistant: We are open Tuesday to Saturday, from 9:00 to 18:00.
 Goodbye!
 ```
 
@@ -165,10 +165,10 @@ git push
 
 ## Checkpoint {#checkpoint}
 
-Your chatbot now stores the conversation while the program runs. But storing information and using it are two different things. Tell your chatbot "My favorite planet is Mars", then ask "What is my favorite planet?". The message is in `history`, but the chatbot doesn't use it: `get_response` only looks at the last question, and its rules don't understand what the messages mean.
+Your chatbot now stores the conversation while the program runs. But storing information and using it are two different things. Tell your chatbot "I have a City 500", then ask "Which bike do I have?". The message is in `history`, but the chatbot doesn't use it: `get_response` only looks at the last question, and its rules don't understand what the messages mean.
 
 There is a second limitation. Close the chatbot and start it again: the history is empty. The list exists only in the memory of the running program, and when the program ends, the conversation is lost.
 
 ## Next: Give Your Chatbot Intelligence {#next}
 
-In Module 5 you learn about classes and objects, and about data in files and from web APIs. In [Iteration 5](../5_objects_and_data/04_datalab.qmd) you send this conversation history to a real language model, so that it can answer follow-up questions, and you save the history in a file, so that your chatbot remembers it the next day.
+In Module 5 you learn about classes and objects, and about data in files and from web APIs. In [Iteration 5](../5_objects_and_data/04_datalab.qmd) you send this conversation history to a real language model, together with the knowledge base of your use case, so that it can answer questions about your client and follow-up questions. You also save the history in a file, so that your chatbot remembers it the next day.

@@ -6,10 +6,10 @@ print("You:", question)
 
 if question == "hello":
     answer = "Hello! How can I help you?"
-elif question == "what is python":
-    answer = "Python is a programming language."
-elif question == "who made you":
-    answer = "A student who is learning Python."
+elif question == "what are your opening hours":
+    answer = "We are open Tuesday to Saturday, from 9:00 to 18:00."
+elif question == "do you offer test rides":
+    answer = "Yes, test rides are free during our opening hours."
 else:
     answer = "I do not know the answer yet."
 

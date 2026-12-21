@@ -1,6 +1,29 @@
-Course: Introduction to Programming with Python
-Institution: Breda University of Applied Sciences
-Programming language: Python
-Number of modules: 7
-Previous programming experience: Not required
-Project: a terminal chatbot, built in seven DataLab iterations
+E-bike shop: information for customers
+(A made-up shop, the worked example of this course.)
+
+Opening hours: Tuesday to Saturday, 9:00 to 18:00. Closed on Sunday and Monday.
+Test rides: free, without an appointment, during the opening hours.
+Delivery: free within 25 km of the shop, in 3 to 5 working days.
+Warranty: 5 years on the frame, 2 years on the battery and the motor.
+Repairs: we repair every bike that we sell. A service costs 89 euros.
+
+Product: City 500
+For: daily trips in the city
+Range: up to 80 km
+Battery: 500 Wh, charges in 4 hours
+Weight: 23 kg
+Price: 2,199 euros
+
+Product: Tour 700
+For: long trips
+Range: up to 140 km
+Battery: 700 Wh, charges in 6 hours
+Weight: 26 kg
+Price: 2,899 euros
+
+Product: Cargo 900
+For: children and groceries, with a front box for up to 80 kg
+Range: up to 90 km
+Battery: 900 Wh, charges in 7 hours
+Weight: 42 kg
+Price: 4,499 euros

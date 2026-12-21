@@ -36,7 +36,7 @@ Year 1 · Programming with Python
 :::
 
 ::: {.ml-lead}
-Start from your first line of code and work up to writing your own functions, classes and scripts, reading data from files and web APIs, and analyzing it with NumPy, pandas and Matplotlib. Along the way, you build your own AI chatbot. No programming experience is needed.
+Start from your first line of code and work up to writing your own functions, classes and scripts, reading data from files and web APIs, and analyzing it with NumPy, pandas and Matplotlib. Along the way, you build an AI chatbot for a client. No programming experience is needed.
 :::
 
 ::: {.ml-actions}
@@ -105,40 +105,40 @@ Start from your first line of code and work up to writing your own functions, cl
 The Project
 :::
 
-## From your first line to your own AI chatbot.
+## From your first line to an AI chatbot for a client.
 
 ::::
 
 ::::: {.py-project}
 
 :::: {}
-You start this course by writing your very first lines of Python. By the end, you have built your own AI chatbot: a real application that answers questions, remembers previous conversations, saves information and analyzes its own conversation history.
+Your client is a company that wants an AI chatbot: one that answers questions with the company's own information, such as product sheets for its employees or frequently asked questions for its customers. You decide who uses the chatbot and what it knows.
 
-You don't train a large language model yourself. You build the Python application around an existing one, and along the way you see how the programming concepts of each module are used in real AI applications.
+You start this course by writing your very first lines of Python. By the end, you have built the chatbot: a terminal application that answers questions with a language model and the company's knowledge base, remembers previous conversations and analyzes its own conversation history. You don't train a language model yourself. You build the Python application around an existing one, and along the way you see how the programming concepts of each module are used in real AI applications.
 
 ::::
 
 :::: {}
 ```{=html}
-<figure class="cl-terminal cl-terminal-wide chat-term" aria-label="An example session with the finished chatbot of the course: it loads 6 previous messages, remembers that the user&#x27;s favorite planet is Mars, and searches the conversation for Mars.">
+<figure class="cl-terminal cl-terminal-wide chat-term" aria-label="An example session with the finished chatbot of an e-bike shop, the worked example of the course: it loads 6 previous messages, remembers that the user has a City 500, and searches the conversation for City 500.">
 <div class="cl-window-bar"><span></span><span></span><span></span><em>Terminal: the finished chatbot</em></div>
 <pre><span class="p">$</span> <span class="c">uv run chatbot.py</span>
 Welcome to PyBot!
 Loaded 6 previous messages.
 Type /exit to quit, /search to search, /stats for statistics.
-You:<span class="you"> What is my favorite planet?</span>
-<span class="bot">PyBot:</span> Your favorite planet is Mars.
+You:<span class="you"> Which bike do I have?</span>
+<span class="bot">PyBot:</span> You have a City 500.
 
 You:<span class="you"> /search</span>
-Keyword:<span class="you"> Mars</span>
-user: My favorite planet is Mars.
-assistant: Mars is a fascinating planet!
-assistant: Mars appears red because its surface contains iron oxide.
-assistant: Your favorite planet is Mars.
+Keyword:<span class="you"> City 500</span>
+user: I have a City 500. How far can it go?
+assistant: The City 500 has a range of up to 80 km.
+assistant: The battery of the City 500 charges in 4 hours.
+assistant: You have a City 500.
 
 You:<span class="you"> /exit</span>
 Goodbye!</pre>
-<figcaption>The finished chatbot (an illustration; a language model's answers vary)</figcaption>
+<figcaption>The finished chatbot of the worked example, an e-bike shop (an illustration; a language model's answers vary)</figcaption>
 </figure>
 ```
 ::::
@@ -162,7 +162,7 @@ Learn the programming concepts, independently of the project.
 ::: {.ml-track}
 ### DataLab
 
-Apply what you learned by building your own AI chatbot.
+Apply what you learned by building an AI chatbot for a client.
 
 - Develop the same application in seven iterations
 - Add a new capability after each module, with less guidance each time
@@ -179,7 +179,7 @@ Your chatbot grows in seven iterations, one per module:
   <div class="dl-stop"><span class="n">2</span><span class="m">Module 2</span><strong><a href="modules/2_infrastructure/11_datalab.html">Give Your Chatbot a Home</a></strong><span class="d">Runs on your computer, tracked with Git, stored on GitHub.</span></div>
   <div class="dl-stop"><span class="n">3</span><span class="m">Module 3</span><strong><a href="modules/3_functions_loops_strings/05_datalab.html">Have a Conversation</a></strong><span class="d">Keeps answering until you type <code>/exit</code>.</span></div>
   <div class="dl-stop"><span class="n">4</span><span class="m">Module 4</span><strong><a href="modules/4_data_structures/05_datalab.html">Give Your Chatbot Memory</a></strong><span class="d">Stores the conversation in a list of messages.</span></div>
-  <div class="dl-stop"><span class="n">5</span><span class="m">Module 5</span><strong><a href="modules/5_objects_and_data/04_datalab.html">Give Your Chatbot Intelligence</a></strong><span class="d">Asks a real language model, and saves the conversation to a file.</span></div>
+  <div class="dl-stop"><span class="n">5</span><span class="m">Module 5</span><strong><a href="modules/5_objects_and_data/04_datalab.html">Give Your Chatbot Intelligence</a></strong><span class="d">Answers with a real language model and a knowledge base, and saves the conversation to a file.</span></div>
   <div class="dl-stop"><span class="n">6</span><span class="m">Module 6</span><strong><a href="modules/6_python_scripts/03_datalab.html">Build Your Chatbot Application</a></strong><span class="d">One clean script with a <code>main()</code> function.</span></div>
   <div class="dl-stop"><span class="n">7</span><span class="m">Module 7</span><strong><a href="modules/7_numpy_pandas_matplotlib/04_datalab.html">Understand Your Conversations</a></strong><span class="d">Statistics, a plot and a search with <code>/stats</code> and <code>/search</code>.</span></div>
 </div>

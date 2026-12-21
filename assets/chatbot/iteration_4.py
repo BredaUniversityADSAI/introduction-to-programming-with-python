@@ -3,10 +3,10 @@ def get_response(question):
 
     if cleaned == "hello":
         return "Hello! How can I help you?"
-    elif cleaned == "what is python":
-        return "Python is a programming language."
-    elif cleaned == "who made you":
-        return "A student who is learning Python."
+    elif cleaned == "what are your opening hours":
+        return "We are open Tuesday to Saturday, from 9:00 to 18:00."
+    elif cleaned == "do you offer test rides":
+        return "Yes, test rides are free during our opening hours."
     else:
         return "I do not know the answer yet."
 

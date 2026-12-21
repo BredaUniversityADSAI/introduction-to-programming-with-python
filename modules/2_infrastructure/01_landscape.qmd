@@ -11,13 +11,21 @@ In Module 1 you wrote your first programs, and in the rest of this course you le
 You don't need to understand or remember everything on this page. Each area below takes years to master, and most professionals know a few of them well and the others roughly. The aim is that you see the whole picture: which areas there are and how they connect. You learn some of them in this course and others in later courses. When you learn something new, come back to this page to see where it fits.
 :::
 
-## The example: a study assistant {#example}
+## The example: a company chatbot at full scale {#example}
 
-Imagine that you build a study assistant together with three classmates, Sara, Tom and Lin: a website where students upload their lecture notes and ask questions about them. The study assistant finds the passages in the notes that fit a question, and an AI model writes an answer from those passages.
+In the DataLab of this course you build a chatbot for a client: one Python file, a knowledge base in one text file, and a free language model on someone else's server. That simple version is made for learning Python. This page follows the same kind of chatbot at full scale, as a company would really use it.
 
-You write the study assistant in Python. But you also need to work on the same code as a team, run it on a computer that is always on, let students reach it over the internet, store their notes and keep them private. The figure shows the parts of the study assistant. The orange numbers are the sections of this page: each section explains what an area is, and what it means for the study assistant.
+Imagine that the e-bike shop of the DataLab's worked example has grown into a company with shops in ten countries and a webshop. It wants a chatbot on its website and in its app that answers customers' questions about its 40 e-bike models, deliveries and repairs, and about their own orders. You build it together with three colleagues, Sara, Tom and Lin. Compared with the DataLab chatbot, this one:
 
-![The parts of the study assistant. The numbers are the sections below.](../../images/landscape/study-assistant.svg){.ls-figure fig-alt="Diagram. Left: your team writes and tests the code on their laptops and pushes it to GitHub; from GitHub the code is deployed to a server. Middle: the server in a data center runs Linux and has four parts: search, web app, AI model on a GPU, and database. Right: students in their browsers, connected to the web app over the internet. Orange numbers mark the sections of the page."}
+- searches thousands of product sheets, manuals and FAQ pages for the passages that fit a question, and sends only those to the language model: retrieval-augmented generation (RAG);
+- runs its own language model on the company's servers, so that customer data doesn't leave the company;
+- uses tools: the model can ask the program to look up the status of an order, and answers with the result;
+- reads customers, orders and products from a database;
+- uses a model that was fine-tuned, trained further on earlier conversations of the customer service, so that it answers in the style of the company.
+
+You write the chatbot in Python. But you also need to work on the same code as a team, run it on computers that are always on, let customers reach it over the internet, store their data and keep it private. The figure shows the parts of the chatbot. The orange numbers are the sections of this page: each section explains what an area is, and what it means for the chatbot.
+
+![The parts of the company chatbot. The numbers are the sections below.](../../images/landscape/company-chatbot.svg){.ls-figure fig-alt="Diagram. Left: your team writes and tests the code on their laptops and pushes it to GitHub; from GitHub the code is deployed to servers. Middle: the servers in a data center run Linux and have four parts: search, chat service, language model on GPUs, and database. Right: customers on the website or in the app, connected to the chat service over the internet. Orange numbers mark the sections of the page."}
 
 ## 1. Git and version control {#git}
 
@@ -27,14 +35,14 @@ You write the study assistant in Python. But you also need to work on the same c
 **Git** records the history of a project as a series of **commits**. **GitHub** stores that history online.
 :::
 
-For the study assistant, your team uses Git to:
+For the chatbot, your team uses Git to:
 
-- work on the same code at the same time: Sara builds the upload page while Tom works on the database;
-- find out which change broke something, when the upload stops working after Tuesday;
+- work on the same code at the same time: Sara builds the chat window of the website while Tom works on the order lookup;
+- find out which change broke something, when the chatbot stops finding the manuals after Tuesday;
 - go back to a version that worked;
-- try an idea on a separate branch, such as a smaller AI model, without disturbing the version that works.
+- try an idea on a separate branch, such as a smaller language model, without disturbing the version that works.
 
-![Part of the history of the study assistant. Every circle is a commit. Lin tries a smaller AI model on a branch and merges it into the main line when it works.](../../images/landscape/git-history.svg){.ls-figure fig-alt="A line of commits from left to right with messages such as Add the upload page and Add search. A branch called try-other-model leaves the line, has two commits, and joins the line again."}
+![Part of the history of the chatbot. Every circle is a commit. Lin tries a smaller language model on a branch and merges it into the main line when it works.](../../images/landscape/git-history.svg){.ls-figure fig-alt="A line of commits from left to right with messages such as Add the chat window and Add search. A branch called try-other-model leaves the line, has two commits, and joins the line again."}
 
 [<i class="bi bi-signpost-split" aria-hidden="true"></i> In this course: [Git](05_git.qmd) and [GitHub](06_github.qmd), and from [Set Up Your Course](09_set_up_your_course.qmd) on you save your own work with Git.]{.ls-where}
 
@@ -58,20 +66,20 @@ The **hardware** is the physical computer. The CPU carries out the instructions 
 **Hardware** is the physical computer: CPU, RAM, storage and GPU.
 :::
 
-For the study assistant:
+For the chatbot:
 
-- The AI model has to fit in the memory of the GPU. Language models need a lot of memory, often more than the GPU of a laptop has, so the AI model runs on a server with a large GPU.
-- The uploaded notes of thousands of students take up storage.
-- When many students ask questions at the same time, the CPU and the GPU have to keep up.
+- The language model has to fit in the memory of the GPUs. A model that is good enough for customers needs much more memory than the GPU of a laptop has, so it runs on servers with several large GPUs.
+- The manuals, the product sheets and millions of conversations take up storage.
+- When many customers chat at the same time, the CPUs and the GPUs have to keep up.
 
 [<i class="bi bi-signpost-split" aria-hidden="true"></i> In this course: [Computer Literacy](02_computer_literacy.qmd#hardware), the next page.]{.ls-where}
 
 ::: {.quiz .quiz-check data-answer="2"}
-On Tuesday, Tom changed the code and the upload page stopped working. What helps the team to find and undo that change?
+On Tuesday, Tom changed the code and the chatbot stopped finding the manuals. What helps the team to find and undo that change?
 
-- A faster GPU on the server. [The GPU makes calculations faster. It doesn't know which change broke the upload page.]{.feedback}
+- A faster GPU on the server. [The GPU makes calculations faster. It doesn't know which change broke the search.]{.feedback}
 - The history of the project in Git. [Right. Every commit says who changed what and when, and you can go back to the version before Tom's change.]{.feedback}
-- More storage for the uploaded notes. [Storage keeps files, but it doesn't record changes to the code.]{.feedback}
+- More storage for the manuals. [Storage keeps files, but it doesn't record changes to the code.]{.feedback}
 :::
 
 ## 3. Operating systems {#os}
@@ -82,11 +90,11 @@ The **operating system** (OS) is the software that manages the hardware and runs
 The **operating system** manages the hardware and runs the other programs. In a **terminal** you give it commands by typing.
 :::
 
-For the study assistant:
+For the chatbot:
 
-- Your team writes the code on Windows and macOS laptops, but the server runs Linux. Code that works on one can fail on another, for example because paths are written differently: `C:\Users\sara\notes` on Windows, `/home/sara/notes` on Linux.
-- On the server, you install and start the study assistant by typing commands in a terminal.
-- You set up the server so that it starts the study assistant again after a restart.
+- Your team writes the code on Windows and macOS laptops, but the servers run Linux. Code that works on one can fail on another, for example because paths are written differently: `C:\Users\sara\manuals` on Windows, `/home/sara/manuals` on Linux.
+- On the servers, you install and start the chatbot by typing commands in a terminal.
+- You set up the servers so that they start the chatbot again after a restart.
 
 [<i class="bi bi-signpost-split" aria-hidden="true"></i> In this course: [Computer Literacy](02_computer_literacy.qmd#os) (the operating system, files and paths) and [The Terminal](03_terminal.qmd), and in Module 6 you run Python scripts from a terminal.]{.ls-where}
 
@@ -98,16 +106,16 @@ A network connects computers so that they can send each other data, and the inte
 A **client** sends a **request** over the network; a **server** sends back a **response**.
 :::
 
-For the study assistant:
+For the chatbot:
 
-- When a student asks a question, their browser (the client) sends a request over the internet to your server, and the server sends the answer back as a response.
-- The study assistant gets a name, such as `studyassistant.example.com`, and DNS leads the browsers of the students to the IP address of your server.
-- While you develop it, the study assistant runs on your laptop at `localhost:8000`. `localhost` means "this computer", and 8000 is a port: a number that says which program on the computer gets the request. Other computers can't reach it there.
-- If the team uses an AI model of a company instead of their own, the server sends the question and the passages to that company's API: a defined way in which one program asks another program for something.
+- When a customer asks a question, their browser or the app (the client) sends a request over the internet to your server, and the server sends the answer back as a response.
+- The chatbot gets a name, such as `chat.example.com`, and DNS leads the browsers of the customers to the IP address of your server.
+- While you develop it, the chatbot runs on your laptop at `localhost:8000`. `localhost` means "this computer", and 8000 is a port: a number that says which program on the computer gets the request. Other computers can't reach it there.
+- To find out where a parcel is, the chatbot asks the delivery company over its API: a defined way in which one program asks another program for something.
 
 ![The first web server: on this computer at CERN, Tim Berners-Lee ran the first web server software, from 1990. The label says "This machine is a server. DO NOT POWER IT DOWN!!": a server is a computer that answers requests, and it has to stay on. Photo: [Coolcaesar](https://commons.wikimedia.org/wiki/File:First_Web_Server.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), via Wikimedia Commons.](../../images/landscape/first-web-server.jpg){width="70%" fig-alt="A black NeXT computer with a monitor and keyboard in a museum display case. A sticker on the computer says: This machine is a server. DO NOT POWER IT DOWN!!"}
 
-[<i class="bi bi-signpost-split" aria-hidden="true"></i> In this course: [Computer Literacy](02_computer_literacy.qmd#network) (networks and the internet), and in Module 5 your Python code requests data from a web API.]{.ls-where}
+[<i class="bi bi-signpost-split" aria-hidden="true"></i> In this course: [Computer Literacy](02_computer_literacy.qmd#network) (networks and the internet), and in Module 5 your Python code requests data from a web API. In the DataLab, your chatbot gets its answers from a language model over an API.]{.ls-where}
 
 ::: {.py-fact}
 ::: {.py-fact-text}
@@ -120,10 +128,10 @@ A year later, at the same institute, Guido van Rossum started writing Python.
 :::
 
 ::: {.quiz .quiz-check data-answer="3"}
-You run the study assistant on your laptop and open `localhost:8000` in your browser: it works. Tom types the same address on his laptop. What does he see?
+You run the chatbot on your laptop and open `localhost:8000` in your browser: it works. Tom types the same address on his laptop. What does he see?
 
-- The study assistant on your laptop, because the address is the same. [`localhost` always means the computer you type it on, so Tom's browser looks on Tom's laptop.]{.feedback}
-- The study assistant on the server in the data center. [The server has its own name and IP address. `localhost` never leads there.]{.feedback}
+- The chatbot on your laptop, because the address is the same. [`localhost` always means the computer you type it on, so Tom's browser looks on Tom's laptop.]{.feedback}
+- The chatbot on the server in the data center. [The server has its own name and IP address. `localhost` never leads there.]{.feedback}
 - An error, because nothing runs at that address on his laptop. [Right. `localhost` means "this computer": for Tom, that is his own laptop.]{.feedback}
 :::
 
@@ -135,10 +143,10 @@ Programmers use a set of tools around Python. In an editor such as VS Code you w
 A **package** is code that others wrote and shared. A **package manager** such as uv installs packages.
 :::
 
-For the study assistant:
+For the chatbot:
 
-- The study assistant uses packages to read PDF files, to run the website and to talk to the AI model.
-- Tom has an older version of the PDF package than Sara, and the upload works on Sara's laptop but not on Tom's. With uv, the whole team and the server install the same versions.
+- The chatbot uses packages to read PDF manuals, to run the chat service, to search the passages and to run the language model.
+- Tom has an older version of the PDF package than Sara, and reading the manuals works on Sara's laptop but not on Tom's. With uv, the whole team and the servers install the same versions.
 - Everybody in the team uses the same editor settings, so that the code looks the same, whoever wrote it.
 
 [<i class="bi bi-signpost-split" aria-hidden="true"></i> In this course: [VS Code](04_vs_code.qmd), where you install VS Code and uv, and [Python Environments & Packages](07_python_environments.qmd), where uv installs packages.]{.ls-where}
@@ -151,26 +159,26 @@ A program forgets its variables when it stops. Data that has to be kept is store
 A **database** stores large amounts of data and finds it again quickly.
 :::
 
-For the study assistant, a table in the database could look like this:
+For the chatbot, a table in the database could look like this:
 
-| student | file | uploaded |
-|---|---|---|
-| sara | statistics_week_1.pdf | 3 February |
-| tom | statistics_week_1.pdf | 4 February |
-| sara | python_loops.pdf | 10 February |
+| order | customer | model | status |
+|---|---|---|---|
+| 10231 | c5521 | City 500 | delivered |
+| 10232 | c0874 | Tour 700 | on its way |
+| 10233 | c5521 | Cargo 900 | being prepared |
 
-To find all notes of Sara, the web app sends the database this SQL:
+When customer c5521 asks "Where is my cargo bike?", the language model uses a tool: it asks the program to look up the orders of this customer, and the program sends the database this SQL:
 
 ```sql
-SELECT file FROM notes WHERE student = 'sara';
+SELECT model, status FROM orders WHERE customer = 'c5521';
 ```
 
-The database keeps the users, the uploaded notes, the questions and the answers, so that they are still there tomorrow. It finds the notes of one student quickly, also among millions of rows, and it makes sure that two uploads at the same moment don't overwrite each other.
+The model then answers with the result: the Cargo 900 is being prepared. The database keeps the customers, the orders, the products and the conversations, so that they are still there tomorrow. It finds the orders of one customer quickly, also among millions of rows, and it makes sure that two orders at the same moment don't overwrite each other.
 
 [<i class="bi bi-signpost-split" aria-hidden="true"></i> In this course: in Module 5 your programs read and write CSV and JSON files. Databases and SQL come in later courses.]{.ls-where}
 
 ::: {.quiz .quiz-check data-answer="1"}
-Why does the study assistant keep the uploaded notes in a database, and not in Python variables?
+Why does the chatbot keep the orders in a database, and not in Python variables?
 
 - Variables disappear when the program stops. [Right. A database, or a file, keeps the data when the program stops or the server restarts.]{.feedback}
 - A variable can't contain text. [A variable can contain text, such as `name = "Ada"`. The problem is that it disappears when the program stops.]{.feedback}
@@ -185,10 +193,10 @@ A program of 50 lines fits in one file. An application of 50,000 lines needs a p
 The **software architecture** describes the parts of an application and how they work together.
 :::
 
-For the study assistant:
+For the chatbot:
 
-- The server has four parts, each with one job: the web app, the search, the database and the AI model (see the figure at the top of this page). In the code, each part has its own files.
-- When a better AI model comes out, the team replaces that part, and the upload page and the search keep working.
+- It has four parts, each with one job: the chat service, the search, the database and the language model (see the figure at the top of this page). In the code, each part has its own files.
+- When a better language model comes out, the team replaces that part, and the search and the order lookup keep working.
 - Each team member can work on a different part without getting in the others' way.
 
 [<i class="bi bi-signpost-split" aria-hidden="true"></i> In this course: you split a program into functions (Module 3) and classes (Module 5), and into several files (Module 6). Designing larger applications comes in later courses.]{.ls-where}
@@ -201,10 +209,10 @@ Code that runs is not necessarily correct. **Testing** means checking whether co
 **Testing** checks whether code does what it should. **Debugging** is finding and fixing the cause of a **bug**.
 :::
 
-For the study assistant:
+For the chatbot:
 
-- A test uploads a PDF of 200 pages and checks that the database contains all 200 pages.
-- A student reports a wrong answer. Did the search find the wrong passages, or did the AI model misread the right ones? The log shows which passages the search found for that question.
+- A test asks 200 questions with known answers, such as "How far can the City 500 go?", and checks the answers against the product sheets.
+- A customer reports a wrong answer. Did the search find the wrong passages, or did the language model misread the right ones? The log shows which passages the search found for that question.
 - The tests run automatically before every change goes to the server.
 
 [<i class="bi bi-signpost-split" aria-hidden="true"></i> In this course: you read error messages from Module 1 on, and find and fix mistakes in every module. Writing automated tests comes in later courses.]{.ls-where}
@@ -222,27 +230,27 @@ Engineers already called faults in machines bugs before that; the moth made the 
 :::
 
 ::: {.quiz .quiz-check data-answer="3"}
-The team wants to try a newer AI model. What makes it possible to replace the AI model without breaking the upload page?
+The team wants to try a newer language model. What makes it possible to replace the language model without breaking the order lookup?
 
-- Testing the new AI model on a laptop first. [Testing is useful, but it doesn't keep the upload page working when you replace the model.]{.feedback}
-- Storing the uploaded notes in a database. [The database keeps the notes, but it doesn't separate the AI model from the rest of the code.]{.feedback}
-- The AI model is a separate part with one job. [Right. That is the architecture: because each part has one job, you can replace one part and keep the others.]{.feedback}
+- Testing the new language model on a laptop first. [Testing is useful, but it doesn't keep the order lookup working when you replace the model.]{.feedback}
+- Storing the orders in a database. [The database keeps the orders, but it doesn't separate the language model from the rest of the code.]{.feedback}
+- The language model is a separate part with one job. [Right. That is the architecture: because each part has one job, you can replace one part and keep the others.]{.feedback}
 :::
 
 ## 9. Deployment and the cloud {#deployment}
 
-The study assistant runs on your laptop, but students can't use it there: your laptop is off at night and other computers can't reach it. **Deployment** means putting an application on a server where its users can reach it. Many organizations rent such servers in large data centers from companies such as Amazon, Microsoft and Google: this is called **cloud computing**. The Colab notebooks of Module 1 also ran in the cloud, on a computer in a data center of Google.
+The chatbot runs on your laptop, but customers can't use it there: your laptop is off at night and other computers can't reach it. **Deployment** means putting an application on a server where its users can reach it. Many organizations rent such servers in large data centers from companies such as Amazon, Microsoft and Google: this is called **cloud computing**. The Colab notebooks of Module 1 also ran in the cloud, on a computer in a data center of Google.
 
 ::: {.column-margin}
 **Deployment** puts an application on a server where its users can reach it. **Cloud computing** is renting computers in a data center.
 :::
 
-For the study assistant:
+For the chatbot:
 
-- The team rents a server with a large GPU in a data center.
-- They package the study assistant with everything it needs in a container (with a tool such as Docker), so that it runs on the server in the same way as on their laptops.
+- The company rents servers with large GPUs in a data center.
+- The team packages the chatbot with everything it needs in a container (with a tool such as Docker), so that it runs on the server in the same way as on their laptops.
 - Every time someone pushes a change to GitHub, the tests run, and if they pass, the new version goes to the server automatically. This website works the same way: every change to the course on GitHub is published automatically.
-- In the week before the exams, hundreds of students ask questions at the same time, and the team runs several copies of the web app.
+- During the spring sale, thousands of customers chat at the same time, and the team runs several copies of the chat service.
 
 ![Servers in the data center of CERN. Cloud companies have data centers like this, with thousands of servers each. Photo: [Florian Hirzinger](https://commons.wikimedia.org/wiki/File:CERN_Server_03.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), via Wikimedia Commons.](../../images/landscape/data-center.jpg){fig-alt="A large hall with long rows of server cabinets under a lit ceiling."}
 
@@ -256,18 +264,18 @@ Security means protecting data and systems against people who shouldn't have acc
 **Authentication** checks who someone is; **authorization** checks what they may do.
 :::
 
-For the study assistant:
+For the chatbot:
 
-- Students log in, and each student sees only their own notes.
+- Customers log in, and the chatbot looks up only the orders of the customer who is logged in.
 - The passwords are stored in a scrambled form that can't be turned back into the password, so that a leak doesn't reveal them.
-- The key for the AI company's API stays out of the code and out of GitHub, because programs search public repositories for keys that were published by mistake. The server reads the key from a separate setting.
+- The key for the delivery company's API stays out of the code and out of GitHub, because programs search public repositories for keys that were published by mistake. The server reads the key from a separate setting.
 - HTTPS makes sure that nobody on the network can read the questions on their way.
-- The web app accepts only PDF files of a limited size.
+- The chatbot answers only questions about the company, and the team tests that customers can't talk it into other things, such as giving discounts.
 
-[<i class="bi bi-signpost-split" aria-hidden="true"></i> In this course: in Module 5 you check data that comes into your program. Security comes back in later courses.]{.ls-where}
+[<i class="bi bi-signpost-split" aria-hidden="true"></i> In this course: in Module 5 you check data that comes into your program, and in the DataLab you keep the key of your chatbot out of your code. Security comes back in later courses.]{.ls-where}
 
 ::: {.quiz .quiz-check data-answer="2"}
-The study assistant uses a key that gives access to an AI company's API. Where should that key be?
+The chatbot uses a key that gives access to the delivery company's API. Where should that key be?
 
 - In the Python code, so that the whole team has it. [Then the key is in Git, and with it on GitHub, where others can find and use it.]{.feedback}
 - In a setting on the server, outside the code. [Right. The code reads the key from there, so the key never ends up in Git or on GitHub.]{.feedback}
@@ -282,15 +290,15 @@ An **algorithm** is a step-by-step method to solve a problem. Two programs can g
 An **algorithm** is a step-by-step method to solve a problem.
 :::
 
-When a new student registers, the study assistant checks whether the username is already taken. If the usernames are in a list, Python compares the new name with every name in the list, one by one. If they are in a set, Python finds the name directly, however many names there are. The figure shows how long one check took on a laptop.
+When a new customer creates an account, the website checks whether the username is already taken. If the usernames are in a list, Python compares the new name with every name in the list, one by one. If they are in a set, Python finds the name directly, however many names there are. The figure shows how long one check took on a laptop.
 
 ![The time for one check, measured on a laptop. In a list, the time grows with the number of users. In a set, it stays at about 0.00004 milliseconds.](../../images/landscape/lookup-times.svg){.ls-figure fig-alt="Line chart. For a list of usernames, the time for one check grows in a straight line from 1 millisecond at 200,000 users to 11 milliseconds at 2 million users. For a set, the line stays at zero."}
 
-For the study assistant:
+For the chatbot:
 
-- The username check stays fast, also with millions of users.
+- The username check stays fast, also with millions of customers.
 - The search has to find the right passages among millions of passages in less than a second.
-- The answers to questions that many students ask can be kept in memory, so that the AI model doesn't have to write them again: this uses more memory and saves computing time.
+- The answers to questions that many customers ask, such as the opening hours, can be kept in memory, so that the language model doesn't have to write them again: this uses more memory and saves computing time.
 
 [<i class="bi bi-signpost-split" aria-hidden="true"></i> In this course: lists, dictionaries and sets, and choosing between them, in Module 4; NumPy for fast calculations with many numbers in Module 7.]{.ls-where}
 
@@ -302,12 +310,12 @@ Most software is built by a team and maintained for years, often by people who d
 **Issues** are the tasks and bugs of a project. In a **code review**, a teammate reads your change before it goes into the main version.
 :::
 
-For the study assistant:
+For the chatbot:
 
-- On GitHub, the team keeps issues such as "Upload of scanned PDFs fails", each with a person who works on it.
+- On GitHub, the team keeps issues such as "The chatbot can't read scanned manuals", each with a person who works on it.
 - Lin reviews Tom's change before it goes into the main version.
-- The README explains how to install and start the study assistant, so that a new team member can start working on the first day.
-- Before the team uses a package, they check that its license allows it.
+- The README explains how to install and start the chatbot, so that a new team member can start working on the first day.
+- Before the team uses a package or a language model, they check that its license allows it.
 
 [<i class="bi bi-signpost-split" aria-hidden="true"></i> In this course: this course is a project on GitHub too. If you find a mistake, "Report an issue" under the table of contents creates an issue. Working on a software project as a team comes in later courses.]{.ls-where}
 
@@ -321,18 +329,18 @@ Before Tom's change goes into the main version, Lin reads it and suggests improv
 
 ## The map at a glance {#overview}
 
-| Area | In the study assistant | Where you learn it |
+| Area | In the company chatbot | Where you learn it |
 |---|---|---|
 | 1. Git | the team works on the same code and can go back | Module 2: Git, GitHub |
-| 2. Hardware | the AI model needs a large GPU | Module 2: Computer Literacy |
-| 3. Operating systems | the server runs Linux | Module 2: Computer Literacy, The Terminal; Module 6 |
-| 4. Networks | students reach the server over the internet | Module 2: Computer Literacy; Module 5 |
+| 2. Hardware | the language model needs large GPUs | Module 2: Computer Literacy |
+| 3. Operating systems | the servers run Linux | Module 2: Computer Literacy, The Terminal; Module 6 |
+| 4. Networks | customers reach the server over the internet | Module 2: Computer Literacy; Module 5 |
 | 5. Development tools | everyone has the same packages | Module 2: VS Code, Python Environments & Packages |
-| 6. Databases | users, notes, questions and answers | Module 5 (files); later courses |
+| 6. Databases | customers, orders, products and conversations | Module 5 (files); later courses |
 | 7. Architecture | four parts, each with one job | Modules 3, 5 and 6; later courses |
 | 8. Testing and debugging | where does a wrong answer come from? | every module; later courses |
-| 9. Deployment | a server in a data center | Module 1 (Colab); later courses |
-| 10. Security | each student sees only their own notes | Module 5; later courses |
+| 9. Deployment | servers in a data center | Module 1 (Colab); later courses |
+| 10. Security | each customer sees only their own orders | Module 5; later courses |
 | 11. Performance | fast checks and searches | Modules 4 and 7 |
 | 12. Working in a team | issues, reviews, documentation | later courses |
 
@@ -341,7 +349,7 @@ Before Tom's change goes into the main version, Lin reads it and suggests improv
 These questions combine several areas. Choose an answer to see whether it is right and why.
 
 ::: {.quiz data-answer="2"}
-The study assistant works on Sara's laptop but not on the Linux server. Which two areas do you look at first?
+The chatbot works on Sara's laptop but not on the Linux server. Which two areas do you look at first?
 
 - Security and working in a team. [These matter, but they don't explain why the same code behaves differently on two computers.]{.feedback}
 - Operating systems and development tools. [Right. Paths are written differently on Windows and Linux, and the server may have other package versions than Sara's laptop.]{.feedback}
@@ -349,27 +357,27 @@ The study assistant works on Sara's laptop but not on the Linux server. Which tw
 :::
 
 ::: {.quiz data-answer="3"}
-Tom pushes a change that breaks the upload page, and the server gets the new version automatically. What would have stopped the change before it reached the server?
+Tom pushes a change that breaks the order lookup, and the server gets the new version automatically. What would have stopped the change before it reached the server?
 
-- A larger GPU on the server. [The GPU makes the AI model faster. It can't tell that the upload page is broken.]{.feedback}
+- A larger GPU on the server. [The GPU makes the language model faster. It can't tell that the order lookup is broken.]{.feedback}
 - An extra table in the database. [A table stores data. It doesn't check whether the code works.]{.feedback}
-- Tests that run automatically before every deployment. [Right. If a test of the upload page fails, the new version doesn't go to the server.]{.feedback}
+- Tests that run automatically before every deployment. [Right. If a test of the order lookup fails, the new version doesn't go to the server.]{.feedback}
 :::
 
 ::: {.quiz data-answer="1"}
-A student types the address of the study assistant in their browser. Which areas make sure that the browser finds the server, and that nobody on the way can read the question?
+A customer types the address of the chatbot in their browser. Which areas make sure that the browser finds the server, and that nobody on the way can read the question?
 
 - Networks (DNS) and security (HTTPS). [Right. DNS translates the name into the IP address of the server, and HTTPS encrypts the question on its way.]{.feedback}
 - Databases and software architecture. [These organize the data and the parts on the server, not the way from the browser to the server.]{.feedback}
-- Git and development tools. [These help the team write the code. They don't take part when a student uses the study assistant.]{.feedback}
+- Git and development tools. [These help the team write the code. They don't take part when a customer uses the chatbot.]{.feedback}
 :::
 
 ::: {.quiz data-answer="2"}
-In the week before the exams, so many students use the study assistant that it becomes very slow. Which change helps?
+During the spring sale, so many customers use the chatbot that it becomes very slow. Which change helps?
 
-- Writing longer messages for the commits. [Commit messages help the team understand the history. They don't make the study assistant faster.]{.feedback}
-- Running several copies of the web app on more servers. [Right. Then the requests of the students are spread over several copies.]{.feedback}
-- Moving the team's laptops from Windows to Linux. [The students use the server, not the team's laptops.]{.feedback}
+- Writing longer messages for the commits. [Commit messages help the team understand the history. They don't make the chatbot faster.]{.feedback}
+- Running several copies of the web app on more servers. [Right. Then the requests of the customers are spread over several copies.]{.feedback}
+- Moving the team's laptops from Windows to Linux. [The customers use the server, not the team's laptops.]{.feedback}
 :::
 
 Next: [Computer Literacy](02_computer_literacy.qmd).

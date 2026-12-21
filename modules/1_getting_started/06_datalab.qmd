@@ -17,27 +17,74 @@ format:
 {{< include ../_datalab_progress.qmd >}}
 :::
 
-Each module of this course has two parts. In the **Self-study** you learn the programming concepts. In the **DataLab** you apply them to one project that grows during the whole course: your own AI chatbot. This page is the first of seven DataLab iterations, and it takes about 45 minutes.
+Each module of this course has two parts. In the **Self-study** you learn the programming concepts. In the **DataLab** you apply them to a problem of a client: one project that grows during the whole course. This page is the first of seven DataLab iterations, and it takes about 60 minutes.
+
+## The client {#client}
+
+Your client is a company that wants an AI chatbot. The company has information that people keep asking about, and it wants a chatbot that answers those questions with the company's own information. A language model knows a lot in general, but nothing about this company. Your chatbot gives it the company's information: its **knowledge base**.
+
+::: {.column-margin}
+A **knowledge base** is the information that a chatbot can use to answer questions.
+:::
+
+You work out who uses the chatbot and what it knows. There are two common kinds:
+
+- A chatbot for the company's own employees. They search the company's information by asking questions, instead of looking through documents: a salesperson asks which product fits a customer, a technician asks for the specifications in a product sheet, a new employee asks how to request a day off.
+- A chatbot for the company's customers, on its website or in its app. It answers frequently asked questions: opening hours, delivery times, prices, returns and warranty.
+
+Real companies built both kinds:
+
+- In 2023, Morgan Stanley gave its financial advisors an assistant that answers questions from the firm's own collection of about 100,000 research reports and documents ([Morgan Stanley](https://www.morganstanley.com/press-releases/ai-at-morgan-stanley-debrief-launch), [Fortune](https://fortune.com/2023/09/20/morgan-stanley-ai-assistant-answer-investing-personal-finance-queries/)).
+- McKinsey, a consulting firm, built Lilli for its employees: it searches more than 100,000 documents of the firm and summarizes what it finds, with links to the sources ([CIO Dive](https://www.ciodive.com/news/McKinsey-generative-AI-Lilli-platform-internal-employees/691231/)).
+- In February 2024, Klarna, a payment company, reported that its AI assistant handled two-thirds of its customer service chats in its first month: 2.3 million conversations, in more than 35 languages ([Klarna](https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/)). In 2025 its CEO said that Klarna would hire more people for customer service again, so that customers can always talk to a person ([Entrepreneur](https://www.entrepreneur.com/business-news/klarna-ceo-reverses-course-by-hiring-more-humans-not-ai/491396)).
+
+## Your use case {#use-case}
+
+The chatbot works best when you know its area well: then you can write its knowledge base, think of the questions that its users ask, and tell whether an answer is right. Choose your use case now. You write the first answers for it on this page, and its knowledge base in Iteration 5.
+
+::: {.panel-tabset}
+## BUas students
+
+Your client is the client of your project in Block Y1A. The client is given, but what the chatbot should know is not. Find out:
+
+- who would use the chatbot: the client's employees, or its customers;
+- which questions they ask, or would ask: write down at least five;
+- which information answers those questions, and where it comes from: the client's website, documents or people.
+
+## Everyone else
+
+Choose a use case that you know, or an area that you are interested in. For example:
+
+- If you work in a company: the information that colleagues or customers ask you about, such as product information, procedures or frequently asked questions.
+- An organization that you are part of, such as a sports club or a student association: membership, training times, rules.
+- A hobby or a field that interests you, such as the rules of a board game, caring for house plants or a city that you know well.
+
+Then write down who would use the chatbot, at least five questions that they would ask, and where the answers come from.
+:::
+
+Keep your notes: you need them again in Iteration 5. Everything in the knowledge base is sent to an online service, so it may only contain information that can be shared: no personal or confidential data.
+
+The pages of the DataLab use one worked example: an e-bike shop, made up for this course. Its chatbot answers questions from customers about opening hours, test rides, delivery, warranty and the three e-bikes that the shop sells. Build your own use case in the same way, and use the example when you are not sure what to do.
 
 ## Where you are going {#destination}
 
-This is what your chatbot can do at the end of the course. You run it in a terminal, you type a message, and a large language model answers. When you close the chatbot and start it again, it still remembers the conversation.
+This is what the chatbot of the e-bike shop can do at the end of the course. You run it in a terminal, you type a message, and a large language model answers with the information of the shop. When you close the chatbot and start it again, it still remembers the conversation.
 
 ::: {.chat-pair}
 ```{=html}
-<figure class="cl-terminal cl-terminal-wide chat-term" aria-label="An example session with the finished chatbot. The user asks which planet is the largest, says that their favorite planet is Mars, asks why it is red, and types /exit.">
+<figure class="cl-terminal cl-terminal-wide chat-term" aria-label="An example session with the finished chatbot of the e-bike shop. The user says that they have a City 500 and asks how far it can go, asks about the warranty on the battery and the charging time, and types /exit.">
 <div class="cl-window-bar"><span></span><span></span><span></span><em>Terminal: first run</em></div>
 <pre><span class="p">$</span> <span class="c">uv run chatbot.py</span>
 Welcome to PyBot!
 Type /exit to quit, /search to search, /stats for statistics.
-You:<span class="you"> What is the largest planet?</span>
-<span class="bot">PyBot:</span> Jupiter is the largest planet in our solar system.
+You:<span class="you"> I have a City 500. How far can it go?</span>
+<span class="bot">PyBot:</span> The City 500 has a range of up to 80 km.
 
-You:<span class="you"> My favorite planet is Mars.</span>
-<span class="bot">PyBot:</span> Mars is a fascinating planet!
+You:<span class="you"> Is the battery covered by the warranty?</span>
+<span class="bot">PyBot:</span> Yes, the battery has a warranty of 2 years.
 
-You:<span class="you"> Why is it red?</span>
-<span class="bot">PyBot:</span> Mars appears red because its surface contains iron oxide.
+You:<span class="you"> How long does it take to charge?</span>
+<span class="bot">PyBot:</span> The battery of the City 500 charges in 4 hours.
 
 You:<span class="you"> /exit</span>
 Goodbye!</pre>
@@ -45,14 +92,14 @@ Goodbye!</pre>
 ```
 
 ```{=html}
-<figure class="cl-terminal cl-terminal-wide chat-term" aria-label="The chatbot is started again. It loads 6 previous messages, and when the user asks for their favorite planet, it answers Mars.">
+<figure class="cl-terminal cl-terminal-wide chat-term" aria-label="The chatbot is started again. It loads 6 previous messages, and when the user asks which bike they have, it answers the City 500.">
 <div class="cl-window-bar"><span></span><span></span><span></span><em>Terminal: the next day</em></div>
 <pre><span class="p">$</span> <span class="c">uv run chatbot.py</span>
 Welcome to PyBot!
 Loaded 6 previous messages.
 Type /exit to quit, /search to search, /stats for statistics.
-You:<span class="you"> What is my favorite planet?</span>
-<span class="bot">PyBot:</span> Your favorite planet is Mars.
+You:<span class="you"> Which bike do I have?</span>
+<span class="bot">PyBot:</span> You have a City 500.
 
 You:<span class="you"> /exit</span>
 Goodbye!</pre>
@@ -66,9 +113,24 @@ This may look complicated now, but by the end of the course you will understand 
 
 Today you don't need an AI model, an API or even a Python installation. You start by teaching your chatbot how to respond to a few simple questions, with the Python of Module 1: variables, `print` and `if`.
 
+## A simple version of a real project {#simple-version}
+
+The aim of the DataLab is that you learn Python, with one project that ties the course together. It is not to build a chatbot that a company could put on its website. Your chatbot is a simple version: one Python file, one text file as knowledge base, and a free language model that runs on someone else's server.
+
+A chatbot that a company really uses usually has more parts, such as:
+
+- retrieval-augmented generation (RAG): it searches thousands of documents for the passages that fit a question, and sends only those to the model;
+- a local language model, which runs on the company's own servers, so that confidential information never leaves the company;
+- tool calling: the model can ask the program to do something, such as looking up the status of an order;
+- an SQL database, with customers, orders and products, that the chatbot can query;
+- fine-tuning: further training of a model on the company's own examples, so that it answers in the right style;
+- tests of the answers, a website or app around the chatbot, and people who keep the knowledge up to date.
+
+[The Landscape](../2_infrastructure/01_landscape.qmd), the first page of Module 2, follows such a full-scale chatbot.
+
 ## Seven iterations {#iterations}
 
-You build the same chatbot in seven iterations, one at the end of each module. It starts as a program that follows rules that you write yourself, and it ends as an application that uses a real language model.
+You build the same chatbot in seven iterations, one at the end of each module. It starts as a program that follows rules that you write yourself, and it ends as an application that uses a real language model and your knowledge base.
 
 ```{=html}
 <div class="dl-journey">
@@ -76,7 +138,7 @@ You build the same chatbot in seven iterations, one at the end of each module. I
   <div class="dl-stop"><span class="n">2</span><span class="m">Software Development</span><strong>Give Your Chatbot a Home</strong><span class="d">Runs on your computer, tracked with Git, stored on GitHub.</span></div>
   <div class="dl-stop"><span class="n">3</span><span class="m">Functions, Loops &amp; Strings</span><strong>Have a Conversation</strong><span class="d">Keeps answering until you type <code>/exit</code>.</span></div>
   <div class="dl-stop"><span class="n">4</span><span class="m">Data Structures</span><strong>Give Your Chatbot Memory</strong><span class="d">Stores the conversation in a list of messages.</span></div>
-  <div class="dl-stop"><span class="n">5</span><span class="m">Objects &amp; Data</span><strong>Give Your Chatbot Intelligence</strong><span class="d">Asks a real language model, and saves the conversation to a file.</span></div>
+  <div class="dl-stop"><span class="n">5</span><span class="m">Objects &amp; Data</span><strong>Give Your Chatbot Intelligence</strong><span class="d">Answers with a real language model and a knowledge base, and saves the conversation to a file.</span></div>
   <div class="dl-stop"><span class="n">6</span><span class="m">Python Scripts</span><strong>Build Your Chatbot Application</strong><span class="d">One clean script with a <code>main()</code> function.</span></div>
   <div class="dl-stop"><span class="n">7</span><span class="m">Scientific Computing</span><strong>Understand Your Conversations</strong><span class="d">Statistics, a plot and a search with <code>/stats</code> and <code>/search</code>.</span></div>
 </div>
@@ -88,7 +150,7 @@ In the first iterations you get detailed instructions. In each later iteration y
 ::: {}
 This iteration
 
-A chatbot that answers one question with rules that you write.
+A chatbot that answers a few questions about your use case with rules that you write.
 :::
 ::: {}
 You need
@@ -108,7 +170,7 @@ Each box below is an editor, as on [Your First Lines of Python](01_first_lines_o
 
 ## 1. A name and a welcome {#name}
 
-Every chatbot needs a name. Store the name in a variable `chatbot_name`, and print a welcome message that uses the variable. Use the name PyBot, or choose your own.
+Every chatbot needs a name. Store the name in a variable `chatbot_name`, and print a welcome message that uses the variable. Use the name PyBot, or choose a name that fits your use case.
 
 Expected output (with the name PyBot):
 
@@ -210,22 +272,22 @@ The answer is stored in a variable first and printed on its own line, because la
 
 ## 4. More answers and a default {#default}
 
-Change the question to `"what is java"` and run the code from Exercise 3. Python stops with a `NameError`: no `if` matched, so the variable `answer` was never made.
+Change the question to `"do you sell cargo bikes"` and run the code from Exercise 3. Python stops with a `NameError`: no `if` matched, so the variable `answer` was never made.
 
-Add an answer for the question `"what is python"` with `elif`, and an `else` that stores `"I do not know the answer yet."` for every other question. Test the code with the three questions `"hello"`, `"what is python"` and `"what is java"`.
+Add an answer for the question `"what are your opening hours"` with `elif`: `"We are open Tuesday to Saturday, from 9:00 to 18:00."`. Add an `else` that stores `"I do not know the answer yet."` for every other question. Test the code with the three questions `"hello"`, `"what are your opening hours"` and `"do you sell cargo bikes"`.
 
-Expected output, for `"what is java"`:
+Expected output, for `"do you sell cargo bikes"`:
 
 ```{.py-expected}
 Welcome to PyBot
-You: what is java
+You: do you sell cargo bikes
 PyBot: I do not know the answer yet.
 ```
 
 ```{pyodide}
 #| exercise: ex_default
 chatbot_name = "PyBot"
-question = "what is java"
+question = "do you sell cargo bikes"
 
 print("Welcome to", chatbot_name)
 print("You:", question)
@@ -237,21 +299,21 @@ print(chatbot_name + ":", answer)
 ```
 
 ::: {.hint exercise="ex_default"}
-Add `elif question == "what is python":` after the `if`, then `else:`. Each one gets an indented line that stores a value in `answer`. The `print` stays after the whole `if` statement, without indentation.
+Add `elif question == "what are your opening hours":` after the `if`, then `else:`. Each one gets an indented line that stores a value in `answer`. The `print` stays after the whole `if` statement, without indentation.
 :::
 
 ::: {.solution exercise="ex_default"}
 ```python
 chatbot_name = "PyBot"
-question = "what is java"
+question = "do you sell cargo bikes"
 
 print("Welcome to", chatbot_name)
 print("You:", question)
 
 if question == "hello":
     answer = "Hello! How can I help you?"
-elif question == "what is python":
-    answer = "Python is a programming language."
+elif question == "what are your opening hours":
+    answer = "We are open Tuesday to Saturday, from 9:00 to 18:00."
 else:
     answer = "I do not know the answer yet."
 
@@ -261,20 +323,20 @@ print(chatbot_name + ":", answer)
 
 ## 5. Your own questions {#your-questions}
 
-Give your chatbot at least two more questions and answers of your own, such as `"who made you"` or `"what is your favorite color"`. Write the questions in lowercase, without a question mark. Test each one by changing `question`.
+Give your chatbot at least two more questions and answers from your use case: questions from your notes. For the e-bike shop, that could be `"do you offer test rides"`. Write the questions in lowercase, without a question mark. Test each one by changing `question`.
 
 ```{pyodide}
 #| exercise: ex_own
 chatbot_name = "PyBot"
-question = "who made you"
+question = "do you offer test rides"
 
 print("Welcome to", chatbot_name)
 print("You:", question)
 
 if question == "hello":
     answer = "Hello! How can I help you?"
-elif question == "what is python":
-    answer = "Python is a programming language."
+elif question == "what are your opening hours":
+    answer = "We are open Tuesday to Saturday, from 9:00 to 18:00."
 else:
     answer = "I do not know the answer yet."
 
@@ -286,21 +348,21 @@ Each new question is one more `elif` with an indented line below it. Put them be
 :::
 
 ::: {.solution exercise="ex_own"}
-One possible solution:
+One possible solution, for the e-bike shop:
 
 ```python
 chatbot_name = "PyBot"
-question = "who made you"
+question = "do you offer test rides"
 
 print("Welcome to", chatbot_name)
 print("You:", question)
 
 if question == "hello":
     answer = "Hello! How can I help you?"
-elif question == "what is python":
-    answer = "Python is a programming language."
-elif question == "who made you":
-    answer = "A student who is learning Python."
+elif question == "what are your opening hours":
+    answer = "We are open Tuesday to Saturday, from 9:00 to 18:00."
+elif question == "do you offer test rides":
+    answer = "Yes, test rides are free during our opening hours."
 else:
     answer = "I do not know the answer yet."
 
@@ -326,14 +388,15 @@ Your chatbot doesn't use artificial intelligence. It can only answer the questio
 A **rule-based** chatbot answers with rules that a programmer wrote, such as "if the question is X, answer Y".
 :::
 
-A language model works differently: it writes a new answer for each question, also for questions that nobody wrote down. In Iteration 5 your chatbot gets its answers from a language model. The rest of the program, which shows a welcome, reads a question and prints an answer, stays much the same.
+A language model works differently: it writes a new answer for each question, also for questions that nobody wrote down. In Iteration 5 your chatbot gets its answers from a language model, which uses your knowledge base. The rest of the program, which shows a welcome, reads a question and prints an answer, stays much the same.
 
 ## Checkpoint {#checkpoint}
 
 You have finished this iteration when:
 
+- [ ] you have chosen your use case, and written down its users, at least five questions and where the answers come from;
 - [ ] your chatbot has a name and prints a welcome message;
-- [ ] it answers `"hello"`, `"what is python"` and at least two questions of your own;
+- [ ] it answers `"hello"`, `"what are your opening hours"` and at least two questions from your use case;
 - [ ] it gives a default answer to every other question.
 
 Keep your code from Exercise 5: copy it into a text file or a note. The editors on this page don't keep your changes when you close the page. In Iteration 2 you move the code into a file `chatbot.py` on your own computer. If you lose it, Iteration 2 gives you a copy to start from.

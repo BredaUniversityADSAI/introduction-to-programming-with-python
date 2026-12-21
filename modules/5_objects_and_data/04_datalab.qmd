@@ -6,23 +6,24 @@ title: "DataLab Iteration 5: Give Your Chatbot Intelligence"
 {{< include ../_datalab_progress.qmd >}}
 :::
 
-This is the iteration in which your rule-based chatbot becomes an AI chatbot. Instead of choosing from answers that you wrote, it sends the conversation to a large language model and shows the model's answer. It also saves the conversation in a file, so that it remembers it the next time you start it. It is the largest iteration of the project, so it is split into small parts, and after each part your chatbot runs. Take your time: this page takes about two to three hours.
+This is the iteration in which your rule-based chatbot becomes an AI chatbot. Instead of choosing from answers that you wrote, it sends the conversation to a large language model and shows the model's answer. With every request it also sends the knowledge base of your use case: a text file with your client's information, so that the model can answer questions about it. It also saves the conversation in a file, so that it remembers it the next time you start it. It is the largest iteration of the project, so it is split into small parts, and after each part your chatbot runs. Take your time: this page takes about two to three hours.
 
 ::: {.dl-brief}
 ::: {}
 This iteration
 
-A chatbot that answers with a real language model, understands follow-up questions, and remembers the conversation after a restart.
+A chatbot that answers questions about your use case with a real language model and a knowledge base, understands follow-up questions, and remembers the conversation after a restart.
 :::
 ::: {}
 You need
 
-`chatbot.py` from [Iteration 4](../4_data_structures/05_datalab.qmd), [Object-Oriented Programming](01_object_oriented_programming.ipynb), [Data from Files & APIs](02_files_and_apis.ipynb) and the [Module 5 Review](03_review.qmd).
+`chatbot.py` from [Iteration 4](../4_data_structures/05_datalab.qmd), your [use case](../1_getting_started/06_datalab.qmd#use-case), [Object-Oriented Programming](01_object_oriented_programming.ipynb), [Data from Files & APIs](02_files_and_apis.ipynb) and the [Module 5 Review](03_review.qmd).
 :::
 ::: {}
 You apply
 
 - an API request with `requests`
+- reading a text file
 - nested lists and dictionaries
 - one class: a Pydantic model
 - `try` and `except`
@@ -249,30 +250,121 @@ Now replace the rules in `chatbot.py` by the language model.
        history.append(assistant_message)
    ```
 
-   `history + [user_message]` makes a new list, so `history` itself doesn't change yet. Part E explains why that matters.
+   `history + [user_message]` makes a new list, so `history` itself doesn't change yet. Part F explains why that matters.
 
-Run your chatbot and test a follow-up question:
+Run your chatbot and ask a question about your use case. For the e-bike shop:
 
 ```{=html}
-<figure class="cl-terminal cl-terminal-wide chat-term" aria-label="An example conversation: the user says their favorite planet is Mars, then asks why it is red, and the chatbot understands that it means Mars.">
+<figure class="cl-terminal cl-terminal-wide chat-term" aria-label="An example conversation: the user asks which e-bikes the shop sells, and the chatbot answers that it does not know which shop is meant.">
 <div class="cl-window-bar"><span></span><span></span><span></span><em>Terminal</em></div>
 <pre><span class="p">$</span> <span class="c">uv run chatbot.py</span>
 Welcome to PyBot!
 Type /exit to quit.
-You:<span class="you"> My favorite planet is Mars.</span>
-<span class="bot">PyBot:</span> Mars is a fascinating planet!
-
-You:<span class="you"> Why is it red?</span>
-<span class="bot">PyBot:</span> Mars appears red because its surface contains iron oxide.
+You:<span class="you"> Which e-bikes do you sell?</span>
+<span class="bot">PyBot:</span> I don't have information about a specific shop. Popular types of e-bikes are city bikes, trekking bikes and cargo bikes.
 
 You:<span class="you"> /exit</span>
 <span class="dim">[the conversation of Iteration 4, then Goodbye!]</span></pre>
 </figure>
 ```
 
-This conversation is an example: real answers are longer and different each time. The model knows that "it" means Mars, because the second request contained the first question and its answer. Your rules from Iteration 4 could never do that. Answers of a language model can contain Markdown, such as `**bold**`: a terminal shows those characters as they are.
+This conversation is an example: real answers are longer and different each time. The model answers any question, also ones that you never wrote a rule for, but it doesn't know your client. It knows a lot about e-bikes in general, from its training data, and nothing about this shop. Some models even make up an answer that sounds right. In Part D you give it the information of your client. Answers of a language model can contain Markdown, such as `**bold**`: a terminal shows those characters as they are.
 
-## Part D: Check the answer with Pydantic {#pydantic}
+## Part D: Give your chatbot a knowledge base {#knowledge}
+
+A language model only knows what was in its training data, and what you send it. Your client's opening hours, products and procedures were not in its training data. So your chatbot sends this information with every request. The file that holds it, `knowledge.txt`, is the knowledge base of your chatbot.
+
+### 1. Write `knowledge.txt` {#knowledge-file}
+
+Create a file `knowledge.txt` in the project folder, next to `chatbot.py`. Write in it the information of your use case that the users of your chatbot ask about: facts, prices, rules, steps. Use short lines in plain language. You don't need a special format, because the model reads the text as a person would. Half a page is enough. If you are a BUas student, use what you found out about your client in Iteration 1.
+
+This is the knowledge base of the e-bike shop, the worked example ([download it](../../assets/chatbot/knowledge.txt){download="knowledge.txt"}):
+
+```{.text include="../../assets/chatbot/knowledge.txt"}
+```
+
+Everything in `knowledge.txt` is sent to OpenRouter and to the provider of the model, so it leaves your computer. Only put information in it that may be shared, never personal or confidential data. If your use case comes from your work, use public information, or made-up information in the same style.
+
+### 2. Send it with every request {#system-message}
+
+1. Add `from pathlib import Path` at the top, and two constants after `MODEL`. A string in triple quotes can span several lines, like a docstring ([Functions](../3_functions_loops_strings/01_functions.ipynb)). Change the first line of the instructions to your use case:
+
+   ```python
+   KNOWLEDGE_FILE = Path("knowledge.txt")
+   INSTRUCTIONS = """You are the assistant of an e-bike shop.
+   Answer questions with the information below.
+   If the answer is not in the information, say that you do not know."""
+   ```
+
+2. After the check for the API key, read the file and put it in a message with a third role, `"system"`. Stop with a helpful message if the file doesn't exist:
+
+   ```python
+   if not KNOWLEDGE_FILE.exists():
+       print("No knowledge base found. Create the file knowledge.txt.")
+       exit()
+
+   knowledge = KNOWLEDGE_FILE.read_text(encoding="utf-8")
+   system_message = {
+       "role": "system",
+       "content": INSTRUCTIONS + "\n\n" + knowledge
+   }
+   ```
+
+   `read_text` reads the whole file into one string, as on [Data from Files & APIs](02_files_and_apis.ipynb). `"\n\n"` puts an empty line between the instructions and the knowledge.
+
+3. In the loop, put the system message first in every request, but not in the history:
+
+   ```python
+       messages = [system_message] + history + [user_message]
+   ```
+
+Three kinds of text now go to the model:
+
+- the **system message**: instructions about how the chatbot should behave, written by you;
+- the knowledge base: the information that the chatbot can use, here inside the system message;
+- the conversation history: what the user and the chatbot said before.
+
+::: {.column-margin}
+A **system message** gives a language model instructions, before the conversation starts.
+:::
+
+Your program builds the system message again at every start, from `knowledge.txt`. When you improve the file, the next start of the chatbot uses the new version.
+
+### 3. Test the knowledge base {#test-knowledge}
+
+Ask a question that the knowledge base answers, then a follow-up question, then a question that it doesn't answer. For the e-bike shop:
+
+```{=html}
+<figure class="cl-terminal cl-terminal-wide chat-term" aria-label="An example conversation: the chatbot answers that the Tour 700 has the longest range, understands the follow-up question about charging, and says that it does not know the price of a model that is not in the knowledge base.">
+<div class="cl-window-bar"><span></span><span></span><span></span><em>Terminal</em></div>
+<pre><span class="p">$</span> <span class="c">uv run chatbot.py</span>
+Welcome to PyBot!
+Type /exit to quit.
+You:<span class="you"> Which bike has the longest range?</span>
+<span class="bot">PyBot:</span> The Tour 700, with a range of up to 140 km.
+
+You:<span class="you"> How long does it take to charge?</span>
+<span class="bot">PyBot:</span> The battery of the Tour 700 charges in 6 hours.
+
+You:<span class="you"> What does the Speed 1000 cost?</span>
+<span class="bot">PyBot:</span> I do not know. The Speed 1000 is not in my information.
+
+You:<span class="you"> /exit</span>
+<span class="dim">[the conversation of Iteration 4, then Goodbye!]</span></pre>
+</figure>
+```
+
+The answers come from the knowledge base. The model also knows that "it" means the Tour 700, because the second request contained the first question and its answer. Your rules from Iteration 4 could never do that.
+
+Test your own knowledge base in the same way, and compare each answer with the file. The instructions ask the model to say when it doesn't know, but a model doesn't always follow them: sometimes it fills a gap with an answer that sounds right and is wrong. If that happens, add the missing information to `knowledge.txt`, or make the instructions stricter. For a company this matters: in 2024 a Canadian tribunal held Air Canada responsible for wrong information about refunds that the chatbot on its website had given a customer ([Moffatt v. Air Canada](https://en.wikipedia.org/wiki/Moffatt_v._Air_Canada)). A company is responsible for what its chatbot says.
+
+Sending all the information with every request is the simplest way to give a model extra knowledge, and it works well for a knowledge base of a few pages. Real systems with thousands of documents first search for the few passages that fit a question, and send only those. That is called **retrieval-augmented generation** (RAG), and your knowledge base is its first idea.
+
+::: {.column-margin}
+In **retrieval-augmented generation** (RAG), a program first searches documents for the passages that fit a question, and sends them to the language model with the question.
+:::
+
+## Part E: Check the answer with Pydantic {#pydantic}
 
 Your program trusts that the response has the structure that it expects. But the response comes from outside your program: a model can return an empty message or an unexpected structure, and then your chatbot would go on with wrong data. On [Data from Files & APIs](02_files_and_apis.ipynb) you validated data from an API with a Pydantic model. Your chatbot needs one, for the message:
 
@@ -298,9 +390,9 @@ Add the import at the top of `chatbot.py` and the class after the constants. The
 
 Pydantic checks the structure and the types of the data, not whether the answer is true. A well-formed message can still contain a wrong answer.
 
-The conversation history stays a list of dictionaries: that is the format that the API needs, and the one that you save in Part F. You only use the class to check what comes in.
+The conversation history stays a list of dictionaries: that is the format that the API needs, and the one that you save in Part G. You only use the class to check what comes in.
 
-## Part E: Handle errors {#errors}
+## Part F: Handle errors {#errors}
 
 Many things can go wrong in a request over the internet: no connection, a wrong key, a busy free model, a timeout, or a response without an answer. Each of them raises an exception, and an exception that nobody catches stops your chatbot, and the conversation with it. Try it: put a wrong key in `.env` (keep a copy of the right one), run the chatbot and ask a question.
 
@@ -335,7 +427,7 @@ You:<span class="you"></span></pre>
 
 Then put the right key back. This one `try` block doesn't make your chatbot handle every possible problem: an error in your own code, or a full disk, still stops it. For a learning project that is fine. Catch the errors that you expect and that the user can do something about, and name them: a bare `except:` would also hide your own mistakes.
 
-## Part F: Save and load the conversation {#history-file}
+## Part G: Save and load the conversation {#history-file}
 
 Your chatbot forgets everything when it stops. To remember a conversation, it writes the history to a JSON file, `history.json`, and reads it when it starts. The file contains the same list of dictionaries:
 
@@ -343,18 +435,18 @@ Your chatbot forgets everything when it stops. To remember a conversation, it wr
 [
     {
         "role": "user",
-        "content": "My favorite planet is Mars."
+        "content": "I have a City 500. How far can it go?"
     },
     {
         "role": "assistant",
-        "content": "Mars is a fascinating planet!"
+        "content": "The City 500 has a range of up to 80 km."
     }
 ]
 ```
 
 Write two functions, with `pathlib` and `json` as on [Data from Files & APIs](02_files_and_apis.ipynb):
 
-1. Add `import json` and `from pathlib import Path` at the top, and a constant `HISTORY_FILE = Path("history.json")`.
+1. Add `import json` at the top, and a constant `HISTORY_FILE = Path("history.json")`.
 2. `save_history(history)` writes the list to `HISTORY_FILE` with `json.dump`, in UTF-8 and with `indent=4`, so that you can read the file yourself.
 3. `load_history()` returns the list from the file. If the file doesn't exist yet, the first time you run the chatbot, it returns an empty list.
 4. In the program, replace `history = []` by `history = load_history()`, and after the welcome message, if the history isn't empty, print how many messages were loaded.
@@ -389,25 +481,25 @@ Your conversation now exists in three places, and each one has its own job:
 | the file `history.json` | the conversation stored on your disk | until you delete the file |
 | the list `messages` in a request | the context that the model gets for one answer | one request |
 
-A language model can only read a limited amount of text per request, its context window. Your chatbot sends the whole history every time, so a very long history would eventually be too long, and every request would get slower. For the short conversations of this project that is no problem. To start again with an empty memory, delete `history.json`.
+A language model can only read a limited amount of text per request, its context window. Your chatbot sends the knowledge base and the whole history every time, so a very long history would eventually be too long, and every request would get slower. For the short conversations of this project that is no problem. To start again with an empty memory, delete `history.json`.
 
 ### Test the memory {#test-memory}
 
-1. Start your chatbot and tell it a made-up preference, such as "My favorite planet is Mars."
-2. Ask a follow-up question, such as "Why is it red?"
-3. Type `/exit`, and open `history.json` in VS Code: it holds four messages.
+1. Start your chatbot and tell it something about yourself that fits your use case, together with a question. For the e-bike shop: "I have a City 500. How far can it go?"
+2. Ask a follow-up question, such as "Is the battery covered by the warranty?"
+3. Type `/exit`, and open `history.json` in VS Code: it holds four messages, and no system message.
 4. Start the chatbot again. It prints `Loaded 4 previous messages.`
-5. Ask "What is my favorite planet?"
+5. Ask about what you told it, such as "Which bike do I have?"
 
 ```{=html}
-<figure class="cl-terminal cl-terminal-wide chat-term" aria-label="After a restart, the chatbot loads 4 previous messages and answers that the user&#x27;s favorite planet is Mars.">
+<figure class="cl-terminal cl-terminal-wide chat-term" aria-label="After a restart, the chatbot loads 4 previous messages and answers that the user has a City 500.">
 <div class="cl-window-bar"><span></span><span></span><span></span><em>Terminal</em></div>
 <pre><span class="p">$</span> <span class="c">uv run chatbot.py</span>
 Welcome to PyBot!
 Loaded 4 previous messages.
 Type /exit to quit.
-You:<span class="you"> What is my favorite planet?</span>
-<span class="bot">PyBot:</span> Your favorite planet is Mars.
+You:<span class="you"> Which bike do I have?</span>
+<span class="bot">PyBot:</span> You have a City 500.
 
 You:<span class="you"> /exit</span>
 Goodbye!</pre>
@@ -421,58 +513,9 @@ The model has never "remembered" anything: your program read the conversation fr
 ```
 :::
 
-## Part G (optional): A small knowledge base {#knowledge}
-
-A language model only knows what was in its training data, and what you send it. To let your chatbot answer questions about something that the model doesn't know, such as this course, you can send it extra information with every request. This part is optional.
-
-Create a file `knowledge.txt` in the project folder with a few facts, for example:
-
-```text
-Course: Introduction to Programming with Python
-Institution: Breda University of Applied Sciences
-Programming language: Python
-Number of modules: 7
-Previous programming experience: Not required
-Project: a terminal chatbot, built in seven DataLab iterations
-```
-
-Read the whole file into a string, before the loop, and put it in a message with a third role, `"system"`:
-
-```python
-KNOWLEDGE_FILE = Path("knowledge.txt")
-```
-
-```python
-knowledge = KNOWLEDGE_FILE.read_text(encoding="utf-8")
-
-instructions = "You are a helpful course assistant. Use the information below for questions about the course. If the information is missing, say that you do not know."
-system_message = {
-    "role": "system",
-    "content": instructions + "\n\n" + knowledge
-}
-```
-
-Then put the system message first in every request, but not in the history:
-
-```python
-    messages = [system_message] + history + [user_message]
-```
-
-Ask "How many modules does the course have?" and "Do I need programming experience?". Then ask something that is not in the file.
-
-Three kinds of text now go to the model:
-
-- the **system message**: instructions about how the chatbot should behave, written by you;
-- the **knowledge base**: reference information that the chatbot can use, here inside the system message;
-- the conversation history: what the user and the chatbot said before.
-
-The system message is built again at every start from `knowledge.txt`, and it never goes into `history.json`, so you can change the file without editing old conversations. This is the simplest way to give a model extra knowledge: send all of it every time. Real systems with thousands of documents first search for the few passages that matter for a question, and send only those. That is called retrieval-augmented generation (RAG), and this part is only its first idea.
-
-Everything in `knowledge.txt` is sent to OpenRouter and to the provider of the model, so it leaves your computer. Only put information in it that may be shared, never personal or confidential data.
-
 ## Without OpenRouter {#offline}
 
-If you can't use OpenRouter, because you can't create an account, the free models are unavailable, or you have no internet connection, replace `get_response` with this offline version for the time being. It returns a recorded answer in the same structure as the API, and it still uses `Message`, so Parts D to F work the same:
+If you can't use OpenRouter, because you can't create an account, the free models are unavailable, or you have no internet connection, replace `get_response` with this offline version for the time being. It returns a recorded answer in the same structure as the API, and it still uses `Message`, so Parts D to G work the same:
 
 ```python
 def get_response(messages, api_key):
@@ -493,7 +536,7 @@ Put any text after `OPENROUTER_API_KEY=` in `.env`, such as `offline`, so that t
 
 - Never commit your API key. It stays in `.env`, and `.env` stays in `.gitignore`. If a key ever ends up in a commit or on GitHub, delete the key at [openrouter.ai/settings/keys](https://openrouter.ai/settings/keys) and create a new one: deleting the commit is not enough.
 - Never commit your conversations. `history.json` is in `.gitignore` for that reason.
-- Everything that you type is sent to OpenRouter and to the provider of the model. Don't type personal, confidential or sensitive information.
+- Everything that you type, and everything in `knowledge.txt`, is sent to OpenRouter and to the provider of the model. Don't type personal, confidential or sensitive information, and don't put it in the knowledge base.
 - A language model can give wrong answers with great confidence. Check important facts in other sources.
 - Free models change, and the same question can get a different answer, or no answer when a model is busy.
 
@@ -501,22 +544,23 @@ Put any text after `OPENROUTER_API_KEY=` in `.env`, such as `offline`, so that t
 
 Test your chatbot:
 
-- [ ] it answers questions that you never wrote a rule for;
-- [ ] it understands a follow-up question such as "Why is it red?";
-- [ ] after `/exit` and a restart, it prints how many messages it loaded, and it remembers your made-up preference;
+- [ ] it answers questions about your use case with the information in `knowledge.txt`, and says that it doesn't know when the information isn't there;
+- [ ] it understands a follow-up question such as "How long does it take to charge?";
+- [ ] after `/exit` and a restart, it prints how many messages it loaded, and it remembers what you told it;
+- [ ] without `knowledge.txt`, it prints `No knowledge base found...` and stops;
 - [ ] with a wrong key in `.env`, it prints an error and keeps running, and `history.json` doesn't get the failed question;
 - [ ] without a `.env` file, it prints `No API key found...` and stops;
 - [ ] `git status` doesn't list `.env` or `history.json`.
 
-Then commit and push. `pyproject.toml` and `uv.lock` changed too, because you added packages:
+Then commit and push. Your knowledge base goes into Git too: unlike `.env` and `history.json`, it is part of the project. `pyproject.toml` and `uv.lock` changed too, because you added packages:
 
 ```bash
-git add chatbot.py pyproject.toml uv.lock
-git commit -m "Answer with a language model and save the history"
+git add chatbot.py knowledge.txt pyproject.toml uv.lock
+git commit -m "Answer with a language model, a knowledge base and a saved history"
 git push
 ```
 
-Your chatbot is now a real AI application: it answers questions, understands follow-up questions and keeps the conversation after a restart. The language model writes the answers, but your Python code does everything around it: it reads the user's message, keeps the history, builds the request, checks the response, handles errors and saves the conversation.
+Your chatbot is now a real AI application: it answers questions with your client's information, understands follow-up questions and keeps the conversation after a restart. The language model writes the answers, but your Python code does everything around it: it reads the user's message and the knowledge base, keeps the history, builds the request, checks the response, handles errors and saves the conversation.
 
 ## Next: Build Your Chatbot Application {#next}
 

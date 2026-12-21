@@ -3,7 +3,7 @@
 The open version of the first-year Python course of
 [Applied Data Science & AI](https://ai.buas.nl/) at Breda University of Applied Sciences (BUas).
 It starts at your first line of code and ends with data analysis in NumPy, pandas and Matplotlib.
-Along the way you build your own AI chatbot. No programming experience is needed.
+Along the way you build an AI chatbot for a client. No programming experience is needed.
 
 **Course website:** <https://bredauniversityadsai.github.io/introduction-to-programming-with-python/>
 
@@ -30,10 +30,12 @@ explains how to make a private copy of this repository ("Use this template"), do
 | Extra Practice | [`modules/8_extra_practice/`](modules/8_extra_practice/) | exercises in three levels, with tests |
 
 Each module has a Self-study (the lessons and a Review) and a DataLab iteration (`NN_datalab.qmd`) of the
-project Building Your AI Chatbot: one terminal chatbot that grows from a few `if` statements in Module 1 to an
-application that talks to a language model through OpenRouter (free models), saves and loads its history and
-analyzes it in Module 7. The code of each iteration is in [`assets/chatbot/`](assets/chatbot/): `iteration_N.py`
-and the final `chatbot.py`.
+project Building Your AI Chatbot. The client is a company that wants a chatbot that answers questions with its
+own information; each learner chooses a use case (BUas students: the client of their Block Y1A project). One
+terminal chatbot grows from a few `if` statements in Module 1 to an application that talks to a language model
+through OpenRouter (free models) with a knowledge base (`knowledge.txt`), saves and loads its history and
+analyzes it in Module 7. The worked example is a made-up e-bike shop. The code of each iteration is in
+[`assets/chatbot/`](assets/chatbot/): `iteration_N.py`, the final `chatbot.py` and the example `knowledge.txt`.
 
 ## Building the website
 

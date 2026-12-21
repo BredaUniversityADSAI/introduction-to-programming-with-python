@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" role="img" aria-labelledby="t d">
-  <title id="t">The history of the study assistant in Git</title>
-  <desc id="d">A line of commits from left to right, each with a short message and its author: Add the upload page (Sara), Save notes in the database (Tom), Add search (Lin), Fix upload of large PDFs (Sara), Show the sources of an answer (Tom). A branch called try-other-model leaves the main line after Add search, has two commits by Lin, Use a smaller AI model and Compare answer quality, and joins the main line again at the end.</desc>
+  <title id="t">The history of the company chatbot in Git</title>
+  <desc id="d">A line of commits from left to right, each with a short message and its author: Add the chat window (Sara), Save orders in the database (Tom), Add search (Lin), Read scanned manuals (Sara), Show the sources of an answer (Tom). A branch called try-other-model leaves the main line after Add search, has two commits by Lin, Use a smaller model and Compare the answers, and joins the main line again at the end.</desc>
   <style>
     text { font-family: "Source Sans Pro", "Source Sans 3", "Helvetica Neue", Arial, sans-serif; fill: #1f2937; }
     .m { font-size: 15.5px; font-weight: 700; }
@@ -35,18 +35,18 @@
 
   <!-- messages on main -->
   <text class="m" x="100" y="238" text-anchor="middle">Add the</text>
-  <text class="m" x="100" y="257" text-anchor="middle">upload page</text>
+  <text class="m" x="100" y="257" text-anchor="middle">chat window</text>
   <text class="a" x="100" y="277" text-anchor="middle">Sara</text>
 
-  <text class="m" x="240" y="238" text-anchor="middle">Save notes in</text>
+  <text class="m" x="240" y="238" text-anchor="middle">Save orders in</text>
   <text class="m" x="240" y="257" text-anchor="middle">the database</text>
   <text class="a" x="240" y="277" text-anchor="middle">Tom</text>
 
   <text class="m" x="380" y="238" text-anchor="middle">Add search</text>
   <text class="a" x="380" y="258" text-anchor="middle">Lin</text>
 
-  <text class="m" x="570" y="238" text-anchor="middle">Fix upload of</text>
-  <text class="m" x="570" y="257" text-anchor="middle">large PDFs</text>
+  <text class="m" x="570" y="238" text-anchor="middle">Read scanned</text>
+  <text class="m" x="570" y="257" text-anchor="middle">manuals</text>
   <text class="a" x="570" y="277" text-anchor="middle">Sara</text>
 
   <text class="m" x="760" y="238" text-anchor="middle">Merge</text>
@@ -59,7 +59,7 @@
 
   <!-- messages on the branch -->
   <text class="m" x="500" y="138" text-anchor="middle">Use a smaller</text>
-  <text class="m" x="500" y="157" text-anchor="middle">AI model · <tspan class="a">Lin</tspan></text>
+  <text class="m" x="500" y="157" text-anchor="middle">model · <tspan class="a">Lin</tspan></text>
   <text class="m" x="630" y="138" text-anchor="middle">Compare the</text>
   <text class="m" x="630" y="157" text-anchor="middle">answers · <tspan class="a">Lin</tspan></text>
 </svg>

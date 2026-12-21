@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="t d">
-  <title id="t">The study assistant and its parts</title>
-  <desc id="d">Your team writes and tests the code on their laptops and pushes it to GitHub. From GitHub the code is deployed to a server in a data center that runs Linux. On the server, a web app receives questions, a search part finds the matching passages, a database stores users, notes and questions, and an AI model on a GPU writes the answers. Students use the study assistant over the internet, in their browsers. Orange numbers refer to the sections of the page.</desc>
+  <title id="t">The company chatbot and its parts</title>
+  <desc id="d">Your team writes and tests the code on their laptops and pushes it to GitHub. From GitHub the code is deployed to servers in a data center that run Linux. On the servers, a chat service receives questions, a search part finds the matching passages in manuals and product sheets, a database stores customers, orders and products, and a language model on GPUs writes the answers. Customers use the chatbot over the internet, on the website or in the app. Orange numbers refer to the sections of the page.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0 0 L10 5 L0 10 z" fill="#5b6575"/>
@@ -48,40 +48,40 @@
 
   <!-- Server -->
   <rect class="zone" x="330" y="30" width="390" height="445" rx="14"/>
-  <text class="h" x="352" y="64">Server in a data center</text>
-  <text class="t" x="352" y="88">runs Linux, day and night, in four parts</text>
+  <text class="h" x="352" y="64">Servers in a data center</text>
+  <text class="t" x="352" y="88">run Linux, day and night, in four parts</text>
   <g class="badge"><circle cx="642" cy="58" r="12"/><text x="642" y="62.5">3</text></g>
   <g class="badge"><circle cx="672" cy="58" r="12"/><text x="672" y="62.5">7</text></g>
 
   <!-- Search (top left) -->
   <rect class="box" x="350" y="115" width="165" height="140" rx="10"/>
   <text class="h" x="366" y="147">Search</text>
-  <text class="t" x="366" y="175">finds the passages</text>
-  <text class="t" x="366" y="197">in the notes that</text>
-  <text class="t" x="366" y="219">fit a question</text>
+  <text class="t" x="366" y="175">finds passages in</text>
+  <text class="t" x="366" y="197">manuals and FAQs</text>
+  <text class="t" x="366" y="219">that fit a question</text>
   <g class="badge"><circle cx="503" cy="115" r="12"/><text x="503" y="119.5">11</text></g>
 
   <!-- Web app (top right) -->
   <rect class="box" x="535" y="115" width="165" height="140" rx="10"/>
-  <text class="h" x="551" y="147">Web app</text>
+  <text class="h" x="551" y="147">Chat service</text>
   <text class="t" x="551" y="175">Python code that</text>
-  <text class="t" x="551" y="197">receives questions</text>
-  <text class="t" x="551" y="219">and sends answers</text>
+  <text class="t" x="551" y="197">receives questions,</text>
+  <text class="t" x="551" y="219">calls tools, answers</text>
 
   <!-- AI model (bottom left) -->
   <rect class="box" x="350" y="310" width="165" height="140" rx="10"/>
-  <text class="h" x="366" y="342">AI model</text>
-  <text class="t" x="366" y="370">runs on a GPU and</text>
-  <text class="t" x="366" y="392">writes the answer</text>
-  <text class="t" x="366" y="414">from the passages</text>
+  <text class="h" x="366" y="342" style="font-size:17px">Language model</text>
+  <text class="t" x="366" y="370">runs on own GPUs</text>
+  <text class="t" x="366" y="392">and writes the</text>
+  <text class="t" x="366" y="414">answer, as text</text>
   <g class="badge"><circle cx="503" cy="310" r="12"/><text x="503" y="314.5">2</text></g>
 
   <!-- Database (bottom right) -->
   <rect class="box" x="535" y="310" width="165" height="140" rx="10"/>
   <text class="h" x="551" y="342">Database</text>
-  <text class="t" x="551" y="370">users, uploaded</text>
-  <text class="t" x="551" y="392">notes, questions</text>
-  <text class="t" x="551" y="414">and answers</text>
+  <text class="t" x="551" y="370">customers, orders,</text>
+  <text class="t" x="551" y="392">products and</text>
+  <text class="t" x="551" y="414">conversations</text>
   <g class="badge"><circle cx="688" cy="310" r="12"/><text x="688" y="314.5">6</text></g>
 
   <!-- connections inside the server -->
@@ -97,8 +97,8 @@
 
   <!-- Students -->
   <rect class="box" x="790" y="115" width="150" height="140" rx="12"/>
-  <text class="h" x="806" y="147">Students</text>
-  <text class="t" x="806" y="175">in their browsers:</text>
-  <text class="t" x="806" y="197">upload notes,</text>
+  <text class="h" x="806" y="147">Customers</text>
+  <text class="t" x="806" y="175">on the website</text>
+  <text class="t" x="806" y="197">or in the app</text>
   <text class="t" x="806" y="219">ask questions</text>
 </svg>
