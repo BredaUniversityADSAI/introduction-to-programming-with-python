@@ -10,6 +10,7 @@ resources:
   - ../../images/git/status-and-diff.png
   - ../../images/git/second-commit.png
   - ../../images/git/restore-source.png
+  - ../../images/git/source-control.png
 ---
 
 Before you install anything, here are three situations that every programmer runs into. Choose what you would do in each.
@@ -380,7 +381,40 @@ Click Source Control in the bar on the left of VS Code (the icon with three circ
 | `git commit -m "..."` | type the message, click "Commit" |
 | `git log` | the Graph at the bottom of Source Control |
 
-Change `hello.py` again, save, and make a commit in Source Control this time. Then run `git log --oneline` in the terminal: your new commit is there. Use whichever way you like; the terminal shows more clearly what happens, and Source Control is quicker for every day.
+Try it: change the name in `hello.py` again, for example into `"Alan"`, save, and make a commit in Source Control this time:
+
+```{=html}
+<figure class="cl-annotated git-shot" style="margin: 1.25rem 0 1.5rem;">
+<svg viewBox="0 30 1424 722" role="img" aria-label="VS Code with Source Control open: a commit message typed above the Commit button, and the Graph with three commits, with five numbered arrows" style="display: block; width: 100%; height: auto;">
+  <defs><marker id="git-arrow-6" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47a20"/></marker></defs>
+  <image href="../../images/git/source-control.png" x="0" y="0" width="1424" height="822"/>
+  <line x1="983" y1="233" x2="925" y2="233" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#git-arrow-6)"/>
+  <circle cx="1010" cy="233" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="1010" y="242" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">1</text>
+  <line x1="57" y1="287" x2="76" y2="287" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#git-arrow-6)"/>
+  <circle cx="30" cy="287" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="30" y="296" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">2</text>
+  <line x1="673" y1="225" x2="612" y2="232" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#git-arrow-6)"/>
+  <circle cx="700" cy="222" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="700" y="231" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">3</text>
+  <line x1="673" y1="299" x2="540" y2="293" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#git-arrow-6)"/>
+  <circle cx="700" cy="300" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="700" y="309" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">4</text>
+  <line x1="513" y1="581" x2="470" y2="492" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#git-arrow-6)"/>
+  <circle cx="525" cy="605" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="525" y="614" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">5</text>
+</svg>
+<figcaption>Source Control in VS Code, ready to commit a change.</figcaption>
+</figure>
+```
+
+1. The editor marks the changed line, and the tab shows `M`.
+2. The Source Control icon shows `1`: one changed file. Click it to open Source Control.
+3. Type the commit message in the box at the top, for example "Say hello to Alan".
+4. Click "Commit". If VS Code asks whether to stage all your changes and commit them directly, click "Yes". To stage only some files, click the + next to each file first, as `git add` does.
+5. The Graph shows the history, newest commit on top: the same commits as `git log --oneline`. `main` marks the newest commit.
+
+Then run `git log --oneline` in the terminal: your new commit "Say hello to Alan" is on top. Use whichever way you like; the terminal shows more clearly what happens, and Source Control is quicker for every day.
 
 ::: {.callout-tip}
 ## More about Git
