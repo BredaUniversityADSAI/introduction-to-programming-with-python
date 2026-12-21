@@ -438,10 +438,16 @@ You made `my-first-project` on your computer and then put it on GitHub. Often it
 To **clone** a repository is to download it from GitHub, with its whole history.
 :::
 
-::: {.callout-tip}
-## Working together on GitHub
+::: {.callout-tip #github-skills}
+## Practice with GitHub Skills
 
-Teams use more of GitHub: issues to report problems and plan work, and pull requests to propose a change that a teammate reviews before it is added, as in the code review on [The Landscape](01_landscape.qmd#teamwork). You don't need them in this course. GitHub's free course [Introduction to GitHub](https://github.com/skills/introduction-to-github) lets you try them in less than an hour.
+Teams use more of GitHub: issues to report problems and plan work, and pull requests to propose a change that a teammate reviews before it is added, as in the code review on [The Landscape](01_landscape.qmd#teamwork). GitHub Skills has short, free courses that let you try these and repeat the Git and GitHub of this module. Do these three as part of this module, in this order; you use what they teach in the rest of the course.
+
+1. [Introduction to Git](https://github.com/skills/introduction-to-git): set up Git, make commits, look at the history, compare changes and work with branches, in VS Code in the browser (a GitHub Codespace).
+2. [Introduction to GitHub](https://github.com/skills/introduction-to-github): create a branch, commit a file, open a pull request and merge it.
+3. [Communicate using Markdown](https://github.com/skills/communicate-using-markdown): headings, task lists, code examples and images in Markdown, the format of `README.md`.
+
+Each takes less than an hour. To start one, click "Copy Exercise" on its page, which makes a copy in your account. Wait about 20 seconds and refresh the page of your copy: the instructions appear there, in an issue. GitHub recommends a public copy; it holds only the exercise, none of your own work.
 :::
 
 ## In short {#summary}
@@ -450,6 +456,7 @@ Teams use more of GitHub: issues to report problems and plan work, and pull requ
 - `git push` (or "Sync Changes") sends your commits to GitHub; `git pull` gets commits from GitHub. Only commits travel.
 - `gh auth login` signs you in once on each computer, so that Git can push and pull. To put a local repository on GitHub, you create an empty repository on GitHub, add it with `git remote add origin`, and run `git push -u origin main`. A clone downloads a repository from GitHub.
 - Your course work goes in private repositories.
+- The three GitHub Skills courses (Introduction to Git, Introduction to GitHub, Communicate using Markdown) repeat this module and add branches, pull requests and Markdown.
 
 Next: [Python Environments & Packages](07_python_environments.qmd), where you add a package to `my-first-project`.
 
