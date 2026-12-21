@@ -29,7 +29,7 @@ Work through the Self-study in order:
 3. [The Terminal](03_terminal.qmd): commands, the working directory, paths, hidden files and the PATH. You make the folder `my-first-project`.
 4. [VS Code](04_vs_code.qmd): install VS Code and uv, open your project, and write and run your first script.
 5. [Git](05_git.qmd): install Git, commit, compare versions and go back to an earlier one, in the terminal and in VS Code.
-6. [GitHub](06_github.qmd): create an account, publish your project, push and pull.
+6. [GitHub](06_github.qmd): create an account, sign in with the GitHub CLI, publish your project, push and pull.
 7. [Python Environments & Packages](07_python_environments.qmd): packages, virtual environments, `pyproject.toml`, `uv.lock` and `uv sync`.
 8. [Ways to Run Python](08_ways_to_run_python.qmd): Python in the terminal, a script and a notebook in VS Code, and how they differ.
 9. [Set Up Your Course](09_set_up_your_course.qmd): make your own copy of the course, clone it, build its environment and run a notebook.

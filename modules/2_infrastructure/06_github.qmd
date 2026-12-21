@@ -27,7 +27,7 @@ You want to work on a project together with others. What is the best way to shar
 - Use a Git hosting platform such as GitHub. [Right. Everyone works with the same repository: each person pushes their commits to it and pulls the commits of the others, and the history shows who changed what, when and why.]{.feedback}
 :::
 
-The history of `my-first-project` is now in Git, but only on your computer. If your laptop breaks, the project and its history are gone, and you can't work on it from another computer or with someone else. **GitHub** solves this: it is a website that stores Git repositories online, a Git hosting platform. GitLab and Bitbucket are similar platforms; this course uses GitHub, the most widely used one. On this page you make a GitHub account, put your project on GitHub, and send changes in both directions. This page takes about 20 minutes.
+The history of `my-first-project` is now in Git, but only on your computer. If your laptop breaks, the project and its history are gone, and you can't work on it from another computer or with someone else. **GitHub** solves this: it is a website that stores Git repositories online, a Git hosting platform. GitLab and Bitbucket are similar platforms; this course uses GitHub, the most widely used one. On this page you make a GitHub account, sign in to it from your computer, put your project on GitHub, and send changes in both directions. This page takes about 30 minutes.
 
 ::: {.column-margin}
 **GitHub** is a website that stores Git repositories online. Git runs on your computer; GitHub is a service on the internet.
@@ -75,15 +75,107 @@ If you already have a GitHub account, you can use it: change its username to thi
 Sign up at [github.com](https://github.com/signup), with the email address that you gave Git on the [previous page](05_git.qmd#install-git). If you already have an account, you can use it.
 :::
 
-## 3. Publish your project {#publish}
+## 3. Sign in from your computer {#sign-in}
 
-1. In VS Code, with `my-first-project` open, click Source Control in the bar on the left, then "Publish Branch".
-2. The first time, VS Code asks to sign in to GitHub: click "Allow", sign in in your browser, allow VS Code access, and go back to VS Code. You never type your GitHub password into the terminal; VS Code handles the sign-in for Git.
-3. Choose "Publish to GitHub private repository". The name is the folder name, `my-first-project`.
+Before Git can send your commits to GitHub, GitHub needs to know that they come from you. Git can't sign in with your GitHub password: GitHub doesn't accept passwords from Git. The **GitHub CLI** solves this. It is GitHub's own command-line tool, `gh`: it signs you in once, through your browser, and sets up Git to use that sign-in for every push, pull and clone. You do this once on each computer.
 
-VS Code creates the repository on GitHub and pushes your commits to it. Open `github.com/<your-username>/my-first-project` in your browser: you see `hello.py`, and under the commits link (the clock icon) the commits you made on the Git page, with your messages.
+::: {.column-margin}
+The **GitHub CLI** (`gh`) is GitHub's command-line tool. `gh auth login` signs you in, so that Git can push to and pull from GitHub.
+:::
 
-## 4. Push {#push}
+First check whether the GitHub CLI is installed:
+
+```bash
+gh --version
+```
+
+If you see a version number, such as `gh version 2.108.0`, go on below the tabs. If the terminal says that `gh` is not found or not recognized, install it:
+
+::: {.panel-tabset group="os"}
+
+### <i class="bi bi-windows" aria-hidden="true"></i> Windows
+
+In PowerShell:
+
+```powershell
+winget install --id GitHub.cli
+```
+
+### <i class="bi bi-apple" aria-hidden="true"></i> macOS
+
+On [cli.github.com](https://cli.github.com/), click "Download for Mac" and open the downloaded installer (a `.pkg` file). If you use Homebrew, `brew install gh` works too.
+
+### <i class="bi bi-ubuntu" aria-hidden="true"></i> Linux
+
+On Fedora, `sudo dnf install gh`. On Ubuntu and Debian, follow the [instructions of the GitHub CLI](https://github.com/cli/cli/blob/trunk/docs/install_linux.md), which add GitHub's package source and install `gh`.
+
+:::
+
+Close the terminal, open a new one and check with `gh --version` that `gh` works. Then sign in:
+
+```bash
+gh auth login
+```
+
+`gh` asks four questions. Choose an answer with the arrow keys and press Enter:
+
+1. "Where do you use GitHub?": GitHub.com.
+2. "What is your preferred protocol for Git operations on this host?": HTTPS.
+3. "Authenticate Git with your GitHub credentials?": Yes. This is the step that lets Git push and pull with your sign-in.
+4. "How would you like to authenticate GitHub CLI?": Login with a web browser.
+
+`gh` shows a one-time code of eight characters, such as `A1B2-C3D4`. Press Enter: your browser opens GitHub. Sign in with the account of section 2 if it asks, type the code, and click "Authorize". Back in the terminal, `gh` says `Logged in as` followed by your username. Check it at any time with:
+
+```bash
+gh auth status
+```
+
+```{.py-expected}
+github.com
+  ✓ Logged in to github.com account <your-username> (keyring)
+  - Active account: true
+  - Git operations protocol: https
+```
+
+If it shows another account than the one you made in section 2, run `gh auth login` again and sign in with the right one.
+
+## 4. Publish your project {#publish}
+
+Your project has commits on your computer. To put it on GitHub, you make an empty repository on GitHub, tell Git where it is, and push your commits to it.
+
+1. Go to [github.com/new](https://github.com/new). Type the name `my-first-project`, choose "Private", and leave everything else as it is: don't add a README, a `.gitignore` or a license. The repository must be empty, because its contents come from your computer. Click "Create repository".
+2. GitHub shows the address of the new repository, such as `https://github.com/<your-username>/my-first-project.git`. In the VS Code terminal, in `my-first-project`, add it as the remote with the name `origin`, the usual name for the copy on GitHub:
+
+   ```bash
+   git remote add origin https://github.com/<your-username>/my-first-project.git
+   git remote -v
+   ```
+
+   Use your own username. `git remote -v` shows the address twice, once for fetch (getting commits) and once for push.
+
+3. Push your commits:
+
+   ```bash
+   git push -u origin main
+   ```
+
+   ```{.py-expected}
+   To https://github.com/<your-username>/my-first-project.git
+    * [new branch]      main -> main
+   branch 'main' set up to track 'origin/main'.
+   ```
+
+   `-u origin main` tells Git that your branch `main` belongs with `main` on `origin`. You give it only this first time: from now on, `git push` and `git pull` are enough. If `git status` says `On branch master`, first run `git branch -M main`, which renames the branch to `main`.
+
+Reload the page of the repository on GitHub: you see `hello.py`, and under the commits link (the clock icon) the commits you made on the Git page, with your messages.
+
+If the push fails:
+
+- "Repository not found": check the address with `git remote -v`, and check with `gh auth status` that you are signed in with the account that owns the repository. To correct the address, run `git remote set-url origin` followed by the right address.
+- "Updates were rejected": the repository on GitHub is not empty, for example because a README was added when it was created. Delete it on GitHub ("Settings", at the bottom "Delete this repository") and create it again, empty.
+- "Password authentication is not supported": Git isn't using your GitHub sign-in. Run `gh auth login` again and answer Yes to "Authenticate Git with your GitHub credentials?".
+
+## 5. Push {#push}
 
 Change `hello.py` in VS Code, save it and commit it, in the terminal or in Source Control. The commit is only in your local repository. Send it to GitHub:
 
@@ -93,7 +185,7 @@ git push
 
 In Source Control, "Sync Changes" does the same. Reload the page on GitHub: your change is there.
 
-## 5. Pull {#pull}
+## 6. Pull {#pull}
 
 Now the other direction. A change can also come to GitHub from somewhere else: from a teammate, from another computer of yours, or from GitHub itself.
 
@@ -111,7 +203,7 @@ Now the other direction. A change can also come to GitHub from somewhere else: f
 A **README** introduces a project. GitHub shows it on the page of the repository.
 :::
 
-## 6. Clone {#clone}
+## 7. Clone {#clone}
 
 You made `my-first-project` on your computer and then put it on GitHub. Often it goes the other way: the repository already exists on GitHub, and you download it with its whole history. That is a **clone**. On [Set Up Your Course](09_set_up_your_course.qmd) you clone your own copy of this course.
 
@@ -129,7 +221,7 @@ Teams use more of GitHub: issues to report problems and plan work, and pull requ
 
 - GitHub stores Git repositories online. Your project folder is the local repository; the copy on GitHub is the remote.
 - `git push` (or "Sync Changes") sends your commits to GitHub; `git pull` gets commits from GitHub. Only commits travel.
-- "Publish Branch" in VS Code puts a local repository on GitHub; a clone downloads a repository from GitHub.
+- `gh auth login` signs you in once on each computer, so that Git can push and pull. To put a local repository on GitHub, you create an empty repository on GitHub, add it with `git remote add origin`, and run `git push -u origin main`. A clone downloads a repository from GitHub.
 - Your course work goes in private repositories.
 
 Next: [Python Environments & Packages](07_python_environments.qmd), where you add a package to `my-first-project`.

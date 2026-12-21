@@ -29,7 +29,7 @@ If the link doesn't fill in the form, open the [course repository](https://githu
 In VS Code:
 
 1. Open the Command Palette ("View" > "Command Palette…"), type `Git: Clone` and press Enter.
-2. Choose "Clone from GitHub", then `<your-username>/introduction-to-programming-with-python` from the list. You signed in to GitHub in VS Code on [GitHub](06_github.qmd#publish); if VS Code asks again, click "Allow" and sign in in your browser.
+2. Choose "Clone from GitHub", then `<your-username>/introduction-to-programming-with-python` from the list. To show your repositories, VS Code asks to sign in to GitHub the first time: click "Allow" and sign in in your browser, with the same account as on [GitHub](06_github.qmd#sign-in).
 3. VS Code asks for a folder. Choose the folder in which you want to keep the course, for example your home folder, next to `my-first-project`. When VS Code asks whether to open the repository, click "Open".
 4. If VS Code asks whether you trust the authors of the files in this folder, click "Yes, I trust the authors".
 5. VS Code offers to install the extensions the course recommends, in a message at the bottom right: Python and Jupyter, which run the notebooks. Click "Install". If you don't see the message, open "View" > "Extensions", search for Python and for Jupyter (both by Microsoft) and install them.

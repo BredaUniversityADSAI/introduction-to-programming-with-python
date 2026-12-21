@@ -148,7 +148,14 @@ git commit -m "Rule-based chatbot from Iteration 1"
 
 ## 7. Publish it on GitHub {#publish}
 
-Put your repository on GitHub as on [GitHub](06_github.qmd#publish): in the Source Control view of VS Code, click "Publish Branch" and choose a private repository named `my-ai-chatbot`. Open the repository on GitHub and check that you see `chatbot.py`, `.gitignore`, `pyproject.toml` and `uv.lock`, and no `.venv` folder.
+Put your repository on GitHub as on [GitHub](06_github.qmd#publish): create an empty private repository named `my-ai-chatbot` at [github.com/new](https://github.com/new), without a README, and push your commits to it:
+
+```bash
+git remote add origin https://github.com/<your-username>/my-ai-chatbot.git
+git push -u origin main
+```
+
+Open the repository on GitHub and check that you see `chatbot.py`, `.gitignore`, `pyproject.toml` and `uv.lock`, and no `.venv` folder.
 
 ## Checkpoint {#checkpoint}
 
