@@ -4,6 +4,9 @@ title: "Computer Literacy"
 aliases:
   - /computer-literacy.html
   - 01_computer_literacy.html
+# The photo in the annotated figure is used inside raw HTML, so Quarto doesn't find it by itself.
+resources:
+  - ../../images/computer-literacy/rtx3090-board.jpg
 ---
 
 In Module 1 you wrote your first programs. [The Landscape](01_landscape.qmd) gave you an overview of what building software involves besides Python; this page goes deeper into the first areas on that map: the hardware, the operating system and the network. It explains what happens inside the computer that runs your programs, and the words you need for the rest of the course: on [The Terminal](03_terminal.qmd) you move through files and folders with typed commands, and in Module 5 your programs read files and get data from the internet. You don't need to remember everything at once; come back to this page when you need it.
@@ -22,7 +25,7 @@ A computer has physical parts, the **hardware**, and programs that run on them, 
 
 ![A CPU, seen from the top. The chip itself is under the metal cover. Photo: [4300streetcar](https://commons.wikimedia.org/wiki/File:AMD_Ryzen_9_9950X.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via Wikimedia Commons.](../../images/computer-literacy/cpu.jpg){width="40%" fig-alt="A square computer processor with a metal cover, seen from above."}
 
-The **CPU** (central processing unit, or processor) carries out the instructions of a program, one small step after another: add two numbers, compare two numbers, copy a value from one place to another. It does billions of these steps per second. Its speed is given in gigahertz (GHz): 3 GHz means three billion steps per second. Most CPUs today contain several **cores**, independent processors on one chip that can work on different tasks at the same time.
+The **CPU** (central processing unit, or processor) carries out the instructions of a program, one small step after another: add two numbers, compare two numbers, copy a value from one place to another. It does billions of these steps per second. Its speed is given in gigahertz (GHz): 3 GHz means three billion steps per second. Most CPUs today contain several **cores**, independent processors on one chip that can work on different tasks at the same time. Inside, a CPU consists of billions of tiny electric switches; section [Bits and logic gates](#gates) below shows how switches can calculate.
 
 ::: {.column-margin}
 The **CPU** carries out the instructions of programs. A CPU with several **cores** can work on several tasks at once.
@@ -79,6 +82,14 @@ Colab shows how much RAM and disk space its computer has: hover over the RAM and
 
 RAM and storage work together. When you open a file, the computer copies it from storage into RAM, where programs can work with it. When you save a file, it copies the data from RAM back to storage. Work you haven't saved exists only in RAM, which is why it is lost when a program crashes. In Module 5 your programs read and save files themselves.
 
+::: {.quiz .quiz-check data-answer="2"}
+You type a long text in a program, and the program crashes before you save it. Why is the text lost?
+
+- The storage was full. [A full disk stops you from saving, but the text was never saved: it was only in RAM.]{.feedback}
+- The text was only in RAM, which is cleared when the program stops. [Right. Only saving copies the text from RAM to storage, where it stays.]{.feedback}
+- The CPU was too slow to keep the text. [The CPU carries out instructions; it doesn't keep your text. RAM holds it while the program runs.]{.feedback}
+:::
+
 ### The GPU {#gpu}
 
 ![A graphics card for a desktop computer. The GPU is under the fans that keep it cool. Photo: [TheStriker](https://commons.wikimedia.org/wiki/File:MSI_GeForce_RTX_3070_VENTUS_3X_OC.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via Wikimedia Commons.](../../images/computer-literacy/gpu.jpg){width="70%" fig-alt="A long graphics card with three fans."}
@@ -89,7 +100,103 @@ A **GPU** (graphics processing unit) has thousands of small cores that do the sa
 A **GPU** does many simple calculations at the same time. It is used for graphics and for training AI models.
 :::
 
+Remove the fans and the cooler of a graphics card, and you see its board. This is the board of an NVIDIA GeForce RTX 3090, a graphics card for games from 2020, which is also used to train AI models:
+
+```{=html}
+<figure class="cl-annotated">
+<svg viewBox="0 0 1420 830" role="img" aria-labelledby="gpu-board-title gpu-board-desc">
+  <title id="gpu-board-title">The board of an NVIDIA GeForce RTX 3090, with its main parts labeled</title>
+  <desc id="gpu-board-desc">A black circuit board seen from the front. In the middle is the GPU chip, surrounded by memory chips. To the left and right of them are columns of power delivery parts. At the top right are the power connectors, at the left edge the display outputs, and at the bottom edge the gold contacts of the PCIe connector.</desc>
+  <image href="../../images/computer-literacy/rtx3090-board.jpg" x="160" y="130" width="1180" height="565"/>
+  <line class="cl-ann-halo" x1="348" y1="84" x2="348" y2="232"/>
+  <line class="cl-ann-line" x1="348" y1="84" x2="348" y2="232"/>
+  <circle class="cl-ann-dot" cx="348" cy="232" r="9"/>
+  <line class="cl-ann-halo" x1="605" y1="84" x2="605" y2="262"/>
+  <line class="cl-ann-line" x1="605" y1="84" x2="605" y2="262"/>
+  <circle class="cl-ann-dot" cx="605" cy="262" r="9"/>
+  <line class="cl-ann-halo" x1="1200" y1="84" x2="1200" y2="175"/>
+  <line class="cl-ann-line" x1="1200" y1="84" x2="1200" y2="175"/>
+  <circle class="cl-ann-dot" cx="1200" cy="175" r="9"/>
+  <line class="cl-ann-halo" x1="925" y1="435" x2="668" y2="435"/>
+  <line class="cl-ann-line" x1="925" y1="435" x2="668" y2="435"/>
+  <circle class="cl-ann-dot" cx="668" cy="435" r="9"/>
+  <line class="cl-ann-halo" x1="200" y1="761" x2="200" y2="590"/>
+  <line class="cl-ann-line" x1="200" y1="761" x2="200" y2="590"/>
+  <circle class="cl-ann-dot" cx="200" cy="590" r="9"/>
+  <line class="cl-ann-halo" x1="600" y1="761" x2="600" y2="670"/>
+  <line class="cl-ann-line" x1="600" y1="761" x2="600" y2="670"/>
+  <circle class="cl-ann-dot" cx="600" cy="670" r="9"/>
+  <rect class="cl-ann-box" x="223" y="36" width="250" height="48" rx="10"/>
+  <text class="cl-ann-text" x="348" y="70" text-anchor="middle">Power delivery</text>
+  <rect class="cl-ann-box" x="490" y="36" width="230" height="48" rx="10"/>
+  <text class="cl-ann-text" x="605" y="70" text-anchor="middle">Memory chips</text>
+  <rect class="cl-ann-box" x="1060" y="36" width="280" height="48" rx="10"/>
+  <text class="cl-ann-text" x="1200" y="70" text-anchor="middle">Power connectors</text>
+  <rect class="cl-ann-box" x="925" y="411" width="170" height="48" rx="10"/>
+  <text class="cl-ann-text" x="1010" y="445" text-anchor="middle">GPU chip</text>
+  <rect class="cl-ann-box" x="75" y="761" width="250" height="48" rx="10"/>
+  <text class="cl-ann-text" x="200" y="795" text-anchor="middle">Display outputs</text>
+  <rect class="cl-ann-box" x="475" y="761" width="250" height="48" rx="10"/>
+  <text class="cl-ann-text" x="600" y="795" text-anchor="middle">PCIe connector</text>
+</svg>
+<figcaption>The board of an NVIDIA GeForce RTX 3090, a graphics card from 2020, with the cooler removed. Photo: <a href="https://commons.wikimedia.org/wiki/File:Tests_und_Benchmarks_der_GALAX_RTX_3090_Gamer_OC_(%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan)_16.png">极客湾Geekerwan</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, via Wikimedia Commons; cropped, labels added.</figcaption>
+</figure>
+```
+
+- The GPU chip is the processor of the card. The chip of the RTX 3090 has 10,496 small cores, which NVIDIA calls CUDA cores. A laptop CPU has 4 to 16.
+- The memory chips are the card's own fast memory, the VRAM: 24 chips of 1 GB, 12 on this side of the board and 12 on the back. An AI model has to fit in this memory while the GPU works with it.
+- The power delivery turns the 12 volts from the power supply into the much lower voltage that the chips need.
+- Through the power connectors, the card takes up to 350 watts.
+- The PCIe connector plugs into the motherboard, the board that connects the CPU, the RAM, the storage and the graphics card.
+- The display outputs connect the screens.
+
 You don't need a GPU for this course: everything runs on the CPU. Colab can lend you a GPU when you need one later ("Runtime" > "Change runtime type").
+
+::: {.py-fact}
+![Jensen Huang in 2026. Photo: [Anders Eidesvik](https://commons.wikimedia.org/wiki/File:Jensen_huang_stanford_2026-04-30_010_(cropped_3).jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via Wikimedia Commons.](../../images/computer-literacy/jensen-huang.jpg){fig-alt="Portrait of Jensen Huang in a black leather jacket."}
+
+::: {.py-fact-text}
+[Did you know?]{.py-fact-label}
+
+[NVIDIA](https://www.nvidia.com/en-us/about-nvidia/corporate-timeline/) was founded in 1993 by Jensen Huang, Chris Malachowsky and Curtis Priem, who planned the company in a Denny's restaurant in San Jose, California. Huang, born in Taipei in 1963, became its CEO. NVIDIA made graphics chips for games, and in 1999 it presented the GeForce 256 as "the world's first GPU".
+
+The calculations that draw a game, the same simple step on millions of numbers at once, are also what neural networks need. In 2006 NVIDIA announced CUDA, a platform with which programmers can use the GPU for any calculation, not only graphics. In 2012 a neural network called [AlexNet](https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf) was trained in five to six days on two GTX 580 cards for gamers, and won the ImageNet competition for recognizing objects in photos with a large lead. Today, libraries such as PyTorch use CUDA to train and run AI models on NVIDIA GPUs.
+:::
+:::
+
+::: {.quiz .quiz-check data-answer="1"}
+Why are GPUs used to train AI models?
+
+- An AI model needs the same simple calculation on very many numbers, and a GPU does many of them at the same time. [Right. A CPU has a few powerful cores; a GPU has thousands of small ones, such as the 10,496 CUDA cores of the RTX 3090.]{.feedback}
+- A GPU has more storage than a CPU. [A GPU has its own memory, the VRAM, but no storage. What matters is that it calculates on many numbers at once.]{.feedback}
+- AI models only run on graphics cards for games. [AI models also run on CPUs, only much slower. Data centers use GPUs made for AI, without display outputs.]{.feedback}
+:::
+
+### From sand to chip {#chips}
+
+Every CPU, GPU and memory chip is made of silicon, the element that, together with oxygen, makes up most sand. Silicon is a **semiconductor**: a material that conducts electricity only under certain conditions, which makes it possible to build transistors from it. On its way to your computer, a chip passes through several companies, most of them specialized in one step:
+
+::: {.column-margin}
+A **semiconductor**, such as silicon, conducts electricity only under certain conditions. Chips are made of it.
+:::
+
+<ol class="cl-chain" aria-label="The way of a chip from sand to your computer">
+<li><strong>Silicon</strong><span>Purified from quartz sand to 99.9999999% pure, grown into one large crystal and sliced into thin disks, wafers.</span></li>
+<li><strong>Design</strong><span>NVIDIA, Apple and AMD design chips, but they don't make them: they are fabless.</span></li>
+<li><strong>Machines</strong><span>ASML in Veldhoven, the Netherlands, is the only maker of EUV machines, which print the finest patterns of a chip with extreme ultraviolet light.</span></li>
+<li><strong>Manufacturing</strong><span>TSMC in Taiwan makes chips for NVIDIA, Apple and many others in its factories, called fabs, with machines of ASML.</span></li>
+<li><strong>Your computer</strong><span>The chips go on boards, such as the graphics card above, in laptops, phones and data centers.</span></li>
+</ol>
+
+A chip is made in hundreds of steps. In an EUV machine, which [costs up to about 200 million dollars](https://en.wikipedia.org/wiki/ASML_Holding), extremely precise mirrors guide the light that prints patterns a few tens of nanometers wide: thousands of times thinner than a hair. [TSMC](https://en.wikipedia.org/wiki/TSMC) makes about 70 percent of the chips that are made to order for other companies, including the data-center GPUs of NVIDIA. The RTX 3090 above is an exception: Samsung made its chip.
+
+::: {.quiz .quiz-check data-answer="2"}
+NVIDIA designed the chip of a new data-center GPU. Which company makes the machines that print its finest patterns?
+
+- TSMC [TSMC makes the chips in its fabs, but it buys the EUV machines that print the finest patterns.]{.feedback}
+- ASML [Right. ASML, in Veldhoven in the Netherlands, is the only company that makes EUV machines.]{.feedback}
+- NVIDIA [NVIDIA designs chips, but it is fabless: it doesn't make the chips or the machines.]{.feedback}
+:::
 
 ### Bytes, megabytes, gigabytes {#units}
 
@@ -107,6 +214,29 @@ A **bit** is a 0 or a 1. A **byte** is 8 bits.
 | terabyte (TB) | 1,000,000,000,000 | the storage of a large laptop |
 
 Sometimes a kilobyte is 1,024 bytes instead of 1,000, so the numbers can differ slightly between programs. Internet speeds are given in bits per second, not bytes: a connection of 100 megabits per second downloads about 12.5 megabytes per second.
+
+### Bits and logic gates {#gates}
+
+Inside a chip, a bit is an electric signal: current on means 1, current off means 0. The signals are switched by **transistors**, electric switches so small that one chip holds billions of them. A few transistors together form a **logic gate**: a small circuit with one or two inputs and one output, which follows a fixed rule. An AND gate, for example, outputs 1 only if both of its inputs are 1.
+
+::: {.column-margin}
+A **transistor** is a tiny electric switch. A **logic gate** combines a few transistors into a circuit that follows a rule, such as AND or OR.
+:::
+
+Gates can calculate. Two of them together add two bits, as the half adder below shows. Try all four combinations of the switches:
+
+::: {.gates-demo}
+:::
+
+With 1 + 1, the result is `10`: the number two in binary, the number system with only the digits 0 and 1. Chain enough adders, with a few more gates for the carries, and the circuit adds numbers of 64 bits at once. A CPU is built from circuits like this one, and so is every calculation that your Python code asks for.
+
+::: {.quiz .quiz-check data-answer="3"}
+Both switches, A and B, are on. Which output gates are on?
+
+- Only XOR. [XOR is 1 when exactly one input is 1. With two 1s, it gives 0.]{.feedback}
+- All four. [NOT A gives the opposite of A, so with A = 1 it gives 0. XOR gives 0 too.]{.feedback}
+- AND and OR. [Right. AND needs both inputs to be 1, OR at least one. XOR and NOT A give 0, so the half adder shows carry 1, sum 0: `10`, which is 2.]{.feedback}
+:::
 
 ### What does your computer have? {#your-computer}
 
@@ -134,7 +264,24 @@ The **operating system** is the software that manages the hardware and runs all 
 The **operating system** (Windows, macOS, Linux) manages the hardware and runs the other programs.
 :::
 
-Python is also a program. When you run your code, the Python **interpreter** reads it line by line and asks the operating system and the CPU to do the work. Python runs on Windows, macOS and Linux, and most Python code works the same on all three. The differences you meet in this course are in file paths, explained below, and in terminal commands, explained on [The Terminal](03_terminal.qmd).
+Python is also a program. When you run your code, the Python **interpreter** translates it into simple instructions and carries them out, and it asks the operating system and the CPU to do the work. Python runs on Windows, macOS and Linux, and most Python code works the same on all three. The differences you meet in this course are in file paths, explained below, and in terminal commands, explained on [The Terminal](03_terminal.qmd).
+
+### What happens when you run Python code {#under-the-hood}
+
+Running three lines of Python looks like one step. Under the hood, the interpreter goes through several stages before you see the output. Click through them with this example:
+
+::: {.hood-demo}
+:::
+
+You don't need to know these stages to write Python. Two of them explain things that you meet in this course: a SyntaxError comes from the parser, before any of your lines run, and the folder `__pycache__` that appears in Module 6 holds bytecode.
+
+::: {.quiz .quiz-check data-answer="1"}
+Lines 1 and 2 of a cell are correct, but line 3 misses a closing parenthesis. What happens when you run the cell?
+
+- Nothing runs: Python reports a SyntaxError. [Right. The parser checks the whole cell first. Because the grammar is wrong, Python never gets to the bytecode, so lines 1 and 2 don't run either.]{.feedback}
+- Lines 1 and 2 run, and then Python reports an error. [That happens with errors that only show up while running, such as a NameError. A missing parenthesis is found by the parser, before anything runs.]{.feedback}
+- Python adds the parenthesis and runs all three lines. [Python never guesses what you meant. It stops with a SyntaxError.]{.feedback}
+:::
 
 ## 3. Files and folders {#files}
 
@@ -183,6 +330,14 @@ macOS uses forward slashes (`/`) and has no drive letters: there is one tree, wh
 :::
 
 Python accepts forward slashes on all operating systems, so the course uses them in code. Paths such as `/Users/ada/Documents/notes.txt` are **absolute**: they start at the top of the tree. [The Terminal](03_terminal.qmd#working-directory) explains relative paths, which start at the folder you work in.
+
+::: {.quiz .quiz-check data-answer="2"}
+Ada's file `notes.txt` is in her Documents folder on a Mac. Which is its absolute path?
+
+- `Documents/notes.txt` [This path doesn't start at the top of the tree, so it is not absolute: it only works from Ada's home folder.]{.feedback}
+- `/Users/ada/Documents/notes.txt` [Right. It starts at `/`, the top of the tree, and passes every folder on the way.]{.feedback}
+- `C:\Users\ada\Documents\notes.txt` [This is how the path looks on Windows. A Mac has no drive letters.]{.feedback}
+:::
 
 ### File names and extensions {#extensions}
 
@@ -251,11 +406,24 @@ An **API** lets programs request data from a server.
 
 In Module 5 you write Python code that sends such requests and uses the data in the response.
 
+::: {.quiz .quiz-check data-answer="3"}
+You run a cell in Colab. Where does your code run?
+
+- In your browser, on your own computer. [Your browser only shows the notebook. It sends the code to Google and shows the output that comes back.]{.feedback}
+- On your computer's CPU, after the browser downloads Python. [Colab doesn't install Python on your computer. That is why it works on any computer with a browser.]{.feedback}
+- On a server of Google, which sends the output back to your browser. [Right. Your browser is the client: it sends a request with your code, and the server sends back a response with the output.]{.feedback}
+:::
+
 ## In short {#summary}
 
-- The CPU runs your code; RAM holds your variables while the program runs; storage keeps your files; a GPU does many calculations at once.
-- The operating system manages the hardware; Python is a program that runs on it.
+- The CPU runs your code; RAM holds your variables while the program runs; storage keeps your files; a GPU does many calculations at once, which is why AI models are trained on GPUs.
+- Chips are made of silicon and consist of billions of transistors, combined into logic gates that calculate with bits.
+- The operating system manages the hardware; Python is a program that runs on it. The interpreter turns your code into tokens, a tree and bytecode, and then runs the bytecode.
 - Files are kept in a tree of folders; a path is the address of a file.
 - On the internet, clients send requests to servers; an API is a server that answers programs.
 
 Next: [The Terminal](03_terminal.qmd).
+
+<script src="../../assets/quiz.js"></script>
+<script src="../../assets/logic-gates-demo.js"></script>
+<script src="../../assets/under-the-hood-demo.js"></script>

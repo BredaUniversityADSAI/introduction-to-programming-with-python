@@ -4238,3 +4238,506 @@ body.quarto-dark .py-module .py-dl {
   border-top-color: #2a3744;
   color: #6cb4ee;
 }
+
+/* ---------------------------------------------------------------
+   Under the hood: what happens when you run Python code
+   (assets/under-the-hood-demo.js, Computer Literacy). The script adds
+   .fit-demo, so the card and button styles above apply.
+   --------------------------------------------------------------- */
+
+.hood-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem 1.1rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 720px) {
+  .hood-flow {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.hood-flow li {
+  position: relative;
+}
+
+.hood-flow li:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  right: -0.95rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--fit-muted);
+  font-size: 0.85rem;
+}
+
+.hood-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  width: 100%;
+  padding: 0.45rem 0.3rem;
+  border: 1px solid var(--fit-border);
+  border-radius: 12px;
+  background: var(--fit-card);
+  color: var(--fit-ink);
+  font-size: 0.8rem;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.hood-num {
+  display: inline-grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: var(--fit-track);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.hood-chip.is-done .hood-num {
+  background: var(--fit-good-soft);
+  color: var(--fit-good);
+}
+
+.hood-chip.is-current {
+  border-color: var(--fit-model);
+  font-weight: 600;
+}
+
+.hood-chip.is-current .hood-num {
+  background: var(--fit-model);
+  color: #fff;
+}
+
+.hood-title {
+  margin: 0.5rem 0 0.35rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.hood-text {
+  margin: 0 0 0.75rem;
+}
+
+.hood-pre {
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  background: var(--fit-grid);
+  font-size: 0.85rem;
+}
+
+.hood-pre code {
+  background: none;
+  color: var(--fit-ink);
+}
+
+.hood-tokens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.hood-token {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid var(--fit-border);
+  border-radius: 8px;
+}
+
+.hood-token code {
+  background: none;
+  color: var(--fit-ink);
+  font-weight: 600;
+}
+
+.hood-token small {
+  color: var(--fit-muted);
+  font-size: 0.65rem;
+  letter-spacing: 0.04em;
+}
+
+.hood-token-name { border-color: var(--fit-point); }
+.hood-token-op { border-color: var(--fit-model); }
+.hood-token-number { border-color: var(--fit-good); }
+
+.hood-scroll {
+  overflow-x: auto;
+}
+
+.hood-bytecode {
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.hood-bytecode td {
+  padding: 0.1rem 0.7rem 0.1rem 0;
+  border: none;
+  white-space: nowrap;
+}
+
+.hood-bytecode code {
+  background: none;
+  color: var(--fit-ink);
+}
+
+.hood-line {
+  color: var(--fit-muted);
+  font-size: 0.75rem;
+}
+
+.hood-bytecode tr.is-done code {
+  color: var(--fit-muted);
+}
+
+.hood-bytecode tr.is-current td {
+  background: rgba(244, 122, 32, 0.14);
+}
+
+.hood-machine-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+@media (min-width: 720px) {
+  .hood-machine-grid {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+}
+
+.hood-memory {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.hood-output-label {
+  margin-top: 0.35rem;
+  color: var(--fit-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.hood-stack,
+.hood-names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  min-height: 2rem;
+  align-items: center;
+}
+
+.hood-cell {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--fit-point);
+  border-radius: 6px;
+  font-family: var(--bs-font-monospace, monospace);
+  font-size: 0.85rem;
+}
+
+.hood-cell code {
+  background: none;
+  color: var(--fit-point);
+}
+
+.hood-cell-out {
+  border-color: var(--fit-good);
+}
+
+.hood-empty {
+  color: var(--fit-muted);
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
+.hood-explain {
+  min-height: 2.6rem;
+  margin: 0.75rem 0 0.5rem;
+}
+
+.hood-output .hood-pre {
+  max-width: 12rem;
+}
+
+/* ---------------------------------------------------------------
+   Logic gates (assets/logic-gates-demo.js, Computer Literacy)
+   --------------------------------------------------------------- */
+
+.gates-demo {
+  --gates-off: #c3ccd7;
+  --gates-on: #f47a20;
+  --gates-lamp-off: #eef1f5;
+}
+
+body.quarto-dark .gates-demo {
+  --gates-off: #3a4856;
+  --gates-on: #f7913f;
+  --gates-lamp-off: #1f2a35;
+}
+
+.gates-hint {
+  margin: 0 0 0.75rem;
+  color: var(--fit-muted);
+  font-size: 0.9rem;
+}
+
+.gates-switches {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.gates-switch {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  column-gap: 0.6rem;
+  padding: 0.45rem 0.9rem;
+  border: 2px solid var(--gates-off);
+  border-radius: 12px;
+  background: var(--fit-card);
+  color: var(--fit-ink);
+  cursor: pointer;
+}
+
+.gates-switch.is-on {
+  border-color: var(--gates-on);
+}
+
+.gates-switch-label {
+  font-weight: 700;
+}
+
+.gates-switch-value {
+  font-family: var(--bs-font-monospace, monospace);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.gates-switch.is-on .gates-switch-value {
+  color: var(--gates-on);
+}
+
+.gates-switch small {
+  grid-column: 1 / -1;
+  color: var(--fit-muted);
+  font-size: 0.7rem;
+}
+
+.gates-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 0.75rem;
+}
+
+.gates-card,
+.gates-adder {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--fit-border);
+  border-radius: 12px;
+}
+
+.gates-adder {
+  margin-top: 0.75rem;
+}
+
+.gates-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.gates-out {
+  color: var(--fit-muted);
+  font-size: 0.8rem;
+}
+
+.gates-svg {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  margin: 0.35rem 0;
+}
+
+.gates-wire {
+  stroke: var(--gates-off);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.gates-wire.is-on {
+  stroke: var(--gates-on);
+}
+
+.gates-shape {
+  fill: var(--fit-card);
+  stroke: var(--fit-ink);
+  stroke-width: 2.5;
+}
+
+.gates-shape-line {
+  fill: none;
+}
+
+.gates-lamp {
+  fill: var(--gates-lamp-off);
+  stroke: var(--gates-off);
+  stroke-width: 2;
+}
+
+.gates-lamp.is-on {
+  fill: #ffd166;
+  stroke: var(--gates-on);
+}
+
+.gates-rule {
+  margin: 0;
+  color: var(--fit-muted);
+  font-size: 0.85rem;
+}
+
+.gates-sum {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.6rem;
+  font-family: var(--bs-font-monospace, monospace);
+  font-size: 1.2rem;
+}
+
+.gates-sum-part {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.gates-sum-part small {
+  font-family: var(--bs-body-font-family, sans-serif);
+  color: var(--fit-muted);
+  font-size: 0.7rem;
+}
+
+.gates-sum-eq {
+  color: var(--fit-muted);
+}
+
+.gates-bit.is-on {
+  color: var(--gates-on);
+}
+
+/* Annotated graphics card and the chip chain (Computer Literacy) */
+
+.cl-chain {
+  margin: 1rem 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.cl-chain li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: baseline;
+  margin-bottom: 1.4rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid #e3e6ea;
+  border-left: 4px solid #f47a20;
+  border-radius: 10px;
+  font-size: 0.9rem;
+}
+
+.cl-chain li:last-child {
+  margin-bottom: 0;
+}
+
+.cl-chain li:not(:last-child)::after {
+  content: "↓";
+  position: absolute;
+  left: 4rem;
+  bottom: -1.35rem;
+  color: #667085;
+  font-size: 0.9rem;
+}
+
+.cl-chain strong {
+  font-size: 0.95rem;
+}
+
+.cl-chain span {
+  color: #4b5563;
+}
+
+body.quarto-dark .cl-chain li {
+  border-color: #2a3744;
+  border-left-color: #f7913f;
+}
+
+body.quarto-dark .cl-chain span,
+body.quarto-dark .cl-chain li:not(:last-child)::after {
+  color: #9aa8b6;
+}
+
+/* Annotated photo of a graphics card (Computer Literacy) */
+
+.cl-annotated {
+  margin: 1.25rem 0 1.5rem;
+}
+
+.cl-annotated svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cl-annotated figcaption {
+  margin-top: 0.4rem;
+  color: #667085;
+  font-size: 0.85rem;
+}
+
+body.quarto-dark .cl-annotated figcaption {
+  color: #9aa8b6;
+}
+
+.cl-ann-box {
+  fill: #ffffff;
+  stroke: #f47a20;
+  stroke-width: 3;
+}
+
+.cl-ann-text {
+  font-family: "Source Sans Pro", "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  fill: #1f2937;
+}
+
+.cl-ann-line {
+  stroke: #f47a20;
+  stroke-width: 4;
+}
+
+.cl-ann-halo {
+  stroke: #ffffff;
+  stroke-width: 9;
+  stroke-opacity: 0.85;
+}
+
+.cl-ann-dot {
+  fill: #f47a20;
+  stroke: #ffffff;
+  stroke-width: 3;
+}

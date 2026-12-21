@@ -32,6 +32,23 @@
   "source": "https://commons.wikimedia.org/wiki/File:Laptop-hard-drive-exposed.jpg",
   "author": "Evan-Amos",
   "license": "CC BY-SA 3.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "changes": "padded with white to the aspect ratio of ssd.jpg"
+ },
+ "rtx3090-board": {
+  "file": "Tests und Benchmarks der GALAX RTX 3090 Gamer OC (极客湾Geekerwan) 16.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Tests_und_Benchmarks_der_GALAX_RTX_3090_Gamer_OC_(%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan)_16.png",
+  "author": "极客湾Geekerwan",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "changes": "cropped (logo removed), resized; labels added on the page as SVG"
+ },
+ "jensen-huang": {
+  "file": "Jensen huang stanford 2026-04-30 010 (cropped 3).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Jensen_huang_stanford_2026-04-30_010_(cropped_3).jpg",
+  "author": "Anders Eidesvik",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "changes": "cropped, resized"
  }
 }
