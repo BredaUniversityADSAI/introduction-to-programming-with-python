@@ -460,6 +460,6 @@ If you are a BUas student, you use Git and GitHub for much more than code. Every
 - Your course work goes in private repositories.
 - The three GitHub Skills courses (Introduction to Git, Introduction to GitHub, Communicate using Markdown) repeat this module and add branches, pull requests and Markdown.
 
-Next: [Python Environments & Packages](07_python_environments.qmd), where you add a package to `my-first-project`.
+Next: [Packages & Environments](07_python_environments.qmd), where you add a package to `my-first-project`.
 
 <script src="../../assets/quiz.js"></script>

@@ -44,7 +44,7 @@ Open a terminal in VS Code ("Terminal" > "New Terminal"). It opens in the course
 uv sync
 ```
 
-As on [Python Environments & Packages](07_python_environments.qmd#uv-sync), uv reads `uv.lock`, creates the course environment in `.venv` and installs the packages of the course into it, with Python 3.12, which it downloads if needed. Check that it works:
+As on [Packages & Environments](07_python_environments.qmd#uv-sync), uv reads `uv.lock`, creates the course environment in `.venv` and installs the packages of the course into it, with Python 3.12, which it downloads if needed. Check that it works:
 
 ```bash
 uv run python -c "import numpy, pandas, matplotlib, pydantic, requests; print('All set')"

@@ -76,7 +76,7 @@ In the terminal of VS Code, type:
 uv init --bare
 ```
 
-uv creates `pyproject.toml`, the file that describes your project ([Python Environments & Packages](07_python_environments.qmd#uv-init)). Your chatbot doesn't need any packages yet. It will in Iteration 5.
+uv creates `pyproject.toml`, the file that describes your project ([Packages & Environments](07_python_environments.qmd#uv-init)). Your chatbot doesn't need any packages yet. It will in Iteration 5.
 
 ## 4. Move your chatbot into `chatbot.py` {#chatbot-py}
 
@@ -124,7 +124,7 @@ history.json
 __pycache__/
 ```
 
-A `.gitignore` lists the files and folders that Git ignores ([Python Environments & Packages](07_python_environments.qmd#commit-environment)). The first two don't exist yet. You list them now, so that they can't end up in a commit by accident later. `.venv/` is the environment that uv makes, and `__pycache__/` is a folder that Python makes when one file imports another, which you see in Module 6.
+A `.gitignore` lists the files and folders that Git ignores ([Packages & Environments](07_python_environments.qmd#commit-environment)). The first two don't exist yet. You list them now, so that they can't end up in a commit by accident later. `.venv/` is the environment that uv makes, and `__pycache__/` is a folder that Python makes when one file imports another, which you see in Module 6.
 
 ## 6. Make the first commit {#commit}
 

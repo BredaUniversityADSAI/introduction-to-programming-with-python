@@ -149,7 +149,7 @@ For the chatbot:
 - Tom has an older version of the PDF package than Sara, and reading the manuals works on Sara's laptop but not on Tom's. With uv, the whole team and the servers install the same versions.
 - Everybody in the team uses the same editor settings, so that the code looks the same, whoever wrote it.
 
-[<i class="bi bi-signpost-split" aria-hidden="true"></i> In this course: [VS Code](04_vs_code.qmd), where you install VS Code and uv, and [Python Environments & Packages](07_python_environments.qmd), where uv installs packages.]{.ls-where}
+[<i class="bi bi-signpost-split" aria-hidden="true"></i> In this course: [VS Code](04_vs_code.qmd), where you install VS Code and uv, and [Packages & Environments](07_python_environments.qmd), where uv installs packages.]{.ls-where}
 
 ## 6. Databases and data storage {#databases}
 
@@ -335,7 +335,7 @@ Before Tom's change goes into the main version, Lin reads it and suggests improv
 | 2. Hardware | the language model needs large GPUs | Module 2: Computer Literacy |
 | 3. Operating systems | the servers run Linux | Module 2: Computer Literacy, The Terminal; Module 6 |
 | 4. Networks | customers reach the server over the internet | Module 2: Computer Literacy; Module 5 |
-| 5. Development tools | everyone has the same packages | Module 2: VS Code, Python Environments & Packages |
+| 5. Development tools | everyone has the same packages | Module 2: VS Code, Packages & Environments |
 | 6. Databases | customers, orders, products and conversations | Module 5 (files); later courses |
 | 7. Architecture | four parts, each with one job | Modules 3, 5 and 6; later courses |
 | 8. Testing and debugging | where does a wrong answer come from? | every module; later courses |

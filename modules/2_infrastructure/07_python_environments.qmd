@@ -1,6 +1,17 @@
 ---
-title: "Python Environments & Packages"
+title: "Packages & Environments"
 ---
+
+You need Python 3.14 in one project and Python 3.12 in another. How do you switch between them? Choose an answer.
+
+::: {.quiz data-answer="3"}
+How do you work with Python 3.14 in one project and Python 3.12 in another?
+
+- Uninstall one Python and install the other every time you switch projects. [It works, but it is slow and easy to get wrong, and the packages of each project have the same problem. Section 1 shows why.]{.feedback}
+- Use a separate computer for each project. [That works too, but nobody buys a computer per project. Section 2 shows how to get the same result with a folder.]{.feedback}
+- Give each project its own virtual environment, with its own Python. [Right. Each project gets a folder `.venv` with its own Python and packages, and uv picks the right one when you run code. Sections 1 and 2 explain how.]{.feedback}
+- You can't: a computer has only one Python. [A computer can have several Pythons installed side by side. Section 2 shows how each project gets its own.]{.feedback}
+:::
 
 Since [VS Code](04_vs_code.qmd#first-script) you have run `hello.py` with `uv run`. This page explains why you need a tool like uv. Python code uses code that others wrote, in packages, and Python and packages come in versions that don't always work together. You see what goes wrong when projects need different versions, how virtual environments solve it, and what uv does. Then you add a package to `my-first-project` and commit the files that describe its environment. This page takes about 30 minutes.
 
@@ -200,4 +211,40 @@ uv run fetch.py
 - `uv add` adds a package to the project, `uv run` runs code in the project's environment, and `uv sync` builds the environment from `uv.lock`.
 - Commit `pyproject.toml` and `uv.lock`, not `.venv`. A `.gitignore` file tells Git which files to ignore.
 
+## Quiz {#quiz}
+
+::: {.quiz data-answer="2"}
+Which of these comes with Python, so that you can import it without installing anything?
+
+- `numpy` [NumPy is a package from PyPI: you install it first, for example with `uv add numpy`.]{.feedback}
+- `math` [Right. `math` is part of the standard library, which every Python installation has.]{.feedback}
+- `requests` [`requests` is a package from PyPI. Without installing it you get `ModuleNotFoundError`.]{.feedback}
+:::
+
+::: {.quiz data-answer="1"}
+A package goes from version 1.26.4 to 2.0.0. What does that tell you?
+
+- It is a new major version, which may change or remove things, so your code can stop working. [Right. The first number is the major version. Check that your code still works before you move to it.]{.feedback}
+- It only fixes mistakes, so you can always update. [Fixes go in the patch, the last number. Here the first number changed.]{.feedback}
+- Nothing: version numbers only count releases. [The parts mean something: major.minor.patch.]{.feedback}
+:::
+
+::: {.quiz data-answer="3"}
+Project A needs NumPy 1.26 and project B needs NumPy 2. How do you work on both?
+
+- Install NumPy 2 with pip and hope project A still works. [That is the version conflict: one Python can have only one version of NumPy.]{.feedback}
+- Uninstall and install NumPy every time you switch projects. [Possible, but slow and easy to get wrong.]{.feedback}
+- Give each project its own virtual environment, with its own NumPy. [Right. uv creates a `.venv` for each project, and `uv run` uses it.]{.feedback}
+:::
+
+::: {.quiz data-answer="2"}
+Which of these do you leave out of Git?
+
+- `uv.lock` [Commit it: it records the exact versions, so that `uv sync` installs the same ones.]{.feedback}
+- `.venv` [Right. It is large and only works on the computer where it was made. `uv sync` builds it again from `pyproject.toml` and `uv.lock`.]{.feedback}
+- `pyproject.toml` [Commit it: it lists the packages that the project needs.]{.feedback}
+:::
+
 Next: [Ways to Run Python](08_ways_to_run_python.qmd), where you run Python in the terminal, as a script and in a notebook.
+
+<script src="../../assets/quiz.js"></script>

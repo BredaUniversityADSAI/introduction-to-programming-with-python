@@ -81,7 +81,7 @@ Your chatbot needs three packages. In the terminal of VS Code, in the folder `my
 uv add requests python-dotenv pydantic
 ```
 
-You know `requests` and `pydantic` from [Data from Files & APIs](02_files_and_apis.ipynb). `python-dotenv` is new: it reads a file `.env`, as you see in the next step. `uv add` adds the three to `pyproject.toml` and `uv.lock` ([Python Environments & Packages](../2_infrastructure/07_python_environments.qmd#uv-add)).
+You know `requests` and `pydantic` from [Data from Files & APIs](02_files_and_apis.ipynb). `python-dotenv` is new: it reads a file `.env`, as you see in the next step. `uv add` adds the three to `pyproject.toml` and `uv.lock` ([Packages & Environments](../2_infrastructure/07_python_environments.qmd#uv-add)).
 
 ### 3. Store the key in `.env` {#env}
 

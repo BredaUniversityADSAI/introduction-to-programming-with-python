@@ -31,7 +31,7 @@ Download VS Code from [code.visualstudio.com](https://code.visualstudio.com/down
 
 ## 3. Install uv {#install-uv}
 
-uv installs Python and runs your scripts with it, so you don't need to install Python yourself. [Python Environments & Packages](07_python_environments.qmd) explains what else it does. Open a terminal, as on [The Terminal](03_terminal.qmd#open-a-terminal), and check whether uv is installed:
+uv installs Python and runs your scripts with it, so you don't need to install Python yourself. [Packages & Environments](07_python_environments.qmd) explains what else it does. Open a terminal, as on [The Terminal](03_terminal.qmd#open-a-terminal), and check whether uv is installed:
 
 ```bash
 uv --version

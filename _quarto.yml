@@ -93,7 +93,7 @@ website:
             - href: modules/2_infrastructure/06_github.qmd
               text: "GitHub"
             - href: modules/2_infrastructure/07_python_environments.qmd
-              text: "Python Environments & Packages"
+              text: "Packages & Environments"
             - href: modules/2_infrastructure/08_ways_to_run_python.qmd
               text: "Ways to Run Python"
             - href: modules/2_infrastructure/09_set_up_your_course.qmd
