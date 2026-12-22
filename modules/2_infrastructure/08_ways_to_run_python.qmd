@@ -1,5 +1,23 @@
 ---
 title: "Ways to Run Python"
+# Images used in raw-HTML figures, which Quarto doesn't copy by itself.
+resources:
+  - ../../images/run-python/calc-run.png
+  - ../../images/run-python/traceback.png
+  - ../../images/run-python/commit-calc.png
+  - ../../images/run-python/uv-add-ipykernel.png
+  - ../../images/run-python/commit-ipykernel.png
+  - ../../images/run-python/new-notebook.png
+  - ../../images/run-python/select-kernel.png
+  - ../../images/run-python/kernel-source.png
+  - ../../images/run-python/kernel-env.png
+  - ../../images/run-python/kernel-selected.png
+  - ../../images/run-python/first-cells.png
+  - ../../images/run-python/restart.png
+  - ../../images/run-python/after-restart.png
+  - ../../images/run-python/run-all.png
+  - ../../images/run-python/commit-notebook.png
+  - ../../images/run-python/notebook-on-github.png
 ---
 
 You write `2 + 3` in three places: in Python in the terminal, in a script and in a notebook. Where does `5` appear? Choose an answer.
@@ -79,23 +97,57 @@ uv run calc.py
 
 The script prints nothing. Python calculates `price * 3`, but in a script a value is only shown if you print it. Change the second line to `print(price * 3)`, save, and run it again: now it prints `12`.
 
+```{=html}
+<figure class="cl-annotated git-shot" style="margin: 1.25rem 0 1.5rem;">
+<svg viewBox="0 30 1730 945" role="img" aria-label="VS Code after running calc.py, which prints 12, with numbered arrows" style="display: block; width: 100%; height: auto;">
+  <defs><marker id="rp-arrow-1" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47a20"/></marker></defs>
+  <image href="../../images/run-python/calc-run.png" x="0" y="0" width="1730" height="1042"/>
+  <line x1="813" y1="238" x2="765" y2="238" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#rp-arrow-1)"/>
+  <circle cx="840" cy="238" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="840" y="247" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">1</text>
+  <line x1="553" y1="634" x2="505" y2="634" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#rp-arrow-1)"/>
+  <circle cx="580" cy="634" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="580" y="643" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">2</text>
+  <line x1="400" y1="345" x2="400" y2="284" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#rp-arrow-1)"/>
+  <circle cx="400" cy="372" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="400" y="381" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">3</text>
+</svg>
+<figcaption><code>calc.py</code> with <code>print</code>.</figcaption>
+</figure>
+```
+
+1. `print` shows the value of `price * 3`.
+2. The script prints `12`.
+3. `calc.py` is new: the U means that Git doesn't track it yet.
+
 Second, it starts from nothing, every time. A script runs from its first line to its last, and then Python stops. When you run it again, it starts again from the first line, with no variables from the run before.
 
 Third, it reports an error with a traceback in the terminal. To see one, make an error on purpose in `hello.py`, which works: change `name` in the `print` line into `nme`, save the file and run it:
 
 ```{=html}
-<figure class="cl-terminal cl-terminal-wide chat-term" aria-label="Running hello.py with a typo gives a traceback that ends with NameError: name &#x27;nme&#x27; is not defined. Did you mean: &#x27;name&#x27;?">
-<div class="cl-window-bar"><span></span><span></span><span></span><em>Terminal</em></div>
-<pre><span class="p">$</span> <span class="c">uv run hello.py</span>
-Traceback (most recent call last):
-  File &quot;/Users/ada/my-first-project/hello.py&quot;, line 2, in &lt;module&gt;
-    print(&quot;Hello,&quot;, nme)
-                    ^^^
-NameError: name &#x27;nme&#x27; is not defined. Did you mean: &#x27;name&#x27;?</pre>
+<figure class="cl-annotated git-shot" style="margin: 1.25rem 0 1.5rem;">
+<svg viewBox="0 30 1730 945" role="img" aria-label="VS Code after running hello.py with the typo nme: a traceback that ends with NameError, with numbered arrows" style="display: block; width: 100%; height: auto;">
+  <defs><marker id="rp-arrow-2" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47a20"/></marker></defs>
+  <image href="../../images/run-python/traceback.png" x="0" y="0" width="1730" height="1042"/>
+  <line x1="775" y1="323" x2="775" y2="292" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#rp-arrow-2)"/>
+  <circle cx="775" cy="350" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="775" y="359" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">1</text>
+  <line x1="1318" y1="757" x2="1272" y2="757" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#rp-arrow-2)"/>
+  <circle cx="1345" cy="757" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="1345" y="766" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">2</text>
+  <line x1="1238" y1="832" x2="1192" y2="832" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#rp-arrow-2)"/>
+  <circle cx="1265" cy="832" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="1265" y="841" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">3</text>
+</svg>
+<figcaption>The traceback of <code>hello.py</code> with a typo.</figcaption>
 </figure>
 ```
 
-Read it as you learned in Colab ([Debugging](../1_getting_started/03_variables.ipynb#debugging)): the last line says what went wrong, and the line above it says in which file and on which line. Here Python even suggests the right name. Fix the typo in `hello.py`, save and run it again: it works as before.
+1. VS Code underlines `nme` already before you run the script: it doesn't know the name.
+2. The file and the line of the error.
+3. What went wrong, with a suggestion.
+
+Read it as you learned in Colab ([Debugging](../1_getting_started/03_variables.ipynb#debugging)): the last line says what went wrong, and the `File` line says in which file and on which line. Here Python even suggests the right name. Fix the typo in `hello.py`, save and run it again: it works as before.
 
 A script can also wait for you. When a script calls `input()`, the terminal waits until you type an answer and press Enter. If a script runs longer than you want, for example in a loop that never ends, press Ctrl+C to stop it ([The Terminal](03_terminal.qmd#ping)).
 
@@ -109,6 +161,29 @@ git commit -m "create calc.py"
 git push
 ```
 
+```{=html}
+<figure class="cl-annotated git-shot" style="margin: 1.25rem 0 1.5rem;">
+<svg viewBox="0 30 1730 945" role="img" aria-label="The VS Code terminal after git add ., git commit and git push for calc.py, with numbered arrows" style="display: block; width: 100%; height: auto;">
+  <defs><marker id="rp-arrow-3" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47a20"/></marker></defs>
+  <image href="../../images/run-python/commit-calc.png" x="0" y="0" width="1730" height="1042"/>
+  <line x1="858" y1="498" x2="808" y2="498" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#rp-arrow-3)"/>
+  <circle cx="885" cy="498" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="885" y="507" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">1</text>
+  <line x1="928" y1="748" x2="878" y2="748" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#rp-arrow-3)"/>
+  <circle cx="955" cy="748" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="955" y="757" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">2</text>
+  <line x1="313" y1="289" x2="285" y2="268" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#rp-arrow-3)"/>
+  <circle cx="335" cy="305" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="335" y="314" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">3</text>
+</svg>
+<figcaption><code>calc.py</code> committed and pushed.</figcaption>
+</figure>
+```
+
+1. The commit contains one new file, `calc.py`.
+2. `git push` sent the commit to GitHub.
+3. `calc.py` has no U anymore: Git tracks it.
+
 ## 4. A notebook in VS Code {#notebook}
 
 VS Code also opens notebooks, `.ipynb` files with the same cells as in Colab. To run their code with the environment of your project, the project needs the package `ipykernel`, which connects a notebook to Python:
@@ -117,7 +192,26 @@ VS Code also opens notebooks, `.ipynb` files with the same cells as in Colab. To
 uv add ipykernel
 ```
 
-As with `requests` on [Packages & Environments](07_python_environments.qmd#uv-add), `uv add` changes `pyproject.toml` and `uv.lock`. Commit the change and push it:
+```{=html}
+<figure class="cl-annotated git-shot" style="margin: 1.25rem 0 1.5rem;">
+<svg viewBox="0 30 1730 945" role="img" aria-label="The VS Code terminal after uv add ipykernel, with numbered arrows" style="display: block; width: 100%; height: auto;">
+  <defs><marker id="rp-arrow-4" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47a20"/></marker></defs>
+  <image href="../../images/run-python/uv-add-ipykernel.png" x="0" y="0" width="1730" height="1042"/>
+  <line x1="873" y1="557" x2="788" y2="549" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#rp-arrow-4)"/>
+  <circle cx="900" cy="560" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="900" y="569" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">1</text>
+  <line x1="400" y1="493" x2="400" y2="466" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#rp-arrow-4)"/>
+  <circle cx="400" cy="520" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="400" y="529" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">2</text>
+</svg>
+<figcaption>After <code>uv add ipykernel</code>.</figcaption>
+</figure>
+```
+
+1. `ipykernel` needs many other packages, and uv installs all of them in `.venv`. The screenshot shows the end of the list.
+2. As with `requests` on [Packages & Environments](07_python_environments.qmd#uv-add), `uv add` changed `pyproject.toml` and `uv.lock`: the M means modified.
+
+Commit the change and push it:
 
 ```bash
 git add .
@@ -125,24 +219,212 @@ git commit -m "uv add ipykernel"
 git push
 ```
 
-Now make a notebook:
+```{=html}
+<figure class="cl-annotated git-shot" style="margin: 1.25rem 0 1.5rem;">
+<svg viewBox="0 30 1730 945" role="img" aria-label="The VS Code terminal after git add ., git commit and git push for uv add ipykernel, with numbered arrows" style="display: block; width: 100%; height: auto;">
+  <defs><marker id="rp-arrow-5" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47a20"/></marker></defs>
+  <image href="../../images/run-python/commit-ipykernel.png" x="0" y="0" width="1730" height="1042"/>
+  <line x1="1133" y1="623" x2="1083" y2="623" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#rp-arrow-5)"/>
+  <circle cx="1160" cy="623" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="1160" y="632" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">1</text>
+  <line x1="928" y1="848" x2="878" y2="848" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#rp-arrow-5)"/>
+  <circle cx="955" cy="848" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="955" y="857" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">2</text>
+</svg>
+<figcaption>The change of <code>uv add ipykernel</code> committed and pushed.</figcaption>
+</figure>
+```
 
-1. In VS Code, choose "File" > "New File…" > "Jupyter Notebook". If VS Code asks to install the Jupyter or Python extension, install it.
-2. Save the notebook in `my-first-project` as `explore.ipynb`.
-3. Click "Select Kernel" in the top right, choose "Python Environments", and choose the environment with `.venv` in its path.
-4. In the first cell, type `price = 4`, and run the cell with Shift+Enter. A second cell appears below it.
-5. In the second cell, type `price * 3`, and run it. `12` appears under the cell. As in interactive mode, a notebook shows the value of the last line of a cell without `print`.
+1. The commit contains the two changed files.
+2. `git push` sent the commit to GitHub.
 
-The Python that runs your cells is the **kernel**. It keeps running between cells, so the variables of one cell stay available in the next cell, until you restart the kernel. Try it:
+### Make a notebook {#new-notebook}
+
+In VS Code, choose "File" > "New File…". A list opens at the top of the window: choose "Jupyter Notebook". If VS Code asks to install the Jupyter or Python extension, install it.
+
+```{=html}
+<figure class="cl-annotated git-shot" style="margin: 1.25rem 0 1.5rem;">
+<svg viewBox="0 30 1730 945" role="img" aria-label="The New File menu of VS Code, with an arrow to Jupyter Notebook" style="display: block; width: 100%; height: auto;">
+  <defs><marker id="rp-arrow-6" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47a20"/></marker></defs>
+  <image href="../../images/run-python/new-notebook.png" x="0" y="0" width="1730" height="1042"/>
+  <line x1="933" y1="254" x2="740" y2="254" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#rp-arrow-6)"/>
+  <circle cx="960" cy="254" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="960" y="263" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">1</text>
+</svg>
+<figcaption>"File" > "New File…" in VS Code.</figcaption>
+</figure>
+```
+
+1. "Jupyter Notebook" makes a new, empty notebook.
+
+VS Code opens the notebook as `Untitled-1.ipynb`. Save it (Ctrl+S, or Cmd+S on macOS) in `my-first-project` as `explore.ipynb`.
+
+### Select the kernel {#select-kernel}
+
+The Python that runs the cells of a notebook is its **kernel**. Choose the Python of your project, the one in `.venv`, which has `ipykernel`. Click "Select Kernel" in the top right of the notebook:
 
 ::: {.column-margin}
 The **kernel** of a notebook is the running Python that executes its cells and keeps their variables.
 :::
 
+```{=html}
+<figure class="cl-annotated git-shot" style="margin: 1.25rem 0 1.5rem;">
+<svg viewBox="0 30 1730 945" role="img" aria-label="VS Code with the new notebook explore.ipynb, with arrows to the file in the Explorer and to Select Kernel" style="display: block; width: 100%; height: auto;">
+  <defs><marker id="rp-arrow-7" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47a20"/></marker></defs>
+  <image href="../../images/run-python/select-kernel.png" x="0" y="0" width="1730" height="1042"/>
+  <line x1="400" y1="370" x2="400" y2="320" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#rp-arrow-7)"/>
+  <circle cx="400" cy="397" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="400" y="406" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">1</text>
+  <line x1="1412" y1="215" x2="1462" y2="215" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#rp-arrow-7)"/>
+  <circle cx="1385" cy="215" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="1385" y="224" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">2</text>
+</svg>
+<figcaption>The new notebook, saved as <code>explore.ipynb</code>.</figcaption>
+</figure>
+```
+
+1. The notebook is saved as `explore.ipynb`. The U means that Git doesn't track it yet.
+2. Click "Select Kernel".
+
+A list opens at the top of the window. Choose "Python Environments…":
+
+```{=html}
+<figure class="cl-annotated git-shot" style="margin: 1.25rem 0 1.5rem;">
+<svg viewBox="0 30 1730 560" role="img" aria-label="The Select Kernel menu, with an arrow to Python Environments" style="display: block; width: 100%; height: auto;">
+  <defs><marker id="rp-arrow-8" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47a20"/></marker></defs>
+  <image href="../../images/run-python/kernel-source.png" x="0" y="0" width="1730" height="1042"/>
+  <line x1="823" y1="177" x2="642" y2="177" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#rp-arrow-8)"/>
+  <circle cx="850" cy="177" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="850" y="186" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">1</text>
+</svg>
+<figcaption>Choose "Python Environments…".</figcaption>
+</figure>
+```
+
+1. "Python Environments…" lists the Pythons on your computer, and the environments of your projects.
+
+Choose the environment of the project: `my-first-project`, with `.venv/bin/python` in its path (`.venv\Scripts\python.exe` on Windows). VS Code marks it with a star. The other lines differ on your computer, because they are the other Pythons that you have.
+
+```{=html}
+<figure class="cl-annotated git-shot" style="margin: 1.25rem 0 1.5rem;">
+<svg viewBox="0 30 1730 560" role="img" aria-label="The list of Python environments, with an arrow to my-first-project with .venv/bin/python" style="display: block; width: 100%; height: auto;">
+  <defs><marker id="rp-arrow-9" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47a20"/></marker></defs>
+  <image href="../../images/run-python/kernel-env.png" x="0" y="0" width="1730" height="1042"/>
+  <line x1="1073" y1="358" x2="1015" y2="358" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#rp-arrow-9)"/>
+  <circle cx="1100" cy="358" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="1100" y="367" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">1</text>
+</svg>
+<figcaption>Choose the environment of the project.</figcaption>
+</figure>
+```
+
+1. The environment in `.venv` of `my-first-project`, with the Python 3.14 of the project.
+
+If the project is not in the list, click the round arrow at the top right of the list to search again. When you have chosen it, the top right of the notebook shows the kernel instead of "Select Kernel":
+
+```{=html}
+<figure class="cl-annotated git-shot" style="margin: 1.25rem 0 1.5rem;">
+<svg viewBox="0 30 1730 560" role="img" aria-label="The notebook toolbar now shows the kernel my-first-project (3.14.4), with an arrow" style="display: block; width: 100%; height: auto;">
+  <defs><marker id="rp-arrow-10" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47a20"/></marker></defs>
+  <image href="../../images/run-python/kernel-selected.png" x="0" y="0" width="1730" height="1042"/>
+  <line x1="1134" y1="253" x2="1186" y2="228" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#rp-arrow-10)"/>
+  <circle cx="1110" cy="265" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="1110" y="274" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">1</text>
+</svg>
+<figcaption>The kernel of the notebook.</figcaption>
+</figure>
+```
+
+1. The kernel of the notebook: the Python of `my-first-project`.
+
+### Run cells {#run-cells}
+
+In the first cell, type `price = 4`, and run the cell with Shift+Enter. A second cell appears below it. In the second cell, type `price * 3`, and run it:
+
+```{=html}
+<figure class="cl-annotated git-shot" style="margin: 1.25rem 0 1.5rem;">
+<svg viewBox="0 30 1730 945" role="img" aria-label="The notebook with price = 4 and price * 3 run, showing 12 under the second cell, with numbered arrows" style="display: block; width: 100%; height: auto;">
+  <defs><marker id="rp-arrow-11" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47a20"/></marker></defs>
+  <image href="../../images/run-python/first-cells.png" x="0" y="0" width="1730" height="1042"/>
+  <line x1="693" y1="328" x2="643" y2="328" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#rp-arrow-11)"/>
+  <circle cx="720" cy="328" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="720" y="337" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">1</text>
+  <line x1="593" y1="526" x2="565" y2="526" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#rp-arrow-11)"/>
+  <circle cx="620" cy="526" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="620" y="535" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">2</text>
+</svg>
+<figcaption>The first two cells.</figcaption>
+</figure>
+```
+
+1. A check mark and the time: the cell ran. An assignment shows nothing.
+2. `12` appears under the cell. As in interactive mode, a notebook shows the value of the last line of a cell without `print`.
+
+The kernel keeps running between cells, so the variables of one cell stay available in the next cell, until you restart the kernel. Try it:
+
 1. Change the first cell into `price = 5`, but don't run it. Run only the second cell: it still shows `12`. The kernel has `price = 4`, because that is the last value that it ran.
 2. Run the first cell, then the second: now it shows `15`.
-3. Click "Restart" at the top of the notebook, and run only the second cell: `NameError: name 'price' is not defined`. A restart empties the memory of the kernel.
-4. Click "Run All": the cells run from top to bottom, and it shows `15` again.
+3. Click "Restart" at the top of the notebook, and run only the second cell. A restart empties the memory of the kernel.
+4. Click "Run All": the cells run from top to bottom.
+
+In a narrow window, "Restart" is under "…":
+
+```{=html}
+<figure class="cl-annotated git-shot" style="margin: 1.25rem 0 1.5rem;">
+<svg viewBox="0 0 949 488" role="img" aria-label="The notebook toolbar with the More menu open and Restart at the top, with numbered arrows" style="display: block; width: 100%; height: auto;">
+  <defs><marker id="rp-arrow-12" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47a20"/></marker></defs>
+  <image href="../../images/run-python/restart.png" x="0" y="0" width="949" height="488"/>
+  <line x1="564" y1="158" x2="620" y2="130" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#rp-arrow-12)"/>
+  <circle cx="540" cy="170" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="540" y="179" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">1</text>
+  <line x1="773" y1="153" x2="734" y2="153" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#rp-arrow-12)"/>
+  <circle cx="800" cy="153" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="800" y="162" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">2</text>
+</svg>
+<figcaption>Restart, under "…" in a narrow window.</figcaption>
+</figure>
+```
+
+1. Click "…" in the toolbar of the notebook.
+2. Click "Restart".
+
+After the restart, the second cell doesn't know `price`:
+
+```{=html}
+<figure class="cl-annotated git-shot" style="margin: 1.25rem 0 1.5rem;">
+<svg viewBox="0 30 1730 945" role="img" aria-label="The notebook after a restart: the second cell gives NameError: name price is not defined, with an arrow" style="display: block; width: 100%; height: auto;">
+  <defs><marker id="rp-arrow-13" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47a20"/></marker></defs>
+  <image href="../../images/run-python/after-restart.png" x="0" y="0" width="1730" height="1042"/>
+  <line x1="1063" y1="666" x2="1012" y2="666" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#rp-arrow-13)"/>
+  <circle cx="1090" cy="666" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="1090" y="675" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">1</text>
+</svg>
+<figcaption>The second cell after a restart.</figcaption>
+</figure>
+```
+
+1. `NameError: name 'price' is not defined`. The kernel forgot `price = 5` when it restarted.
+
+"Run All" runs the first cell again before the second:
+
+```{=html}
+<figure class="cl-annotated git-shot" style="margin: 1.25rem 0 1.5rem;">
+<svg viewBox="0 30 1730 945" role="img" aria-label="The notebook after Run All: 15 under the second cell, with numbered arrows" style="display: block; width: 100%; height: auto;">
+  <defs><marker id="rp-arrow-14" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47a20"/></marker></defs>
+  <image href="../../images/run-python/run-all.png" x="0" y="0" width="1730" height="1042"/>
+  <line x1="1040" y1="272" x2="1000" y2="236" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#rp-arrow-14)"/>
+  <circle cx="1060" cy="290" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="1060" y="299" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">1</text>
+  <line x1="593" y1="511" x2="565" y2="511" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#rp-arrow-14)"/>
+  <circle cx="620" cy="511" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="620" y="520" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">2</text>
+</svg>
+<figcaption>After "Run All".</figcaption>
+</figure>
+```
+
+1. "Run All" runs all cells from top to bottom.
+2. `15` again.
 
 The order in which you ran the cells counts, not their order on the page. If a notebook behaves strangely, restart the kernel and run all cells from the top. On the [next page](09_set_up_your_course.qmd) you open the notebooks of the course in the same way.
 
@@ -156,13 +438,55 @@ git commit -m "create explore.ipynb"
 git push
 ```
 
+```{=html}
+<figure class="cl-annotated git-shot" style="margin: 1.25rem 0 1.5rem;">
+<svg viewBox="0 30 1730 945" role="img" aria-label="VS Code after saving, committing and pushing explore.ipynb, with numbered arrows" style="display: block; width: 100%; height: auto;">
+  <defs><marker id="rp-arrow-15" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47a20"/></marker></defs>
+  <image href="../../images/run-python/commit-notebook.png" x="0" y="0" width="1730" height="1042"/>
+  <line x1="379" y1="333" x2="346" y2="306" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#rp-arrow-15)"/>
+  <circle cx="400" cy="350" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="400" y="359" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">1</text>
+  <line x1="928" y1="836" x2="878" y2="836" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#rp-arrow-15)"/>
+  <circle cx="955" cy="836" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="955" y="845" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">2</text>
+</svg>
+<figcaption><code>explore.ipynb</code> saved, committed and pushed.</figcaption>
+</figure>
+```
+
+1. `explore.ipynb` has no U anymore, and its tab has no dot: the notebook is saved and committed.
+2. `git push` sent the commit to GitHub.
+
 ### Check on GitHub {#check-github}
 
-Open your repository on GitHub, or reload its page, and check that you see what you pushed:
+Open your repository on GitHub, or reload its page, and click `explore.ipynb`. Check that you see what you pushed, as in this screenshot:
 
-1. `calc.py` and `explore.ipynb` are in the list of files, and the message of the last commit is "create explore.ipynb".
-2. Click `explore.ipynb`. GitHub shows the notebook with its two cells, and `15` under the second cell: the output that you saved.
-3. Go back to the repository, and click "Commits" above the list of files. The three commits of this page are at the top: "create explore.ipynb", "uv add ipykernel" and "create calc.py".
+```{=html}
+<figure class="cl-annotated git-shot" style="margin: 1.25rem 0 1.5rem;">
+<svg viewBox="0 0 1456 504" role="img" aria-label="explore.ipynb on GitHub, with its cells and the output 15, with numbered arrows" style="display: block; width: 100%; height: auto;">
+  <defs><marker id="rp-arrow-16" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47a20"/></marker></defs>
+  <image href="../../images/run-python/notebook-on-github.png" x="0" y="0" width="1456" height="504"/>
+  <line x1="873" y1="97" x2="752" y2="97" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#rp-arrow-16)"/>
+  <circle cx="900" cy="97" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="900" y="106" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">1</text>
+  <line x1="1077" y1="97" x2="1120" y2="97" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#rp-arrow-16)"/>
+  <circle cx="1050" cy="97" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="1050" y="106" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">2</text>
+  <line x1="233" y1="273" x2="192" y2="273" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#rp-arrow-16)"/>
+  <circle cx="260" cy="273" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="260" y="282" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">3</text>
+  <line x1="633" y1="377" x2="588" y2="377" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#rp-arrow-16)"/>
+  <circle cx="660" cy="377" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="660" y="386" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">4</text>
+</svg>
+<figcaption><code>explore.ipynb</code> on GitHub.</figcaption>
+</figure>
+```
+
+1. The message of the last commit that changed the file.
+2. The short hash of the commit. It is the last one in the output of `git push`, after the two dots (yours differs).
+3. `calc.py` and `explore.ipynb` are in the repository.
+4. GitHub shows the notebook with its cells, and the output `15` that you saved.
 
 If `15` is missing on GitHub, you committed the notebook before you saved it. Save it, and commit and push it again.
 
