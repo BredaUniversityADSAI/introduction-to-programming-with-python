@@ -66,7 +66,7 @@ Interactive mode is useful to check something quickly, such as what `"hello".upp
 
 On [VS Code](04_vs_code.qmd#first-script) you ran your first script, `hello.py`. A script behaves differently from the terminal in three ways.
 
-It shows only what you print. Create a file `calc.py` with these two lines, save it and run it:
+First, it shows only what you print. Create a file `calc.py` with these two lines, save it and run it:
 
 ```python
 price = 4
@@ -79,9 +79,9 @@ uv run calc.py
 
 The script prints nothing. Python calculates `price * 3`, but in a script a value is only shown if you print it. Change the second line to `print(price * 3)`, save, and run it again: now it prints `12`.
 
-It starts from nothing, every time. A script runs from its first line to its last, and then Python stops. When you run it again, it starts again from the first line, with no variables from the run before.
+Second, it starts from nothing, every time. A script runs from its first line to its last, and then Python stops. When you run it again, it starts again from the first line, with no variables from the run before.
 
-It reports an error with a traceback in the terminal. In `hello.py`, change `name` in the `print` line into `nme`, save and run it:
+Third, it reports an error with a traceback in the terminal. To see one, make an error on purpose in `hello.py`, which works: change `name` in the `print` line into `nme`, save the file and run it:
 
 ```{=html}
 <figure class="cl-terminal cl-terminal-wide chat-term" aria-label="Running hello.py with a typo gives a traceback that ends with NameError: name &#x27;nme&#x27; is not defined. Did you mean: &#x27;name&#x27;?">
@@ -95,7 +95,7 @@ NameError: name &#x27;nme&#x27; is not defined. Did you mean: &#x27;name&#x27;?<
 </figure>
 ```
 
-Read it as you learned in Colab ([Debugging](../1_getting_started/03_variables.ipynb#debugging)): the last line says what went wrong, and the line above it says in which file and on which line. Here Python even suggests the right name. Fix the typo, save and run it again.
+Read it as you learned in Colab ([Debugging](../1_getting_started/03_variables.ipynb#debugging)): the last line says what went wrong, and the line above it says in which file and on which line. Here Python even suggests the right name. Fix the typo in `hello.py`, save and run it again: it works as before.
 
 A script can also wait for you. When a script calls `input()`, the terminal waits until you type an answer and press Enter. If a script runs longer than you want, for example in a loop that never ends, press Ctrl+C to stop it ([The Terminal](03_terminal.qmd#ping)).
 
