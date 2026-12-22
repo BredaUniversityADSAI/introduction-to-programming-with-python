@@ -20,15 +20,20 @@ resources:
   - ../../images/run-python/notebook-on-github.png
 ---
 
-You write `2 + 3` in three places: in Python in the terminal, in a script and in a notebook. Where does `5` appear? Choose an answer.
+Two questions before you start. Choose an answer for each.
 
-::: {.quiz data-answer="3"}
-You write `2 + 3`, without `print`, in Python in the terminal, in a script and in a notebook. Where does `5` appear?
+::: {.quiz data-answer="2"}
+Do you need to create a file to run Python code?
 
-- In all three. [A script shows only what it prints, so `2 + 3` in a script shows nothing. Section 3 shows it.]{.feedback}
-- Only in the terminal. [A notebook also shows the value of the last line of a cell, without `print`. Section 4 shows it.]{.feedback}
-- In the terminal and in the notebook, not in the script. [Right. Python in the terminal and a notebook show the value of an expression, and a script shows only what it prints. Section 5 compares the three.]{.feedback}
-- Nowhere: you always need `print`. [In the terminal and in a notebook, Python shows the value of an expression without `print`. Sections 2 and 4 show it.]{.feedback}
+- Yes, Python code must be saved in a file before you can run it. [You can also start Python in interactive mode in your terminal and run code one line at a time. This is useful when you want to quickly try something without creating a file.]{.feedback}
+- No, you can also run Python code directly in the terminal. [Right. Python has an interactive mode that lets you type and run code directly in the terminal. It is a convenient way to quickly test an idea without creating a file.]{.feedback}
+:::
+
+::: {.quiz data-answer="2"}
+Are Jupyter notebooks just for beginners learning Python?
+
+- Yes, professional programmers eventually move on to Python scripts. [Data scientists, AI engineers and researchers frequently use notebooks to explore data, experiment with models and explain their findings. Scripts and notebooks serve different purposes.]{.feedback}
+- No, professionals use notebooks too. [Right. Notebooks are widely used in data science, AI and scientific research. They are particularly useful for combining code, explanations, visualizations and results in a single document.]{.feedback}
 :::
 
 You have already run Python in several places: in an editor on a web page ([Your First Lines of Python](../1_getting_started/01_first_lines_of_python.qmd)), in notebooks in Google Colab, and on your own computer with `uv run hello.py`. The language is the same everywhere. What differs is where Python runs, how you give it your code, and what you see. On this page you try the three ways that you use on your own computer from now on: Python in the terminal, a script and a notebook in VS Code. You work in `my-first-project` again, and you commit and push after each step, as on [Packages & Environments](07_python_environments.qmd#commit-often). This page takes about 25 minutes.
@@ -506,28 +511,44 @@ If `15` is missing on GitHub, you committed the notebook before you saved it. Sa
 
 In Modules 3 to 5 you learn in notebooks and build your chatbot in a script. When you move code from a notebook into `chatbot.py`, remember section 5: add `print` where you want to see a value, and remember that the script starts from nothing every time you run it.
 
-::: {.quiz .quiz-check data-answer="2"}
-A script contains the two lines `total = 10 + 5` and `total`. What does `uv run` print?
+::: {.quiz .quiz-check data-answer="4"}
+What is the best way to run Python?
 
-- `15` [That is what interactive mode and a notebook show. A script only shows what you print.]{.feedback}
-- Nothing. [Right. Python calculates the value, but a script only shows it with `print(total)`.]{.feedback}
-- `total` [Python works with the value of the variable, not its name, and in a script it shows neither without `print`.]{.feedback}
-:::
-
-::: {.quiz .quiz-check data-answer="3"}
-In a notebook, the first cell is `x = 1` and the second cell is `x = x + 1` followed by `x`. You run the first cell once, and then the second cell three times. What does the second cell show after its third run?
-
-- `2` [That is what it shows after its first run. The kernel keeps `x`, so each run adds 1 to the last value.]{.feedback}
-- `3` [That is after its second run.]{.feedback}
-- `4` [Right. The kernel keeps `x` between runs: 1, then 2, 3 and 4.]{.feedback}
+- In the terminal, because it is the quickest. [Interactive mode is great for quick experiments, but you will often want to save, organize and reuse your code.]{.feedback}
+- In a Python script (`.py`), because professional programmers use scripts. [Scripts are great for building programs, but notebooks can be more convenient for exploring data and experimenting with ideas.]{.feedback}
+- In a Jupyter notebook (`.ipynb`), because you can see the results of each step. [Notebooks are great for exploration and explanation, but scripts are often more suitable for programs that you want to run as a whole.]{.feedback}
+- It depends on what you want to do. [Right. Each approach has its strengths: interactive mode for quickly testing ideas, notebooks (`.ipynb`) for exploring, learning and explaining, and scripts (`.py`) for building programs that you can run repeatedly.]{.feedback}
 :::
 
 ::: {.quiz .quiz-check data-answer="2"}
-You click "Run All" in a notebook, and then commit and push it without saving it. What does GitHub show?
+Why do you learn Python in notebooks but build your chatbot in a script in this course?
 
-- The notebook with the output of your run. [Git commits the file as it is on your disk, and output that you didn't save is not in the file.]{.feedback}
-- The notebook as you last saved it. [Right. Save a notebook before you commit it, so that the file holds its output.]{.feedback}
-- Nothing, because Git doesn't commit notebooks. [A notebook is a file like any other, and Git commits it.]{.feedback}
+- Because notebooks cannot run chatbot code. [You could build a chatbot in a notebook too. However, a script makes it convenient to start the entire chatbot with a single command.]{.feedback}
+- Because notebooks are useful for learning step by step, while scripts are convenient for running a complete program. [Right. In a notebook, you can read an explanation, run a small piece of code and inspect its result before moving on. With your chatbot, you want to start the entire program with a single command.]{.feedback}
+- Because Python scripts support more programming features than notebooks. [Both use the same Python language. The difference is how you organize, run and interact with your code.]{.feedback}
+:::
+
+::: {.quiz .quiz-check data-answer="1"}
+In what order does Python normally execute the code in a script (`.py`)?
+
+- From top to bottom. [Right. Python starts at the top of your script and works its way down, following instructions such as conditions and loops along the way. Each time you run the script, it starts again from the beginning.]{.feedback}
+- In the order in which you wrote the lines. [Python has no idea which line you wrote first. It starts at the top of the file.]{.feedback}
+- Python automatically figures out which lines need to run first. [Python does not automatically rearrange your code. For example, if you use a variable before assigning it a value, you can get an error.]{.feedback}
+:::
+
+::: {.quiz .quiz-check data-answer="2"}
+You and a classmate have identical Jupyter notebooks. Can you get different results?
+
+- No, identical code always produces identical results. [A notebook remembers variables from previously executed cells. Two people can have identical code on their screens but different values stored in memory.]{.feedback}
+- Yes, because you might have run the cells in a different order. [Right. What matters is the order in which you actually run the cells. You can also run a cell multiple times or change its code without running it again. A good habit is to restart the kernel and run all cells from top to bottom before sharing or submitting a notebook to check that everything works as expected.]{.feedback}
+:::
+
+::: {.quiz .quiz-check data-answer="1"}
+When you open a notebook in VS Code, it asks you to select a kernel. What are you selecting?
+
+- The Python environment that will run your notebook's code. [Right. The kernel is the running Python process that executes your cells and remembers your variables. In this course, you use `uv` to create and manage your project's virtual environment (`.venv`) and install `ipykernel` with `uv add ipykernel` so that Jupyter can run Python in that environment. Selecting this environment as your kernel gives your notebook access to the packages you installed for your project.]{.feedback}
+- The folder where your notebook will be saved. [You choose where to save your notebook separately. Selecting a kernel determines which Python environment runs your code. In this course, you should select the virtual environment (`.venv`) created by `uv` for your project.]{.feedback}
+- The order in which the notebook's cells will run. [You decide which cells to run and in what order. The kernel executes them and remembers your variables between cells. The `ipykernel` package enables Jupyter to use your project's Python environment as a kernel.]{.feedback}
 :::
 
 ## In short {#summary}
