@@ -338,7 +338,7 @@ Open your repository on GitHub, or reload its page, and check that you see what 
 1. The message of the last commit.
 2. `fetch.py`, and below it `pyproject.toml` and `uv.lock`, each with the message of the last commit that changed it.
 
-There is no `.venv`: Git ignored it. If something is missing, run `git status`. It lists the changes that you haven't committed, and it says "Your branch is ahead of 'origin/main'" when you have commits that you haven't pushed.
+There is no `.venv` on GitHub, because uv put a `.gitignore` with the single line `*` inside `.venv`, so Git ignores everything in that folder. Check it: open `.venv/.gitignore` in VS Code, or run `cat .venv/.gitignore` in the terminal. If something is missing, run `git status`. It lists the changes that you haven't committed, and it says "Your branch is ahead of 'origin/main'" when you have commits that you haven't pushed.
 
 ## 6. Recreate the environment {#uv-sync}
 
