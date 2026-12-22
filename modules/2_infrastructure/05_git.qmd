@@ -416,6 +416,28 @@ Try it: change the name in `hello.py` again, for example into `"Alan"`, save, an
 
 Then run `git log --oneline` in the terminal: your new commit "Say hello to Alan" is on top. Use whichever way you like; the terminal shows more clearly what happens, and Source Control is quicker for every day.
 
+## 7. Files that Git ignores {#gitignore}
+
+Not every file in a project belongs in Git: files that programs make and can make again, large files, and secrets such as passwords. A **`.gitignore`** file in the project folder lists what Git should ignore, one line per file, folder or pattern:
+
+::: {.column-margin}
+A **`.gitignore`** file lists the files and folders that Git ignores.
+:::
+
+```text
+.env
+__pycache__/
+*.log
+```
+
+- `.env` ignores the file with that name. Projects often keep passwords and keys in it.
+- `__pycache__/` ignores the folder and everything in it. The `/` at the end means a folder.
+- `*.log` ignores every file whose name ends in `.log`. The `*` stands for any text.
+
+`git status` doesn't list ignored files, `git add` skips them, and VS Code shows them gray in the Explorer. Commit the `.gitignore` itself, so that it works for everyone who has the project.
+
+Add a file to `.gitignore` before you commit it. A `.gitignore` only works for files that Git doesn't track yet, and a file that you committed stays in the history, even after you delete it.
+
 ::: {.callout-tip}
 ## More about Git
 
@@ -428,6 +450,7 @@ Git can do much more, such as working on several versions of a project at once i
 - `git add` puts changes in the staging area, and `git commit` records them. `git status` and `git diff` show what changed, and `git log` shows the history.
 - `git restore` brings back the last committed version of a file, or with `--source` the version of an earlier commit. The history doesn't change: commit the old version to make it the newest one.
 - Source Control in VS Code does the same with buttons.
+- A `.gitignore` file lists the files and folders that Git ignores, such as secrets and files that programs make.
 
 ## Quiz {#quiz}
 
@@ -453,6 +476,14 @@ You run `git restore --source cd820cc hello.py` to bring back an old version. Wh
 - Nothing: the old version is now a change in your folder, which you can commit. [Right. The newer commits stay, and committing the old version makes it the newest one.]{.feedback}
 - The commits after `cd820cc` are deleted. [Git doesn't delete them: `git log` still shows every commit.]{.feedback}
 - Git makes a new commit with the old version. [`git restore` only changes the file in your folder. You make the commit yourself.]{.feedback}
+:::
+
+::: {.quiz data-answer="2"}
+Which of these files do you put in `.gitignore`?
+
+- `hello.py` [That is your code: commit it, so that Git keeps its history.]{.feedback}
+- `.env`, which holds a password [Right. Secrets never go in Git: a committed file stays in the history, even after you delete it.]{.feedback}
+- `.gitignore` itself [Commit the `.gitignore`, so that it works for everyone who has the project.]{.feedback}
 :::
 
 Next: [GitHub](06_github.qmd), where you put the repository online.

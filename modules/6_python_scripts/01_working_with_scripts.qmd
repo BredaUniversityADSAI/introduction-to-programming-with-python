@@ -377,7 +377,7 @@ __pycache__
 
 When Python imports a module, it may create a compiled version of the module inside this folder. Python can use this cache to load the module more efficiently during future runs.
 
-You do not need to open or edit the files inside `__pycache__`. Python manages this folder automatically. It is safe to delete it, but Python may create it again the next time you import a module. It is suggested to add such files and folders to `.gitignore`, there is no reasons to track them.
+You do not need to open or edit the files inside `__pycache__`. Python manages this folder automatically. It is safe to delete it, but Python may create it again the next time you import a module. Python can always make it again, so there is no reason to track it: add `__pycache__/` to your `.gitignore` ([Git](../2_infrastructure/05_git.qmd#gitignore)).
 
 <img src="https://i.imgur.com/J0EYCba.png" width="100%">
 

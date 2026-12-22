@@ -115,7 +115,7 @@ Before you make the first commit, decide which files Git should not track. In la
 - `.env`, in Iteration 5, holds your personal API key: a secret, like a password;
 - `history.json`, also in Iteration 5, holds your conversations, which can be private.
 
-Create a file `.gitignore` in the project folder (the name starts with a dot) with these four lines, and save it:
+Create a file `.gitignore` in the project folder ([Git](05_git.qmd#gitignore)) with these four lines, and save it:
 
 ```text
 .env
@@ -124,7 +124,7 @@ history.json
 __pycache__/
 ```
 
-A `.gitignore` lists the files and folders that Git ignores ([Packages & Environments](07_python_environments.qmd#commit-environment)). The first two don't exist yet. You list them now, so that they can't end up in a commit by accident later. `.venv/` is the environment that uv makes, and `__pycache__/` is a folder that Python makes when one file imports another, which you see in Module 6.
+The first two don't exist yet. You list them now, so that they can't end up in a commit by accident later. `.venv/` is the environment that uv makes, and `__pycache__/` is a folder that Python makes when one file imports another, which you see in Module 6.
 
 ## 6. Make the first commit {#commit}
 

@@ -149,7 +149,7 @@ git commit -m "run uv init"
 git push
 ```
 
-The `.` stands for the current folder, so `git add .` stages every new, changed or deleted file in the folder and its subfolders, except the files that Git ignores (section 5). It saves typing, but it also stages files that you didn't mean to commit, so run `git status` first when you aren't sure what changed.
+The `.` stands for the current folder, so `git add .` stages every new, changed or deleted file in the folder and its subfolders, except the files that Git ignores ([Git](05_git.qmd#gitignore)). It saves typing, but it also stages files that you didn't mean to commit, so run `git status` first when you aren't sure what changed.
 
 ```{=html}
 <figure class="cl-annotated git-shot" style="margin: 1.25rem 0 1.5rem;">
@@ -266,11 +266,7 @@ uv made three things:
 | `uv.lock` | the exact version of every package that uv installed | yes |
 | `.venv` | the environment: Python and the installed packages | no |
 
-Run `git status`. It lists `fetch.py`, `pyproject.toml` and `uv.lock`, but not `.venv`. A `.venv` can hold hundreds of megabytes, and it only works on the computer where it was made, so it doesn't belong in Git. uv puts a file `.gitignore` in it, which tells Git to ignore the folder. A **`.gitignore`** file lists files and folders that Git doesn't track. Projects usually have one in the project folder, for files that programs generate and for files with secrets, such as passwords.
-
-::: {.column-margin}
-A **`.gitignore`** file lists the files and folders that Git ignores.
-:::
+Run `git status`. It lists `fetch.py`, `pyproject.toml` and `uv.lock`, but not `.venv`. A `.venv` can hold hundreds of megabytes, and it only works on the computer where it was made, so it doesn't belong in Git. uv puts a [`.gitignore`](05_git.qmd#gitignore) inside `.venv` with the single line `*`, so Git ignores everything in the folder.
 
 So `git add .` stages the three files and leaves `.venv` out. Commit them:
 
@@ -377,7 +373,7 @@ uv run fetch.py
 - Each project has its own virtual environment, `.venv`, with its own Python and packages, like a separate computer for each project.
 - uv installs Python and packages, creates environments, records a project's packages and runs code in the right environment, quickly.
 - `uv add` adds a package to the project, `uv run` runs code in the project's environment, and `uv sync` builds the environment from `uv.lock`.
-- Commit `pyproject.toml` and `uv.lock`, not `.venv`. A `.gitignore` file tells Git which files to ignore.
+- Commit `pyproject.toml` and `uv.lock`, not `.venv`. uv puts a `.gitignore` in `.venv`, so Git ignores it.
 - `git add .` stages all changes in the folder, except the files that Git ignores. Commit and push after each step that works.
 
 ## Quiz {#quiz}
