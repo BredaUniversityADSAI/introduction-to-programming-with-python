@@ -144,6 +144,8 @@ git add .
 git commit -m "Rule-based chatbot from Iteration 1"
 ```
 
+`git add .` stages all changes in the folder ([Packages & Environments](07_python_environments.qmd#commit-often)), and the `.gitignore` keeps `.venv` out.
+
 `git log --oneline` now shows your first commit.
 
 ## 7. Publish it on GitHub {#publish}

@@ -1,5 +1,13 @@
 ---
 title: "Packages & Environments"
+resources:
+  - ../../images/packages/uv-init.png
+  - ../../images/packages/commit-uv-init.png
+  - ../../images/packages/module-not-found.png
+  - ../../images/packages/uv-add.png
+  - ../../images/packages/commit-fetch.png
+  - ../../images/packages/push-fetch.png
+  - ../../images/packages/on-github.png
 ---
 
 You need Python 3.14 in one project and Python 3.12 in another. How do you switch between them? Choose an answer.
@@ -13,13 +21,13 @@ How do you work with Python 3.14 in one project and Python 3.12 in another?
 - You can't: a computer has only one Python. [A computer can have several Pythons installed side by side. Section 2 shows how each project gets its own.]{.feedback}
 :::
 
-Since [VS Code](04_vs_code.qmd#first-script) you have run `hello.py` with `uv run`. This page explains why you need a tool like uv. Python code uses code that others wrote, in packages, and Python and packages come in versions that don't always work together. You see what goes wrong when projects need different versions, how virtual environments solve it, and what uv does. Then you add a package to `my-first-project` and commit the files that describe its environment. This page takes about 30 minutes.
+Since [VS Code](04_vs_code.qmd#first-script) you have run `hello.py` with `uv run`. This page explains why you need a tool like uv. Python code uses code that others wrote, in packages, and Python and packages come in versions that don't always work together. You see what goes wrong when projects need different versions, how virtual environments solve it, and what uv does. Then you make `my-first-project` a uv project and add a package to it, and you commit and push after each step. This page takes about 30 minutes.
 
 ## 1. Packages and versions {#packages}
 
 ### Code that others wrote
 
-You don't write everything yourself. Python comes with the **standard library**: modules for common tasks that every Python installation has, such as `math` for mathematics, `random` for random numbers and `os` and `sys` for working with the computer ([Computer Literacy](02_computer_literacy.qmd#cpu) used these two). The `import` statement makes a module available in your code, and you use its contents with the name of the module, a dot and a name. Save this as `check.py` in `my-first-project` and run it with `uv run check.py`:
+You don't write everything yourself. Python comes with the **standard library**: modules for common tasks that every Python installation has, such as `math` for mathematics, `random` for random numbers and `os` and `sys` for working with the computer ([Computer Literacy](02_computer_literacy.qmd#cpu) used these two). The `import` statement makes a module available in your code, and you use its contents with the name of the module, a dot and a name. For example, this code uses two modules of the standard library:
 
 ```python
 import math
@@ -29,12 +37,14 @@ print(math.sqrt(16))
 print(platform.python_version())
 ```
 
+It prints:
+
 ```{.py-expected}
 4.0
 3.14.4
 ```
 
-`math.sqrt` is the square root function of the module `math`, and `platform.python_version()` gives the version of the Python that runs your code (yours can differ).
+`math.sqrt` is the square root function of the module `math`, and `platform.python_version()` gives the version of the Python that runs the code (on another computer it can differ). Neither module needs to be installed: both come with Python.
 
 Everything else comes in **packages**: code that other people wrote and published for anyone to use, such as NumPy for calculating with large tables of numbers, pandas for data and `requests` for getting data from the internet. Most are on [PyPI](https://pypi.org/), the Python Package Index, which holds hundreds of thousands of them. A package is not part of Python, so you have to install it before you can import it. The installer that comes with Python is **pip**: `pip install numpy` downloads NumPy from PyPI and installs it into the Python that pip belongs to. In this course you use uv instead, which does the same and more, as you see below.
 
@@ -104,17 +114,67 @@ In the VS Code terminal, in `my-first-project`:
 uv init --bare
 ```
 
-uv creates one file, `pyproject.toml`, which describes the project. Open it in the editor:
+uv creates one file, `pyproject.toml`, which describes the project. Open it in the editor.
 
-```toml
-[project]
-name = "my-first-project"
-version = "0.1.0"
-requires-python = ">=3.14"
-dependencies = []
+```{=html}
+<figure class="cl-annotated git-shot" style="margin: 1.25rem 0 1.5rem;">
+<svg viewBox="0 30 1730 893" role="img" aria-label="VS Code after uv init --bare, with pyproject.toml open and numbered arrows" style="display: block; width: 100%; height: auto;">
+  <defs><marker id="pe-arrow-1" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47a20"/></marker></defs>
+  <image href="../../images/packages/uv-init.png" x="0" y="0" width="1730" height="993"/>
+  <line x1="972" y1="552" x2="945" y2="522" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#pe-arrow-1)"/>
+  <circle cx="990" cy="572" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="990" y="581" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">1</text>
+  <line x1="400" y1="343" x2="400" y2="282" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#pe-arrow-1)"/>
+  <circle cx="400" cy="370" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="400" y="379" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">2</text>
+  <line x1="833" y1="331" x2="778" y2="331" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#pe-arrow-1)"/>
+  <circle cx="860" cy="331" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="860" y="340" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">3</text>
+</svg>
+<figcaption>The project after <code>uv init --bare</code>.</figcaption>
+</figure>
 ```
 
-`requires-python` says which Python versions the project works with (your number can differ), and `dependencies` lists the packages that the project needs: none yet.
+1. uv made `my-first-project` a project.
+2. The new file in the Explorer. The U means untracked: Git doesn't track the file yet.
+3. The contents of `pyproject.toml`. `requires-python` says which Python versions the project works with (your number can differ), and `dependencies` lists the packages that the project needs: none yet.
+
+### Commit and push {#commit-often}
+
+Commit the new file and push it. So far you gave `git add` the names of the files. `git add .` adds all changes at once:
+
+```bash
+git add .
+git commit -m "run uv init"
+git push
+```
+
+The `.` stands for the current folder, so `git add .` stages every new, changed or deleted file in the folder and its subfolders, except the files that Git ignores (section 5). It saves typing, but it also stages files that you didn't mean to commit, so run `git status` first when you aren't sure what changed.
+
+```{=html}
+<figure class="cl-annotated git-shot" style="margin: 1.25rem 0 1.5rem;">
+<svg viewBox="0 30 1730 945" role="img" aria-label="The VS Code terminal after git add ., git commit and git push, with numbered arrows" style="display: block; width: 100%; height: auto;">
+  <defs><marker id="pe-arrow-2" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47a20"/></marker></defs>
+  <image href="../../images/packages/commit-uv-init.png" x="0" y="0" width="1730" height="1042"/>
+  <line x1="1034" y1="493" x2="955" y2="509" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#pe-arrow-2)"/>
+  <circle cx="1060" cy="488" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="1060" y="497" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">1</text>
+  <line x1="948" y1="612" x2="895" y2="612" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#pe-arrow-2)"/>
+  <circle cx="975" cy="612" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="975" y="621" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">2</text>
+  <line x1="939" y1="858" x2="885" y2="841" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#pe-arrow-2)"/>
+  <circle cx="965" cy="866" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="965" y="875" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">3</text>
+</svg>
+<figcaption><code>pyproject.toml</code> committed and pushed.</figcaption>
+</figure>
+```
+
+1. `git add .` stages the changes in the folder, here only `pyproject.toml`. It shows no output.
+2. The commit contains one file, `pyproject.toml`.
+3. `git push` sends the commit to GitHub, and `main` on GitHub moves to it.
+
+Commit after each step that works, and push the commit. Each commit is then a small step that you can look at or go back to, and the copy on GitHub stays up to date, so your work is safe when something happens to your computer. You work this way for the rest of the course.
 
 ## 4. Add a package {#uv-add}
 
@@ -133,24 +193,68 @@ The script uses `requests` to send a request to the server of python.org, as a b
 uv run fetch.py
 ```
 
-```{.py-expected}
-ModuleNotFoundError: No module named 'requests'
+```{=html}
+<figure class="cl-annotated git-shot" style="margin: 1.25rem 0 1.5rem;">
+<svg viewBox="0 30 1730 945" role="img" aria-label="VS Code after the first uv run fetch.py, which fails with ModuleNotFoundError, with numbered arrows" style="display: block; width: 100%; height: auto;">
+  <defs><marker id="pe-arrow-3" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47a20"/></marker></defs>
+  <image href="../../images/packages/module-not-found.png" x="0" y="0" width="1730" height="1042"/>
+  <line x1="973" y1="511" x2="943" y2="511" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#pe-arrow-3)"/>
+  <circle cx="1000" cy="511" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="1000" y="520" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">1</text>
+  <line x1="308" y1="222" x2="265" y2="222" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#pe-arrow-3)"/>
+  <circle cx="335" cy="222" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="335" y="231" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">2</text>
+  <line x1="1083" y1="611" x2="1050" y2="611" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#pe-arrow-3)"/>
+  <circle cx="1110" cy="611" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="1110" y="620" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">3</text>
+  <line x1="793" y1="202" x2="752" y2="202" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#pe-arrow-3)"/>
+  <circle cx="820" cy="202" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="820" y="211" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">4</text>
+</svg>
+<figcaption>The first run of <code>fetch.py</code>.</figcaption>
+</figure>
 ```
 
-The environment of the project has no packages yet. Add `requests`:
+1. The project has no environment yet, so uv makes one: it picks a Python, 3.14.4 here, and creates the virtual environment `.venv`.
+2. The folder `.venv` in the Explorer. uv also wrote the file `uv.lock`, which records the packages of the project: none yet.
+3. The environment has no packages yet, so `import requests` fails with `ModuleNotFoundError`.
+4. VS Code marks the import too: it can't find `requests` either.
+
+Add `requests` to the project and run the script again:
 
 ```bash
 uv add requests
 uv run fetch.py
 ```
 
-`uv add` downloads `requests` and the packages that it needs itself, and installs them in `.venv`. Now the script prints `200`, the code with which a server says that the request worked. `pyproject.toml` now lists the package (your version number can differ):
+`uv add` downloads `requests` and the packages that it needs itself, and installs them in `.venv`. Open `pyproject.toml` again.
 
-```toml
-dependencies = [
-    "requests>=2.34.2",
-]
+```{=html}
+<figure class="cl-annotated git-shot" style="margin: 1.25rem 0 1.5rem;">
+<svg viewBox="0 30 1730 945" role="img" aria-label="VS Code after uv add requests and uv run fetch.py, with pyproject.toml open and numbered arrows" style="display: block; width: 100%; height: auto;">
+  <defs><marker id="pe-arrow-4" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47a20"/></marker></defs>
+  <image href="../../images/packages/uv-add.png" x="0" y="0" width="1730" height="1042"/>
+  <line x1="753" y1="759" x2="714" y2="759" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#pe-arrow-4)"/>
+  <circle cx="780" cy="759" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="780" y="768" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">1</text>
+  <line x1="558" y1="834" x2="525" y2="834" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#pe-arrow-4)"/>
+  <circle cx="585" cy="834" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="585" y="843" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">2</text>
+  <line x1="883" y1="388" x2="852" y2="388" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#pe-arrow-4)"/>
+  <circle cx="910" cy="388" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="910" y="397" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">3</text>
+  <line x1="240" y1="468" x2="240" y2="428" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#pe-arrow-4)"/>
+  <circle cx="240" cy="495" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="240" y="504" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">4</text>
+</svg>
+<figcaption>After <code>uv add requests</code>.</figcaption>
+</figure>
 ```
+
+1. uv installed five packages: `requests` and four packages that `requests` needs.
+2. Now the script prints `200`, the code with which a server says that the request worked.
+3. `pyproject.toml` now lists `requests` under `dependencies` (your version number can differ). The M in the Explorer means that the file was modified since the last commit.
+4. `uv.lock` now records the exact versions of the five packages.
 
 ## 5. What to commit {#commit-environment}
 
@@ -162,19 +266,83 @@ uv made three things:
 | `uv.lock` | the exact version of every package that uv installed | yes |
 | `.venv` | the environment: Python and the installed packages | no |
 
-Run `git status`. It lists `check.py`, `fetch.py`, `pyproject.toml` and `uv.lock`, but not `.venv`. A `.venv` can hold hundreds of megabytes, and it only works on the computer where it was made, so it doesn't belong in Git. uv puts a file `.gitignore` in it, which tells Git to ignore the folder. A **`.gitignore`** file lists files and folders that Git doesn't track. Projects usually have one in the project folder, for files that programs generate and for files with secrets, such as passwords.
+Run `git status`. It lists `fetch.py`, `pyproject.toml` and `uv.lock`, but not `.venv`. A `.venv` can hold hundreds of megabytes, and it only works on the computer where it was made, so it doesn't belong in Git. uv puts a file `.gitignore` in it, which tells Git to ignore the folder. A **`.gitignore`** file lists files and folders that Git doesn't track. Projects usually have one in the project folder, for files that programs generate and for files with secrets, such as passwords.
 
 ::: {.column-margin}
 A **`.gitignore`** file lists the files and folders that Git ignores.
 :::
 
-Commit the four files and push them:
+So `git add .` stages the three files and leaves `.venv` out. Commit them:
 
 ```bash
-git add check.py fetch.py pyproject.toml uv.lock
-git commit -m "Check the Python version and fetch python.org"
+git add .
+git commit -m "create fetch.py and uv add requests"
+```
+
+```{=html}
+<figure class="cl-annotated git-shot" style="margin: 1.25rem 0 1.5rem;">
+<svg viewBox="0 30 1730 945" role="img" aria-label="The VS Code terminal after git add . and git commit, with numbered arrows" style="display: block; width: 100%; height: auto;">
+  <defs><marker id="pe-arrow-5" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47a20"/></marker></defs>
+  <image href="../../images/packages/commit-fetch.png" x="0" y="0" width="1730" height="1042"/>
+  <line x1="1123" y1="684" x2="1097" y2="684" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#pe-arrow-5)"/>
+  <circle cx="1150" cy="684" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="1150" y="693" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">1</text>
+  <line x1="853" y1="722" x2="823" y2="722" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#pe-arrow-5)"/>
+  <circle cx="880" cy="722" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="880" y="731" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">2</text>
+</svg>
+<figcaption>The second commit.</figcaption>
+</figure>
+```
+
+1. The commit contains three files: `fetch.py`, `uv.lock` and the changed `pyproject.toml`.
+2. `fetch.py` and `uv.lock` are new in the repository. `.venv` is not in the commit.
+
+Then push the commit:
+
+```bash
 git push
 ```
+
+```{=html}
+<figure class="cl-annotated git-shot" style="margin: 1.25rem 0 1.5rem;">
+<svg viewBox="0 30 1730 945" role="img" aria-label="The VS Code terminal after git push, with a numbered arrow" style="display: block; width: 100%; height: auto;">
+  <defs><marker id="pe-arrow-6" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47a20"/></marker></defs>
+  <image href="../../images/packages/push-fetch.png" x="0" y="0" width="1730" height="1042"/>
+  <line x1="939" y1="858" x2="885" y2="840" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#pe-arrow-6)"/>
+  <circle cx="965" cy="866" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="965" y="875" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">1</text>
+</svg>
+<figcaption>The second commit pushed to GitHub.</figcaption>
+</figure>
+```
+
+1. `main` on GitHub moved to the new commit.
+
+### Check on GitHub {#check-github}
+
+Open your repository on GitHub, or reload its page, and check that you see what you pushed, as in this screenshot:
+
+```{=html}
+<figure class="cl-annotated git-shot" style="margin: 1.25rem 0 1.5rem;">
+<svg viewBox="0 0 921 483" role="img" aria-label="The repository on GitHub after the push, with numbered arrows" style="display: block; width: 100%; height: auto;">
+  <defs><marker id="pe-arrow-7" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47a20"/></marker></defs>
+  <image href="../../images/packages/on-github.png" x="0" y="0" width="921" height="483"/>
+  <line x1="513" y1="191" x2="478" y2="191" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#pe-arrow-7)"/>
+  <circle cx="540" cy="191" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="540" y="200" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">1</text>
+  <line x1="188" y1="301" x2="142" y2="301" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#pe-arrow-7)"/>
+  <circle cx="215" cy="301" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="215" y="310" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">2</text>
+</svg>
+<figcaption><code>my-first-project</code> on GitHub after the push.</figcaption>
+</figure>
+```
+
+1. The message of the last commit.
+2. `fetch.py`, and below it `pyproject.toml` and `uv.lock`, each with the message of the last commit that changed it.
+
+There is no `.venv`: Git ignored it. If something is missing, run `git status`. It lists the changes that you haven't committed, and it says "Your branch is ahead of 'origin/main'" when you have commits that you haven't pushed.
 
 ## 6. Recreate the environment {#uv-sync}
 
@@ -210,6 +378,7 @@ uv run fetch.py
 - uv installs Python and packages, creates environments, records a project's packages and runs code in the right environment, quickly.
 - `uv add` adds a package to the project, `uv run` runs code in the project's environment, and `uv sync` builds the environment from `uv.lock`.
 - Commit `pyproject.toml` and `uv.lock`, not `.venv`. A `.gitignore` file tells Git which files to ignore.
+- `git add .` stages all changes in the folder, except the files that Git ignores. Commit and push after each step that works.
 
 ## Quiz {#quiz}
 
@@ -243,6 +412,14 @@ Which of these do you leave out of Git?
 - `uv.lock` [Commit it: it records the exact versions, so that `uv sync` installs the same ones.]{.feedback}
 - `.venv` [Right. It is large and only works on the computer where it was made. `uv sync` builds it again from `pyproject.toml` and `uv.lock`.]{.feedback}
 - `pyproject.toml` [Commit it: it lists the packages that the project needs.]{.feedback}
+:::
+
+::: {.quiz data-answer="1"}
+What does `git add .` do?
+
+- It stages all new, changed and deleted files in the current folder, except the files that Git ignores. [Right. The `.` is the current folder. Run `git status` first when you aren't sure what it would stage.]{.feedback}
+- It commits all files and pushes them to GitHub. [`git add` only stages. You still need `git commit` and `git push`.]{.feedback}
+- It stages only the files that are open in the editor. [Git doesn't know what is open in your editor: it stages every change in the folder.]{.feedback}
 :::
 
 Next: [Ways to Run Python](08_ways_to_run_python.qmd), where you run Python in the terminal, as a script and in a notebook.
