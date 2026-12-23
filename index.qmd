@@ -54,11 +54,7 @@ Start from your first line of code and work up to writing your own functions, cl
     <span class="k">return</span> <span class="s">f"Hello, {name}!"</span>
 
 <span class="k">for</span> name <span class="k">in</span> [<span class="s">"Ada"</span>, <span class="s">"Guido"</span>, <span class="s">"Grace"</span>]:
-    <span class="f">print</span>(greet(name))
-
-<span class="c"># Hello, Ada!</span>
-<span class="c"># Hello, Guido!</span>
-<span class="c"># Hello, Grace!</span></pre>
+    <span class="f">print</span>(greet(name))</pre>
   </div>
 </div>
 ```
