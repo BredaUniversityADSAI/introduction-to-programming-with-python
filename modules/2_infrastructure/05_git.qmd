@@ -312,7 +312,13 @@ git log --oneline
 
 ## 5. Go back {#go-back}
 
-Git can bring back any version of a file. If you changed a file but haven't committed the change yet, `git restore hello.py` undoes it: the file is back as it was in the last commit. Try it: change `hello.py`, save, run `git restore hello.py`, and look at the editor.
+Git can bring back any version of a file that you committed. If you changed a file but haven't committed the change yet, `git restore hello.py` undoes it: the file is back as it was in the last commit.
+
+::: {.callout-caution .try-break icon=false}
+## <i class="bi bi-hammer" aria-hidden="true"></i> Try breaking it
+
+Change the name in `hello.py` once more, save, and run `uv run hello.py`: the script uses the new name. Then run `git restore hello.py` and look at the editor. Your change is gone, and Git can't bring it back, because it was never in a commit. Saving keeps a change in your folder; only a commit puts it in the history.
+:::
 
 You can also bring back a file from an earlier commit. Your last commit says `"Grace"`; the first one said `"Ada"`. Look up the id of the first commit with `git log --oneline`, and give it to `git restore` with `--source`, with your own id instead of `cd820cc`:
 
@@ -455,27 +461,27 @@ Git can do much more, such as working on several versions of a project at once i
 ## Quiz {#quiz}
 
 ::: {.quiz data-answer="2"}
-You changed `hello.py` and saved it. Which command shows the changes line by line?
+You changed `hello.py` and saved it. Is this version in the history of Git?
 
-- `git log --oneline` [`git log` shows the commits, not the changes that you haven't committed yet.]{.feedback}
-- `git diff` [Right. It shows each removed line with `-` and each added line with `+`.]{.feedback}
-- `git add hello.py` [`git add` puts the change in the staging area, but it shows nothing.]{.feedback}
+- Yes, Git records every save. [Git doesn't see your saves. It records a version only when you commit.]{.feedback}
+- No, only after you commit it. [Right. Saving keeps the change in your folder. `git add` and `git commit` put it in the history, and only then can Git bring it back.]{.feedback}
+- Yes, as soon as you run `git status`. [`git status` shows what changed since the last commit. It doesn't record anything.]{.feedback}
 :::
 
 ::: {.quiz data-answer="3"}
-In which order do you record a change?
+When do you make a commit?
 
-- `git commit`, then `git add` [The other way around: a commit records what is in the staging area, so you add first.]{.feedback}
-- Only `git status` [`git status` shows the state of your files, but it doesn't record anything.]{.feedback}
-- `git add`, then `git commit` [Right. `git add` puts the change in the staging area, and `git commit` records it in the history.]{.feedback}
+- Once, when the project is finished. [Then the history has one version, and you can't go back to any step in between.]{.feedback}
+- Every time you save a file. [That makes many commits with half-finished work. Commit when a step works.]{.feedback}
+- After each small step that works, with a message that says what changed. [Right. Each commit is then a working version that you can find in the history and go back to.]{.feedback}
 :::
 
 ::: {.quiz data-answer="1"}
-You run `git restore --source cd820cc hello.py` to bring back an old version. What happens to the history?
+You bring back an old version of a file with Git. What happens to the newer versions?
 
-- Nothing: the old version is now a change in your folder, which you can commit. [Right. The newer commits stay, and committing the old version makes it the newest one.]{.feedback}
-- The commits after `cd820cc` are deleted. [Git doesn't delete them: `git log` still shows every commit.]{.feedback}
-- Git makes a new commit with the old version. [`git restore` only changes the file in your folder. You make the commit yourself.]{.feedback}
+- They stay in the history. [Right. Git doesn't delete commits. The old version becomes a change in your folder, which you can commit as the newest version, and the versions in between are still there.]{.feedback}
+- They are deleted. [`git restore` only changes the file in your folder. `git log` still shows every commit.]{.feedback}
+- They are moved to GitHub. [Git works on your computer. Going back to an old version doesn't send anything to GitHub.]{.feedback}
 :::
 
 ::: {.quiz data-answer="2"}

@@ -54,6 +54,16 @@ You do the same steps as with `my-first-project` on the pages of this module. Wh
 
 Your chatbot gets its own folder, `my-ai-chatbot`, in your home folder, next to `my-first-project`. Don't put it inside the folder of the course (`introduction-to-programming-with-python`): that folder is already a Git repository, and your chatbot gets a repository of its own.
 
+After this iteration you have three project folders next to each other, each with its own Git history and environment, as the [Module 2 Review](10_review.qmd#projects) shows:
+
+| Folder | What it is for |
+|---|---|
+| `my-first-project` | learning the tools of Module 2 |
+| `introduction-to-programming-with-python` | the course and your self-study exercises |
+| `my-ai-chatbot` | your chatbot |
+
+When you work on your chatbot, open `my-ai-chatbot` in VS Code, not one of the other two.
+
 Open a terminal ([The Terminal](03_terminal.qmd#open-a-terminal)) and type, on Windows, macOS and Linux:
 
 ```bash

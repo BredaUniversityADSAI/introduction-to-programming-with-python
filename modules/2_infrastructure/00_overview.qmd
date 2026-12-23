@@ -1,10 +1,70 @@
 ---
 title: "Module 2: Software Development Essentials"
+# Images used in raw-HTML figures, which Quarto doesn't copy by itself.
+resources:
+  - ../../images/run-python/commit-notebook.png
+  - ../../images/run-python/notebook-on-github.png
 ---
 
 In Module 1 you learned to write Python code in Colab. In this module you learn the tools that programmers use to develop a project on their own computer, keep its history, share it, and make it run the same on other computers. Each page builds on the one before: you start with a single folder in the terminal and end with your own copy of the course on GitHub, ready for Module 3.
 
 On the way you build one small project, `my-first-project`. You make it on [The Terminal](03_terminal.qmd), write a script in it in VS Code, record its history with Git, put it on GitHub, and add a package to it with uv. Then you do the same steps for the course.
+
+## What you will build in this module {#destination}
+
+By the end of this module, you have your own Python development environment. You can create projects, install packages, run Python programs and notebooks, keep track of your changes and store your work on GitHub. You use this setup in the rest of the course and in many of your future projects.
+
+```{=html}
+<figure class="cl-annotated git-shot" style="margin: 1.25rem 0 1.5rem;">
+<svg viewBox="0 30 1730 945" role="img" aria-label="VS Code with my-first-project open: the Explorer with the project's files, a notebook with its output, the terminal after a commit and a push, and the Python environment of the project, with six numbered arrows" style="display: block; width: 100%; height: auto;">
+  <defs><marker id="m2-dest-1" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47a20"/></marker></defs>
+  <image href="../../images/run-python/commit-notebook.png" x="0" y="0" width="1730" height="1042"/>
+  <line x1="391" y1="180" x2="362" y2="180" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#m2-dest-1)"/>
+  <circle cx="415" cy="180" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="415" y="189" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">1</text>
+  <line x1="326" y1="260" x2="282" y2="260" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#m2-dest-1)"/>
+  <circle cx="350" cy="260" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="350" y="269" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">2</text>
+  <line x1="880" y1="388" x2="720" y2="330" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#m2-dest-1)"/>
+  <circle cx="900" cy="400" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="900" y="409" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">3</text>
+  <line x1="1156" y1="710" x2="960" y2="710" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#m2-dest-1)"/>
+  <circle cx="1180" cy="710" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="1180" y="719" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">4</text>
+  <line x1="190" y1="555" x2="125" y2="310" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#m2-dest-1)"/>
+  <circle cx="205" cy="575" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="205" y="584" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">5</text>
+  <line x1="1130" y1="172" x2="1180" y2="203" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#m2-dest-1)"/>
+  <circle cx="1110" cy="160" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="1110" y="169" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">6</text>
+</svg>
+<figcaption><code>my-first-project</code> in VS Code at the end of the module.</figcaption>
+</figure>
+```
+
+1. The project folder, `my-first-project`, in the Explorer.
+2. A Python script.
+3. A Jupyter notebook, with the output of its cells.
+4. The terminal inside VS Code, here after a commit and a push.
+5. Source Control, which shows your changes for Git.
+6. The Python environment of the project, which runs the notebook.
+
+```{=html}
+<figure class="cl-annotated git-shot" style="margin: 1.25rem 0 1.5rem;">
+<svg viewBox="0 0 1456 504" role="img" aria-label="The repository my-first-project on GitHub, with its files on the left and the notebook explore.ipynb on the right, with a numbered arrow" style="display: block; width: 100%; height: auto;">
+  <defs><marker id="m2-dest-2" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47a20"/></marker></defs>
+  <image href="../../images/run-python/notebook-on-github.png" x="0" y="0" width="1456" height="504"/>
+  <line x1="354" y1="28" x2="408" y2="28" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#m2-dest-2)"/>
+  <circle cx="330" cy="28" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="330" y="37" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">7</text>
+</svg>
+<figcaption>The same project on GitHub.</figcaption>
+</figure>
+```
+
+7. The same project on GitHub, with its files and the notebook.
+
+You don't need to understand everything in the screenshots yet. You build this setup yourself, one step at a time.
 
 ## What you will be able to do
 
@@ -28,13 +88,13 @@ Work through the Self-study in order:
 1. [The Landscape](01_landscape.qmd): Git, hardware, operating systems, networks, databases, testing, deployment, security and teamwork, around one example: a team that builds a full-scale version of the DataLab chatbot for a company.
 2. [Computer Literacy](02_computer_literacy.qmd): the parts of a computer, the operating system, files, folders and paths, and networks.
 3. [The Terminal](03_terminal.qmd): commands, the working directory, paths, hidden files and the PATH. You make the folder `my-first-project`.
-4. [VS Code](04_vs_code.qmd): install VS Code and uv, open your project, and write and run your first script.
+4. [VS Code](04_vs_code.qmd): install VS Code with the Python and Jupyter extensions and uv, open your project, and write and run your first script.
 5. [Git](05_git.qmd): install Git, commit, compare versions and go back to an earlier one, in the terminal and in VS Code, and tell Git which files to ignore.
 6. [GitHub](06_github.qmd): create an account, sign in with the GitHub CLI, publish your project, push and pull. Then the three [GitHub Skills courses](06_github.qmd#github-skills): Introduction to Git, Introduction to GitHub and Communicate using Markdown.
 7. [Packages & Environments](07_python_environments.qmd): the standard library and packages, versions and version conflicts, virtual environments, what uv does, `pyproject.toml`, `uv.lock` and `uv sync`.
 8. [Ways to Run Python](08_ways_to_run_python.qmd): Python in the terminal, a script and a notebook in VS Code, and how they differ.
 9. [Set Up Your Course](09_set_up_your_course.qmd): make your own copy of the course, clone it, build its environment and run a notebook.
-10. [Review](10_review.qmd): a summary of the module, the whole workflow to practice on your own, a look at what DeepSeek-V3 needs to run, and a short quiz.
+10. [Review](10_review.qmd): how the tools fit together, your three project folders, a summary, five problems to diagnose, a look at what DeepSeek-V3 needs to run, a short quiz and a checklist.
 
 The pages from The Terminal on take about 20 minutes each, and each GitHub Skills course less than an hour. They repeat Git and GitHub and add branches, pull requests and Markdown. If you are a BUas student, Git and GitHub are not only for code: you hand in and get graded on your work in GitHub repositories in every course of the program.
 

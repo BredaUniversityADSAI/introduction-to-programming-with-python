@@ -2,6 +2,22 @@
 title: "The Terminal"
 ---
 
+Before you start, two questions. Choose an answer in each.
+
+::: {.quiz data-answer="2"}
+Can you create a folder without touching your mouse?
+
+- No, you need File Explorer or Finder. [You can also type a command: `mkdir practice` makes a folder called practice. Section 4 shows how.]{.feedback}
+- Yes, you can create one by typing a command. [Right. In a terminal you do with typed commands what you do with clicks in File Explorer or Finder. Section 1 compares the two.]{.feedback}
+:::
+
+::: {.quiz data-answer="1"}
+You create a file in the terminal. Can you see it in File Explorer or Finder?
+
+- Yes, they show the same files. [Right. Your computer has one set of files and folders. The terminal and File Explorer or Finder are two ways to work with them. Sections 4 and 6 let you check this yourself.]{.feedback}
+- No, the terminal has its own separate files. [The terminal has no files of its own. It works with the same files and folders as File Explorer or Finder. Sections 4 and 6 show the same folder in both.]{.feedback}
+:::
+
 [Computer Literacy](02_computer_literacy.qmd#files) showed that files are kept in a tree of folders and that a path is the address of a file. In a terminal you move through that tree and work with files by typing commands. You need no new software for this page: every computer has a terminal. The tools of the next pages, VS Code, Git and uv, are all used from a terminal.
 
 At the end of this page you make a folder `my-first-project`. You keep using it on the next four pages: you write a Python script in it, record its history with Git, put it on GitHub and add a package to it. This page takes about 30 minutes.
@@ -303,6 +319,18 @@ An **absolute path** starts at the top of the file system. A **relative path** s
 - `.` is the working directory itself.
 - `~` is your home folder, so `cd ~` takes you back there from anywhere.
 
+::: {.callout-caution .try-break icon=false}
+## <i class="bi bi-hammer" aria-hidden="true"></i> Try breaking it
+
+A command works in the working directory, even when you meant another folder. Try it, starting in your home folder:
+
+1. Type `cd Downloads`, `mkdir terminal-test` and `cd ..`. The new folder is in Downloads, and you are back in your home folder.
+2. Type `rmdir terminal-test`. The terminal answers with an error, such as `No such file or directory` or `Cannot find path`: it looked for `terminal-test` in your home folder.
+3. Type `rmdir Downloads/terminal-test`. This relative path starts in your home folder and leads to the folder, so now `rmdir` removes it.
+
+When a command says that a file or folder doesn't exist, check where you are first: look at the prompt, or type `pwd`.
+:::
+
 ## 5. The commands you need {#must-know-commands}
 
 These commands work in the macOS and Linux terminal and in Windows PowerShell:
@@ -441,4 +469,33 @@ A command runs until its program is done. Most commands on this page are done at
 - `pwd`, `ls`, `cd`, `mkdir`, `rmdir`, `cat` and `rm` are the commands to know. `ls -a` (macOS, Linux) or `ls -Force` (Windows) also shows hidden files.
 - "Command not found" means that the program isn't installed or that the terminal was opened before it was installed. Ctrl+C stops a program.
 
+## Quiz {#quiz}
+
+::: {.quiz data-answer="2"}
+A command says that a file doesn't exist, but you can see the file in File Explorer or Finder. What do you check first?
+
+- Whether the file is hidden. [Hidden files are only hidden from lists. If the name is right, a command finds them. The more common cause is another one.]{.feedback}
+- Which folder the terminal is in. [Right. A command looks for the file in the working directory. Look at the prompt or type `pwd`, and `cd` to the folder of the file.]{.feedback}
+- Whether the terminal needs to be reinstalled. [The terminal works: it answered your command. It looked for the file in another folder than you expected.]{.feedback}
+:::
+
+::: {.quiz data-answer="3"}
+You just installed a tool, but the terminal says that the command is not found. What do you do?
+
+- Install the tool again. [The installation probably worked. The terminal that was already open doesn't know about it yet.]{.feedback}
+- Restart your computer. [That works too, but it isn't needed. Opening a new terminal is enough.]{.feedback}
+- Close the terminal and open a new one. [Right. A terminal reads the PATH, the list of folders with programs, only when it starts. A new terminal finds the new tool.]{.feedback}
+:::
+
+::: {.quiz data-answer="1"}
+Why do programmers use the terminal, when they can also click?
+
+- Many developer tools, such as uv and Git, are typed commands, and commands can be repeated, shared and run on computers without a screen. [Right. A command can be copied into instructions, as on these pages, and servers in data centers often have no screen at all.]{.feedback}
+- Clicking doesn't work for files of programmers. [File Explorer and Finder work with all files. The terminal is useful for other reasons.]{.feedback}
+- The terminal is the only way to make folders. [You can make folders by clicking too. The terminal is useful because many tools work with typed commands, which can be repeated and shared.]{.feedback}
+:::
+
+
 Next: [VS Code](04_vs_code.qmd), where you open `my-first-project` in a code editor and write a Python script in it.
+
+<script src="../../assets/quiz.js"></script>

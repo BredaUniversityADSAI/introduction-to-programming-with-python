@@ -187,11 +187,17 @@ response = requests.get("https://www.python.org")
 print(response.status_code)
 ```
 
-The script uses `requests` to send a request to the server of python.org, as a browser does ([Computer Literacy](02_computer_literacy.qmd#network)), and prints the status code of the response. Run it:
+The script uses `requests` to send a request to the server of python.org, as a browser does ([Computer Literacy](02_computer_literacy.qmd#network)), and prints the status code of the response.
+
+::: {.callout-caution .try-break icon=false}
+## <i class="bi bi-hammer" aria-hidden="true"></i> Try breaking it
+
+You haven't installed `requests` yet. Run the script anyway, and read the error:
 
 ```bash
 uv run fetch.py
 ```
+:::
 
 ```{=html}
 <figure class="cl-annotated git-shot" style="margin: 1.25rem 0 1.5rem;">
@@ -342,7 +348,12 @@ There is no `.venv` on GitHub, because uv put a `.gitignore` with the single lin
 
 ## 6. Recreate the environment {#uv-sync}
 
-`pyproject.toml` and `uv.lock` are enough to make the environment again, on any computer. Try it: delete `.venv` and let uv build it again.
+`pyproject.toml` and `uv.lock` are enough to make the environment again, on any computer.
+
+::: {.callout-caution .try-break icon=false}
+## <i class="bi bi-hammer" aria-hidden="true"></i> Try breaking it
+
+Delete `.venv`, the whole environment, and let uv build it again:
 
 ::: {.panel-tabset group="os"}
 
@@ -364,7 +375,10 @@ uv run fetch.py
 
 :::
 
-`uv sync` reads `uv.lock` and installs exactly those versions, so the script prints `200` again. This is how a project is shared: the repository holds the code, `pyproject.toml` and `uv.lock`, and everyone who clones it runs `uv sync`. On [Set Up Your Course](09_set_up_your_course.qmd) you do this with the course.
+`uv sync` reads `uv.lock` and installs exactly those versions, so the script prints `200` again.
+:::
+
+This is how a project is shared: the repository holds the code, `pyproject.toml` and `uv.lock`, and everyone who clones it runs `uv sync`. On [Set Up Your Course](09_set_up_your_course.qmd) you do this with the course.
 
 ## In short {#summary}
 
@@ -378,28 +392,20 @@ uv run fetch.py
 
 ## Quiz {#quiz}
 
-::: {.quiz data-answer="2"}
-Which of these comes with Python, so that you can import it without installing anything?
+::: {.quiz data-answer="3"}
+Why does each project get its own virtual environment?
 
-- `numpy` [NumPy is a package from PyPI: you install it first, for example with `uv add numpy`.]{.feedback}
-- `math` [Right. `math` is part of the standard library, which every Python installation has.]{.feedback}
-- `requests` [`requests` is a package from PyPI. Without installing it you get `ModuleNotFoundError`.]{.feedback}
+- To make Python run faster. [An environment doesn't make code faster. It keeps the packages of one project apart from those of another.]{.feedback}
+- Because a computer can only run one Python program at a time. [A computer runs many programs at once. The problem is that projects can need different versions of the same package.]{.feedback}
+- Projects can need different versions of Python and packages, and an update for one project must not break another. [Right. Each `.venv` has its own Python and packages, like a separate computer for each project.]{.feedback}
 :::
 
 ::: {.quiz data-answer="1"}
-A package goes from version 1.26.4 to 2.0.0. What does that tell you?
+Your code stops with `ModuleNotFoundError: No module named 'requests'`. What does that mean?
 
-- It is a new major version, which may change or remove things, so your code can stop working. [Right. The first number is the major version. Check that your code still works before you move to it.]{.feedback}
-- It only fixes mistakes, so you can always update. [Fixes go in the patch, the last number. Here the first number changed.]{.feedback}
-- Nothing: version numbers only count releases. [The parts mean something: major.minor.patch.]{.feedback}
-:::
-
-::: {.quiz data-answer="3"}
-Project A needs NumPy 1.26 and project B needs NumPy 2. How do you work on both?
-
-- Install NumPy 2 with pip and hope project A still works. [That is the version conflict: one Python can have only one version of NumPy.]{.feedback}
-- Uninstall and install NumPy every time you switch projects. [Possible, but slow and easy to get wrong.]{.feedback}
-- Give each project its own virtual environment, with its own NumPy. [Right. uv creates a `.venv` for each project, and `uv run` uses it.]{.feedback}
+- The Python that runs your code doesn't have the package `requests`. [Right. Either the package isn't added to the project yet, so run `uv add requests`, or the code runs with another Python than the environment of the project.]{.feedback}
+- Your code has a typo in a variable name. [A wrong variable name gives `NameError`. This error is about an `import`.]{.feedback}
+- The internet connection is down. [`import` looks for the package on your computer, not on the internet.]{.feedback}
 :::
 
 ::: {.quiz data-answer="2"}
@@ -408,6 +414,14 @@ Which of these do you leave out of Git?
 - `uv.lock` [Commit it: it records the exact versions, so that `uv sync` installs the same ones.]{.feedback}
 - `.venv` [Right. It is large and only works on the computer where it was made. `uv sync` builds it again from `pyproject.toml` and `uv.lock`.]{.feedback}
 - `pyproject.toml` [Commit it: it lists the packages that the project needs.]{.feedback}
+:::
+
+::: {.quiz data-answer="3"}
+A classmate clones your project. How do they get the same packages, in the same versions?
+
+- You send them your `.venv` folder. [A `.venv` only works on the computer where it was made, and it can be hundreds of megabytes.]{.feedback}
+- They install the newest version of each package. [A newer version can work differently, and a new major version can break your code. They need the versions that you used.]{.feedback}
+- They run `uv sync`, which installs the versions that `uv.lock` records. [Right. The repository holds `pyproject.toml` and `uv.lock`, and `uv sync` builds the same environment on any computer.]{.feedback}
 :::
 
 ::: {.quiz data-answer="1"}

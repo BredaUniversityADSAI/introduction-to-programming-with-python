@@ -3,6 +3,15 @@ title: "The Landscape"
 subtitle: "What building software involves besides writing Python"
 ---
 
+Before you start, a question about the aim of this page. Choose an answer.
+
+::: {.quiz data-answer="2"}
+You have written a chatbot in Python, and it works. Is it ready to be used by a million customers?
+
+- Yes, if the Python code works, the application is ready. [A chatbot that works on your laptop for one person is a good start. A million customers also need servers that keep running when many people use them at once, a database, security, tests and a team that keeps it all working. This page shows these parts.]{.feedback}
+- No, there are many other things to consider. [Right. Writing the Python code is one part of the work. An application that many people use also needs hardware, networks, databases, testing, deployment, security and teamwork. This page goes through these areas with one example.]{.feedback}
+:::
+
 In Module 1 you wrote your first programs, and in the rest of this course you learn much more Python. When people build an application that others use, writing Python code is one part of the work. This page shows the other parts with one example application, and how they fit together.
 
 ::: {.callout-tip}
@@ -364,12 +373,12 @@ Tom pushes a change that breaks the order lookup, and the server gets the new ve
 - Tests that run automatically before every deployment. [Right. If a test of the order lookup fails, the new version doesn't go to the server.]{.feedback}
 :::
 
-::: {.quiz data-answer="1"}
-A customer types the address of the chatbot in their browser. Which areas make sure that the browser finds the server, and that nobody on the way can read the question?
+::: {.quiz data-answer="3"}
+There are twelve areas on this page. How many of them do you need to master before you can build useful software?
 
-- Networks (DNS) and security (HTTPS). [Right. DNS translates the name into the IP address of the server, and HTTPS encrypts the question on its way.]{.feedback}
-- Databases and software architecture. [These organize the data and the parts on the server, not the way from the browser to the server.]{.feedback}
-- Git and development tools. [These help the team write the code. They don't take part when a customer uses the chatbot.]{.feedback}
+- All twelve, before you write your first real program. [Nobody masters all of them, and nobody waits until they do. Each area takes years to learn well.]{.feedback}
+- Only Python: the other areas are for other people. [Even a small project touches several areas, such as Git, the operating system and testing. You learn them as you need them.]{.feedback}
+- None of them completely. Most professionals know a few areas well and the others roughly, and keep learning. [Right. The aim of this page is that you know which areas exist and how they connect. When you meet one of them later, come back and see where it fits.]{.feedback}
 :::
 
 ::: {.quiz data-answer="2"}

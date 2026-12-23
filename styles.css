@@ -4679,3 +4679,14 @@ body.quarto-dark .cl-annotated figcaption {
   stroke: #ffffff;
   stroke-width: 3;
 }
+
+/* ---------------------------------------------------------------------------
+   Module 2 Review: how the tools fit together (.m2-map). The light colors are
+   SVG attributes in the page; these rules only adjust them for dark mode.
+   --------------------------------------------------------------------------- */
+.m2-map { margin: 1.5rem 0; }
+body.quarto-dark .m2-map .m2-box { fill: #1c2a3d; stroke: #36506f; }
+body.quarto-dark .m2-map .m2-pill { fill: #18212d; stroke: #36506f; }
+body.quarto-dark .m2-map .m2-text { fill: #b9d3f5; }
+body.quarto-dark .m2-map .m2-edge,
+body.quarto-dark .m2-map .m2-head { stroke: #8b949e; }

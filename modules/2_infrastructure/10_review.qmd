@@ -10,30 +10,131 @@ aliases:
 engine: markdown
 ---
 
-You have learned the tools that programmers use around Python, and set up your own computer with them. This page sums up the module, gives you the whole workflow to practice on your own, looks at what DeepSeek-V3 needs to run, and checks the main ideas with a short quiz.
+You have learned the tools that programmers use around Python, and set up your own computer with them. This page shows how the tools fit together, sums up the module, and gives you five problems to diagnose. Then it looks at what DeepSeek-V3 needs to run, and ends with a short quiz and a checklist.
+
+## How the tools fit together {#map}
+
+```{=html}
+<figure class="m2-map" aria-label="How the tools of Module 2 fit together: your computer holds a project folder. The project folder has a Git history, which you push to and pull from GitHub; a Python environment, which uv manages and which runs the Python files and notebooks; and the Python files and notebooks themselves, which you edit in VS Code.">
+<svg viewBox="0 0 900 570" role="img" style="display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto;">
+  <defs><marker id="m2-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="m2-head" d="M0,1 L9,5 L0,9" fill="none" stroke="#7d8590" stroke-width="1.6"/></marker></defs>
+  <path class="m2-edge" d="M240,90 V146" fill="none" stroke="#7d8590" stroke-width="2" marker-end="url(#m2-head)"/>
+  <path class="m2-edge" d="M190,220 V255 H120 V296" fill="none" stroke="#7d8590" stroke-width="2" marker-end="url(#m2-head)"/>
+  <path class="m2-edge" d="M290,220 V255 H400 V296" fill="none" stroke="#7d8590" stroke-width="2" marker-end="url(#m2-head)"/>
+  <path class="m2-edge" d="M240,220 V440 H480 V476" fill="none" stroke="#7d8590" stroke-width="2" marker-end="url(#m2-head)"/>
+  <path class="m2-edge" d="M470,90 V296" fill="none" stroke="#7d8590" stroke-width="2" marker-end="url(#m2-head)"/>
+  <path class="m2-edge" d="M120,374 V476" fill="none" stroke="#7d8590" stroke-width="2" marker-start="url(#m2-head)" marker-end="url(#m2-head)"/>
+  <path class="m2-edge" d="M560,370 V476" fill="none" stroke="#7d8590" stroke-width="2" marker-end="url(#m2-head)"/>
+  <path class="m2-edge" d="M780,370 V476" fill="none" stroke="#7d8590" stroke-width="2" marker-end="url(#m2-head)"/>
+  <rect class="m2-box" x="130" y="20" width="220" height="70" rx="16" fill="#e8f1fc" stroke="#c6d8ef" stroke-width="2"/>
+  <text class="m2-text" x="240" y="63" text-anchor="middle" fill="#1d4f91" font-size="24" font-weight="600" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">Your computer</text>
+  <rect class="m2-box" x="410" y="20" width="120" height="70" rx="16" fill="#e8f1fc" stroke="#c6d8ef" stroke-width="2"/>
+  <text class="m2-text" x="470" y="63" text-anchor="middle" fill="#1d4f91" font-size="24" font-weight="600" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">uv</text>
+  <rect class="m2-box" x="130" y="150" width="220" height="70" rx="16" fill="#e8f1fc" stroke="#c6d8ef" stroke-width="2"/>
+  <text class="m2-text" x="240" y="193" text-anchor="middle" fill="#1d4f91" font-size="24" font-weight="600" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">Project folder</text>
+  <rect class="m2-box" x="20" y="300" width="200" height="70" rx="16" fill="#e8f1fc" stroke="#c6d8ef" stroke-width="2"/>
+  <text class="m2-text" x="120" y="343" text-anchor="middle" fill="#1d4f91" font-size="24" font-weight="600" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">Git history</text>
+  <rect class="m2-box" x="330" y="300" width="280" height="70" rx="16" fill="#e8f1fc" stroke="#c6d8ef" stroke-width="2"/>
+  <text class="m2-text" x="470" y="343" text-anchor="middle" fill="#1d4f91" font-size="24" font-weight="600" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">Python environment</text>
+  <rect class="m2-box" x="680" y="300" width="200" height="70" rx="16" fill="#e8f1fc" stroke="#c6d8ef" stroke-width="2"/>
+  <text class="m2-text" x="780" y="343" text-anchor="middle" fill="#1d4f91" font-size="24" font-weight="600" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">VS Code</text>
+  <rect class="m2-box" x="20" y="480" width="200" height="70" rx="16" fill="#e8f1fc" stroke="#c6d8ef" stroke-width="2"/>
+  <text class="m2-text" x="120" y="523" text-anchor="middle" fill="#1d4f91" font-size="24" font-weight="600" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">GitHub</text>
+  <rect class="m2-box" x="420" y="480" width="460" height="70" rx="16" fill="#e8f1fc" stroke="#c6d8ef" stroke-width="2"/>
+  <text class="m2-text" x="650" y="523" text-anchor="middle" fill="#1d4f91" font-size="24" font-weight="600" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">Python files and notebooks</text>
+  <rect class="m2-pill" x="424.25" y="174" width="91.5" height="38" rx="19" fill="#f6f9fd" stroke="#c6d8ef" stroke-width="2"/>
+  <text class="m2-text" x="470" y="200" text-anchor="middle" fill="#1d4f91" font-size="20" font-weight="600" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">Manages</text>
+  <rect class="m2-pill" x="42.75" y="406" width="154.5" height="38" rx="19" fill="#f6f9fd" stroke="#c6d8ef" stroke-width="2"/>
+  <text class="m2-text" x="120" y="432" text-anchor="middle" fill="#1d4f91" font-size="20" font-weight="600" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">Push and pull</text>
+  <rect class="m2-pill" x="530" y="404" width="60" height="38" rx="19" fill="#f6f9fd" stroke="#c6d8ef" stroke-width="2"/>
+  <text class="m2-text" x="560" y="430" text-anchor="middle" fill="#1d4f91" font-size="20" font-weight="600" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">Runs</text>
+  <rect class="m2-pill" x="744.75" y="404" width="70.5" height="38" rx="19" fill="#f6f9fd" stroke="#c6d8ef" stroke-width="2"/>
+  <text class="m2-text" x="780" y="430" text-anchor="middle" fill="#1d4f91" font-size="20" font-weight="600" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">Edits</text>
+</svg>
+</figure>
+```
+
+Each tool has one main job:
+
+| Tool | Main job |
+|---|---|
+| [Operating system](02_computer_literacy.qmd#os) | manages your computer and its resources |
+| [Terminal](03_terminal.qmd) | lets you give commands to your computer |
+| [VS Code](04_vs_code.qmd) | helps you write and edit code |
+| Python | runs your Python code |
+| [uv](07_python_environments.qmd#uv) | manages Python installations, environments and packages |
+| `.venv` | contains your project's Python environment |
+| [`ipykernel`](08_ways_to_run_python.qmd#notebook) | lets Jupyter run Python in an environment |
+| [Git](05_git.qmd) | records the history of your project |
+| [GitHub](06_github.qmd) | hosts your Git repositories online |
+
+## Your projects {#projects}
+
+By the end of this module, you have three project folders in your home folder:
+
+| Folder | What it is for | Keep it? |
+|---|---|---|
+| `my-first-project` | learning the tools of this module | optional after Module 2 |
+| `introduction-to-programming-with-python` | the course materials and your self-study exercises | yes |
+| `my-ai-chatbot` | your DataLab project, from [Iteration 2](11_datalab.qmd) on | yes |
+
+Each project has its own folder, Git history and Python environment: the `.git`, `.venv`, `pyproject.toml` and `uv.lock` in a folder belong to that project only. Keep the folders next to each other, not one inside another. When you start working on a project, open that project's folder in VS Code. Then the Explorer, the terminal, Git and uv all work in that project.
 
 ## Summary
 
 - [The Landscape](01_landscape.qmd): building software involves more than writing Python: version control with Git, hardware, operating systems, networks, databases, architecture, testing, deployment, security, performance and teamwork. You don't need to master these now, but you know where each one fits.
 - [Computer Literacy](02_computer_literacy.qmd): the CPU runs your code, RAM holds your variables while a program runs, storage keeps your files, and a GPU does many calculations at once. Files are kept in a tree of folders, and a path is the address of a file. On the internet, clients send requests to servers.
 - [The Terminal](03_terminal.qmd): you give the computer typed commands, such as `cd` to go to a folder and `ls` to list its files. Commands work in the working directory, and relative paths start there. "Command not found" means that the terminal can't find the program on its PATH, and Ctrl+C stops a program that runs too long.
-- [VS Code](04_vs_code.qmd): a code editor for the files of a project folder, with a terminal inside it. `uv run hello.py` runs a saved script with Python, which uv installs.
+- [VS Code](04_vs_code.qmd): a code editor for the files of a project folder, with a terminal inside it. Extensions add features, such as the Python and Jupyter extensions for Python code and notebooks. `uv run hello.py` runs a saved script with Python, which uv installs.
 - [Git](05_git.qmd): Git records the history of a folder in commits. `git add` stages changes, `git commit` records them, `git status`, `git diff` and `git log` show what changed, and `git restore` brings back an earlier version. A `.gitignore` lists the files that Git ignores.
 - [GitHub](06_github.qmd): GitHub stores repositories online. `gh auth login` signs you in once on each computer. `git push` sends your commits to GitHub and `git pull` gets new commits from it; a clone downloads a repository. The three GitHub Skills courses practice this again and add branches, pull requests and Markdown.
 - [Packages & Environments](07_python_environments.qmd): Python and packages have versions, and two projects that need different versions conflict. So each project has its own environment, `.venv`, with its own Python and packages. `uv add` adds a package, `pyproject.toml` and `uv.lock` record the packages and their versions, and `uv sync` builds the environment again from them. `git add .` stages all changes in a folder, and you commit and push after each step.
 - [Ways to Run Python](08_ways_to_run_python.qmd): `uv run python` starts interactive mode, which shows the value of each line at once. A script runs from top to bottom, from nothing, and shows only what it prints. The kernel of a notebook keeps its variables between cells, so the order in which you run cells matters. A notebook file also holds the output of its cells, so save it before you commit it.
 - [Set Up Your Course](09_set_up_your_course.qmd): you made a private copy of the course, cloned it and built its environment with `uv sync`. At the end of each session you commit your work and push it to GitHub.
 
-## Practice: the whole workflow {#practice}
+## Can you diagnose a problem? {#diagnose}
 
-Do the whole workflow of this module once more, without looking back at the pages. Look back only when you are stuck, and then do the step again without help.
+Things go wrong in every project, and most problems have a cause that you met in this module. For each situation, think of the cause and what you would do. Then open the answer.
 
-1. In a terminal, make a new folder `practice-project` in your home folder, and open it in VS Code.
-2. Write a script `greet.py` that prints a greeting, and run it with uv.
-3. Make the folder a Git repository and commit the script.
-4. Make it a uv project, add the package `requests`, and commit the files that describe the environment. Which file do you leave out, and why?
-5. Publish the repository to GitHub as a private repository.
-6. Delete `.venv`, build the environment again, and run the script.
+### 1. Your changes are missing on GitHub
+
+You saved your Python file and refreshed your repository on GitHub. Your changes are not there. Why?
+
+::: {.callout-note collapse="true" title="Answer"}
+Saving changes the file on your computer only. GitHub gets a change after you commit it and push the commit. Run `git status`: if it lists the file, commit it. If it says that your branch is ahead of `origin/main`, you committed but didn't push: run `git push`, or click "Sync Changes", and refresh the page. See [GitHub](06_github.qmd#push).
+:::
+
+### 2. Your classmate can't run your code
+
+A classmate cloned your repository. They can see your code, but Python can't find the packages that you used. What should they do?
+
+::: {.callout-note collapse="true" title="Answer"}
+A repository holds `pyproject.toml` and `uv.lock`, but not `.venv`, the installed packages. Your classmate runs `uv sync` in the project folder, which builds the environment with the versions in `uv.lock`. If `uv sync` doesn't install the packages, check on GitHub that you committed and pushed `pyproject.toml` and `uv.lock`. See [Packages & Environments](07_python_environments.qmd#uv-sync).
+:::
+
+### 3. The package is installed, but the notebook can't find it
+
+You installed a package with `uv add`, but your notebook still says `ModuleNotFoundError`. What should you check?
+
+::: {.callout-note collapse="true" title="Answer"}
+Check which kernel the notebook uses, in the top right. It must be the `.venv` of the project in which you ran `uv add`. Also check that you ran `uv add` in the right folder: uv adds the package to the project in the working directory, which the prompt shows. If both are right, restart the kernel and run the cells again. See [Ways to Run Python](08_ways_to_run_python.qmd#select-kernel).
+:::
+
+### 4. A notebook that worked yesterday
+
+Your notebook worked yesterday. Today you opened it, ran the last cell and got a `NameError`. What might have happened?
+
+::: {.callout-note collapse="true" title="Answer"}
+The kernel started again, empty, because you closed VS Code or restarted your computer. The variables of the earlier cells are gone until you run those cells again. Click "Run All" to run the cells from top to bottom. Before you share or hand in a notebook, restart the kernel and run all cells, to check that it works from the top. See [Ways to Run Python](08_ways_to_run_python.qmd#run-cells).
+:::
+
+### 5. The terminal can't find a file that you can see
+
+Your terminal says that `chatbot.py` doesn't exist, but you can see it in VS Code. What should you check first?
+
+::: {.callout-note collapse="true" title="Answer"}
+Check where the terminal is: look at the prompt, or type `pwd`. `uv run chatbot.py` looks for the file in the working directory, which can be another folder than the one in the Explorer. Go to the project folder with `cd`, or open the project folder in VS Code and open a new terminal, which starts there. See [The Terminal](03_terminal.qmd#working-directory).
+:::
 
 Have you done the three [GitHub Skills courses](06_github.qmd#github-skills): Introduction to Git, Introduction to GitHub and Communicate using Markdown? If not, do them now.
 
@@ -41,7 +142,7 @@ Have you done the three [GitHub Skills courses](06_github.qmd#github-skills): In
 
 On [Your First Lines of Python](../1_getting_started/01_first_lines_of_python.qmd#reading-code-written-by-others) you explored `generate.py`, a file of the large language model DeepSeek-V3. Now look at what the code needs to run: the hardware and the packages.
 
-<details class="py-code-file" open data-highlight="115-116">
+<details class="py-code-file" data-highlight="115-116">
 <summary>The full file: generate.py</summary>
 
 ```{#generate-py .python code-line-numbers="true" include="../../assets/deepseek-v3/generate.py"}
@@ -63,7 +164,7 @@ On [Your First Lines of Python](../1_getting_started/01_first_lines_of_python.qm
 
 ### The hardware
 
-The highlighted lines create the model inside `torch.device("cuda")`. CUDA is the software that runs calculations on NVIDIA GPUs, so the model is stored in the memory of a GPU instead of in RAM, and the GPU does its calculations. A GPU is used because it does many calculations at once, as you saw in [Computer Literacy](02_computer_literacy.qmd#gpu).
+Open the file above. The highlighted lines, 115 and 116, create the model inside `torch.device("cuda")`. CUDA is the software that runs calculations on NVIDIA GPUs, so the model is stored in the memory of a GPU instead of in RAM, and the GPU does its calculations. A GPU is used because it does many calculations at once, as you saw in [Computer Literacy](02_computer_literacy.qmd#gpu).
 
 One GPU is not enough for DeepSeek-V3. The [README of the repository](https://github.com/deepseek-ai/DeepSeek-V3/tree/2756e130c2430eedc916ca331f5e360b519ed7ab#6-how-to-run-locally) starts `generate.py` on two computers with eight GPUs each, and it says that this code runs on Linux only, not on Mac or Windows. Your own computer can't run this model, but it can run all the code of this course.
 
@@ -92,14 +193,6 @@ Your program stores a list of numbers in a variable. Where is that list kept whi
 - In the CPU. [The CPU runs your code, but the values in your variables are kept in RAM.]{.feedback}
 :::
 
-::: {.quiz data-answer="1"}
-What does the command `cd modules` do in a terminal?
-
-- It goes to the folder `modules`. [Right. `cd` means "change directory": the terminal now works in that folder.]{.feedback}
-- It creates a folder `modules`. [That is `mkdir modules`.]{.feedback}
-- It lists the files in the folder `modules`. [That is `ls modules`.]{.feedback}
-:::
-
 ::: {.quiz data-answer="3"}
 What is the difference between Git and GitHub?
 
@@ -108,20 +201,46 @@ What is the difference between Git and GitHub?
 - Git records the history of your files, and GitHub stores that history online. [Right. Git runs on your computer, and GitHub is a website where you keep a copy of your work.]{.feedback}
 :::
 
-::: {.quiz data-answer="3"}
-Which of these files and folders of a uv project do you leave out of Git?
+::: {.quiz data-answer="1"}
+You have three Python projects on your computer. How many virtual environments do they have?
 
-- `pyproject.toml` [Commit it: it lists the packages that the project needs.]{.feedback}
-- `uv.lock` [Commit it: it records the exact versions, so that `uv sync` installs the same ones on every computer.]{.feedback}
-- `.venv` [Right. The environment is large and works only on the computer where it was made. `uv sync` builds it again from `pyproject.toml` and `uv.lock`.]{.feedback}
+- Three: each project has its own `.venv`. [Right. Each project has its own environment, with the Python and packages that it needs, so a change in one project can't break another.]{.feedback}
+- One, shared by all projects on the computer. [Then two projects that need different versions of a package would conflict. Each project gets its own `.venv`.]{.feedback}
+- None: environments are only on GitHub. [Environments are on your computer, in `.venv`, and they stay out of Git. GitHub has `pyproject.toml` and `uv.lock`, which describe them.]{.feedback}
 :::
 
 ::: {.quiz data-answer="2"}
-You finished a session of exercises. How do you keep your work safe on GitHub?
+You want to explore a new dataset step by step, and see the result of each step. Which way of running Python fits best?
+
+- A script that you run with `uv run`. [A script runs from top to bottom and shows only what it prints. It fits a program that you run as a whole, again and again.]{.feedback}
+- A notebook. [Right. In a notebook you run one cell at a time and see its result under it, with your explanations in between.]{.feedback}
+- Interactive mode in the terminal. [It is good for trying a line or two, but nothing is saved, so you lose your steps when you exit.]{.feedback}
+:::
+
+::: {.quiz data-answer="2"}
+You finished a session of exercises. How do you keep your work safe?
 
 - Save the files in VS Code. That is enough. [Saving keeps the files on your computer only.]{.feedback}
-- Make a commit with a short message, and send it to GitHub with "Sync Changes". [Right. A commit records your changes, and syncing sends them to your repository on GitHub.]{.feedback}
+- Commit your changes with a short message, and push them to GitHub. [Right. A commit records your changes, and a push, or "Sync Changes", sends them to your repository on GitHub.]{.feedback}
 - Run `uv sync`. [`uv sync` installs packages. It doesn't save your work.]{.feedback}
 :::
+
+## Can you do these things? {#checklist}
+
+Go through this list. Where you can't do something on your own yet, go back to the page in brackets.
+
+- [ ] I can explain the difference between RAM and storage ([Computer Literacy](02_computer_literacy.qmd)).
+- [ ] I can move between folders in the terminal, with absolute and relative paths ([The Terminal](03_terminal.qmd)).
+- [ ] I can open a project folder in VS Code, and write, save and run a script ([VS Code](04_vs_code.qmd)).
+- [ ] I can explain the difference between Git and GitHub ([GitHub](06_github.qmd)).
+- [ ] I can check what changed in my project, commit it and push it ([Git](05_git.qmd), [GitHub](06_github.qmd#push)).
+- [ ] I can clone a repository ([Set Up Your Course](09_set_up_your_course.qmd)).
+- [ ] I know which files stay out of Git, and why ([Git](05_git.qmd#gitignore)).
+- [ ] I can make a uv project, add a package and rebuild the environment with `uv sync` ([Packages & Environments](07_python_environments.qmd)).
+- [ ] I can select the right kernel for a notebook ([Ways to Run Python](08_ways_to_run_python.qmd#select-kernel)).
+- [ ] I know when to use interactive mode, a script or a notebook ([Ways to Run Python](08_ways_to_run_python.qmd#which)).
+- [ ] My copy of the course is on GitHub, and the first notebook of Module 3 runs in it ([Set Up Your Course](09_set_up_your_course.qmd)).
+
+Next: [Iteration 2: Give Your Chatbot a Home](11_datalab.qmd), where you build the third project, `my-ai-chatbot`.
 
 <script src="../../assets/quiz.js"></script>

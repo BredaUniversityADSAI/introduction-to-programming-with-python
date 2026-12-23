@@ -2,9 +2,25 @@
 title: "VS Code"
 ---
 
+Before you start, two questions about the tools that you install on this page. Choose an answer in each.
+
+::: {.quiz data-answer="2"}
+Do you need VS Code to write Python programs?
+
+- Yes, Python requires VS Code. [Python is a separate program, the interpreter. You can write Python code in any text editor, even Notepad, and run it with Python. VS Code makes writing it easier. Section 1 explains the difference.]{.feedback}
+- No, you can write Python code in any text editor. [Right. A Python file is a plain text file. VS Code helps you write it, with colors, error marks and a terminal, but the Python interpreter runs it. Section 1 compares the kinds of editors.]{.feedback}
+:::
+
+::: {.quiz data-answer="2"}
+You uninstall VS Code. What happens to the Python files that you created with it?
+
+- They are deleted together with VS Code. [Your files are in your project folder, not inside VS Code. VS Code only opens and edits them.]{.feedback}
+- They stay on your computer. [Right. VS Code is a program that opens and edits files. The files are in your project folder, and any other editor can open them.]{.feedback}
+:::
+
 In Module 1 you wrote and ran Python in the browser: on a web page and in Colab notebooks. That code ran on a computer somewhere else. As [What comes next](../1_getting_started/01_first_lines_of_python.qmd#what-comes-next) in Module 1 showed, there are other ways to run Python, and the most important one is on your own computer. On this page you set up your computer for that.
 
-You start with a **script**: a file with the extension `.py` that contains Python code. A script is just a text file; the extension tells programs that the text is Python. You install a code editor, VS Code, and uv, a tool that installs and runs Python. Then you open `my-first-project` from [The Terminal](03_terminal.qmd#try-it) in VS Code, write your first script in it and run it. Notebooks (`.ipynb` files), like the ones in Colab, also run on your own computer: [Ways to Run Python](08_ways_to_run_python.qmd#notebook) shows how. This page takes about 20 minutes.
+You start with a **script**: a file with the extension `.py` that contains Python code. A script is just a text file; the extension tells programs that the text is Python. You install a code editor, VS Code, with the extensions for Python and notebooks, and uv, a tool that installs and runs Python. Then you open `my-first-project` from [The Terminal](03_terminal.qmd#try-it) in VS Code, write your first script in it and run it. Notebooks (`.ipynb` files), like the ones in Colab, also run on your own computer: [Ways to Run Python](08_ways_to_run_python.qmd#notebook) shows how. This page takes about 20 minutes.
 
 ::: {.column-margin}
 A **script** is a text file of Python code, with the extension `.py`. You run it from beginning to end.
@@ -29,7 +45,26 @@ A code editor is not Python. It edits files and helps you to write them. To run 
 
 Download VS Code from [code.visualstudio.com](https://code.visualstudio.com/download) and install it with the default options, unless it is already on your computer. Then open VS Code to check that it works.
 
-## 3. Install uv {#install-uv}
+## 3. Install the Python and Jupyter extensions {#extensions}
+
+VS Code is not made for one programming language. People use it for Python, JavaScript, C++ and many other languages, and on its own it knows little about each of them. An **extension** adds features to VS Code, such as support for one language, so that everyone installs only what they need. This course needs two extensions, both by Microsoft:
+
+::: {.column-margin}
+An **extension** adds a feature to VS Code, such as support for a programming language or for notebooks.
+:::
+
+- Python: it colors Python code, marks errors before you run the code, and finds the Python of your project.
+- Jupyter: it opens notebooks (`.ipynb` files) and runs their cells.
+
+To install them:
+
+1. In VS Code, open the Extensions view: click the icon with four squares in the bar on the left, or choose "View" > "Extensions".
+2. Type `Python` in the search box at the top of the view. Click "Python" by Microsoft in the list, and then "Install".
+3. Do the same for "Jupyter" by Microsoft.
+
+Both install a few extensions that they need, such as Pylance with Python. The Python extension doesn't install Python itself: uv does that, in the next step.
+
+## 4. Install uv {#install-uv}
 
 uv installs Python and runs your scripts with it, so you don't need to install Python yourself. [Packages & Environments](07_python_environments.qmd) explains what else it does. Open a terminal, as on [The Terminal](03_terminal.qmd#open-a-terminal), and check whether uv is installed:
 
@@ -37,7 +72,7 @@ uv installs Python and runs your scripts with it, so you don't need to install P
 uv --version
 ```
 
-If you see a version number, such as `uv 0.11.7`, uv is installed: go to step 4. If the terminal says that `uv` is not found or not recognized, install it:
+If you see a version number, such as `uv 0.11.7`, uv is installed: go to step 5. If the terminal says that `uv` is not found or not recognized, install it:
 
 ::: {.panel-tabset group="os"}
 
@@ -69,7 +104,7 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 
 The installer adds uv to the PATH, so close the terminal, open a new one and check with `uv --version` that uv now works. Other ways to install uv are in the [uv documentation](https://docs.astral.sh/uv/getting-started/installation/).
 
-## 4. Open your project folder {#open-folder}
+## 5. Open your project folder {#open-folder}
 
 In VS Code, choose "File" > "Open Folder…" and select `my-first-project` in your home folder. If VS Code asks whether you trust the authors of the files in this folder, click "Yes, I trust the authors": you are the author.
 
@@ -109,9 +144,9 @@ Hello, Ada</pre>
 2. The editor shows the file you work on. Each open file gets a tab.
 3. The terminal runs commands, in the project folder. "Terminal" > "New Terminal" opens it.
 4. Source Control shows your changes for Git, from the [Git](05_git.qmd) page on.
-5. Extensions add features to VS Code, such as support for notebooks.
+5. Extensions add features to VS Code. You installed Python and Jupyter in step 3.
 
-## 5. Write and run a script {#first-script}
+## 6. Write and run a script {#first-script}
 
 1. In the Explorer, hover over the project name and click the "New File…" icon. Name the file `hello.py`: the extension `.py` tells VS Code that this is a Python script.
 2. Type the two lines of the drawing above into the editor:
@@ -135,12 +170,46 @@ If your computer has no Python yet, uv first downloads it, which takes a few sec
 
 `uv run` runs the file with Python. Unlike a notebook, a script always runs from the first line to the last.
 
-Now change `"Ada"` into your own name and run `uv run hello.py` again (the Up arrow brings the command back). If the output still says `Ada`, you forgot to save: `uv run` runs the file in storage, not the text in the editor. Save, and run it again.
+::: {.callout-caution .try-break icon=false}
+## <i class="bi bi-hammer" aria-hidden="true"></i> Try breaking it
+
+Change `"Ada"` into your own name, but don't save: the tab shows a white dot. Run `uv run hello.py` again (the Up arrow brings the command back). The output still says `Ada`, because `uv run` runs the file in storage, not the text in the editor. Now save, and run it again: the script greets you.
+:::
 
 ## In short {#summary}
 
 - A code editor edits files and helps you to write code; the Python interpreter runs them. uv installs Python and runs scripts with it.
+- Extensions add features to VS Code. The Python and Jupyter extensions add support for Python code and notebooks.
 - VS Code works in a project folder: the Explorer shows its files, the editor shows one file, and the terminal runs commands in the folder.
 - Save a file before you run it: `uv run hello.py` runs the saved file.
 
+## Quiz {#quiz}
+
+::: {.quiz data-answer="1"}
+You changed your script and ran it again, but the output is the same as before. What is the most likely reason?
+
+- You didn't save the file. [Right. `uv run` runs the file in storage, not the text in the editor. A white dot on the tab means unsaved changes.]{.feedback}
+- Python remembers the output of the last run. [A script starts from nothing every time it runs. It ran the old code, because the new code wasn't saved.]{.feedback}
+- VS Code needs to be restarted after each change. [Restarting doesn't help, and it isn't needed. Save the file and run it again.]{.feedback}
+:::
+
+::: {.quiz data-answer="3"}
+What does each tool do when you run `hello.py`?
+
+- VS Code runs the code, and uv colors it. [VS Code is the editor, and uv installs and starts Python. Neither runs your code itself.]{.feedback}
+- uv writes the code, and VS Code runs it. [You write the code, in VS Code. Python runs it.]{.feedback}
+- VS Code edits the file, uv starts Python, and Python runs the code. [Right. An editor and an interpreter are different programs. uv installs Python and starts it with the right environment.]{.feedback}
+:::
+
+::: {.quiz data-answer="2"}
+VS Code colors your Python code and marks errors before you run it. What makes that possible?
+
+- Python, which is built into VS Code. [VS Code doesn't contain Python. uv installs Python separately.]{.feedback}
+- The Python extension. [Right. VS Code is a general code editor. Extensions add support for one language, such as Python, or for notebooks, such as Jupyter.]{.feedback}
+- The terminal of VS Code. [The terminal runs commands. The colors and error marks in the editor come from an extension.]{.feedback}
+:::
+
+
 Next: [Git](05_git.qmd), where you record the versions of `hello.py`.
+
+<script src="../../assets/quiz.js"></script>

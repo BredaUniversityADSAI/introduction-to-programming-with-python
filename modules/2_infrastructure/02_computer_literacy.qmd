@@ -9,6 +9,22 @@ resources:
   - ../../images/computer-literacy/rtx3090-board.jpg
 ---
 
+Before you start, two questions about the computer that runs your code. Choose an answer in each.
+
+::: {.quiz data-answer="2"}
+You shut down your computer while a Python program is running. What happens to the variables of the program?
+
+- They are still there when you turn the computer back on. [Variables are kept in RAM, the working memory, which is emptied when a program stops or the computer turns off. Only what was saved to storage, such as a file, is still there. Section 1 explains the difference.]{.feedback}
+- They disappear, unless the program saved their contents somewhere. [Right. While a program runs, its variables are in RAM, which is emptied when the computer turns off. Files in storage stay. Section 1 explains the parts of a computer.]{.feedback}
+:::
+
+::: {.quiz data-answer="2"}
+When you run Python in Google Colab, whose computer does the calculations?
+
+- My computer. [Your browser only shows the notebook. It sends your code to a computer of Google, which runs it and sends the output back. Section 4 explains how.]{.feedback}
+- A computer of Google. [Right. Your browser sends your code to a server of Google, which runs it and sends back the output. Section 4 explains clients and servers.]{.feedback}
+:::
+
 In Module 1 you wrote your first programs. [The Landscape](01_landscape.qmd) gave you an overview of what building software involves besides Python; this page goes deeper into the first areas on that map: the hardware, the operating system and the network. It explains what happens inside the computer that runs your programs, and the words you need for the rest of the course: on [The Terminal](03_terminal.qmd) you move through files and folders with typed commands, and in Module 5 your programs read files and get data from the internet. You don't need to remember everything at once; come back to this page when you need it.
 
 You can try the Python examples on this page in a Colab notebook: open one of your notebooks, add a code cell with "+ Code" and paste the example into it.
@@ -429,6 +445,33 @@ You run a cell in Colab. Where does your code run?
 - The operating system manages the hardware; Python is a program that runs on it. The interpreter turns your code into tokens, a tree and bytecode, and then runs the bytecode.
 - Files are kept in a tree of folders; a path is the address of a file.
 - On the internet, clients send requests to servers; an API is a server that answers programs.
+
+## Quiz {#quiz}
+
+::: {.quiz data-answer="2"}
+Your notebook works with a small data file, but crashes when you load a file of 30 GB. What has most likely run out?
+
+- Storage: the SSD is too small. [The file was already on the SSD, so storage was large enough. To work with the data, the program loads it into RAM, and RAM is much smaller than storage.]{.feedback}
+- RAM: the data doesn't fit in the working memory. [Right. A program works with data in RAM, which holds far less than storage: often 8 to 32 GB on a laptop. RAM limits how much data you can work with at once.]{.feedback}
+- The CPU: it is too slow. [A slow CPU makes a program take longer, but it doesn't make it crash. The program ran out of room for the data.]{.feedback}
+:::
+
+::: {.quiz data-answer="1"}
+Why are AI models trained on GPUs and not only on CPUs?
+
+- A GPU does many simple calculations at once, and training a model is millions of such calculations. [Right. A CPU has a few cores that are good at any task, and a GPU has thousands of simpler cores that work at the same time. That is why AI runs on GPUs.]{.feedback}
+- A GPU has more storage for the training data. [A GPU has its own memory, but the data is kept in storage. What makes the GPU faster is that it calculates many things at once.]{.feedback}
+- GPUs are needed to show the results on the screen. [Showing images was what GPUs were first made for, but AI uses them because they do many calculations at once.]{.feedback}
+:::
+
+::: {.quiz data-answer="3"}
+In the DataLab, your chatbot sends questions to a language model on a server, and gets answers back. In this exchange, what is your chatbot?
+
+- A server. [The server is the computer that runs the language model and answers. Your chatbot asks.]{.feedback}
+- A database. [A database stores data. Your chatbot sends requests and receives responses.]{.feedback}
+- A client. [Right. Your chatbot sends a request and the server sends a response, as a browser does with a website. A server that answers programs instead of people is an API.]{.feedback}
+:::
+
 
 Next: [The Terminal](03_terminal.qmd).
 

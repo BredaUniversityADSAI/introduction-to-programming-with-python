@@ -245,7 +245,7 @@ git push
 
 ### Make a notebook {#new-notebook}
 
-In VS Code, choose "File" > "New File…". A list opens at the top of the window: choose "Jupyter Notebook". If VS Code asks to install the Jupyter or Python extension, install it.
+In VS Code, choose "File" > "New File…". A list opens at the top of the window: choose "Jupyter Notebook". If "Jupyter Notebook" is not in the list, install the Python and Jupyter extensions first, as on [VS Code](04_vs_code.qmd#extensions).
 
 ```{=html}
 <figure class="cl-annotated git-shot" style="margin: 1.25rem 0 1.5rem;">
@@ -365,12 +365,16 @@ In the first cell, type `price = 4`, and run the cell with Shift+Enter. A second
 1. A check mark and the time: the cell ran. An assignment shows nothing.
 2. `12` appears under the cell. As in interactive mode, a notebook shows the value of the last line of a cell without `print`.
 
-The kernel keeps running between cells, so the variables of one cell stay available in the next cell, until you restart the kernel. Try it:
+The kernel keeps running between cells, so the variables of one cell stay available in the next cell, until you restart the kernel.
+
+::: {.callout-caution .try-break icon=false}
+## <i class="bi bi-hammer" aria-hidden="true"></i> Try breaking it
 
 1. Change the first cell into `price = 5`, but don't run it. Run only the second cell: it still shows `12`. The kernel has `price = 4`, because that is the last value that it ran.
 2. Run the first cell, then the second: now it shows `15`.
 3. Click "Restart" at the top of the notebook, and run only the second cell. A restart empties the memory of the kernel.
 4. Click "Run All": the cells run from top to bottom.
+:::
 
 In a narrow window, "Restart" is under "…":
 

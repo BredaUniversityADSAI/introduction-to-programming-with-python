@@ -8,6 +8,22 @@ aliases:
   - 08_set_up_your_course.html
 ---
 
+Before you start, two questions. Choose an answer in each.
+
+::: {.quiz data-answer="2"}
+You download a Python project from GitHub. Does that install everything that it needs to run?
+
+- Yes, GitHub includes all the installed packages. [A repository holds the code and a description of the packages that it needs, in `pyproject.toml` and `uv.lock`, but not the installed packages: `.venv` is not in Git. Step 3 builds the environment.]{.feedback}
+- No, you also need to set up the project's environment. [Right. The repository describes the environment, and `uv sync` builds it on your computer. Step 3 does this for the course.]{.feedback}
+:::
+
+::: {.quiz data-answer="2"}
+You change a file in your own copy of the course. Does that change the original course for everyone?
+
+- Yes, everyone works on the same files. [Your copy is a separate repository in your own account. Your commits go there, and the original course doesn't change. Step 1 makes the copy.]{.feedback}
+- No, my copy is a separate repository. [Right. Your copy is a repository of its own on GitHub. You commit and push your work to it, and because it is private, nobody else sees it.]{.feedback}
+:::
+
 In Module 1 you worked in Google Colab. From Module 3 on, you work on your own computer, with the tools of this module: VS Code, Git, GitHub and uv. [Working in Colab](../1_getting_started/02_working_in_colab.qmd#why-colab) explains why the course starts in Colab and moves to your computer now.
 
 The course is a GitHub repository: it holds the notebooks, the scripts and the data files of the course, a `pyproject.toml` and a `uv.lock`. On this page you make your own private copy of it on GitHub, clone it, build its environment with `uv sync` and run a notebook. These are the steps you did with `my-first-project`, now for the course. It takes about 15 minutes.
@@ -32,7 +48,7 @@ In VS Code:
 2. Choose "Clone from GitHub", then `<your-username>/introduction-to-programming-with-python` from the list. To show your repositories, VS Code asks to sign in to GitHub the first time: click "Allow" and sign in in your browser, with the same account as on [GitHub](06_github.qmd#sign-in).
 3. VS Code asks for a folder. Choose the folder in which you want to keep the course, for example your home folder, next to `my-first-project`. When VS Code asks whether to open the repository, click "Open".
 4. If VS Code asks whether you trust the authors of the files in this folder, click "Yes, I trust the authors".
-5. VS Code offers to install the extensions the course recommends, in a message at the bottom right: Python and Jupyter, which run the notebooks. Click "Install". If you don't see the message, open "View" > "Extensions", search for Python and for Jupyter (both by Microsoft) and install them.
+5. The notebooks need the Python and Jupyter extensions, which you installed on [VS Code](04_vs_code.qmd#extensions). If VS Code shows a message at the bottom right that offers to install the extensions the course recommends, click "Install": it installs only the ones that you don't have yet.
 
 In the Explorer on the left you see the course in the folder `modules/`, one folder per module, with the files numbered in the order you work through them.
 
@@ -51,6 +67,19 @@ uv run python -c "import numpy, pandas, matplotlib, pydantic, requests; print('A
 ```
 
 If you see `All set`, the packages are ready.
+
+::: {.callout-caution .try-break icon=false}
+## <i class="bi bi-hammer" aria-hidden="true"></i> Try breaking it
+
+uv uses the environment of the project in the folder where you run it. Go to `my-first-project` and run the same check there:
+
+```bash
+cd ~/my-first-project
+uv run python -c "import numpy, pandas, matplotlib, pydantic, requests; print('All set')"
+```
+
+It fails with `ModuleNotFoundError: No module named 'numpy'`: `my-first-project` has its own environment, with `requests` and `ipykernel` but without NumPy. Open a new terminal ("Terminal" > "New Terminal"), which starts in the course folder, and run the check again: `All set`.
+:::
 
 ## 4. Run a notebook
 
@@ -100,3 +129,32 @@ git clone https://github.com/BredaUniversityADSAI/introduction-to-programming-wi
 ```
 
 Open the new folder in VS Code ("File" > "Open Folder…") and continue with step 2, item 4. You can't save your work to GitHub this way, so make your own backups.
+
+## Quiz {#quiz}
+
+::: {.quiz data-answer="2"}
+You want to continue with the course tomorrow. What do you open in VS Code?
+
+- The notebook that you want to work on, on its own. [A notebook on its own doesn't find the data files and the environment of the course. Open the whole folder.]{.feedback}
+- The folder of the course, `introduction-to-programming-with-python`. [Right. Each project has its own folder, Git history and environment. Open the project's folder, and VS Code, the terminal and uv all work in it.]{.feedback}
+- `my-first-project`, where you learned the tools. [That is another project, with its own environment and history. Your course work goes in the folder of the course.]{.feedback}
+:::
+
+::: {.quiz data-answer="3"}
+A course notebook gives `ModuleNotFoundError: No module named 'numpy'`, but `uv sync` installed NumPy. What do you check?
+
+- Whether NumPy is on GitHub. [Packages are installed in the environment on your computer, not on GitHub.]{.feedback}
+- Whether your computer has enough RAM. [Too little RAM gives other errors. This error says that the Python that runs the notebook doesn't have NumPy.]{.feedback}
+- Which kernel the notebook uses. [Right. The notebook runs in another Python than the course environment. Click the kernel name in the top right and choose the environment with `.venv` in its path.]{.feedback}
+:::
+
+::: {.quiz data-answer="1"}
+You finished a session of exercises. How do you keep your work safe?
+
+- Commit your changes with a short message, and push them to GitHub. [Right. A commit records your changes in the history, and a push, or "Sync Changes", sends them to your repository on GitHub.]{.feedback}
+- Save the files in VS Code. That is enough. [Saving keeps the files on your computer only, without a version in the history.]{.feedback}
+- Run `uv sync`. [`uv sync` installs packages. It doesn't save your work.]{.feedback}
+:::
+
+
+<script src="../../assets/quiz.js"></script>

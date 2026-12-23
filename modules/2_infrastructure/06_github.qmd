@@ -279,11 +279,22 @@ If the push fails:
 
 ## 5. Push {#push}
 
-Change the name in `hello.py` to `"GitHub"` and save. Commit the change and send it to GitHub:
+Change the name in `hello.py` to `"GitHub"` and save. Commit the change:
 
 ```bash
 git add hello.py
 git commit -m "change name to github"
+```
+
+::: {.callout-caution .try-break icon=false}
+## <i class="bi bi-hammer" aria-hidden="true"></i> Try breaking it
+
+Before you push, open your repository on GitHub, reload the page and open `hello.py`. It still shows the old name: the commit is only in your local repository, and GitHub gets it only when you push.
+:::
+
+Now send the commit to GitHub:
+
+```bash
 git push
 ```
 
@@ -459,6 +470,33 @@ If you are a BUas student, you use Git and GitHub for much more than code. Every
 - `gh auth login` signs you in once on each computer, so that Git can push and pull. To put a local repository on GitHub, you create an empty repository on GitHub, add it with `git remote add origin`, and run `git push -u origin main`. A clone downloads a repository from GitHub.
 - Your course work goes in private repositories.
 - The three GitHub Skills courses (Introduction to Git, Introduction to GitHub, Communicate using Markdown) repeat this module and add branches, pull requests and Markdown.
+
+## Quiz {#quiz}
+
+::: {.quiz data-answer="2"}
+You made a commit, but GitHub doesn't show your change. Why?
+
+- GitHub needs a few hours to update. [GitHub shows a commit as soon as it arrives. This one hasn't arrived yet.]{.feedback}
+- The commit is only on your computer: you haven't pushed it. [Right. A commit is recorded in your local repository. `git push`, or "Sync Changes", sends it to GitHub.]{.feedback}
+- Commits only reach GitHub when you save the file again. [Saving changes the file on your computer. Only a push sends commits to GitHub.]{.feedback}
+:::
+
+::: {.quiz data-answer="3"}
+Your laptop is stolen. Which of your work can you get back?
+
+- All of it, because Git keeps every version. [Git keeps the versions in `.git` on your laptop, so that copy is gone with it.]{.feedback}
+- Only the files that you saved. [Saved files are on your laptop too. Only what is on GitHub is somewhere else.]{.feedback}
+- Everything that you pushed to GitHub. Work that you didn't commit and push is lost. [Right. Clone the repository on another computer and continue from your last push. That is why you push after each step that works.]{.feedback}
+:::
+
+::: {.quiz data-answer="1"}
+Where do you keep your course work and your chatbot on GitHub?
+
+- In private repositories. [Right. Only you, and the people you invite, can see a private repository. Your exercises are your own work, and a repository can contain things that are not meant for everyone.]{.feedback}
+- In public repositories, so that others can learn from them. [Public repositories are for work that you want to share, such as open-source code. Keep your course work private.]{.feedback}
+- Not on GitHub: it is only for finished projects. [GitHub is for work in progress too. Pushing often keeps a copy of your work safe.]{.feedback}
+:::
+
 
 Next: [Packages & Environments](07_python_environments.qmd), where you add a package to `my-first-project`.
 
