@@ -42,17 +42,33 @@
     setTimeout(fixEmptyTabsets, 0);
   });
 
-  // Clicks: this listener runs in the capture phase, before Quarto switches the tabs, so that it can measure where
-  // the tab was; it corrects the page after Quarto is done.
-  document.addEventListener("click", function (event) {
-    const tab = event.target.closest && event.target.closest("div[data-group] a[id^='tabset-']");
-    if (!tab) return;
-    const before = tab.getBoundingClientRect().top;
-    setTimeout(function () {
-      fixEmptyTabsets();
-      const shift = tab.getBoundingClientRect().top - before;
-      if (Math.abs(shift) > 1) window.scrollBy(0, shift);
-    }, 0);
+  // Clicks: the first listener runs before Quarto and Bootstrap switch the tabs and notes where the tab is on the
+  // screen; the second runs after them, in the same click, before the browser paints the page, and scrolls the page
+  // back at once (behavior "instant"), so the page doesn't visibly move. The timeout corrects anything that changes later.
+  let clicked = null;
+  let before = 0;
+
+  function correct() {
+    if (!clicked) return;
+    fixEmptyTabsets();
+    const shift = clicked.getBoundingClientRect().top - before;
+    if (Math.abs(shift) > 0.5) {
+      window.scrollTo({ top: window.scrollY + shift, behavior: "instant" });
+    }
+  }
+
+  window.addEventListener("click", function (event) {
+    clicked = event.target.closest && event.target.closest("div.panel-tabset[data-group] a[id^='tabset-']");
+    if (clicked) before = clicked.getBoundingClientRect().top;
   }, true);
+
+  window.addEventListener("click", function () {
+    if (!clicked) return;
+    correct();
+    setTimeout(function () {
+      correct();
+      clicked = null;
+    }, 0);
+  });
 })();
 </script>
