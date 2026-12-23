@@ -70,15 +70,15 @@ Each tool has one main job:
 
 ## Your projects {#projects}
 
-By the end of this module, you have three project folders in your home folder:
+By the end of this module, you have three projects:
 
 | Folder | What it is for | Keep it? |
 |---|---|---|
 | `my-first-project` | learning the tools of this module | optional after Module 2 |
-| `introduction-to-programming-with-python` | the course materials and your self-study exercises | yes |
-| `my-ai-chatbot` | your DataLab project, from [Iteration 2](11_datalab.qmd) on | yes |
+| your copy of the course, `introduction-to-programming-with-python`, or your block repository at BUas | the course materials and your self-study exercises | yes |
+| `my-ai-chatbot`: in your home folder, or at BUas in your block repository | your DataLab project, from [Iteration 2](11_datalab.qmd) on | yes |
 
-Each project has its own folder, Git history and Python environment: the `.git`, `.venv`, `pyproject.toml` and `uv.lock` in a folder belong to that project only. Keep the folders next to each other, not one inside another. When you start working on a project, open that project's folder in VS Code. Then the Explorer, the terminal, Git and uv all work in that project.
+Each project has its own folder and Python environment, and its own Git history: the `.git`, `.venv`, `pyproject.toml` and `uv.lock` in a folder belong to that project only. Keep the folders next to each other, not one inside another. The one exception is at BUas: there the chatbot is a folder inside your block repository, so it shares the history of that repository, but it still has its own environment. When you start working on a project, open that project's folder in VS Code. Then the Explorer, the terminal, Git and uv all work in that project.
 
 ## Summary
 
@@ -239,7 +239,7 @@ Go through this list. Where you can't do something on your own yet, go back to t
 - [ ] I can make a uv project, add a package and rebuild the environment with `uv sync` ([Packages & Environments](07_python_environments.qmd)).
 - [ ] I can select the right kernel for a notebook ([Ways to Run Python](08_ways_to_run_python.qmd#select-kernel)).
 - [ ] I know when to use interactive mode, a script or a notebook ([Ways to Run Python](08_ways_to_run_python.qmd#which)).
-- [ ] My copy of the course is on GitHub, and the first notebook of Module 3 runs in it ([Set Up Your Course](09_set_up_your_course.qmd)).
+- [ ] My copy of the course, or my block repository at BUas, is on GitHub, and the first notebook of Module 3 runs in it ([Set Up Your Course](09_set_up_your_course.qmd)).
 
 Next: [Iteration 2: Give Your Chatbot a Home](11_datalab.qmd), where you build the third project, `my-ai-chatbot`.
 

@@ -67,7 +67,7 @@ A repository on GitHub is **public** or **private**. Anyone can see a public rep
 
 How you sign up depends on whether you study in the [Applied Data Science & AI](https://ai.buas.nl/) program at Breda University of Applied Sciences (BUas). The free plan is all you need in both cases.
 
-::: {.panel-tabset}
+::: {.panel-tabset group="student"}
 ## BUas students
 
 Sign up at [github.com](https://github.com/signup) with these requirements:

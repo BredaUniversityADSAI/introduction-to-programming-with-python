@@ -13,22 +13,35 @@ Before you start, two questions. Choose an answer in each.
 ::: {.quiz data-answer="2"}
 You download a Python project from GitHub. Does that install everything that it needs to run?
 
-- Yes, GitHub includes all the installed packages. [A repository holds the code and a description of the packages that it needs, in `pyproject.toml` and `uv.lock`, but not the installed packages: `.venv` is not in Git. Step 3 builds the environment.]{.feedback}
-- No, you also need to set up the project's environment. [Right. The repository describes the environment, and `uv sync` builds it on your computer. Step 3 does this for the course.]{.feedback}
+- Yes, GitHub includes all the installed packages. [A repository holds the code and a description of the packages that it needs, in `pyproject.toml` and `uv.lock`, but not the installed packages: `.venv` is not in Git. `uv sync` builds the environment on your computer.]{.feedback}
+- No, you also need to set up the project's environment. [Right. The repository describes the environment, and `uv sync` builds it on your computer, as on [Packages & Environments](07_python_environments.qmd#uv-sync).]{.feedback}
 :::
 
 ::: {.quiz data-answer="2"}
-You change a file in your own copy of the course. Does that change the original course for everyone?
+You change a file in your own repository of the course: your copy, or your block repository at BUas. Does that change the original course for everyone?
 
-- Yes, everyone works on the same files. [Your copy is a separate repository in your own account. Your commits go there, and the original course doesn't change. Step 1 makes the copy.]{.feedback}
-- No, my copy is a separate repository. [Right. Your copy is a repository of its own on GitHub. You commit and push your work to it, and because it is private, nobody else sees it.]{.feedback}
+- Yes, everyone works on the same files. [Your repository is a separate repository. Your commits go there, and the original course doesn't change.]{.feedback}
+- No, my repository is a separate one. [Right. Your repository is a repository of its own on GitHub. You commit and push your work to it, and because it is private, nobody else sees it.]{.feedback}
 :::
 
 In Module 1 you worked in Google Colab. From Module 3 on, you work on your own computer, with the tools of this module: VS Code, Git, GitHub and uv. [Working in Colab](../1_getting_started/02_working_in_colab.qmd#why-colab) explains why the course starts in Colab and moves to your computer now.
 
-The course is a GitHub repository: it holds the notebooks, the scripts and the data files of the course, a `pyproject.toml` and a `uv.lock`. On this page you make your own private copy of it on GitHub, clone it, build its environment with `uv sync` and run a notebook. These are the steps you did with `my-first-project`, now for the course. It takes about 15 minutes.
+How you get the course on your computer depends on whether you study in the [Applied Data Science & AI](https://ai.buas.nl/) program at Breda University of Applied Sciences (BUas).
 
-## 1. Make your own copy of the course
+::: {.panel-tabset group="student"}
+## BUas students
+
+You don't make your own copy of this course. You get a private block repository through Classroom50, and it already contains the notebooks and the other files of the course.
+
+Follow the instructions on the course pages of the learning environment, [adsai.buas.nl](https://adsai.buas.nl/), to get your block repository and set it up on your computer. They use the tools of this module: VS Code, Git, GitHub and uv.
+
+The sections below the tabs, from [Your work from Colab](#colab-work) on, are for you too. Where they say "your copy of the course", read "your block repository".
+
+## Everyone else
+
+The course is a GitHub repository: it holds the notebooks, the scripts and the data files of the course, a `pyproject.toml` and a `uv.lock`. Below you make your own private copy of it on GitHub, clone it, build its environment with `uv sync` and run a notebook. These are the steps you did with `my-first-project`, now for the course. It takes about 15 minutes.
+
+### 1. Make your own copy of the course
 
 The course repository is a template: GitHub can make a new repository with the same files, which is yours.
 
@@ -40,7 +53,7 @@ After a few seconds, your copy is at `github.com/<your-username>/introduction-to
 
 If the link doesn't fill in the form, open the [course repository](https://github.com/BredaUniversityADSAI/introduction-to-programming-with-python), click "Use this template" (top right), then "Create a new repository", and fill in the same form.
 
-## 2. Clone your copy
+### 2. Clone your copy
 
 In VS Code:
 
@@ -52,7 +65,7 @@ In VS Code:
 
 In the Explorer on the left you see the course in the folder `modules/`, one folder per module, with the files numbered in the order you work through them.
 
-## 3. Build the environment
+### 3. Build the environment
 
 Open a terminal in VS Code ("Terminal" > "New Terminal"). It opens in the course folder: the line where you type shows `introduction-to-programming-with-python`. Then:
 
@@ -81,7 +94,7 @@ uv run python -c "import numpy, pandas, matplotlib, pydantic, requests; print('A
 It fails with `ModuleNotFoundError: No module named 'numpy'`: `my-first-project` has its own environment, with `requests` and `ipykernel` but without NumPy. Open a new terminal ("Terminal" > "New Terminal"), which starts in the course folder, and run the check again: `All set`.
 :::
 
-## 4. Run a notebook
+### 4. Run a notebook
 
 1. In the Explorer, open `modules/3_functions_loops_strings/01_functions.ipynb`, the first notebook of Module 3.
 2. Click "Select Kernel" in the top right and choose "Python Environments". Then choose the course environment, the one with `.venv` in its path. In other notebooks, VS Code usually selects it for you.
@@ -94,6 +107,7 @@ The setup works if the cell runs without a red error message. See [Jupyter noteb
 
 You are ready to continue with Module 3, [Functions](../3_functions_loops_strings/01_functions.ipynb), in VS Code, after the [Review](10_review.qmd) of this module. Follow the Next link at the bottom of each page, as before. You only do steps 1 to 4 once.
 :::
+:::
 
 ## Your work from Colab {#colab-work}
 
@@ -101,7 +115,7 @@ Your notebooks of Module 1 stay in your Google Drive, in the folder "Colab Noteb
 
 1. In Colab, open your copy of a notebook and choose "File" > "Download" > "Download .ipynb".
 2. Rename the downloaded file to the name of the course notebook, without "Copy of": for example `03_variables.ipynb`.
-3. Move it into its module folder in the course folder, for example `modules/1_getting_started/`, and replace the file that is there.
+3. Move it into its module folder in the course folder, for example `modules/1_getting_started/`, and replace the file that is there. In a block repository, use the folder that the course pages name.
 4. Commit and push, as in [Save your work](#save-your-work).
 
 ## Save your work {#save-your-work}
@@ -136,7 +150,7 @@ Open the new folder in VS Code ("File" > "Open Folder…") and continue with ste
 You want to continue with the course tomorrow. What do you open in VS Code?
 
 - The notebook that you want to work on, on its own. [A notebook on its own doesn't find the data files and the environment of the course. Open the whole folder.]{.feedback}
-- The folder of the course, `introduction-to-programming-with-python`. [Right. Each project has its own folder, Git history and environment. Open the project's folder, and VS Code, the terminal and uv all work in it.]{.feedback}
+- The folder of your course repository: your copy of the course, or your block repository at BUas. [Right. Each project has its own folder, Git history and environment. Open the project's folder, and VS Code, the terminal and uv all work in it.]{.feedback}
 - `my-first-project`, where you learned the tools. [That is another project, with its own environment and history. Your course work goes in the folder of the course.]{.feedback}
 :::
 

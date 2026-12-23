@@ -127,6 +127,8 @@ cd ~/my-ai-chatbot
 uv run chatbot.py
 ```
 
+At BUas, `cd` to the folder `my-ai-chatbot` in your block repository instead.
+
 Work through the checklist:
 
 - [ ] A conversation. Ask a question about your use case and a follow-up question. Both get an answer from the knowledge base, and the follow-up is understood.
