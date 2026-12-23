@@ -105,7 +105,7 @@ Start from your first line of code and work up to writing your own functions, cl
 The Project
 :::
 
-## From your first line to an AI chatbot for a client.
+## From your first line to an AI chatbot.
 
 ::::
 
@@ -220,7 +220,7 @@ Your first lines of Python, on the web page itself. Then notebooks in Google Col
 ::: {.py-module}
 <div class="num">Module 2</div>
 
-### Software Development Essentials
+### Software Development
 
 A map of what building software involves besides Python, and how a computer works. Then the terminal, VS Code, Git, GitHub and uv, one at a time on a small project of your own, the ways to run Python, and setting up the course on your computer.
 
@@ -270,7 +270,7 @@ Running `.py` files from the terminal, splitting a program over several files, a
 ::: {.py-module}
 <div class="num">Module 7</div>
 
-### Scientific Computing & Algorithms
+### Data Analysis & Algorithms
 
 Arrays, data frames and plots: the libraries you use for data analysis and machine learning. Then algorithms: linear and binary search, and Big O notation.
 
@@ -328,16 +328,21 @@ The repository contains all notebooks, scripts and data files of the course, and
 Two Routes
 :::
 
-## BUas students and independent learners.
+## Choose your route.
 
-This course is open to everyone, and most instructions are the same for all learners. Where the setup differs, a page shows two tabs:
-
-- BUas students: you study Applied Data Science & AI at Breda University of Applied Sciences. You get your repositories through Classroom50: a block repository with the course materials, and a repository for your DataLab chatbot. Where a tab says so, you follow the instructions in the BUas learning environment.
-- Everyone else: you work through the course on your own. You make your own copy of the course repository on GitHub, and a repository of your own for your chatbot.
-
-Choose a tab once, and the other pages show the same tab.
+This course is open to everyone, and most instructions are the same for all learners. Where the setup differs, a page shows these two tabs. Choose yours here, and the other pages open on the same tab.
 
 ::::
+
+::: {.panel-tabset group="student"}
+## BUas students
+
+You study Applied Data Science & AI at Breda University of Applied Sciences. You get your repositories through Classroom50: a block repository with the course materials, and a repository for your DataLab chatbot. Where a page says so, you follow the instructions in the BUas learning environment.
+
+## Everyone else
+
+You work through the course on your own. You make your own copy of the course repository on GitHub, and a repository of your own for your chatbot.
+:::
 
 ::::::
 
@@ -356,3 +361,5 @@ A public look at how we teach programming in the first year of the program.
 ::::::
 
 ::::::::
+
+<script src="assets/hero-typing.js"></script>

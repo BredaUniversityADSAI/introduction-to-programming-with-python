@@ -75,7 +75,7 @@ website:
     # Module 2: an overview of software development (The Landscape), the computer, then one tool
     # per page on a small project (my-first-project), the ways to run Python, then the course setup;
     # Modules 3 to 8 run there.
-    - section: "2. Software Development Essentials"
+    - section: "2. Software Development"
       href: modules/2_infrastructure/00_overview.qmd
       contents:
         - section: "Self-study"
@@ -171,7 +171,7 @@ website:
             - href: modules/6_python_scripts/03_datalab.qmd
               text: "Build Your Chatbot Application"
 
-    - section: "7. Scientific Computing & Algorithms"
+    - section: "7. Data Analysis & Algorithms"
       href: modules/7_numpy_pandas_matplotlib/00_overview.qmd
       contents:
         - section: "Self-study"

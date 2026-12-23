@@ -1,5 +1,5 @@
 ---
-title: "Module 2: Software Development Essentials"
+title: "Module 2: Software Development"
 # Images used in raw-HTML figures, which Quarto doesn't copy by itself.
 resources:
   - ../../images/run-python/commit-notebook.png

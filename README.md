@@ -21,12 +21,12 @@ explains how to make a private copy of this repository ("Use this template"), do
 | Module | Folder | Topics |
 |---|---|---|
 | 1. Getting Started | [`modules/1_getting_started/`](modules/1_getting_started/) | your first lines of Python in the browser, working in Colab, values and types, variables, operators, input, errors, `if`/`elif`/`else` |
-| 2. Software Development Essentials | [`modules/2_infrastructure/`](modules/2_infrastructure/) | the landscape of software development, computer literacy (CPU, RAM, storage, files and paths, networks), the terminal, VS Code, Git, GitHub, Python environments and packages with uv, ways to run Python (terminal, script, notebook), setting up your course |
+| 2. Software Development | [`modules/2_infrastructure/`](modules/2_infrastructure/) | the landscape of software development, computer literacy (CPU, RAM, storage, files and paths, networks), the terminal, VS Code, Git, GitHub, Python environments and packages with uv, ways to run Python (terminal, script, notebook), setting up your course |
 | 3. Functions, Loops & Strings | [`modules/3_functions_loops_strings/`](modules/3_functions_loops_strings/) | functions, `while` and `for` loops, strings |
 | 4. Data Structures | [`modules/4_data_structures/`](modules/4_data_structures/) | lists, dictionaries, tuples, sets |
 | 5. Objects & Data | [`modules/5_objects_and_data/`](modules/5_objects_and_data/) | classes, files and paths, CSV and JSON, APIs, Pydantic |
 | 6. Python Scripts | [`modules/6_python_scripts/`](modules/6_python_scripts/) | running scripts, imports between files, `__name__` |
-| 7. Scientific Computing & Algorithms | [`modules/7_numpy_pandas_matplotlib/`](modules/7_numpy_pandas_matplotlib/) | arrays, data frames, plots, algorithms and Big O |
+| 7. Data Analysis & Algorithms | [`modules/7_numpy_pandas_matplotlib/`](modules/7_numpy_pandas_matplotlib/) | arrays, data frames, plots, algorithms and Big O |
 | Extra Practice | [`modules/8_extra_practice/`](modules/8_extra_practice/) | exercises in three levels, with tests |
 
 Each module has a Self-study (the lessons and a Review) and a DataLab iteration (`NN_datalab.qmd`) of the

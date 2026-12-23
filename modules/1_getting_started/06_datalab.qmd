@@ -140,7 +140,7 @@ You build the same chatbot in seven iterations, one at the end of each module. I
   <div class="dl-stop"><span class="n">4</span><span class="m">Data Structures</span><strong>Give Your Chatbot Memory</strong><span class="d">Stores the conversation in a list of messages.</span></div>
   <div class="dl-stop"><span class="n">5</span><span class="m">Objects &amp; Data</span><strong>Give Your Chatbot Intelligence</strong><span class="d">Answers with a real language model and a knowledge base, and saves the conversation to a file.</span></div>
   <div class="dl-stop"><span class="n">6</span><span class="m">Python Scripts</span><strong>Build Your Chatbot Application</strong><span class="d">One clean script with a <code>main()</code> function.</span></div>
-  <div class="dl-stop"><span class="n">7</span><span class="m">Scientific Computing</span><strong>Understand Your Conversations</strong><span class="d">Statistics, a plot and a search with <code>/stats</code> and <code>/search</code>.</span></div>
+  <div class="dl-stop"><span class="n">7</span><span class="m">Data Analysis &amp; Algorithms</span><strong>Understand Your Conversations</strong><span class="d">Statistics, a plot and a search with <code>/stats</code> and <code>/search</code>.</span></div>
 </div>
 ```
 
