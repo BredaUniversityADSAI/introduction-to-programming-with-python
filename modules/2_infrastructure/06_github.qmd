@@ -37,7 +37,7 @@ You want to work on a project together with others. What is the best way to shar
 - Use a Git hosting platform such as GitHub. [Right. Everyone works with the same repository: each person pushes their commits to it and pulls the commits of the others, and the history shows who changed what, when and why.]{.feedback}
 :::
 
-The history of `my-first-project` is now in Git, but only on your computer. If your laptop breaks, the project and its history are gone, and you can't work on it from another computer or with someone else. **GitHub** solves this: it is a website that stores Git repositories online, a Git hosting platform. GitLab and Bitbucket are similar platforms; this course uses GitHub, the most widely used one. On this page you make a GitHub account, sign in to it from your computer, put your project on GitHub, and send changes in both directions. This page takes about 30 minutes.
+The history of `my-first-project` is now in Git, but only on your computer. If your laptop breaks, the project and its history are gone, and you can't work on it from another computer or with someone else. **GitHub** solves this: it is a website that stores Git repositories online, a Git hosting platform. GitLab and Bitbucket are similar platforms; this course uses GitHub, the most widely used one. On this page you make a GitHub account, sign in to it from your computer, put your project on GitHub, send changes in both directions, and write Markdown. This page takes about 35 minutes.
 
 ::: {.column-margin}
 **GitHub** is a website that stores Git repositories online. Git runs on your computer; GitHub is a service on the internet.
@@ -439,9 +439,48 @@ git pull
 3. One file changed: `README.md`, with one line added.
 4. `README.md` appears in the Explorer.
 
-`git log --oneline` shows the commit you made on GitHub. A file that ends in `.md` is written in Markdown, the same text format as the text cells of your notebooks.
+`git log --oneline` shows the commit you made on GitHub.
 
-## 7. Clone {#clone}
+## 7. Markdown {#markdown}
+
+`README.md` ends in `.md` because it is written in **Markdown**: plain text with a few symbols for formatting. GitHub shows a Markdown file formatted, and the text cells of notebooks, in Colab and in VS Code, are Markdown too.
+
+::: {.column-margin}
+**Markdown** is plain text with a few symbols for formatting, such as `#` for a heading. GitHub and notebooks show it formatted.
+:::
+
+| You type | You get |
+|---|---|
+| `# My project` | a heading; `##` gives a smaller one |
+| `**important**` and `*note*` | bold and italic text |
+| `- item` | a bulleted list; `1. item` gives a numbered list |
+| `[Python](https://www.python.org)` | a link |
+| `` `uv run hello.py` `` | code in a line of text |
+| three backticks on a line before and after code | a block of code |
+
+Leave an empty line between paragraphs, headings and lists. A README often looks like this:
+
+````markdown
+# My first project
+
+A small project to learn Git, GitHub and uv.
+
+## Run it
+
+```bash
+uv run hello.py
+```
+
+## Files
+
+- `hello.py` prints a greeting.
+````
+
+Try it without changing your repository. On GitHub, open `README.md` and click the pencil icon to edit it. Paste the example and click "Preview" to see it formatted. Then click "Cancel changes", so that the file stays as it is.
+
+The GitHub Skills course [Communicate using Markdown](https://github.com/skills/communicate-using-markdown) goes further, with task lists, images and tables. It is optional.
+
+## 8. Clone {#clone}
 
 You made `my-first-project` on your computer and then put it on GitHub. Often it goes the other way: the repository already exists on GitHub, and you download it with its whole history. That is a **clone**. On [Set Up Your Course](09_set_up_your_course.qmd) you clone your own copy of this course.
 
@@ -452,16 +491,16 @@ To **clone** a repository is to download it from GitHub, with its whole history.
 ::: {.callout-tip #github-skills}
 ## Practice with GitHub Skills
 
-Teams use more of GitHub: issues to report problems and plan work, and pull requests to propose a change that a teammate reviews before it is added, as in the code review on [The Landscape](01_landscape.qmd#teamwork). GitHub Skills has short, free courses that let you try these and repeat the Git and GitHub of this module. Do these three as part of this module, in this order; you use what they teach in the rest of the course.
+GitHub Skills has short, free courses in which you practice on GitHub itself. These two are highly recommended, but optional:
 
 1. [Introduction to Git](https://github.com/skills/introduction-to-git): set up Git, make commits, look at the history, compare changes and work with branches, in VS Code in the browser (a GitHub Codespace).
 2. [Introduction to GitHub](https://github.com/skills/introduction-to-github): create a branch, commit a file, open a pull request and merge it.
-3. [Communicate using Markdown](https://github.com/skills/communicate-using-markdown): headings, task lists, code examples and images in Markdown, the format of `README.md`.
 
-Each takes less than an hour. To start one, click "Copy Exercise" on its page, which makes a copy in your account. Wait about 20 seconds and refresh the page of your copy: the instructions appear there, in an issue. GitHub recommends a public copy; it holds only the exercise, none of your own work.
+They repeat the Git and GitHub of this module, and add branches and pull requests. Teams use a pull request to propose a change that a teammate reviews before it is added, as in the code review on [The Landscape](01_landscape.qmd#teamwork). The rest of this course doesn't need them, so plan them for when you have time: after this module, or later in the course. Each takes less than an hour. To start one, click "Copy Exercise" on its page, which makes a copy in your account. Wait about 20 seconds and refresh the page of your copy: the instructions appear there, in an issue. GitHub recommends a public copy; it holds only the exercise, none of your own work.
 
-If you are a BUas student, you use Git and GitHub for much more than code. Every block you get a private repository in the program's GitHub organization. You hand in your deliverables there: code, Markdown files such as your learning log, and other files, and they are graded there. The learning environment of the program, [adsai.buas.nl](https://adsai.buas.nl/), is a GitHub Pages site that you open with your GitHub account, and the program's website, [ai.buas.nl](https://ai.buas.nl/), is one too. So what these courses repeat, you use in every course of the program.
+If you are a BUas student, you use Git and GitHub for much more than code. Every block you get a private repository in the program's GitHub organization. You hand in your deliverables there: code, Markdown files such as your learning log, and other files, and they are graded there. The learning environment of the program, [adsai.buas.nl](https://adsai.buas.nl/), is a GitHub Pages site that you open with your GitHub account, and the program's website, [ai.buas.nl](https://ai.buas.nl/), is one too. So the Git, GitHub and Markdown of this page are what you use in every course of the program.
 :::
+
 
 ## In short {#summary}
 
@@ -469,7 +508,8 @@ If you are a BUas student, you use Git and GitHub for much more than code. Every
 - `git push` (or "Sync Changes") sends your commits to GitHub; `git pull` gets commits from GitHub. Only commits travel.
 - `gh auth login` signs you in once on each computer, so that Git can push and pull. To put a local repository on GitHub, you create an empty repository on GitHub, add it with `git remote add origin`, and run `git push -u origin main`. A clone downloads a repository from GitHub.
 - Your course work goes in private repositories.
-- The three GitHub Skills courses (Introduction to Git, Introduction to GitHub, Communicate using Markdown) repeat this module and add branches, pull requests and Markdown.
+- `README.md` introduces a project. It is written in Markdown, plain text with symbols such as `#` for a heading and `-` for a list item.
+- The GitHub Skills courses Introduction to Git and Introduction to GitHub are highly recommended, but optional: they repeat this module and add branches and pull requests.
 
 ## Quiz {#quiz}
 
