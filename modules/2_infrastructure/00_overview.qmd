@@ -100,7 +100,7 @@ The pages from The Terminal on take about 20 to 35 minutes each. The two optiona
 
 ## DataLab: Iteration 2
 
-After the Review, you apply what you learned in [Iteration 2: Give Your Chatbot a Home](11_datalab.qmd). You move your chatbot from the web page into a project of its own on your computer: a folder `my-ai-chatbot` with `chatbot.py`, run with uv, tracked with Git and published on GitHub. The chatbot doesn't change: you set it up with the tools of this module.
+After the Review, you apply what you learned in [Iteration 2: Give Your Chatbot a Home](11_datalab.qmd). You move your chatbot from the web page into a project of its own on your computer: a folder with `chatbot.py`, run with uv, tracked with Git and published on GitHub. The chatbot doesn't change: you set it up with the tools of this module.
 
 ## After this module
 

@@ -120,14 +120,13 @@ Read your file from top to bottom, as if someone else wrote it:
 
 ## 4. Test your application {#test}
 
-A real application gets tested before each release. Your chatbot has no automated tests, so you test it by hand, against a checklist. Always start it in the folder `my-ai-chatbot`: `HISTORY_FILE` and `KNOWLEDGE_FILE` are relative paths, so Python looks for the files in the folder where you are ([The Terminal](../2_infrastructure/03_terminal.qmd#working-directory)). uv also uses the environment of the project in that folder.
+A real application gets tested before each release. Your chatbot has no automated tests, so you test it by hand, against a checklist. Always start it in your chatbot folder: `HISTORY_FILE` and `KNOWLEDGE_FILE` are relative paths, so Python looks for the files in the folder where you are ([The Terminal](../2_infrastructure/03_terminal.qmd#working-directory)). uv also uses the environment of the project in that folder.
+
+Open your chatbot folder in VS Code, so that the terminal of VS Code starts there, and type:
 
 ```bash
-cd ~/my-ai-chatbot
 uv run chatbot.py
 ```
-
-At BUas, `cd` to the folder `my-ai-chatbot` in your block repository instead.
 
 Work through the checklist:
 

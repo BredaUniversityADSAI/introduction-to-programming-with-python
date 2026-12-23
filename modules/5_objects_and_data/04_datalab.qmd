@@ -75,7 +75,7 @@ If you can't create an account or a key, or the free models don't work for you, 
 
 ### 2. Install the packages {#packages}
 
-Your chatbot needs three packages. In the terminal of VS Code, in the folder `my-ai-chatbot`:
+Your chatbot needs three packages. In the terminal of VS Code, in your chatbot folder:
 
 ```bash
 uv add requests python-dotenv pydantic

@@ -61,7 +61,7 @@ Goodbye!</pre>
 </figure>
 ```
 
-Open your project folder `my-ai-chatbot` in VS Code and work in `chatbot.py`. After each step, run it with `uv run chatbot.py` in the terminal of VS Code. You learned the Python of this module in notebooks, and your chatbot is a script: a script only shows what you print, and starts from nothing at every run ([Ways to Run Python](../2_infrastructure/08_ways_to_run_python.qmd#compare)). This page writes PyBot: if your chatbot has another name, use that name.
+Open your chatbot folder in VS Code and work in `chatbot.py`. After each step, run it with `uv run chatbot.py` in the terminal of VS Code. You learned the Python of this module in notebooks, and your chatbot is a script: a script only shows what you print, and starts from nothing at every run ([Ways to Run Python](../2_infrastructure/08_ways_to_run_python.qmd#compare)). This page writes PyBot: if your chatbot has another name, use that name.
 
 ## 1. Move the answer into a function {#function}
 

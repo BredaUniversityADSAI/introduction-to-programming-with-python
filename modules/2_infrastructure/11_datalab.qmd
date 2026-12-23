@@ -52,25 +52,30 @@ You do the same steps as with `my-first-project` on the pages of this module. Wh
 
 ## 1. Make the project folder {#folder}
 
-Your chatbot gets a folder of its own, `my-ai-chatbot`, with its own environment. Where you put it depends on whether you study in the Applied Data Science & AI program at BUas, as on [Set Up Your Course](09_set_up_your_course.qmd).
+Your chatbot gets a repository of its own, separate from the course. Don't put it inside the folder of the course: that folder is already a Git repository.
+
+The name of the repository doesn't matter: you choose it, or at BUas Classroom50 gives it one. The examples on these pages use `my-ai-chatbot`, and the pages call the folder of your repository "your chatbot folder", whatever its name is.
+
+After this iteration you have three project folders next to each other, each with its own Git history and environment, as the [Module 2 Review](10_review.qmd#projects) shows:
+
+| Folder | What it is for |
+|---|---|
+| `my-first-project` | learning the tools of Module 2 |
+| your copy of the course, or your block repository at BUas | the course and your self-study exercises |
+| your chatbot folder, for example `my-ai-chatbot` | your chatbot |
+
+When you work on your chatbot, open your chatbot folder in VS Code, not one of the other two.
+
+How you get the chatbot repository depends on whether you study in the Applied Data Science & AI program at BUas, as on [Set Up Your Course](09_set_up_your_course.qmd).
 
 ::: {.panel-tabset group="student"}
 ## BUas students
 
-Your work for this block goes in your block repository, and so does your chatbot: in a folder `my-ai-chatbot` inside it, in the place that the course pages on [adsai.buas.nl](https://adsai.buas.nl/) name. The block repository is already a Git repository, so your chatbot shares its history, and every commit that you push goes to your block repository on GitHub.
-
-Open a terminal ([The Terminal](03_terminal.qmd#open-a-terminal)), go with `cd` to that place in your block repository, and type:
-
-```bash
-mkdir my-ai-chatbot
-cd my-ai-chatbot
-```
+At BUas, your repositories are managed through Classroom50: your block repository, and your chatbot repository too. Follow the instructions on the course pages of [adsai.buas.nl](https://adsai.buas.nl/) to get your chatbot repository on your computer. They also tell you which of the steps below you do.
 
 ## Everyone else
 
-Your chatbot gets its own folder in your home folder, next to `my-first-project`. Don't put it inside the folder of the course (`introduction-to-programming-with-python`): that folder is already a Git repository, and your chatbot gets a repository of its own.
-
-Open a terminal ([The Terminal](03_terminal.qmd#open-a-terminal)) and type, on Windows, macOS and Linux:
+Your chatbot gets its own folder in your home folder, next to `my-first-project`. The commands below call it `my-ai-chatbot`; to choose another name, use it in both commands. Open a terminal ([The Terminal](03_terminal.qmd#open-a-terminal)) and type, on Windows, macOS and Linux:
 
 ```bash
 cd ~
@@ -81,39 +86,17 @@ cd my-ai-chatbot
 `cd ~` takes you to your home folder, wherever you were.
 :::
 
-After this iteration you have three projects, each with its own folder and environment, as the [Module 2 Review](10_review.qmd#projects) shows:
-
-| Folder | What it is for |
-|---|---|
-| `my-first-project` | learning the tools of Module 2 |
-| your course repository: your copy of the course, or your block repository at BUas | the course and your self-study exercises |
-| `my-ai-chatbot` | your chatbot |
-
-When you work on your chatbot, open the folder `my-ai-chatbot` in VS Code, not one of the other two.
-
 ## 2. Open it in VS Code {#vs-code}
 
-In VS Code, choose "File" > "Open Folder…" and select the folder `my-ai-chatbot`, as on [VS Code](04_vs_code.qmd#open-folder). At BUas, VS Code may ask whether to open the Git repository that it found in a parent folder: choose "Yes", so that Source Control shows your block repository. Open the terminal inside VS Code with "Terminal" > "New Terminal". It starts in the project folder, so from now on you can type every command there.
+In VS Code, choose "File" > "Open Folder…" and select your chatbot folder, as on [VS Code](04_vs_code.qmd#open-folder). Open the terminal inside VS Code with "Terminal" > "New Terminal". It starts in the project folder, so from now on you can type every command there.
 
 ## 3. Make it a uv project {#uv}
 
 In the terminal of VS Code, type:
 
-::: {.panel-tabset group="student"}
-## BUas students
-
-```bash
-uv init --bare --no-workspace
-```
-
-Your block repository can have a `pyproject.toml` of its own. Without `--no-workspace`, uv would add your chatbot to that project, and the chatbot would share its environment. With it, `my-ai-chatbot` gets its own `pyproject.toml`, and later its own `.venv` and `uv.lock`.
-
-## Everyone else
-
 ```bash
 uv init --bare
 ```
-:::
 
 uv creates `pyproject.toml`, the file that describes your project ([Packages & Environments](07_python_environments.qmd#uv-init)). Your chatbot doesn't need any packages yet. It will in Iteration 5.
 
@@ -144,7 +127,7 @@ You:<span class="you"> hello</span>
 It prints the same as on the web page in Iteration 1, but now Python runs on your own computer. Change `question` in `chatbot.py`, save, and run it again to check that it still answers all your questions.
 
 ::: {.callout-tip title="Run your chatbot from its folder"}
-Always run `uv run chatbot.py` in the folder `my-ai-chatbot`. uv uses the environment of the project in the folder where you are. In later iterations, your chatbot also reads and writes files in that folder.
+Always run `uv run chatbot.py` in your chatbot folder. uv uses the environment of the project in the folder where you are. In later iterations, your chatbot also reads and writes files in that folder.
 :::
 
 ## 5. Tell Git what to ignore {#gitignore}
@@ -167,27 +150,6 @@ The first two don't exist yet. You list them now, so that they can't end up in a
 
 ## 6. Make the first commit {#commit}
 
-::: {.panel-tabset group="student"}
-## BUas students
-
-Your block repository is already a Git repository. Don't run `git init`: it would make a second repository inside it. Stage the chatbot folder and look at what Git sees:
-
-```bash
-git add .
-git status
-```
-
-`git status` lists four new files under "Changes to be committed": `.gitignore`, `chatbot.py`, `pyproject.toml` and `uv.lock`. `.venv` is not in the list: Git ignores it. `git add .` stages only the folder that you are in ([Packages & Environments](07_python_environments.qmd#commit-often)), so other changes in your block repository stay out of this commit. If you see a file that shouldn't be there, check your `.gitignore` first.
-
-Then commit, and push the commit to your block repository on GitHub:
-
-```bash
-git commit -m "Rule-based chatbot from Iteration 1"
-git push
-```
-
-## Everyone else
-
 Turn the folder into a Git repository and look at what Git sees, as on [Git](05_git.qmd#first-commit):
 
 ```bash
@@ -205,20 +167,12 @@ git commit -m "Rule-based chatbot from Iteration 1"
 ```
 
 `git add .` stages all changes in the folder ([Packages & Environments](07_python_environments.qmd#commit-often)), and the `.gitignore` keeps `.venv` out.
-:::
 
-`git log --oneline` now shows your commit.
+`git log --oneline` now shows your first commit.
 
 ## 7. Publish it on GitHub {#publish}
 
-::: {.panel-tabset group="student"}
-## BUas students
-
-Your push in step 6 already put the chatbot on GitHub. Open your block repository on GitHub and check that the folder `my-ai-chatbot` contains `chatbot.py`, `.gitignore`, `pyproject.toml` and `uv.lock`, and no `.venv` folder.
-
-## Everyone else
-
-Put your repository on GitHub as on [GitHub](06_github.qmd#publish): create an empty private repository named `my-ai-chatbot` at [github.com/new](https://github.com/new), without a README, and push your commits to it:
+Put your repository on GitHub as on [GitHub](06_github.qmd#publish): create an empty private repository at [github.com/new](https://github.com/new), without a README, and push your commits to it. Give it the name of your folder, for example `my-ai-chatbot`, and use that name in the address:
 
 ```bash
 git remote add origin https://github.com/<your-username>/my-ai-chatbot.git
@@ -226,19 +180,18 @@ git push -u origin main
 ```
 
 Open the repository on GitHub and check that you see `chatbot.py`, `.gitignore`, `pyproject.toml` and `uv.lock`, and no `.venv` folder.
-:::
 
 ## Checkpoint {#checkpoint}
 
 You have finished this iteration when:
 
-- [ ] the folder `my-ai-chatbot` is in your home folder, or at BUas in your block repository;
+- [ ] your chatbot folder is not inside the folder of the course;
 - [ ] `uv run chatbot.py` in that folder runs your chatbot;
 - [ ] `.gitignore` lists `.env`, `history.json`, `.venv/` and `__pycache__/`;
-- [ ] `git log --oneline` shows the commit of your chatbot;
-- [ ] your chatbot is on GitHub, in a private repository: `my-ai-chatbot`, or your block repository at BUas.
+- [ ] `git log --oneline` shows your first commit;
+- [ ] your chatbot repository is on GitHub, private.
 
-Your chatbot answers the same as in Iteration 1. The difference is where it lives: on your computer, with its own environment, and with its history in Git.
+Your chatbot answers the same as in Iteration 1. The difference is where it lives: on your computer, with its own environment and its own history.
 
 From now on, finish every iteration with a commit and a push. Then each iteration is a version that you can always go back to with Git, as on [Git](05_git.qmd#go-back).
 
