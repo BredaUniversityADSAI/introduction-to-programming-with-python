@@ -1,0 +1,58 @@
+<script>
+// Grouped tabs (included in every page by _quarto.yml, include-after-body).
+//
+// Quarto syncs the tabsets of a group (such as group="os") by the exact name of a tab, and remembers the choice for
+// other pages. Our "os" tabsets don't all have the same tabs: some have Windows / macOS / Linux, others Windows /
+// macOS and Linux. When a tabset had no tab with the chosen name, Quarto switched all its tabs off, and the box was
+// empty, also on the next page. This script runs after Quarto and gives such a tabset the closest tab instead
+// ("macOS" <-> "macOS and Linux", "Linux" -> "macOS and Linux"), or its first tab.
+//
+// It also keeps the tab that you click at the same place on the screen. Otherwise the page jumps when a synced
+// tabset above it changes height.
+(function () {
+  const name = (tab) => tab.textContent.trim();
+
+  function chosen(group) {
+    try {
+      return JSON.parse(localStorage.getItem("quarto-persistent-tabsets-data") || "{}")[group];
+    } catch (e) {
+      return undefined;
+    }
+  }
+
+  function activate(tab) {
+    tab.classList.add("active");
+    tab.setAttribute("aria-selected", "true");
+    const pane = document.getElementById(tab.getAttribute("aria-controls"));
+    if (pane) pane.classList.add("active");
+  }
+
+  function fixEmptyTabsets() {
+    document.querySelectorAll("div.panel-tabset[data-group]").forEach(function (tabset) {
+      const tabs = Array.from(tabset.querySelectorAll(":scope > .nav a[id^='tabset-'], :scope > ul a[id^='tabset-']"));
+      if (!tabs.length || tabs.some((t) => t.classList.contains("active"))) return;
+      const want = (chosen(tabset.getAttribute("data-group")) || "").replace(/<[^>]*>/g, "").trim();
+      const close = want && tabs.find((t) => name(t).includes(want) || want.includes(name(t)));
+      activate(close || tabs[0]);
+    });
+  }
+
+  // Quarto sets the tabs on "pageshow", in a script that runs after this one: wait a moment.
+  window.addEventListener("pageshow", function () {
+    setTimeout(fixEmptyTabsets, 0);
+  });
+
+  // Clicks: this listener runs in the capture phase, before Quarto switches the tabs, so that it can measure where
+  // the tab was; it corrects the page after Quarto is done.
+  document.addEventListener("click", function (event) {
+    const tab = event.target.closest && event.target.closest("div[data-group] a[id^='tabset-']");
+    if (!tab) return;
+    const before = tab.getBoundingClientRect().top;
+    setTimeout(function () {
+      fixEmptyTabsets();
+      const shift = tab.getBoundingClientRect().top - before;
+      if (Math.abs(shift) > 1) window.scrollBy(0, shift);
+    }, 0);
+  }, true);
+})();
+</script>

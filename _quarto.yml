@@ -204,5 +204,7 @@ format:
       - filters/include-code.lua
     toc: true
     number-sections: false
+    # Grouped tabs: a tabset without the chosen tab opens the closest one, and the page doesn't jump on a click.
+    include-after-body: assets/tabsets.html
     # Links to other websites open in a new tab (live-html pages repeat this in their front matter).
     link-external-newwindow: true

@@ -4743,6 +4743,18 @@ body.quarto-dark .m2-map .m2-head { stroke: #8b949e; }
 }
 
 /* Homepage "Choose your route": the same tabs as on the course pages. */
+/* Both tabs keep the height of the longer one, so the page (near its end) doesn't move when you switch. */
+.ml-home .panel-tabset .tab-content {
+  display: grid;
+}
+.ml-home .panel-tabset .tab-content > .tab-pane {
+  display: block !important; /* Bootstrap hides inactive panes with display: none */
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+.ml-home .panel-tabset .tab-content > .tab-pane.active {
+  visibility: visible;
+}
 .ml-home .panel-tabset {
   max-width: 820px;
 }
