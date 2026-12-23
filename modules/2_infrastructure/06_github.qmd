@@ -61,7 +61,7 @@ A **remote** repository is a copy of a repository on another computer, such as G
 
 Only commits travel. A change that you saved but didn't commit stays on your computer, and so does a change that you didn't save.
 
-A repository on GitHub is **public** or **private**. Anyone can see a public repository, such as the [repository of this course](https://github.com/BredaUniversityADSAI/introduction-to-programming-with-python) or [DeepSeek-V3](https://github.com/deepseek-ai/DeepSeek-V3). Only you, and the people you invite, can see a private one. Your work for this course goes in private repositories.
+A repository on GitHub is **public** or **private**. Anyone can see a public repository, such as the [repository of this course](https://github.com/BredaUniversityADSAI/introduction-to-programming-with-python) or [DeepSeek-V3](https://github.com/deepseek-ai/DeepSeek-V3). Only the people with access can see a private one: you, the people you invite and, in a repository of an organization such as a university, the people that the organization gives access, for example your teachers. Your work for this course goes in private repositories.
 
 ## 2. Create a GitHub account {#account}
 
@@ -532,7 +532,7 @@ Your laptop is stolen. Which of your work can you get back?
 ::: {.quiz data-answer="1"}
 Where do you keep your course work and your chatbot on GitHub?
 
-- In private repositories. [Right. Only you, and the people you invite, can see a private repository. Your exercises are your own work, and a repository can contain things that are not meant for everyone.]{.feedback}
+- In private repositories. [Right. Only the people with access, such as the people you invite, can see a private repository. Your exercises are your own work, and a repository can contain things that are not meant for everyone.]{.feedback}
 - In public repositories, so that others can learn from them. [Public repositories are for work that you want to share, such as open-source code. Keep your course work private.]{.feedback}
 - Not on GitHub: it is only for finished projects. [GitHub is for work in progress too. Pushing often keeps a copy of your work safe.]{.feedback}
 :::

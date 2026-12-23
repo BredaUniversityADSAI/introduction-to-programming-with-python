@@ -452,7 +452,7 @@ Your new folder has no hidden files yet.
 
 ## 8. How the terminal finds a program {#path}
 
-When you type `mkdir`, the terminal looks for a program called `mkdir` in a list of folders, called the **PATH**. If it finds no program with that name, it says that the command is "not found" or "not recognized". That happens when you mistype a command, and when the program isn't installed.
+When you type a command such as `git`, the terminal looks for a program called `git` in a list of folders, called the **PATH**. A few commands, such as `cd`, are built into the terminal itself, so it doesn't look for them. If it finds no program with that name, it says that the command is "not found" or "not recognized". That happens when you mistype a command, and when the program isn't installed: if Git isn't on your computer yet, `git` gives this message now. You install it on the [Git](05_git.qmd) page.
 
 ::: {.column-margin}
 The **PATH** is the list of folders in which the terminal looks for the programs you name in commands.

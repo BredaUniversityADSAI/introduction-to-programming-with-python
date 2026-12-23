@@ -21,7 +21,7 @@ You download a Python project from GitHub. Does that install everything that it 
 You change a file in your own repository of the course: your copy, or your block repository at BUas. Does that change the original course for everyone?
 
 - Yes, everyone works on the same files. [Your repository is a separate repository. Your commits go there, and the original course doesn't change.]{.feedback}
-- No, my repository is a separate one. [Right. Your repository is a repository of its own on GitHub. You commit and push your work to it, and because it is private, nobody else sees it.]{.feedback}
+- No, my repository is a separate one. [Right. Your repository is a repository of its own on GitHub. You commit and push your work to it, and because it is private, only the people with access to it see it.]{.feedback}
 :::
 
 In Module 1 you worked in Google Colab. From Module 3 on, you work on your own computer, with the tools of this module: VS Code, Git, GitHub and uv. [Working in Colab](../1_getting_started/02_working_in_colab.qmd#why-colab) explains why the course starts in Colab and moves to your computer now.
@@ -63,7 +63,7 @@ In VS Code:
 4. If VS Code asks whether you trust the authors of the files in this folder, click "Yes, I trust the authors".
 5. The notebooks need the Python and Jupyter extensions, which you installed on [VS Code](04_vs_code.qmd#extensions). If VS Code shows a message at the bottom right that offers to install the extensions the course recommends, click "Install": it installs only the ones that you don't have yet.
 
-In the Explorer on the left you see the course in the folder `modules/`, one folder per module, with the files numbered in the order you work through them.
+The Explorer is the panel on the left side of VS Code that lists the files and folders of the folder that you opened, part 1 of the drawing on [VS Code](04_vs_code.qmd#open-folder). If you don't see it, click the top icon in the narrow bar on the far left of the window, the one with two sheets of paper, or choose "View" > "Explorer". In the Explorer you see the course in the folder `modules/`, one folder per module, with the files numbered in the order you work through them. Click a folder to open it, and click it again to close it.
 
 ### 3. Build the environment
 
@@ -96,8 +96,8 @@ It fails with `ModuleNotFoundError: No module named 'numpy'`: `my-first-project`
 
 ### 4. Run a notebook
 
-1. In the Explorer, open `modules/3_functions_loops_strings/01_functions.ipynb`, the first notebook of Module 3.
-2. Click "Select Kernel" in the top right and choose "Python Environments". Then choose the course environment, the one with `.venv` in its path. In other notebooks, VS Code usually selects it for you.
+1. In the Explorer, the panel on the left side of VS Code, click the folder `modules`, then the folder `3_functions_loops_strings` in it, and then the file `01_functions.ipynb`, the first notebook of Module 3. It opens in the editor, on the right.
+2. Click "Select Kernel" in the top right and choose "Python Environments". Then choose the course environment: its path has the name of your course folder followed by `.venv`, for example `introduction-to-programming-with-python/.venv`. Other projects, such as `my-first-project`, have a `.venv` of their own, so check the folder name, not only `.venv`. In other notebooks, VS Code usually selects it for you.
 3. Run the first code cell with the run button to its left, or with Shift+Enter.
 
 The setup works if the cell runs without a red error message. See [Jupyter notebooks in VS Code](https://code.visualstudio.com/docs/datascience/jupyter-notebooks) for more about working with notebooks.

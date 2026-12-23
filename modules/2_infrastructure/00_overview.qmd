@@ -6,9 +6,11 @@ resources:
   - ../../images/run-python/notebook-on-github.png
 ---
 
-In Module 1 you learned to write Python code in Colab. In this module you learn the tools that programmers use to develop a project on their own computer, keep its history, share it, and make it run the same on other computers. Each page builds on the one before: you start with a single folder in the terminal and end with your own copy of the course on GitHub, ready for Module 3.
+In Module 1 you learned to write Python code in Colab. In this module you learn the tools that programmers use to develop a project on their own computer, keep its history, share it, and make it run the same on other computers. Each page builds on the one before: you start with a single folder in the terminal and end with the course in a repository of your own on GitHub, ready for Module 3.
 
 On the way you build one small project, `my-first-project`. You make it on [The Terminal](03_terminal.qmd), write a script in it in VS Code, record its history with Git, put it on GitHub, and add a package to it with uv. Then you do the same steps for the course.
+
+The module takes about 8 hours.
 
 ## What you will build in this module {#destination}
 
@@ -79,7 +81,7 @@ After this module you can:
 - publish a project to GitHub, and push and pull changes;
 - format a README with Markdown;
 - explain what a virtual environment is, add a package with uv, and rebuild an environment from `pyproject.toml` and `uv.lock`;
-- set up your own copy of the course and save your work to GitHub at the end of a session.
+- set up the course on your computer and save your work to GitHub at the end of a session.
 
 ## Self-study
 
@@ -93,7 +95,7 @@ Work through the Self-study in order:
 6. [GitHub](06_github.qmd): create an account, sign in with the GitHub CLI, publish your project, push and pull, and the basics of Markdown. Two [GitHub Skills courses](06_github.qmd#github-skills), Introduction to Git and Introduction to GitHub, are highly recommended but optional.
 7. [Packages & Environments](07_python_environments.qmd): the standard library and packages, versions and version conflicts, virtual environments, what uv does, `pyproject.toml`, `uv.lock` and `uv sync`.
 8. [Ways to Run Python](08_ways_to_run_python.qmd): Python in the terminal, a script and a notebook in VS Code, and how they differ.
-9. [Set Up Your Course](09_set_up_your_course.qmd): make your own copy of the course, clone it, build its environment and run a notebook.
+9. [Set Up Your Course](09_set_up_your_course.qmd): get the course on your computer (your own copy of it, or at BUas your block repository), build its environment and run a notebook.
 10. [Review](10_review.qmd): how the tools fit together, your three project folders, a summary, five problems to diagnose, a look at what DeepSeek-V3 needs to run, a short quiz and a checklist.
 
 The pages from The Terminal on take about 20 to 35 minutes each. The two optional GitHub Skills courses take less than an hour each: plan them for when you have time, after this module or later in the course. If you are a BUas student, Git and GitHub are not only for code: you hand in and get graded on your work in GitHub repositories in every course of the program.

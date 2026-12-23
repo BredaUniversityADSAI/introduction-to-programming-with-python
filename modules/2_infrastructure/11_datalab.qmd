@@ -50,6 +50,22 @@ In this module you learned one tool per page. For your chatbot, each of them has
 
 You do the same steps as with `my-first-project` on the pages of this module. Where you need more detail, follow the links back to those pages.
 
+::: {.callout-tip}
+## Challenge yourself {#challenge}
+
+You have already used all the tools that you need for this iteration. Before you follow the steps below, see how far you get on your own. Your goal:
+
+- Create a project folder for your chatbot. At BUas, get your chatbot repository instead, as [step 1](#folder) explains.
+- Make it a Python project with uv.
+- Move your chatbot code into `chatbot.py`.
+- Run your chatbot from the terminal.
+- Decide which files Git should ignore.
+- Record your work with Git.
+- Publish your project to a private repository on GitHub.
+
+Follow the steps below whenever you get stuck, and use them afterwards to check your work.
+:::
+
 ## 1. Make the project folder {#folder}
 
 Your chatbot gets a repository of its own, separate from the course. Don't put it inside the folder of the course: that folder is already a Git repository.
@@ -193,7 +209,7 @@ You have finished this iteration when:
 
 Your chatbot answers the same as in Iteration 1. The difference is where it lives: on your computer, with its own environment and its own history.
 
-From now on, finish every iteration with a commit and a push. Then each iteration is a version that you can always go back to with Git, as on [Git](05_git.qmd#go-back).
+From now on, finish every iteration with a commit and a push, and check with `git status` before you commit ([Check before you commit](07_python_environments.qmd#check-before-commit)). Then each iteration is a version that you can always go back to with Git, as on [Git](05_git.qmd#go-back).
 
 ## Next: Have a Conversation {#next}
 

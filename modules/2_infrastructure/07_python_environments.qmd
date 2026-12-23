@@ -74,6 +74,8 @@ How would you work on both? You could uninstall and install packages every time 
 
 A **virtual environment** works like a separate computer for each project, except that it is only a folder. The folder, usually called `.venv`, sits in the project folder and holds a Python and the packages of that project. When you run code in the environment, it uses that Python and those packages. Packages that you install for one project don't change another, so project A keeps NumPy 1.26 and project B gets NumPy 2.
 
+Python doesn't force you to give each project its own environment: projects can share one. One environment per project is the recommended practice, and the one that uv and this course follow.
+
 ::: {.column-margin}
 A **virtual environment** is a folder (`.venv`) with a Python and the packages of one project.
 :::
@@ -175,6 +177,21 @@ The `.` stands for the current folder, so `git add .` stages every new, changed 
 3. `git push` sends the commit to GitHub, and `main` on GitHub moves to it.
 
 Commit after each step that works, and push the commit. Each commit is then a small step that you can look at or go back to, and the copy on GitHub stays up to date, so your work is safe when something happens to your computer. You work this way for the rest of the course.
+
+### Check before you commit {#check-before-commit}
+
+`git add .` and `git commit` can have different scopes. `git add .` stages the changes in the folder where you are and its subfolders. `git commit` records everything that is staged in the whole repository, also changes that you staged earlier, in another folder. In a repository with work for several courses, you might stage a mathematics notebook in the morning and commit your Python exercises in the afternoon: one commit then holds both.
+
+So make a habit of four commands, with `git status` before the commit:
+
+```bash
+git add .
+git status
+git commit -m "Describe the changes"
+git push
+```
+
+Before you commit, check the files listed under "Changes to be committed". Make sure that you recognize them and that they are the files you want to include. Files that you staged earlier can also appear there.
 
 ## 4. Add a package {#uv-add}
 
@@ -384,11 +401,11 @@ This is how a project is shared: the repository holds the code, `pyproject.toml`
 
 - The standard library comes with Python; packages, from PyPI, you install yourself, with pip or uv. `import` makes a module available in your code.
 - Python and packages have versions (major.minor.patch). A new major version can break code, and two projects that need different versions have a version conflict.
-- Each project has its own virtual environment, `.venv`, with its own Python and packages, like a separate computer for each project.
+- Give each project its own virtual environment, `.venv`, with its own Python and packages, like a separate computer for each project. That is the recommended practice, and uv follows it.
 - uv installs Python and packages, creates environments, records a project's packages and runs code in the right environment, quickly.
 - `uv add` adds a package to the project, `uv run` runs code in the project's environment, and `uv sync` builds the environment from `uv.lock`.
 - Commit `pyproject.toml` and `uv.lock`, not `.venv`. uv puts a `.gitignore` in `.venv`, so Git ignores it.
-- `git add .` stages all changes in the folder, except the files that Git ignores. Commit and push after each step that works.
+- `git add .` stages all changes in the current folder, except the files that Git ignores; `git commit` records everything that is staged in the repository. Check with `git status` before you commit, and commit and push after each step that works.
 
 ## Quiz {#quiz}
 

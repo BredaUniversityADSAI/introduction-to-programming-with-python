@@ -81,7 +81,7 @@ Your first lines differ: they show your version of Python and your operating sys
 - Python answers each line at once. For an expression such as `2 + 3` or `name`, it shows the value, without `print`.
 - An assignment such as `name = "Ada"` shows nothing: it only stores a value.
 - `name` shows `'Ada'` with quotes, the way Python writes a string value. `print` shows the text itself, without quotes. You saw the same difference in Colab ([Variables, Expressions & Statements](../1_getting_started/03_variables.ipynb#to-print-or-not-to-print)).
-- `exit()` ends the session, and the terminal prompt comes back. Everything that you typed is gone: nothing is saved.
+- `exit()` ends the session, and the terminal prompt comes back. Your variables are gone, and Python made no file with your code.
 
 Interactive mode is useful to check something quickly, such as what `"hello".upper()` returns, without making a file. It also leaves no file behind, so Git has nothing to commit: run `git status`, and it says `nothing to commit, working tree clean`.
 
@@ -89,7 +89,7 @@ Interactive mode is useful to check something quickly, such as what `"hello".upp
 
 On [VS Code](04_vs_code.qmd#first-script) you ran your first script, `hello.py`. A script behaves differently from the terminal in three ways.
 
-First, it shows only what you print. Create a file `calc.py` with these two lines, save it and run it:
+First, it doesn't show the value of an expression on its own. Create a file `calc.py` with these two lines, save it and run it:
 
 ```python
 price = 4
@@ -100,7 +100,7 @@ price * 3
 uv run calc.py
 ```
 
-The script prints nothing. Python calculates `price * 3`, but in a script a value is only shown if you print it. Change the second line to `print(price * 3)`, save, and run it again: now it prints `12`.
+The script prints nothing. Python calculates `price * 3`, but in a script it doesn't show the value of an expression. To see a value, print it. Change the second line to `print(price * 3)`, save, and run it again: now it prints `12`.
 
 ```{=html}
 <figure class="cl-annotated git-shot" style="margin: 1.25rem 0 1.5rem;">
@@ -266,7 +266,7 @@ VS Code opens the notebook as `Untitled-1.ipynb`. Save it (Ctrl+S, or Cmd+S on m
 
 ### Select the kernel {#select-kernel}
 
-The Python that runs the cells of a notebook is its **kernel**. Choose the Python of your project, the one in `.venv`, which has `ipykernel`. Click "Select Kernel" in the top right of the notebook:
+The Python that runs the cells of a notebook is its **kernel**. Choose the Python of your project, the one in the `.venv` of your project folder, which has `ipykernel`. Every project has a `.venv` of its own, so look at the name of the project folder in the path, not only at `.venv`. Click "Select Kernel" in the top right of the notebook:
 
 ::: {.column-margin}
 The **kernel** of a notebook is the running Python that executes its cells and keeps their variables.
@@ -558,8 +558,8 @@ When you open a notebook in VS Code, it asks you to select a kernel. What are yo
 ## In short {#summary}
 
 - Python is the same language on a web page, in Colab, in the terminal, in a script and in a notebook. What differs is where it runs, how you give it code and what you see.
-- `uv run python` starts interactive mode: Python runs each line at once and shows its value. Nothing is saved.
-- `uv run file.py` runs a script from top to bottom, from nothing, and shows only what it prints. Errors appear as a traceback in the terminal.
+- `uv run python` starts interactive mode: Python runs each line at once and shows its value. When you exit, the variables are gone, and there is no file with your code.
+- `uv run file.py` runs a script from top to bottom, from nothing. It doesn't show the value of an expression: print what you want to see. Errors appear as a traceback in the terminal.
 - A notebook in VS Code needs `ipykernel` in the project. Its kernel keeps the variables between cells, so the order in which you run cells matters.
 - A notebook file also holds the output of its cells. Save it before you commit it, and GitHub shows it with that output.
 

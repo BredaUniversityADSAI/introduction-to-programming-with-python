@@ -8,6 +8,9 @@ aliases:
 # No code runs on this page: without this, Quarto reads the generate.py block as a Python cell and
 # starts a Jupyter kernel, which the website build (CI) doesn't have.
 engine: markdown
+# The screenshot in the raw-HTML figure, which Quarto doesn't copy by itself.
+resources:
+  - ../../images/run-python/commit-notebook.png
 ---
 
 You have learned the tools that programmers use around Python, and set up your own computer with them. This page shows how the tools fit together, sums up the module, and gives you five problems to diagnose. Then it looks at what DeepSeek-V3 needs to run, and ends with a short quiz and a checklist.
@@ -78,7 +81,7 @@ By the end of this module, you have three projects:
 | your copy of the course, `introduction-to-programming-with-python`, or your block repository at BUas | the course materials and your self-study exercises | yes |
 | your chatbot folder, for example `my-ai-chatbot` | your DataLab project, from [Iteration 2](11_datalab.qmd) on | yes |
 
-Each project has its own folder, Git history and Python environment: the `.git`, `.venv`, `pyproject.toml` and `uv.lock` in a folder belong to that project only. Keep the folders next to each other, not one inside another. When you start working on a project, open that project's folder in VS Code. Then the Explorer, the terminal, Git and uv all work in that project.
+Each project has its own folder, Git history and Python environment: the `.git`, `.venv`, `pyproject.toml` and `uv.lock` in a folder belong to that project only. Keep the folders next to each other, not one inside another. In this course each project is a repository of its own. That is a choice, not a rule of Git: one repository can also hold several projects, each in its own folder with its own environment. When you start working on a project, open that project's folder in VS Code. Then the Explorer, the terminal, Git and uv all work in that project.
 
 ## Summary
 
@@ -89,7 +92,7 @@ Each project has its own folder, Git history and Python environment: the `.git`,
 - [Git](05_git.qmd): Git records the history of a folder in commits. `git add` stages changes, `git commit` records them, `git status`, `git diff` and `git log` show what changed, and `git restore` brings back an earlier version. A `.gitignore` lists the files that Git ignores.
 - [GitHub](06_github.qmd): GitHub stores repositories online. `gh auth login` signs you in once on each computer. `git push` sends your commits to GitHub and `git pull` gets new commits from it; a clone downloads a repository. `README.md` introduces a project, written in Markdown. The optional GitHub Skills courses practice Git and GitHub again and add branches and pull requests.
 - [Packages & Environments](07_python_environments.qmd): Python and packages have versions, and two projects that need different versions conflict. So each project has its own environment, `.venv`, with its own Python and packages. `uv add` adds a package, `pyproject.toml` and `uv.lock` record the packages and their versions, and `uv sync` builds the environment again from them. `git add .` stages all changes in a folder, and you commit and push after each step.
-- [Ways to Run Python](08_ways_to_run_python.qmd): `uv run python` starts interactive mode, which shows the value of each line at once. A script runs from top to bottom, from nothing, and shows only what it prints. The kernel of a notebook keeps its variables between cells, so the order in which you run cells matters. A notebook file also holds the output of its cells, so save it before you commit it.
+- [Ways to Run Python](08_ways_to_run_python.qmd): `uv run python` starts interactive mode, which shows the value of each line at once. A script runs from top to bottom, from nothing, and doesn't show the value of an expression unless you print it. The kernel of a notebook keeps its variables between cells, so the order in which you run cells matters. A notebook file also holds the output of its cells, so save it before you commit it.
 - [Set Up Your Course](09_set_up_your_course.qmd): you made a private copy of the course, cloned it and built its environment with `uv sync`. At the end of each session you commit your work and push it to GitHub.
 
 ## Can you diagnose a problem? {#diagnose}
@@ -212,9 +215,9 @@ You have three Python projects on your computer. How many virtual environments d
 ::: {.quiz data-answer="2"}
 You want to explore a new dataset step by step, and see the result of each step. Which way of running Python fits best?
 
-- A script that you run with `uv run`. [A script runs from top to bottom and shows only what it prints. It fits a program that you run as a whole, again and again.]{.feedback}
+- A script that you run with `uv run`. [A script runs from top to bottom and shows what you print, not the value of each line. It fits a program that you run as a whole, again and again.]{.feedback}
 - A notebook. [Right. In a notebook you run one cell at a time and see its result under it, with your explanations in between.]{.feedback}
-- Interactive mode in the terminal. [It is good for trying a line or two, but nothing is saved, so you lose your steps when you exit.]{.feedback}
+- Interactive mode in the terminal. [It is good for trying a line or two, but it makes no file, and its variables are gone when you exit.]{.feedback}
 :::
 
 ::: {.quiz data-answer="2"}
@@ -240,6 +243,42 @@ Go through this list. Where you can't do something on your own yet, go back to t
 - [ ] I can select the right kernel for a notebook ([Ways to Run Python](08_ways_to_run_python.qmd#select-kernel)).
 - [ ] I know when to use interactive mode, a script or a notebook ([Ways to Run Python](08_ways_to_run_python.qmd#which)).
 - [ ] My copy of the course, or my block repository at BUas, is on GitHub, and the first notebook of Module 3 runs in it ([Set Up Your Course](09_set_up_your_course.qmd)).
+
+## Look how far you have come {#how-far}
+
+This is the screenshot from the start of the [module overview](00_overview.qmd#destination):
+
+```{=html}
+<figure class="cl-annotated git-shot" style="margin: 1.25rem 0 1.5rem;">
+<svg viewBox="0 30 1730 945" role="img" aria-label="VS Code with my-first-project open: the Explorer with the project's files, a notebook with its output, the terminal after a commit and a push, and the Python environment of the project, with six numbered arrows" style="display: block; width: 100%; height: auto;">
+  <defs><marker id="m2-back-1" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f47a20"/></marker></defs>
+  <image href="../../images/run-python/commit-notebook.png" x="0" y="0" width="1730" height="1042"/>
+  <line x1="391" y1="180" x2="362" y2="180" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#m2-back-1)"/>
+  <circle cx="415" cy="180" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="415" y="189" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">1</text>
+  <line x1="326" y1="260" x2="282" y2="260" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#m2-back-1)"/>
+  <circle cx="350" cy="260" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="350" y="269" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">2</text>
+  <line x1="880" y1="388" x2="720" y2="330" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#m2-back-1)"/>
+  <circle cx="900" cy="400" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="900" y="409" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">3</text>
+  <line x1="1156" y1="710" x2="960" y2="710" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#m2-back-1)"/>
+  <circle cx="1180" cy="710" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="1180" y="719" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">4</text>
+  <line x1="190" y1="555" x2="125" y2="310" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#m2-back-1)"/>
+  <circle cx="205" cy="575" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="205" y="584" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">5</text>
+  <line x1="1130" y1="172" x2="1180" y2="203" stroke="#f47a20" stroke-width="5" stroke-linecap="round" marker-end="url(#m2-back-1)"/>
+  <circle cx="1110" cy="160" r="24" fill="#f47a20" stroke="#ffffff" stroke-width="3"/>
+  <text x="1110" y="169" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="700" font-family="Source Sans Pro, Helvetica Neue, Arial, sans-serif">6</text>
+</svg>
+<figcaption><code>my-first-project</code> in VS Code at the end of the module, from the start of this module.</figcaption>
+</figure>
+```
+
+When you first saw it, many of the tools and words in it were probably new. Can you now explain what each numbered part does, and how the tools work together? Check your answers against the list in the [overview](00_overview.qmd#destination).
+
+You built this development environment yourself, and you use it in the rest of the course.
 
 Next: [Iteration 2: Give Your Chatbot a Home](11_datalab.qmd), where you build the third project, your chatbot.
 

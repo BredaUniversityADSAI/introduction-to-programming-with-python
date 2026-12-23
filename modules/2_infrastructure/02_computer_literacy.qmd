@@ -27,6 +27,16 @@ When you run Python in Google Colab, whose computer does the calculations?
 
 In Module 1 you wrote your first programs. [The Landscape](01_landscape.qmd) gave you an overview of what building software involves besides Python; this page goes deeper into the first areas on that map: the hardware, the operating system and the network. It explains what happens inside the computer that runs your programs, and the words you need for the rest of the course: on [The Terminal](03_terminal.qmd) you move through files and folders with typed commands, and in Module 5 your programs read files and get data from the internet. You don't need to remember everything at once; come back to this page when you need it.
 
+The page mixes three kinds of content, so that you know where to spend your time:
+
+| Kind | On this page | What to do with it |
+|---|---|---|
+| Essential | CPU, RAM, storage and GPU; bytes and gigabytes; the operating system; files, folders, paths and extensions; clients, servers and APIs | Learn it: the rest of the course uses it, and the quiz at the end of the page tests it. Sections without a label are essential. |
+| [Background]{.badge .text-bg-secondary} | bits and logic gates; what happens when you run Python code | Read it to understand how a computer works. You don't need to remember the details. |
+| [Explore further]{.badge .text-bg-info} | from sand to chip: semiconductors, ASML and TSMC | Optional, in a collapsed box. Open it when you are curious. |
+
+The "Did you know?" boxes tell the stories around a topic, such as who started a company. They are not something to learn either.
+
 You can try the Python examples on this page in a Colab notebook: open one of your notebooks, add a code cell with "+ Code" and paste the example into it.
 
 ## 1. The parts of a computer {#hardware}
@@ -190,11 +200,10 @@ Why are GPUs used to train AI models?
 
 ### From sand to chip {#chips}
 
-Every CPU, GPU and memory chip is made of silicon, the element that, together with oxygen, makes up most sand. Silicon is a **semiconductor**: a material that conducts electricity only under certain conditions, which makes it possible to build transistors from it. On its way to your computer, a chip passes through several companies, most of them specialized in one step:
+[Explore further]{.badge .text-bg-info} How a chip is made, and by which companies. Optional: the rest of the course doesn't need it.
 
-::: {.column-margin}
-A **semiconductor**, such as silicon, conducts electricity only under certain conditions. Chips are made of it.
-:::
+::: {.callout-note collapse="true" title="Open: from sand to chip"}
+Every CPU, GPU and memory chip is made of silicon, the element that, together with oxygen, makes up most sand. Silicon is a semiconductor: a material that conducts electricity only under certain conditions, which makes it possible to build transistors from it. On its way to your computer, a chip passes through several companies, most of them specialized in one step:
 
 <ol class="cl-chain" aria-label="The way of a chip from sand to your computer">
 <li><strong>Silicon</strong><span>Purified from quartz sand to 99.9999999% pure, grown into one large crystal and sliced into thin disks, wafers.</span></li>
@@ -205,13 +214,6 @@ A **semiconductor**, such as silicon, conducts electricity only under certain co
 </ol>
 
 A chip is made in hundreds of steps. In an EUV machine, which [costs up to about 200 million dollars](https://en.wikipedia.org/wiki/ASML_Holding), extremely precise mirrors guide the light that prints patterns a few tens of nanometers wide: thousands of times thinner than a hair. [TSMC](https://en.wikipedia.org/wiki/TSMC) makes about 70 percent of the chips that are made to order for other companies, including the data-center GPUs of NVIDIA. The RTX 3090 above is an exception: Samsung made its chip.
-
-::: {.quiz .quiz-check data-answer="2"}
-NVIDIA designed the chip of a new data-center GPU. Which company makes the machines that print its finest patterns?
-
-- TSMC [TSMC makes the chips in its fabs, but it buys the EUV machines that print the finest patterns.]{.feedback}
-- ASML [Right. ASML, in Veldhoven in the Netherlands, is the only company that makes EUV machines.]{.feedback}
-- NVIDIA [NVIDIA designs chips, but it is fabless: it doesn't make the chips or the machines.]{.feedback}
 :::
 
 ### Bytes, megabytes, gigabytes {#units}
@@ -232,6 +234,8 @@ A **bit** is a 0 or a 1. A **byte** is 8 bits.
 Sometimes a kilobyte is 1,024 bytes instead of 1,000, so the numbers can differ slightly between programs. Internet speeds are given in bits per second, not bytes: a connection of 100 megabits per second downloads about 12.5 megabytes per second.
 
 ### Bits and logic gates {#gates}
+
+[Background]{.badge .text-bg-secondary} How a chip calculates with bits. It helps you understand a computer, but you don't need to remember the details.
 
 Inside a chip, a bit is an electric signal: current on means 1, current off means 0. The signals are switched by **transistors**, electric switches so small that one chip holds billions of them. A few transistors together form a **logic gate**: a small circuit with one or two inputs and one output, which follows a fixed rule. An AND gate, for example, outputs 1 only if both of its inputs are 1.
 
@@ -291,6 +295,8 @@ The **operating system** (Windows, macOS, Linux) manages the hardware and runs t
 Python is also a program. When you run your code, the Python **interpreter** translates it into simple instructions and carries them out, and it asks the operating system and the CPU to do the work. Python runs on Windows, macOS and Linux, and most Python code works the same on all three. The differences you meet in this course are in file paths, explained below, and in terminal commands, explained on [The Terminal](03_terminal.qmd).
 
 ### What happens when you run Python code {#under-the-hood}
+
+[Background]{.badge .text-bg-secondary} What Python does with your code before you see the output. You don't need to remember the stages.
 
 Running three lines of Python looks like one step. Under the hood, the interpreter goes through several stages before you see the output. Click through them with this example:
 
@@ -441,8 +447,8 @@ You run a cell in Colab. Where does your code run?
 ## In short {#summary}
 
 - The CPU runs your code; RAM holds your variables while the program runs; storage keeps your files; a GPU does many calculations at once, which is why AI models are trained on GPUs.
-- Chips are made of silicon and consist of billions of transistors, combined into logic gates that calculate with bits.
-- The operating system manages the hardware; Python is a program that runs on it. The interpreter turns your code into tokens, a tree and bytecode, and then runs the bytecode.
+- Background: chips consist of billions of transistors, combined into logic gates that calculate with bits.
+- The operating system manages the hardware; Python is a program that runs on it. In the background, the interpreter turns your code into tokens, a tree and bytecode, and then runs the bytecode.
 - Files are kept in a tree of folders; a path is the address of a file.
 - On the internet, clients send requests to servers; an API is a server that answers programs.
 

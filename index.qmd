@@ -222,7 +222,7 @@ Your first lines of Python, on the web page itself. Then notebooks in Google Col
 
 ### Software Development Essentials
 
-A map of what building software involves besides Python, and how a computer works. Then the terminal, VS Code, Git, GitHub and uv, one at a time on a small project of your own, the ways to run Python, and setting up your copy of the course.
+A map of what building software involves besides Python, and how a computer works. Then the terminal, VS Code, Git, GitHub and uv, one at a time on a small project of your own, the ways to run Python, and setting up the course on your computer.
 
 <div class="py-dl">DataLab: Give Your Chatbot a Home</div>
 :::
@@ -299,7 +299,7 @@ COURSE MATERIALS & SETUP
 
 ## Everything you need to get started.
 
-For Module 1 you only need a browser and a Google account: every notebook page on this website has an "Open in Colab" button. From Module 3 on you work on your own computer, in VS Code, with your copy of the course repository: Module 2 introduces the tools one at a time, and [Set Up Your Course](modules/2_infrastructure/09_set_up_your_course.qmd) explains how to download your copy of the course.
+For Module 1 you only need a browser and a Google account: every notebook page on this website has an "Open in Colab" button. From Module 3 on you work on your own computer, in VS Code, with the course in a repository of your own: Module 2 introduces the tools one at a time, and [Set Up Your Course](modules/2_infrastructure/09_set_up_your_course.qmd) explains how to get it on your computer.
 
 ::::
 
@@ -317,6 +317,27 @@ The repository contains all notebooks, scripts and data files of the course, and
 :::
 
 :::::
+
+::::::
+
+:::::: {.ml-section #routes}
+
+:::: {.ml-section-head}
+
+::: {.ml-eyebrow}
+Two Routes
+:::
+
+## BUas students and independent learners.
+
+This course is open to everyone, and most instructions are the same for all learners. Where the setup differs, a page shows two tabs:
+
+- BUas students: you study Applied Data Science & AI at Breda University of Applied Sciences. You get your repositories through Classroom50: a block repository with the course materials, and a repository for your DataLab chatbot. Where a tab says so, you follow the instructions in the BUas learning environment.
+- Everyone else: you work through the course on your own. You make your own copy of the course repository on GitHub, and a repository of your own for your chatbot.
+
+Choose a tab once, and the other pages show the same tab.
+
+::::
 
 ::::::
 
