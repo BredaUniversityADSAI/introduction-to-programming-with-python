@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 import requests
 from dotenv import load_dotenv
-from pydantic import BaseModel, ValidationError
+from pydantic import BaseModel
 
 API_URL = "https://openrouter.ai/api/v1/chat/completions"
 MODEL = "openrouter/free"
@@ -46,7 +46,11 @@ def get_response(messages, api_key):
     response.raise_for_status()
 
     data = response.json()
-    message = Message.model_validate(data["choices"][0]["message"])
+    choices = data.get("choices", [])
+    if len(choices) == 0:
+        raise ValueError(f"the response contains no answer: {data}")
+
+    message = Message.model_validate(choices[0]["message"])
     return message.content
 
 
@@ -143,7 +147,7 @@ def main():
 
         try:
             answer = get_response(messages, api_key)
-        except (requests.RequestException, KeyError, ValidationError) as error:
+        except (requests.RequestException, KeyError, ValueError) as error:
             print("PyBot could not answer:", error)
             print("Try again, or type /exit to quit.")
             continue

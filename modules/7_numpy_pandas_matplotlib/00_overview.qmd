@@ -21,13 +21,13 @@ After this module you can:
 Work through the Self-study in order:
 
 1. [NumPy, pandas & Matplotlib](01_numpy_pandas_matplotlib.ipynb): array basics, reshaping, indexing and vectorization in NumPy; Series, DataFrames, missing data and merging in pandas; plots in Matplotlib.
-2. [Algorithms](02_algorithms.qmd): linear and binary search, measuring time, best, average and worst case, time and space complexity, Big O notation, and Dijkstra's algorithm for the shortest route, with interactive figures and code that runs in your browser (about 30 minutes).
+2. [Algorithms](02_algorithms.qmd): linear and binary search, measuring time, best, average and worst case, time and space complexity, Big O notation, and Dijkstra's algorithm for the shortest route, with interactive figures and code that runs in your browser. Reading the page takes about 30 minutes; with the code, the quick checks and the exercises, plan about 90 minutes.
 3. [Review](03_review.qmd): a summary of the module, another look at the code of DeepSeek-V3, and a short quiz.
 
 ## DataLab: Iteration 7
 
-After the Review, you apply what you learned in [Iteration 7: Understand Your Conversations](04_datalab.qmd). The last iteration: your chatbot analyzes its own conversations. `/stats` shows statistics with pandas and NumPy and a plot with Matplotlib, and `/search` finds earlier messages with a linear search. The page ends with the complete chatbot.
+After the Review, you apply what you learned in [Iteration 7: Understand Your Conversations](04_datalab.qmd). The last iteration: your chatbot analyzes its own conversations. `/stats` shows statistics with pandas and NumPy and a plot with Matplotlib, and `/search` finds earlier messages with a linear search. You answer a question of your client with data, test `/search` with `assert`, and finish with a change request: a feature that you design and build on your own.
 
 ## After this module
 
-You have finished the modules of the course. The [Practice Exercises](../8_extra_practice/01_practice_exercises.ipynb) let you practice what you have learned in all modules.
+You have finished the modules of the course. The [Practice Exercises](../8_extra_practice/01_practice_exercises.ipynb) let you practice the basics of Modules 1, 3 and 4 further: conditions, loops, strings, lists and dictionaries. Each exercise has tests that tell you whether your function is right.

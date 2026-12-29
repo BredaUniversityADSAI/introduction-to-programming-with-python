@@ -73,6 +73,12 @@ This project uses `openrouter/free`: a router that sends each request to one of 
 If you can't create an account or a key, or the free models don't work for you, read [Without OpenRouter](#offline) below: you can still do every part of this iteration.
 :::
 
+::: {.callout-warning title="What happens to what you send" #privacy}
+Everything that your chatbot sends goes to OpenRouter and from there to the company that runs the model: each question, the conversation so far and the knowledge base. Providers of free models may store what you send and use it to train their models. In OpenRouter's [privacy settings](https://openrouter.ai/settings/privacy) you can choose whether your requests may go to providers that train on your data, with a separate setting for free models ([Privacy and logging](https://openrouter.ai/docs/features/privacy-and-logging)). If you don't allow it, fewer free models may be available to you, and sometimes none.
+
+So treat everything that you send as public: no personal data, no passwords, and nothing that your client or employer hasn't allowed you to share. If you are a BUas student working for a client, use information that the client has published, or made-up information in the same style, unless the client has agreed to more.
+:::
+
 ### 2. Install the packages {#packages}
 
 Your chatbot needs three packages. In the terminal of VS Code, in your chatbot folder:
@@ -283,7 +289,7 @@ This is the knowledge base of the e-bike shop, the worked example ([download it]
 ```{.text include="../../assets/chatbot/knowledge.txt"}
 ```
 
-Everything in `knowledge.txt` is sent to OpenRouter and to the provider of the model, so it leaves your computer. Only put information in it that may be shared, never personal or confidential data. If your use case comes from your work, use public information, or made-up information in the same style.
+Everything in `knowledge.txt` is sent to OpenRouter and to the provider of the model, so it leaves your computer, and a free model's provider may use it for training ([What happens to what you send](#privacy)). Only put information in it that may be shared, never personal or confidential data. If your use case comes from your work, use public information, or made-up information in the same style.
 
 ### 2. Send it with every request {#system-message}
 
@@ -377,15 +383,22 @@ class Message(BaseModel):
     content: str
 ```
 
-Add the import at the top of `chatbot.py` and the class after the constants. Then change the last two lines of `get_response`:
+Add the import at the top of `chatbot.py` and the class after the constants. Then change the end of `get_response`, after `data = response.json()`:
 
 ```python
-    message = Message.model_validate(data["choices"][0]["message"])
+    choices = data.get("choices", [])
+    if len(choices) == 0:
+        raise ValueError(f"the response contains no answer: {data}")
+
+    message = Message.model_validate(choices[0]["message"])
     return message.content
 ```
 
+- `data.get("choices", [])` returns the list of answers, or an empty list if the response has no key `"choices"`. OpenRouter sometimes reports an error in a response with status code `200`: that response has an `"error"` key and no `"choices"`. A list of choices can also be empty.
+- With `raise` you raise an exception yourself, as `raise_for_status()` does for an error status. `ValueError` is the exception for a value that is not what it should be. Its message contains the whole response, so that you can read the error that OpenRouter sent. Without this check, `choices[0]` would stop your chatbot with an `IndexError` or a `KeyError` that says little about the cause.
+
 - `Message` is a class: it describes what a valid message looks like, with a `role` and a `content` that are both strings.
-- `Message.model_validate(...)` checks the dictionary and makes a `Message` object from it. If the data doesn't fit, for example because `content` is missing or `None`, it raises a `ValidationError`.
+- `Message.model_validate(...)` checks the dictionary and makes a `Message` object from it. If the data doesn't fit, for example because `content` is missing or `None`, it raises a `ValidationError`, a kind of `ValueError`.
 - `role` and `content` are now attributes of the object: `message.content` instead of `message["content"]`.
 
 Pydantic checks the structure and the types of the data, not whether the answer is true. A well-formed message can still contain a wrong answer.
@@ -401,15 +414,15 @@ You know `try` and `except` from [Conditional Execution](../1_getting_started/04
 ```python
     try:
         answer = get_response(messages, api_key)
-    except (requests.RequestException, KeyError, ValidationError) as error:
+    except (requests.RequestException, KeyError, ValueError) as error:
         print("PyBot could not answer:", error)
         print("Try again, or type /exit to quit.")
         continue
 ```
 
 - `requests.RequestException` covers the problems of the request itself: no connection, a timeout, and the status codes that `raise_for_status()` turns into an exception.
-- `KeyError` happens when the response has no `"choices"`. OpenRouter sometimes reports an error inside a response with status code `200`, and then the response only has an `"error"` key.
-- `ValidationError` comes from Pydantic, when the message doesn't have the structure of `Message`. Import it next to `BaseModel`: `from pydantic import BaseModel, ValidationError`.
+- `ValueError` covers a response without an answer, from your own check in `get_response`, and a message that doesn't have the structure of `Message`: Pydantic's `ValidationError` is a kind of `ValueError`.
+- `KeyError` happens when the first answer has no key `"message"`.
 
 `continue` skips the rest of the loop and asks for the next question. Because the history only changes after a valid answer, a failed request leaves no trace in it. If you had appended the question before the request, the history would contain a question without an answer, and the next request would send it again.
 
@@ -526,7 +539,8 @@ def get_response(messages, api_key):
             {"message": {"role": "assistant", "content": content}}
         ]
     }
-    message = Message.model_validate(data["choices"][0]["message"])
+    choices = data.get("choices", [])
+    message = Message.model_validate(choices[0]["message"])
     return message.content
 ```
 
@@ -536,7 +550,7 @@ Put any text after `OPENROUTER_API_KEY=` in `.env`, such as `offline`, so that t
 
 - Never commit your API key. It stays in `.env`, and `.env` stays in `.gitignore`. If a key ever ends up in a commit or on GitHub, delete the key at [openrouter.ai/settings/keys](https://openrouter.ai/settings/keys) and create a new one: deleting the commit is not enough.
 - Never commit your conversations. `history.json` is in `.gitignore` for that reason.
-- Everything that you type, and everything in `knowledge.txt`, is sent to OpenRouter and to the provider of the model. Don't type personal, confidential or sensitive information, and don't put it in the knowledge base.
+- Everything that you type, and everything in `knowledge.txt`, is sent to OpenRouter and to the provider of the model, which may store it and use it for training ([What happens to what you send](#privacy)). Don't type personal, confidential or sensitive information, and don't put it in the knowledge base.
 - A language model can give wrong answers with great confidence. Check important facts in other sources.
 - Free models change, and the same question can get a different answer, or no answer when a model is busy.
 

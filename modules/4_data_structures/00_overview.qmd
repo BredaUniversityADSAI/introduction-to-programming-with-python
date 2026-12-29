@@ -11,16 +11,17 @@ After this module you can:
 - create a list, change it, loop over it and take slices of it;
 - build a list in one line with a list comprehension;
 - store and look up values by key in a dictionary, and count things with it;
+- read and change nested data, such as a list of dictionaries;
 - use tuples, for example to assign several variables at once or to loop over the items of a dictionary;
 - remove duplicates with a set;
-- explain why two names can refer to the same list.
+- explain why two names can refer to the same list, and why a copy of nested data can still share its inner lists and dictionaries.
 
 ## Self-study
 
 Work through the Self-study in order:
 
 1. [Lists](01_lists.ipynb): list operations, slices and methods, lists and strings, aliasing, list arguments and list comprehensions.
-2. [Dictionaries](02_dictionaries.ipynb): keys and values, counting with a dictionary, and dictionaries with loops and conditions.
+2. [Dictionaries](02_dictionaries.ipynb): keys and values, counting with a dictionary, dictionaries with loops and conditions, and nested data: lists of dictionaries and how to copy them.
 3. [Tuples & Sets](03_tuples.ipynb): tuples, tuple assignment, dictionaries and tuples, sets and the `collections` module.
 4. [Review](04_review.qmd): a summary of the module, another look at the code of DeepSeek-V3, and a short quiz.
 

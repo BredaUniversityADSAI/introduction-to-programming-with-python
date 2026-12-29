@@ -6,8 +6,8 @@ You have defined your own classes, read and written files, requested data from a
 
 ## Summary
 
-- [Object-Oriented Programming](01_object_oriented_programming.ipynb): a class describes a kind of object, and you create objects from it. `__init__` sets the attributes of a new object, and `self` is the object that a method works on. A data class writes `__init__` for you. With composition an object contains other objects, and with inheritance a class takes over the attributes and methods of another class.
-- [Data from Files & APIs](02_files_and_apis.ipynb): a path from `pathlib` points to a file, and `with open(...)` closes the file for you when you are done. JSON stores data as text, with objects and arrays that become dictionaries and lists in Python. An API lets a program request data from another program, often over HTTP: `requests.get` sends a request, and `response.json()` turns the JSON in the response into dictionaries and lists. A Pydantic model checks that data has the fields and types that your program expects.
+- [Object-Oriented Programming](01_object_oriented_programming.ipynb): a class describes a kind of object, and you create objects from it. `__init__` sets the attributes of a new object, and `self` is the object that a method works on. Type hints say which types the attributes and arguments should have. These are the essentials. In the Background and Explore further sections you also met data classes, which write `__init__` for you, composition, in which an object contains other objects, and inheritance, in which a class takes over the attributes and methods of another class.
+- [Data from Files & APIs](02_files_and_apis.ipynb): a path from `pathlib` points to a file, and `with open(...)` closes the file for you when you are done. JSON stores data as text, with objects and arrays that become dictionaries and lists in Python. An API lets a program request data from another program, often over HTTP: `requests.get` sends a request, and `response.json()` turns the JSON in the response into dictionaries and lists. A Pydantic model checks that data has the fields and types that your program expects. Always open text files with `encoding="utf-8"`.
 
 ## Back to DeepSeek: the API
 
@@ -126,7 +126,7 @@ reply = ChatResponse.model_validate(data)
 print(reply.choices[0].message.content)
 ```
 
-These are nested models, as in [Data from Files & APIs](02_files_and_apis.ipynb): a `ChatResponse` contains a list of `Choice` objects, and each `Choice` contains a `Message`. Fields that the model doesn't list, such as `usage`, are ignored. If an answer is missing a field, for example `content`, `model_validate` stops with an error that names the field, `choices.0.message.content`, instead of a `KeyError` later in your program. After the check you use dot notation, `reply.choices[0].message.content`, and your editor can suggest the field names.
+These are nested models, as in the Explore further section of [Data from Files & APIs](02_files_and_apis.ipynb): a `ChatResponse` contains a list of `Choice` objects, and each `Choice` contains a `Message`. Fields that the model doesn't list, such as `usage`, are ignored. If an answer is missing a field, for example `content`, `model_validate` stops with an error that names the field, `choices.0.message.content`, instead of a `KeyError` later in your program. After the check you use dot notation, `reply.choices[0].message.content`, and your editor can suggest the field names.
 
 ## Quiz
 

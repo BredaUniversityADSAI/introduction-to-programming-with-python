@@ -10,7 +10,7 @@ You have stored many values in lists, dictionaries, tuples and sets. This page s
 ## Summary
 
 - [Lists](01_lists.ipynb): a list keeps values in order, such as `[10, 20, 30]`, and you can change it: `append` adds a value at the end, and you select values by index or slice, as with strings. A list comprehension, such as `[n * 2 for n in numbers]`, builds a new list in one line. When two names refer to the same list, a change through one name is visible through the other.
-- [Dictionaries](02_dictionaries.ipynb): a dictionary stores pairs of a key and a value, such as `{"Ada": 36}`, and finds a value by its key: `ages["Ada"]`. A dictionary is handy for counting, and `get` gives a default value when a key is missing.
+- [Dictionaries](02_dictionaries.ipynb): a dictionary stores pairs of a key and a value, such as `{"Ada": 36}`, and finds a value by its key: `ages["Ada"]`. A dictionary is handy for counting, and `get` gives a default value when a key is missing. Data is often nested, such as a list of dictionaries: you read it from the outside in, as in `students[0]["grades"][1]`. A copy made with `.copy()` is shallow: the new list contains the same dictionaries, so `copy.deepcopy` is needed to copy everything.
 - [Tuples & Sets](03_tuples.ipynb): a tuple, such as `(51.59, 4.79)`, is like a list that can't be changed. With tuple assignment you assign several variables at once, and `items()` gives the pairs of a dictionary as tuples. A set keeps each value only once.
 
 ## Back to DeepSeek-V3

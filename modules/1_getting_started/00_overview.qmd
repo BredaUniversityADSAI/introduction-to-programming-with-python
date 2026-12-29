@@ -20,7 +20,7 @@ After this module you can:
 Work through the Self-study in order:
 
 1. [Your First Lines of Python](01_first_lines_of_python.qmd): your first programs, right on the page: `print`, calculations, variables, comments and error messages, and a look at the code of a real AI model.
-2. [Working in Colab](02_working_in_colab.qmd): how to open, save and run the course notebooks in Google Colab, with its AI features turned off.
+2. [Working in Colab](02_working_in_colab.qmd): how to open, save and run the course notebooks in Google Colab, with its AI features turned off. The [AI Policy](../../ai-policy.qmd) of the course explains why, and how AI can still help you learn.
 3. [Variables, Expressions & Statements](03_variables.ipynb): values and their types, operators, input from the user, and how to read an error message step by step.
 4. [Conditional Execution](04_conditionals.ipynb): comparisons, `and`, `or` and `not`, decisions with `if`, `elif` and `else`, and catching errors with `try` and `except`.
 5. [Review](05_review.qmd): a summary of the module, another look at the code of the AI model, and a short quiz.

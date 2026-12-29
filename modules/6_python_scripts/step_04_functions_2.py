@@ -7,10 +7,8 @@ def find_mean(a, b):
 def find_max(a, b):
     if a > b:
         return a
-    if a < b:
-        return b
     else:
-        return (a, b)
+        return b
 
 # change these values a few times and run again
 a = 5

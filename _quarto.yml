@@ -4,6 +4,7 @@ project:
   # Only the course pages; README.md and LICENSE.md stay GitHub files.
   render:
     - index.qmd
+    - ai-policy.qmd
     - modules/
   resources:
     - fonts/
@@ -50,6 +51,8 @@ website:
 
     contents:
     - index.qmd
+    - href: ai-policy.qmd
+      text: "AI Policy"
 
     # Module 1 runs in the browser: First Lines of Python on the page itself (quarto-live),
     # then Variables and Conditionals in Google Colab (02_working_in_colab.qmd says why).

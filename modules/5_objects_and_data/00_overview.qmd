@@ -9,17 +9,30 @@ In this module you define your own classes, and you work with data from outside 
 After this module you can:
 
 - define a class with `__init__`, attributes and methods, and create objects from it;
-- use data classes, inheritance and composition;
 - read and write text and JSON files with `pathlib` and `with`, and choose between text, CSV and JSON;
 - request data from a web API with `requests`;
 - check data with a Pydantic model.
+
+If you also work through the Background and Explore further sections, you can use special methods, data classes, composition, decorators, inheritance and nested Pydantic models.
+
+## What to focus on {#focus}
+
+This module has a lot of content. Both notebooks label their sections, as [Computer Literacy](../2_infrastructure/02_computer_literacy.qmd) does:
+
+| Kind | What to do with it |
+|---|---|
+| Essential | Sections without a label. Learn them: the rest of the course and the DataLab use them. |
+| [Background]{.badge .text-bg-secondary} | Read them to understand how Python works. You don't need to remember the details. |
+| [Explore further]{.badge .text-bg-info} | Not needed for the rest of the course. Work through them when you want to go deeper: they show how professional Python code is written. |
+
+The essential sections come first in each notebook. Work through those of both notebooks before the DataLab, and come back to the other sections when you have time.
 
 ## Self-study
 
 Work through the Self-study in order:
 
-1. [Object-Oriented Programming](01_object_oriented_programming.ipynb): classes, `__init__` and `self`, methods, attributes, special methods, decorators, data classes, composition and inheritance.
-2. [Data from Files & APIs](02_files_and_apis.ipynb): paths, text files, CSV and JSON, APIs and HTTP, a request to a weather API, and validating data with Pydantic.
+1. [Object-Oriented Programming](01_object_oriented_programming.ipynb): classes, `__init__` and `self`, methods, attributes and type hints; then, as Background and Explore further, special methods, data classes, composition, decorators and inheritance.
+2. [Data from Files & APIs](02_files_and_apis.ipynb): paths, text files, CSV and JSON, APIs and HTTP, a request to a weather API, and validating data with Pydantic; nested Pydantic models are Explore further.
 3. [Review](03_review.qmd): a summary of the module, a question to DeepSeek through its API, and a short quiz.
 
 ## DataLab: Iteration 5

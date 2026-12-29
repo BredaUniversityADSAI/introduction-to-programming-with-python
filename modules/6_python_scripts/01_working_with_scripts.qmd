@@ -6,15 +6,16 @@ Jupyter notebooks make it easy to combine explanations, code, and results in one
 
 A Python script is a `.py` text file containing Python code. Scripts are commonly used for reusable programs, automation, applications, data pipelines, testing, and production systems. When you run a script, Python normally executes its top-level instructions from the first line to the last line.
 
-In this lesson, you will not learn new Python syntax. You will use concepts you already know to:
+In this lesson, you learn one new statement, `assert`. For the rest, you use concepts you already know to:
 
 * run Python scripts;
 * write code in `.py` files;
 * divide a program across multiple files;
 * import functions from another Python file;
-* understand how Python treats a file differently when it is run or imported.
+* understand how Python treats a file differently when it is run or imported;
+* test your functions automatically.
 
-Complete the files in order, starting with `step_01_hello.py` and ending with `step_14_understand_name_5.py`.
+Complete the files in order, starting with `step_01_hello.py` and ending with `step_16_your_turn.py`.
 
 ## Learning goals
 
@@ -26,7 +27,8 @@ After completing this lesson, you should be able to:
 * divide a program across multiple Python files;
 * import functions from another Python file;
 * explain the purpose of `main.py`;
-* explain `if __name__ == "__main__":`.
+* explain `if __name__ == "__main__":`;
+* test a function with `assert`, in a separate test file.
 
 ---
 
@@ -43,7 +45,7 @@ After completing this lesson, you should be able to:
    cd modules/6_python_scripts
    ```
 
-<img src="https://i.imgur.com/MXhHkzE.png" width="100%">
+   The prompt of the terminal now ends with `6_python_scripts`.
 
 ### Running scripts with `uv`
 
@@ -80,8 +82,6 @@ Hello World!
 ```
 
 Python opened the file, executed the `print()` instruction, and then stopped because it reached the end of the file.
-
-<img src="https://i.imgur.com/gtT8gfP.png" width="100%">
 
 ---
 
@@ -165,8 +165,6 @@ Mean: 4.0
 Max: 5
 ```
 
-<img src="https://i.imgur.com/E7hAB9j.png" width="100%">
-
 Python executes the script from top to bottom:
 
 1. it defines `find_sum()`;
@@ -201,7 +199,7 @@ a = 7
 b = 7
 ```
 
-When the numbers are equal, notice what `find_max()` returns.
+When the numbers are equal, `find_max()` returns `b`. Both have the same value, so that value is the largest.
 
 ---
 
@@ -224,8 +222,6 @@ Enter a:
 Type a value and press <kbd>Enter</kbd>. Do the same when it asks for `b`.
 
 Run the script several times with different values. Notice that you can now reuse the program without editing its source code.
-
-<img src="https://i.imgur.com/QXTXH0I.png" width="100%">
 
 Now run the script again, instead of numbers enter text. It will give an error:
 
@@ -379,8 +375,6 @@ When Python imports a module, it may create a compiled version of the module ins
 
 You do not need to open or edit the files inside `__pycache__`. Python manages this folder automatically. It is safe to delete it, but Python may create it again the next time you import a module. Python can always make it again, so there is no reason to track it: add `__pycache__/` to your `.gitignore` ([Git](../2_infrastructure/05_git.qmd#gitignore)).
 
-<img src="https://i.imgur.com/J0EYCba.png" width="100%">
-
 ---
 
 ## `step_08_import_2.py`
@@ -530,8 +524,6 @@ The file was run directly, so Python assigned the value `"__main__"` to its `__n
 
 In this situation, `step_10_understand_name_1.py` is the starting point of the program.
 
-<img src="https://i.imgur.com/hlq6Ccl.png" width="100%">
-
 ---
 
 ## `step_11_understand_name_2.py`
@@ -616,8 +608,6 @@ if "step_12_understand_name_3" == "__main__":
 The condition is `False`, so Python executes the `else` branch.
 
 The same file can therefore behave differently depending on whether it is run directly or imported.
-
-<img src="https://i.imgur.com/tEIk8JV.png" width="100%">
 
 ---
 
@@ -725,7 +715,6 @@ A common structure is:
 def main():
     print("The program starts here.")
 
-
 if __name__ == "__main__":
     main()
 ```
@@ -748,6 +737,139 @@ In this example:
 * `calculations.py` might contain reusable calculation functions;
 * `data_processing.py` might contain functions for loading and cleaning data;
 * `main.py` might import those functions and coordinate the complete program.
+
+---
+
+# Testing your functions {#testing}
+
+So far you checked each script by running it and reading its output. That works, but you have to check the output by eye again every time you change the code, and it is easy to miss a mistake. An automated test does the checking for you: a few lines of code that call a function with input whose answer you know, and compare the result with that answer.
+
+## The `assert` statement
+
+```python
+assert find_sum(2, 3) == 5
+```
+
+`assert` is followed by a condition. If the condition is `True`, nothing happens and Python goes on with the next line. If it is `False`, Python stops with an `AssertionError`. The check cells of the course notebooks work in this way. After a comma, you can add a message that Python shows when the check fails:
+
+```python
+assert find_sum(2, 3) == 5, "find_sum(2, 3) should be 5"
+```
+
+## `step_15_test_functions.py`
+
+Inspect the file. It imports the three functions of `step_14_understand_name_5.py` and tests each of them:
+
+```python
+from step_14_understand_name_5 import find_sum, find_mean, find_max
+
+assert find_sum(2, 3) == 5
+assert find_sum(-1, 1) == 0
+assert find_sum(0, 0) == 0
+
+assert find_mean(4, 6) == 5
+assert find_mean(-2, 2) == 0
+
+assert find_max(30, 10) == 30
+assert find_max(10, 30) == 30
+assert find_max(7, 7) == 7
+
+print("All tests passed.")
+```
+
+Run it:
+
+```bash
+uv run step_15_test_functions.py
+```
+
+You should see:
+
+```text
+All tests passed.
+```
+
+Each test calls a function with input whose answer you know. The tests don't only use ordinary values: they also try negative numbers, zero, and two equal numbers for `find_max`. Such edge cases are where mistakes often hide.
+
+The output shows no `Sum`, `Mean` or `Max` lines. `step_14_understand_name_5.py` has a main guard, so importing it only defines its functions. This is one of the main reasons for the main guard: a test file can import the functions of a program without running the program. Without the guard, every test run would also run the program, and a program that asks for input, as `step_05_functions_3.py` does, would wait for you to type something before a single test runs.
+
+::: {.callout-caution .try-break icon=false}
+## <i class="bi bi-hammer" aria-hidden="true"></i> Try breaking it
+
+In `step_14_understand_name_5.py`, change `return a + b` in `find_sum` into `return a - b`, save, and run the tests again:
+
+```text
+Traceback (most recent call last):
+  File ".../step_15_test_functions.py", line 6, in <module>
+    assert find_sum(2, 3) == 5
+           ^^^^^^^^^^^^^^^^^^^
+AssertionError
+```
+
+The traceback shows which test failed: line 6. Notice that the error is in `find_sum`, but `find_mean` is wrong now too, because it uses `find_sum`. The tests of `find_mean` don't run, because Python stops at the first failed `assert`. Change the function back and run the tests again.
+:::
+
+## `step_16_your_turn.py`
+
+Write tests for your rectangle calculator of `step_06_your_turn.py`.
+
+1. First make `step_06_your_turn.py` importable: move the part that asks for input and prints the results into a function `main()`, and call it under a main guard. Run the file to check that the calculator still works.
+2. In `step_16_your_turn.py`, import `calculate_area` and `calculate_perimeter`, and write at least three tests for each function. Include a square and a rectangle with decimals.
+3. Run `step_16_your_turn.py`. Then break one of the functions on purpose, and check that a test fails.
+
+Results with decimals can differ slightly from what you expect, because computers store most decimal numbers with a tiny rounding error: `0.1 + 0.2 == 0.3` is `False`. Compare a rounded result instead, for example `round(calculate_area(0.1, 3), 2) == 0.3`, or choose test values whose results are exact, such as `2.5` and `4`.
+
+::: {.callout-tip collapse="true" title="Solution"}
+`step_06_your_turn.py`, with input validation and a main guard:
+
+```python
+def calculate_area(width, height):
+    return width * height
+
+
+def calculate_perimeter(width, height):
+    return 2 * (width + height)
+
+
+def main():
+    try:
+        width = float(input("Enter the width: "))
+        height = float(input("Enter the height: "))
+    except ValueError as error:
+        print("Error:", error)
+        print("Please enter a number.")
+        return
+
+    print("Area:", calculate_area(width, height))
+    print("Perimeter:", calculate_perimeter(width, height))
+
+
+if __name__ == "__main__":
+    main()
+```
+
+`step_16_your_turn.py`:
+
+```python
+from step_06_your_turn import calculate_area, calculate_perimeter
+
+assert calculate_area(5, 3) == 15
+assert calculate_area(4, 4) == 16
+assert calculate_area(2.5, 4) == 10
+assert calculate_area(0, 7) == 0
+
+assert calculate_perimeter(5, 3) == 16
+assert calculate_perimeter(4, 4) == 16
+assert calculate_perimeter(2.5, 4) == 13
+assert calculate_perimeter(0, 7) == 14
+
+print("All tests passed.")
+```
+:::
+
+## Beyond `assert`
+
+Professional projects have hundreds or thousands of tests. They use a testing tool, such as [pytest](https://docs.pytest.org/), that finds the test files of a project, runs every test even when one fails, and reports which tests passed and which failed. The idea is the same as in your test files: call the code with input whose answer you know, and compare. Testing tools are beyond the scope of this course; BUas students learn pytest later in their program.
 
 ---
 
@@ -801,4 +923,6 @@ Before finishing this lesson, confirm that you can answer these questions:
 * What is the value of `__name__` when a file is imported?
 * What does `if __name__ == "__main__":` prevent?
 * Is `main.py` a requirement or a convention?
+* What happens when the condition of an `assert` is `False`?
+* Why can a test file import a script with a main guard without running the program?
 * When would you choose a notebook instead of a script?

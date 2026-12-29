@@ -143,11 +143,12 @@ For other distributions, see [git-scm.com](https://git-scm.com/install/linux). T
 
 :::
 
-Every commit records who made it. Tell Git your name and email address once, with the email address that you will use for GitHub on the [next page](06_github.qmd). If you are a BUas student, this is your BUas address, `StudentNumber@buas.nl`.
+Every commit records who made it. Tell Git your name and email address once, with the email address that you will use for GitHub on the [next page](06_github.qmd). If you are a BUas student, this is your BUas address, `StudentNumber@buas.nl`. The third command tells Git to call the first line of commits of a new repository `main`, the name that GitHub uses. Older settings of Git use `master`, and then pushing to `main` fails later.
 
 ```bash
 git config --global user.name "Your Name"
 git config --global user.email "you@example.com"
+git config --global init.defaultBranch main
 ```
 
 ## 3. Your first commit {#first-commit}
@@ -192,7 +193,7 @@ Your VS Code now looks like this:
 4. VS Code shows the same with a `U`, for untracked, next to the file in the Explorer and on its tab.
 5. The Source Control icon shows `1`: one file with changes that are not committed. Section [6](#source-control) explains this view.
 
-Your Git may say `master` instead of `main`: that is the name of the line of commits, and either is fine. Now add the file to the staging area and commit it, with a message that says what the commit does. Then look at the history:
+`main` is the name of the line of commits, the branch. If your Git says `master`, you made the repository before the `init.defaultBranch` setting: run `git branch -M main` to rename it. Now add the file to the staging area and commit it, with a message that says what the commit does. Then look at the history:
 
 ```bash
 git add hello.py

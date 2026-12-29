@@ -173,7 +173,9 @@ git init
 git status
 ```
 
-`git status` lists four untracked files: `.gitignore`, `chatbot.py`, `pyproject.toml` and `uv.lock`. `.venv` is not in the list: Git ignores it. If you see a file that shouldn't be there, check your `.gitignore` first.
+The first line of `git status` says `On branch main`. If it says `master`, run `git branch -M main`, and set the default for next time as on [Git](05_git.qmd#install-git): `git config --global init.defaultBranch main`. Otherwise the push in step 7 fails.
+
+`git status` also lists four untracked files: `.gitignore`, `chatbot.py`, `pyproject.toml` and `uv.lock`. `.venv` is not in the list: Git ignores it. If you see a file that shouldn't be there, check your `.gitignore` first.
 
 Then commit the four files:
 

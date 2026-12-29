@@ -18,7 +18,7 @@ You uninstall VS Code. What happens to the Python files that you created with it
 - They stay on your computer. [Right. VS Code is a program that opens and edits files. The files are in your project folder, and any other editor can open them.]{.feedback}
 :::
 
-In Module 1 you wrote and ran Python in the browser: on a web page and in Colab notebooks. That code ran on a computer somewhere else. As [What comes next](../1_getting_started/01_first_lines_of_python.qmd#what-comes-next) in Module 1 showed, there are other ways to run Python, and the most important one is on your own computer. On this page you set up your computer for that.
+In Module 1 you wrote and ran Python in the browser. On the web page of Your First Lines of Python, your browser ran the code on your own computer; in Colab, it ran on one of Google's computers. As [What comes next](../1_getting_started/01_first_lines_of_python.qmd#what-comes-next) in Module 1 showed, there are other ways to run Python, and the most important one is on your own computer. On this page you set up your computer for that.
 
 You start with a **script**: a file with the extension `.py` that contains Python code. A script is just a text file; the extension tells programs that the text is Python. You install a code editor, VS Code, with the extensions for Python and notebooks, and uv, a tool that installs and runs Python. Then you open `my-first-project` from [The Terminal](03_terminal.qmd#try-it) in VS Code, write your first script in it and run it. Notebooks (`.ipynb` files), like the ones in Colab, also run on your own computer: [Ways to Run Python](08_ways_to_run_python.qmd#notebook) shows how. This page takes about 20 minutes.
 
@@ -63,6 +63,16 @@ To install them:
 3. Do the same for "Jupyter" by Microsoft.
 
 Both install a few extensions that they need, such as Pylance with Python. The Python extension doesn't install Python itself: uv does that, in the next step.
+
+### Turn off the AI features {#ai-features}
+
+VS Code has AI features from GitHub Copilot: a chat that writes code for you, and suggestions that complete your code while you type. Turn them off for this course, as you did in Colab: you learn to program by writing the code yourself. The [AI Policy](../../ai-policy.qmd) of the course explains how you can use AI while you learn.
+
+1. Open the Settings: "Code" > "Settings…" > "Settings" on macOS, "File" > "Preferences" > "Settings" on Windows and Linux.
+2. Type `disableAIFeatures` in the search box at the top.
+3. Check the box of "Chat: Disable AI Features".
+
+This hides the chat and the suggestions, and switches off the Copilot extension. To use them again later, uncheck the box.
 
 ## 4. Install uv {#install-uv}
 

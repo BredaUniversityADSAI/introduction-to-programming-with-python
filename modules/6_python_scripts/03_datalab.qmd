@@ -120,7 +120,7 @@ Read your file from top to bottom, as if someone else wrote it:
 
 ## 4. Test your application {#test}
 
-A real application gets tested before each release. Your chatbot has no automated tests, so you test it by hand, against a checklist. Always start it in your chatbot folder: `HISTORY_FILE` and `KNOWLEDGE_FILE` are relative paths, so Python looks for the files in the folder where you are ([The Terminal](../2_infrastructure/03_terminal.qmd#working-directory)). uv also uses the environment of the project in that folder.
+A real application gets tested before each release. Most of what your chatbot does depends on a person who types and on a language model that answers, which a few `assert` lines can't check. So you test it by hand, against a checklist. In [Iteration 7](../7_numpy_pandas_matplotlib/04_datalab.qmd#test-search) you add an automated test for a function that needs neither. Always start it in your chatbot folder: `HISTORY_FILE` and `KNOWLEDGE_FILE` are relative paths, so Python looks for the files in the folder where you are ([The Terminal](../2_infrastructure/03_terminal.qmd#working-directory)). uv also uses the environment of the project in that folder.
 
 Open your chatbot folder in VS Code, so that the terminal of VS Code starts there, and type:
 

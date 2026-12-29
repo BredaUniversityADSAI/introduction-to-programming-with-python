@@ -17,7 +17,7 @@ format:
 
 Every program you have written in this course follows a series of steps. This page is about those steps: how to describe a method that solves a problem, and how to tell whether one method is faster than another. You compare two ways to find a value in a list, measure how long they take, and learn Big O notation, which programmers use to describe how the running time of a program grows with the amount of data. At the end you meet Dijkstra's algorithm, which finds the shortest route on a map.
 
-The page has interactive figures and Python code that runs in your browser, as on [Your First Lines of Python](../1_getting_started/01_first_lines_of_python.qmd). The first time you run code, the "Run Code" buttons stay gray for a few seconds while your browser loads Python. Reading the page and trying the figures takes about 30 minutes.
+The page has interactive figures and Python code that runs in your browser, as on [Your First Lines of Python](../1_getting_started/01_first_lines_of_python.qmd). The first time you run code, the "Run Code" buttons stay gray for a few seconds while your browser loads Python. Reading the page and trying the figures takes about 30 minutes. With the code, the quick checks and the exercises, plan about 90 minutes.
 
 ## 1. What is an algorithm?
 

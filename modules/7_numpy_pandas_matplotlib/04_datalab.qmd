@@ -6,13 +6,13 @@ title: "DataLab Iteration 7: Understand Your Conversations"
 {{< include ../_datalab_progress.qmd >}}
 :::
 
-A chatbot doesn't only produce text. Every conversation is also data: a list of messages in `history.json`, with a role and a text each. For a company, this data shows what its customers or employees ask about, and where the knowledge base falls short. In this last iteration you analyze that data with the libraries of this module, and you add a search with the algorithm that you studied on [Algorithms](02_algorithms.qmd). Your chatbot gets two commands, `/stats` and `/search`, and neither of them sends a request to the language model. You get less guidance than before: the tasks say what to build, and the hints and solutions are there when you need them. This page takes about 90 minutes.
+A chatbot doesn't only produce text. Every conversation is also data: a list of messages in `history.json`, with a role and a text each. For a company, this data shows what its customers or employees ask about, and where the knowledge base falls short. In this last iteration you analyze that data with the libraries of this module, and you add a search with the algorithm that you studied on [Algorithms](02_algorithms.qmd). Your chatbot gets two commands, `/stats` and `/search`, and neither of them sends a request to the language model. You use the data to answer a question of your client, and you write your first automated test for the chatbot. At the end, your client asks for one more feature, which you build on your own. You get less guidance than before: the tasks say what to build, and the hints and solutions are there when you need them. This page takes about two and a half hours, plus the time for the change request.
 
 ::: {.dl-brief}
 ::: {}
 This iteration
 
-Two commands: `/stats` shows statistics and a plot of the conversation, `/search` finds earlier messages.
+Two commands: `/stats` shows statistics and a plot of the conversation, `/search` finds earlier messages. An analysis for your client, a test, and a feature that you build on your own.
 :::
 ::: {}
 You need
@@ -26,6 +26,7 @@ You apply
 - NumPy for a mean
 - a Matplotlib plot
 - linear search and Big O
+- tests with `assert`
 :::
 :::
 
@@ -135,6 +136,57 @@ In a script, `plt.show()` opens the plot in a separate window, and the program w
 
 The plot of a real conversation shows a pattern: the answers of a language model are usually much longer than the questions, so the line jumps up and down. In the example on this page, the answers are about as short as the questions, because the example answers were shortened.
 
+### 4. Answer a question of your client {#long-answers}
+
+Your client has tried the chatbot and thinks that it gives unnecessarily long answers. Find out with data whether that is true. This is an analysis, so do it in a notebook, as [Working with Python Scripts](../6_python_scripts/01_working_with_scripts.qmd#scripts-and-notebooks-together) suggests, not in `chatbot.py`.
+
+1. Ask your chatbot at least ten questions that the users of your use case would ask, so that `history.json` contains enough answers.
+2. Make a notebook `analysis.ipynb` in your chatbot folder, as on [Ways to Run Python](../2_infrastructure/08_ways_to_run_python.qmd#notebook) (`uv add ipykernel`, then select the kernel of the folder's `.venv`). Read `history.json` with the `json` module, make a DataFrame, and count the words of each message.
+3. Compare the messages of the user and of the assistant: their average length, and the length of the longest answer. `np.median` works like `np.mean` and gives the middle value, which a few very long answers don't pull up.
+4. Make one plot that shows the difference, for example a bar chart of the average length per role (`plt.bar`) or a histogram of the lengths of the answers (`plt.hist`). The [plot types of Matplotlib](https://matplotlib.org/stable/plot_types/index.html) show how they look.
+5. Write your conclusion in a Markdown cell, in a few sentences: are the answers unnecessarily long? Which numbers and which plot support your answer? What do you advise your client? Decide first what "too long" means for your use case: compared with the question, or compared with what a user wants to read on a screen.
+
+If you conclude that the answers are too long, try to fix it: add a sentence to `INSTRUCTIONS`, such as `Answer in at most three sentences.` Rename `history.json` to `history_before.json`, ask the same questions again, and compare the two files in your notebook. Data before and after a change shows whether the change worked.
+
+Commit `analysis.ipynb`, but don't print whole conversations in it: the repository shows your analysis, not the conversations, which is why `history.json` stays out of Git.
+
+::: {.callout-tip collapse="true" title="Solution: an example analysis"}
+```python
+import json
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+with open("history.json", "r", encoding="utf-8") as file:
+    history = json.load(file)
+
+df = pd.DataFrame(history)
+
+word_counts = []
+for message in history:
+    word_counts.append(len(message["content"].split()))
+df["word_count"] = word_counts
+
+user_words = df[df["role"] == "user"]["word_count"]
+assistant_words = df[df["role"] == "assistant"]["word_count"]
+
+print("Questions:", len(user_words), "Answers:", len(assistant_words))
+print("Average words per question:", round(np.mean(user_words), 1))
+print("Average words per answer:", round(np.mean(assistant_words), 1))
+print("Median words per answer:", np.median(assistant_words))
+print("Longest answer:", np.max(assistant_words), "words")
+
+plt.hist(assistant_words, bins=10)
+plt.xlabel("Number of words")
+plt.ylabel("Number of answers")
+plt.title("Length of the answers")
+plt.show()
+```
+
+A conclusion has this form, with your own numbers: "In 12 questions, the answers had 74 words on average and the questions 9: an answer is about eight times as long as the question. The median answer had 61 words, and 3 of the 12 answers had more than 150 words. Most questions in this use case ask for one fact, such as an opening time, which needs one or two sentences. The answers are longer than the users need. We advise to ask the model for answers of at most three sentences. After that change, the average answer had 38 words."
+:::
+
 ## Part B: Search the conversation {#search}
 
 When the user types `/search`, your chatbot asks for a keyword and shows every message that contains it, without capital letters mattering:
@@ -175,7 +227,31 @@ In `main()`, add a check for `/search`, also before the request. Ask for the key
 
 Finally, tell the user about the new commands: change the welcome line to `Type /exit to quit, /search to search, /stats for statistics.`
 
-### 3. The algorithm {#linear-search}
+### 3. Test `search_history` {#test-search}
+
+`search_history` doesn't need a user or a language model: it gets a list and a keyword and returns a list. That makes it easy to test with `assert`, as on [Working with Python Scripts](../6_python_scripts/01_working_with_scripts.qmd#testing). Make a file `test_chatbot.py` in your chatbot folder:
+
+```python
+from chatbot import search_history
+
+history = [
+    {"role": "user", "content": "Hello"},
+    {"role": "assistant", "content": "Hi! How can I help you?"},
+    {"role": "user", "content": "Do you sell the City 500?"},
+]
+
+assert len(search_history(history, "hello")) == 1
+assert len(search_history(history, "HELLO")) == 1
+assert search_history(history, "city 500") == [history[2]]
+assert search_history(history, "bike") == []
+assert search_history([], "hello") == []
+
+print("All tests passed.")
+```
+
+Run it with `uv run test_chatbot.py`. The tests check capital letters, a keyword with a space, a keyword that isn't there, and an empty history. Importing `chatbot` doesn't start a conversation, because of the main guard of [Iteration 6](../6_python_scripts/03_datalab.qmd#guard). Add a test of your own: a keyword that appears in two messages.
+
+### 4. The algorithm {#linear-search}
 
 `search_history` is a linear search, as on [Algorithms](02_algorithms.qmd): it looks at the messages one at a time, from the first to the last.
 
@@ -197,13 +273,14 @@ Test your chatbot one last time:
 - [ ] `/stats` shows four numbers and opens a plot; with an empty history it prints `There are no messages yet.`;
 - [ ] `/search` finds a keyword with and without capital letters, and prints `No messages found.` for a word that you never used;
 - [ ] neither command sends a request: they also work offline;
+- [ ] `uv run test_chatbot.py` prints `All tests passed.`;
 - [ ] a normal conversation, `/exit` and a restart work as in [Iteration 6](../6_python_scripts/03_datalab.qmd#test).
 
 Commit and push your finished chatbot:
 
 ```bash
-git add chatbot.py pyproject.toml uv.lock
-git commit -m "Add /stats and /search"
+git add chatbot.py test_chatbot.py analysis.ipynb pyproject.toml uv.lock
+git commit -m "Add /stats, /search, a test and the analysis"
 git push
 ```
 
@@ -241,7 +318,7 @@ Goodbye!</pre>
 This example uses made-up, shortened answers. With a real language model the answers are longer, so your statistics will be different.
 
 ::: {.callout-tip collapse="true" title="Solution: the complete chatbot.py"}
-The reference solution of the whole project, for the e-bike shop: 125 lines of code, without the empty lines. It needs the file `knowledge.txt` of [Iteration 5](../5_objects_and_data/04_datalab.qmd#knowledge-file). You can also [download it](../../assets/chatbot/chatbot.py){download="chatbot.py"}.
+The reference solution of the whole project, for the e-bike shop: 128 lines of code, without the empty lines. It needs the file `knowledge.txt` of [Iteration 5](../5_objects_and_data/04_datalab.qmd#knowledge-file). You can also [download it](../../assets/chatbot/chatbot.py){download="chatbot.py"}.
 
 ```{.python include="../../assets/chatbot/chatbot.py"}
 ```
@@ -267,17 +344,39 @@ Each concept of the course has a place in it:
 | Scripts | `main()` and the main guard |
 | NumPy, pandas and Matplotlib | `/stats` |
 | Algorithms | the linear search of `/search` |
+| Testing | `test_chatbot.py` |
 | The terminal, uv, Git and GitHub | how you run, manage and store it all |
 
 The individual concepts may have seemed small when you first learned them. Together, they make a real application.
 
+## Final challenge: a change request {#change-request}
+
+Your client has tested the finished chatbot and asks for one more feature. Choose one from the table, or take the one that your teacher gives you. This page has no solution for it: you design and build it on your own, with what you learned in the course.
+
+| Feature | What it does | You use |
+|---|---|---|
+| `/clear` | Asks the user to confirm, then deletes the conversation history, in memory and in `history.json`. | files, lists, conditionals |
+| `/export` | Saves the history to a CSV file `conversation.csv`, with the columns `role` and `content`. | files, dictionaries, pandas |
+| `/frequent` | Shows the five words that the user uses most often, with how often each one occurs. | dictionaries, loops, sorting |
+| `/last` | Asks for a number n and shows the last n messages. Input that is not a positive whole number gets a clear message. | slicing, input validation |
+| `/limit` | Asks for a number n. From then on, the chatbot sends only the system message and the last n messages of the history to the model, so long conversations stay fast. | lists, slicing, application logic |
+| `/help` | Shows every command with a short description, read from one dictionary of commands, so that a new command appears in the help without other changes. | dictionaries, functions, strings |
+
+For the feature that you choose:
+
+1. Plan. Before you write code, write in a few sentences how you will build it: which function or functions you add, where in `main()` the check for the command goes, and which data changes. Put the plan in the `README.md` of your repository.
+2. Build it yourself, in a function where you can, called from `main()` like `/search`. Use AI only as the [AI Policy](../../ai-policy.qmd) describes: for explanations and feedback, not for the code.
+3. Test it with at least three test cases. Test a function that doesn't need input or the model with `assert` in `test_chatbot.py`. Test the rest by hand, and write each test case in the README: what you do, and what you expect to see.
+4. Commit and push, with a message that says what the feature does.
+5. Explain your code to someone else: a fellow learner or a teacher. If you study on your own, write the explanation in the README: what the feature does, how your code works, and what your tests check.
+
 ## Ideas to go further {#further}
 
-If you want to keep working on your chatbot, here are a few ideas. None of them needs a new library:
+If you want to keep working on your chatbot, here are a few more ideas. None of them needs a new library:
 
+- Build a second feature from the change request table.
 - Change `INSTRUCTIONS`: give your chatbot a personality that fits your client, or let it answer in the language of the question.
-- Add a command `/clear` that empties the history and the file.
-- Show in `/stats` which word the user uses most often, with a dictionary that counts words.
-- Send only the last 20 messages to the model, so that long conversations stay fast.
+- Add more tests to `test_chatbot.py`, for example for the word counts of `/stats`: move the counting into its own function first, so that you can test it.
+- Repeat the analysis of [Part A](#long-answers) with another question of your client, for example which topics users ask about most.
 
 Commit each idea separately. And if something breaks, you know how to go back.

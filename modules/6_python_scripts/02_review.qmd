@@ -9,7 +9,7 @@ You have written Python scripts, run them in a terminal and divided a program ac
 
 ## Summary
 
-- [Working with Python Scripts](01_working_with_scripts.qmd): a script is a `.py` file that Python runs from the first line to the last, for example with `uv run step_01_hello.py` in a terminal in the folder `modules/6_python_scripts`. Notebooks suit exploring and showing results, and scripts suit code that you reuse, share and maintain. You divided a program across files and imported functions from one file into another, with `import calculations` or `from calculations import add`. Python sets `__name__` to `"__main__"` in the file that you run, and to the module name in a file that is imported, so code under `if __name__ == "__main__":` runs only when you run the file itself.
+- [Working with Python Scripts](01_working_with_scripts.qmd): a script is a `.py` file that Python runs from the first line to the last, for example with `uv run step_01_hello.py` in a terminal in the folder `modules/6_python_scripts`. Notebooks suit exploring and showing results, and scripts suit code that you reuse, share and maintain. You divided a program across files and imported functions from one file into another, with `import calculations` or `from calculations import add`. Python sets `__name__` to `"__main__"` in the file that you run, and to the module name in a file that is imported, so code under `if __name__ == "__main__":` runs only when you run the file itself. A test file uses this: it imports functions and checks them with `assert`, which stops with an `AssertionError` when its condition is `False`. Testing tools such as pytest build on the same idea.
 
 ## Back to DeepSeek-V3
 
@@ -70,11 +70,11 @@ You run `uv run main.py`. What is the value of `__name__` inside `main.py`?
 :::
 
 ::: {.quiz data-answer="2"}
-`calculations.py` contains a function `add`. Which line lets you call it as `add(2, 3)`?
+All the tests of your function pass. What does that tell you?
 
-- `import calculations` [Then you call it as `calculations.add(2, 3)`.]{.feedback}
-- `from calculations import add` [Right. This imports the function itself, so you call it by its name.]{.feedback}
-- `import add from calculations` [This is not Python: the word order is `from ... import ...`.]{.feedback}
+- The function has no mistakes. [Tests only check the cases that you wrote. A case that you didn't think of can still go wrong, so choose tests with edge cases, such as zero, negative numbers or equal values.]{.feedback}
+- The function gives the expected result for the cases that you tested. [Right. Tests can show that something is wrong, but not that everything is right. Good tests cover ordinary values and edge cases.]{.feedback}
+- Nothing: only professional programmers need tests. [Even a few `assert` lines save you from checking output by eye after every change, and they tell you at once when a change breaks something.]{.feedback}
 :::
 
 ::: {.quiz data-answer="1"}
