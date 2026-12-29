@@ -13,25 +13,13 @@ adapted version under the same license.
 
 Copyright © 2025–2026 Breda University of Applied Sciences.
 
-## Based on Python for Everybody
-
-Parts of the notebooks in modules 1, 3 and 4 (variables, conditionals, functions, loops, strings, lists,
-dictionaries and tuples), including their text, examples, exercises and flow-of-execution figures, are
-adapted from *Python for Everybody: Exploring Data in Python 3* by Charles R. Severance,
-<https://www.py4e.com/>, licensed under
-[CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). That book is itself based on
-*Think Python* by Allen B. Downey. The adapted material is shared under CC BY-NC-SA 4.0 as allowed by
-the ShareAlike terms of the original license. Changes: the text was split into Jupyter notebooks,
-shortened, extended and rewritten in places, and new examples and exercises were added.
-
 ## How to give credit
 
 For example:
 
 > Based on *Introduction to Programming with Python* by M. Alican Noyan, Applied Data Science & AI,
 > Breda University of Applied Sciences, <https://github.com/BredaUniversityADSAI/introduction-to-programming-with-python>,
-> licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), which adapts
-> parts of *Python for Everybody* by Charles R. Severance.
+> licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
 If you changed the material, say so (for example "adapted from").
 
@@ -61,6 +49,8 @@ If you changed the material, say so (for example "adapted from").
 - The screenshot of the DeepSeek chat (`images/review/deepseek-chat.jpg`): the chat interface belongs to
   DeepSeek. The API addresses and the format of the API's requests and answers on the Module 5 Review page
   come from the DeepSeek API documentation.
-- The screenshots linked from external sites (for example the terminal screenshots in Module 6), and
-  the websites and APIs that the course links to or uses.
+- The two xkcd comics in the Conditionals and Loops notebooks, by Randall Munroe (CC BY-NC 2.5), and the
+  "anatomy of a figure" image in the NumPy, pandas & Matplotlib notebook, from the Matplotlib documentation:
+  linked from their own sites, with the source under each image.
+- The websites and APIs that the course links to or uses.
 - The font files in `fonts/` (Source Sans Pro, SIL Open Font License, see `fonts/OFL.txt`).

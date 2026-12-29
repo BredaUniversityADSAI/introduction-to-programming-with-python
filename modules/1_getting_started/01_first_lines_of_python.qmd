@@ -183,7 +183,7 @@ Run the code. Then change the name and the age, and run it again.
 `name` and `age` are **variables**: names that refer to a value. The `=` sign means "store the value on the right under the name on the left". It doesn't mean "is equal to", as in mathematics. After `age = 25`, the name `age` refers to the value `25`, and `print(age)` shows that value.
 
 ::: {.column-margin}
-A **variable** is a name that refers to a value, such as `age = 25`.
+A **variable** is a name that you give to a value, such as `age = 25`.
 :::
 
 You can use variables in calculations:

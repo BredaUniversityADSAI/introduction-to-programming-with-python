@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="560" height="300" role="img">
+<title>Flow of an if-else statement</title>
+<desc>If age &gt;= 18 is True, Python runs print(&#x27;Adult ticket&#x27;); if it is False, it runs print(&#x27;Child ticket&#x27;). Exactly one of the two branches runs, and then the program goes on with print(&#x27;Enjoy the film&#x27;).</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4b5563"/></marker></defs>
+<rect x="1" y="1" width="558" height="298" rx="12" fill="#ffffff" stroke="#e5e7eb"/>
+<polyline points="280,18 280,46" fill="none" stroke="#4b5563" stroke-width="2" marker-end="url(#ah)"/>
+<polygon points="280,46 370,80 280,114 190,80" fill="#fff4ec" stroke="#f47a20" stroke-width="2"/>
+<text x="280" y="85" text-anchor="middle" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#1f2937">age &gt;= 18</text>
+<polyline points="190,80 130,80" fill="none" stroke="#4b5563" stroke-width="2"/>
+<polyline points="130,80 130,156" fill="none" stroke="#4b5563" stroke-width="2" marker-end="url(#ah)"/>
+<text x="140" y="71" text-anchor="start" font-family="'Source Sans Pro', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#f47a20">True</text>
+<polyline points="370,80 430,80" fill="none" stroke="#4b5563" stroke-width="2"/>
+<polyline points="430,80 430,156" fill="none" stroke="#4b5563" stroke-width="2" marker-end="url(#ah)"/>
+<text x="380" y="71" text-anchor="start" font-family="'Source Sans Pro', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#f47a20">False</text>
+<rect x="25.7" y="156" width="208.6" height="38" rx="8" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"/>
+<text x="130" y="180" text-anchor="middle" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#1f2937">print(&#x27;Adult ticket&#x27;)</text>
+<rect x="325.7" y="156" width="208.6" height="38" rx="8" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"/>
+<text x="430" y="180" text-anchor="middle" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#1f2937">print(&#x27;Child ticket&#x27;)</text>
+<polyline points="130,194 130,230 280,230" fill="none" stroke="#4b5563" stroke-width="2"/>
+<polyline points="430,194 430,230 280,230" fill="none" stroke="#4b5563" stroke-width="2"/>
+<polyline points="280,230 280,248" fill="none" stroke="#4b5563" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="167.1" y="248" width="225.8" height="38" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/>
+<text x="280" y="272" text-anchor="middle" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#1f2937">print(&#x27;Enjoy the film&#x27;)</text>
+</svg>

@@ -27,8 +27,7 @@ website:
     left: >-
       © 2025–2026 [Breda University of Applied Sciences](https://www.buas.nl) ·
       Content [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), code
-      [MIT](https://github.com/BredaUniversityADSAI/introduction-to-programming-with-python/blob/main/LICENSE.md) ·
-      Partly based on [Python for Everybody](https://www.py4e.com/)
+      [MIT](https://github.com/BredaUniversityADSAI/introduction-to-programming-with-python/blob/main/LICENSE.md)
     right: "[Applied Data Science & AI](https://ai.buas.nl/)"
 
   # "Report an issue" link (with GitHub icon) under each page's table of contents.

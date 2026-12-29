@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 210" width="640" height="210" role="img">
+<title>Two names and equal values: two objects or one object</title>
+<desc>Left: the names a and b each refer to their own object with the value &#x27;Breda&#x27;. Right: a and b both refer to the same object with the value &#x27;Breda&#x27;.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4b5563"/></marker></defs>
+<rect x="1" y="1" width="638" height="208" rx="12" fill="#ffffff" stroke="#e5e7eb"/>
+<text x="160" y="35" text-anchor="middle" font-family="'Source Sans Pro', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2937">Two objects</text>
+<text x="480" y="35" text-anchor="middle" font-family="'Source Sans Pro', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2937">One object</text>
+<text x="70" y="90" text-anchor="end" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="400" fill="#1f2937">a</text>
+<text x="70" y="160" text-anchor="end" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="400" fill="#1f2937">b</text>
+<rect x="145.0" y="66" width="110.0" height="38" rx="8" fill="#fff4ec" stroke="#f47a20" stroke-width="1.5"/>
+<text x="200" y="90" text-anchor="middle" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#1f2937">&#x27;Breda&#x27;</text>
+<rect x="145.0" y="136" width="110.0" height="38" rx="8" fill="#fff4ec" stroke="#f47a20" stroke-width="1.5"/>
+<text x="200" y="160" text-anchor="middle" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#1f2937">&#x27;Breda&#x27;</text>
+<polyline points="80,85 141,85" fill="none" stroke="#4b5563" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="80,155 141,155" fill="none" stroke="#4b5563" stroke-width="2" marker-end="url(#ah)"/>
+<text x="390" y="90" text-anchor="end" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="400" fill="#1f2937">a</text>
+<text x="390" y="160" text-anchor="end" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="400" fill="#1f2937">b</text>
+<rect x="475.0" y="101" width="110.0" height="38" rx="8" fill="#fff4ec" stroke="#f47a20" stroke-width="1.5"/>
+<text x="530" y="125" text-anchor="middle" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#1f2937">&#x27;Breda&#x27;</text>
+<polyline points="400,85 471,112" fill="none" stroke="#4b5563" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="400,155 471,128" fill="none" stroke="#4b5563" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="320,50 320,190" fill="none" stroke="#e5e7eb" stroke-width="2"/>
+</svg>

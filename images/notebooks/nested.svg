@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 400" width="700" height="400" role="img">
+<title>Flow of a nested if statement</title>
+<desc>The outer condition age &gt;= 18 decides between two branches. If it is False, Python prints Adults only. If it is True, the inner if statement checks has_ticket: True prints Welcome, False prints Buy a ticket. Then the program goes on with the next statement.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4b5563"/></marker></defs>
+<rect x="1" y="1" width="698" height="398" rx="12" fill="#ffffff" stroke="#e5e7eb"/>
+<rect x="30" y="136" width="400" height="190" rx="14" fill="none" stroke="#f47a20" stroke-dasharray="6 5" stroke-width="1.5"/>
+<polyline points="350,18 350,46" fill="none" stroke="#4b5563" stroke-width="2" marker-end="url(#ah)"/>
+<polygon points="350,46 440,80 350,114 260,80" fill="#fff4ec" stroke="#f47a20" stroke-width="2"/>
+<text x="350" y="85" text-anchor="middle" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#1f2937">age &gt;= 18</text>
+<polyline points="260,80 200,80" fill="none" stroke="#4b5563" stroke-width="2"/>
+<polyline points="200,80 200,146" fill="none" stroke="#4b5563" stroke-width="2" marker-end="url(#ah)"/>
+<text x="212" y="71" text-anchor="start" font-family="'Source Sans Pro', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#f47a20">True</text>
+<polyline points="440,80 560,80" fill="none" stroke="#4b5563" stroke-width="2"/>
+<polyline points="560,80 560,266" fill="none" stroke="#4b5563" stroke-width="2" marker-end="url(#ah)"/>
+<text x="452" y="71" text-anchor="start" font-family="'Source Sans Pro', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#f47a20">False</text>
+<polygon points="200,146 290,180 200,214 110,180" fill="#fff4ec" stroke="#f47a20" stroke-width="2"/>
+<text x="200" y="185" text-anchor="middle" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#1f2937">has_ticket</text>
+<polyline points="110,180 100,180" fill="none" stroke="#4b5563" stroke-width="2"/>
+<polyline points="100,180 100,266" fill="none" stroke="#4b5563" stroke-width="2" marker-end="url(#ah)"/>
+<text x="60" y="170" text-anchor="start" font-family="'Source Sans Pro', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#f47a20">True</text>
+<polyline points="290,180 320,180" fill="none" stroke="#4b5563" stroke-width="2"/>
+<polyline points="320,180 320,266" fill="none" stroke="#4b5563" stroke-width="2" marker-end="url(#ah)"/>
+<text x="300" y="170" text-anchor="start" font-family="'Source Sans Pro', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#f47a20">False</text>
+<rect x="17.5" y="266" width="165.0" height="38" rx="8" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"/>
+<text x="100" y="290" text-anchor="middle" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#1f2937">print(&#x27;Welcome&#x27;)</text>
+<rect x="217.5" y="266" width="205.0" height="38" rx="8" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"/>
+<text x="320" y="290" text-anchor="middle" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#1f2937">print(&#x27;Buy a ticket&#x27;)</text>
+<rect x="460.0" y="266" width="200.0" height="38" rx="8" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"/>
+<text x="560" y="290" text-anchor="middle" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#1f2937">print(&#x27;Adults only&#x27;)</text>
+<polyline points="100,304 100,340 346,340" fill="none" stroke="#4b5563" stroke-width="2"/>
+<polyline points="320,304 320,340" fill="none" stroke="#4b5563" stroke-width="2"/>
+<polyline points="560,304 560,340 354,340" fill="none" stroke="#4b5563" stroke-width="2"/>
+<polyline points="350,340 350,352" fill="none" stroke="#4b5563" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="265.0" y="352" width="170.0" height="38" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/>
+<text x="350" y="376" text-anchor="middle" font-family="'Source Sans Pro', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#1f2937">the next statement</text>
+<text x="36" y="131" text-anchor="start" font-family="'Source Sans Pro', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280">the inner if statement</text>
+</svg>
