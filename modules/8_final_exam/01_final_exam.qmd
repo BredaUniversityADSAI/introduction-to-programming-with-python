@@ -23,12 +23,14 @@ pyodide:
     - ../../assets/practice_check.py
 ---
 
-This exam checks what you can do with Python on your own after Modules 1 to 7. It has two parts, and in both the questions go from easy to hard:
+If you have worked through Modules 1 to 7, congratulations on coming this far: from your first lines of Python to your own scripts, classes and data analysis. This exam lets you see what you can now do on your own. If you came straight to the exam, you are welcome too: it shows what you already know and which parts of the course would teach you something new.
+
+The exam has two parts, and in both the questions go from easy to hard:
 
 - Part 1: 10 multiple-choice questions, 1 point each.
 - Part 2: 5 programming problems, 2 points each. Tests check your code, and you get points for the share of tests that pass: with 9 of 12 tests passed, you get 1.5 points.
 
-Your score is your points out of 20, converted to a score out of 100. You pass with 55 or more, which is 11 points. If you have worked through the course, you can pass; a high score takes more.
+Your score is your points out of 20, converted to a score out of 100. You pass with 55 or more, which is 11 points.
 
 You have 90 minutes, and you decide how to divide them between the two parts. Take the exam as you would take a real one: in one session, on your own, without AI tools, notes, the course pages or the internet. Then your score tells you what you can do without help.
 
@@ -75,52 +77,54 @@ print(word[1], numbers[-1], numbers[1:3])
 - `p 10 [20, 30]` [Indexes start at 0, so `word[1]` is `y`. A negative index counts from the end: -1 is the last value.]{.feedback}
 :::
 
-::: {.quiz .exam-question data-answer="3"}
-You changed `analysis.py`, and in the terminal you ran `git add analysis.py` and `git commit -m "Add a plot"`. Your teammate opens the repository on GitHub, but doesn't see your change. Why not?
+::: {.quiz .exam-question data-answer="1"}
+You work on your own computer, in a clone of your team's repository. You changed `analysis.py`, and in the terminal you ran `git add analysis.py` and `git commit -m "Add a plot"`. Your teammate opens the repository on GitHub, but doesn't see your change. Why not?
 
-- Git only records changes that you make in VS Code. [Git doesn't depend on the editor: the Source Control panel of VS Code runs the same Git commands that you can type in the terminal.]{.feedback}
-- A commit has to be made on the GitHub website to be saved. [A commit is saved in the repository on your computer: `git log` shows it, also without an internet connection.]{.feedback}
-- The commit is in the repository on your computer, and GitHub only gets it when you run `git push`. [Git works on your computer: `add` and `commit` record a version in your local repository. `git push` sends your commits to GitHub, and your teammate gets them with `git pull`.]{.feedback}
-- A commit only records which files changed, not what changed in them. [A commit stores the content of the files, which is why you can go back to any earlier version.]{.feedback}
+- Your commit is only in your local repository: GitHub gets it when you push. [Git works on your computer: `add` and `commit` record a version in your local repository. `git push` sends your commits to GitHub, and your teammate gets them with `git pull`.]{.feedback}
+- Git only records changes that you make in the Source Control panel of VS Code. [Git doesn't depend on the editor: the Source Control panel of VS Code runs the same Git commands that you can type in the terminal.]{.feedback}
+- A commit has to be made on the GitHub website before other people can see it. [A commit is saved in the repository on your computer: `git log` shows it, also without an internet connection. Others see it once you push it.]{.feedback}
+- A commit records which files changed, but not the new content of those files. [A commit stores the content of the files, which is why you can go back to any earlier version.]{.feedback}
 :::
 
 ::: {.quiz .exam-question data-answer="4"}
-What does this code print?
+This code should count the positive numbers in the list, which is 3. It runs without an error, but prints `1`. What is the problem?
 
 ```python
-def total_price(price, quantity):
-    print(price * quantity)
-
-result = total_price(4, 3)
-print(result)
+numbers = [4, -2, 7, -1, 5]
+for number in numbers:
+    count = 0
+    if number > 0:
+        count = count + 1
+print(count)
 ```
 
-- `12` [The function prints 12, but then the last line prints `result` as well.]{.feedback}
-- `12`, then `12` [`print` shows a value, but it doesn't give the value back to the code that called the function. The function has no `return`, so `result` doesn't get 12.]{.feedback}
-- `None` [Calling the function runs its body, which prints 12 before the last line runs.]{.feedback}
-- `12`, then `None` [The function prints 12, but it has no `return`, so it returns `None`, and `result` is `None`. A function that should give a value to the code that calls it needs `return`: `print` only shows the value.]{.feedback}
+- `print(count)` has to be inside the loop, or it doesn't see the final count. [After the loop, `count` still holds its last value: `print` can use it. Inside the loop, it would print a count after every number.]{.feedback}
+- `count = count + 1` creates a new variable instead of changing `count`. [An assignment to a name that already exists changes the value of that name: `count` gets its old value plus 1.]{.feedback}
+- The `for` loop stops at the first number for which the `if` is true. [The loop always goes through all the numbers: the `if` only decides whether `count = count + 1` runs for a number.]{.feedback}
+- `count = 0` is inside the loop, so the count starts at 0 again for every number. [The loop body runs once for every number, so `count` is set back to 0 each time, and only the last number, 5, is counted. `count = 0` belongs before the loop, so it runs once.]{.feedback}
 :::
 
-::: {.quiz .exam-question data-answer="1"}
-Your project uses the package `requests` and runs on your computer. A teammate clones the repository, runs the code and gets `ModuleNotFoundError: No module named 'requests'`. You see that `pyproject.toml` doesn't list `requests`. What is the best fix?
+::: {.quiz .exam-question data-answer="2"}
+You work on a uv project on your own computer. You added the packages it needs with `uv add`, so your code runs in the environment in the project's `.venv` folder. You committed and pushed everything that belongs in Git. A teammate clones the repository. How do they get the same environment on their computer?
 
-- Run `uv add requests` and commit `pyproject.toml` and `uv.lock`. [`uv add` records the package in `pyproject.toml` and its exact version in `uv.lock`. Then `uv sync` or `uv run` builds the same environment on your teammate's computer. The package was installed on your computer without being recorded, for example with `pip`.]{.feedback}
-- Commit the `.venv` folder, so that your teammate gets your packages. [The environment stays out of Git: it is large and made for your computer and operating system. The project records what it needs in `pyproject.toml` and `uv.lock`, and every computer builds its own `.venv` from them.]{.feedback}
-- Ask your teammate to install `requests` with `pip`. [That fixes their computer for now, but the project still doesn't record that it needs `requests`, or which version: the next person gets the same error.]{.feedback}
-- Put all the code in one file, so that Python can find it. [The error isn't about your own files: Python can't find a package that your code imports.]{.feedback}
+- The `.venv` folder is part of the clone, so they get your environment with it. [The `.venv` folder stays out of Git: uv puts a `.gitignore` inside it. An environment is large and made for one computer and operating system, so every computer builds its own.]{.feedback}
+- They run `uv sync`, which builds it from `pyproject.toml` and `uv.lock`. [`pyproject.toml` lists the packages the project needs and `uv.lock` their exact versions. `uv sync` (or the first `uv run`) reads both files and builds a `.venv` with the same packages on their computer.]{.feedback}
+- They read the `import` lines in your code and install each package with `pip`. [The `import` lines don't say which version you used, and they miss packages that your packages need. The project already records all of this in `pyproject.toml` and `uv.lock`.]{.feedback}
+- You zip your `.venv` folder and send it to them, so they have the same files. [An environment is made for one computer and operating system: a copy often doesn't work on another. The project records what it needs, so every computer can build its own `.venv`.]{.feedback}
 :::
 
 ::: {.quiz .exam-question data-answer="3"}
-A weather API answers with this JSON. After `data = response.json()`, which expression gives `16.0`?
+You write a Python program that shows the weather forecast for a city. Which terms match these four descriptions of how it works?
 
-```json
-{"city": "Breda", "forecast": [{"day": "Mon", "max": 14.5}, {"day": "Tue", "max": 16.0}]}
-```
+1. The rules for sending a request to a server on the internet and receiving its response.
+2. The text format of the data that comes back, with key-value pairs such as `"city": "Breda"` and `"max": 16.0`.
+3. A library in which you describe the expected fields and their types as a class, so that missing or wrong data raises an error.
+4. The defined set of requests that the weather service offers, so that other programs can ask it for data.
 
-- `data["forecast"][2]["max"]` [Indexes start at 0: the forecast for Tuesday is at index 1.]{.feedback}
-- `data.forecast[1].max` [`response.json()` turns JSON into dictionaries and lists. You get a value from a dictionary with its key in square brackets, not with a dot.]{.feedback}
-- `data["forecast"][1]["max"]` [JSON objects become dictionaries and JSON arrays become lists. `data["forecast"]` is a list of two dictionaries, `[1]` is the second of them, and `["max"]` its maximum temperature.]{.feedback}
-- `data["max"][1]` [`"max"` isn't a key of `data`: it is a key of the dictionaries in the list `data["forecast"]`.]{.feedback}
+- 1 API, 2 JSON, 3 Pydantic, 4 HTTP [HTTP and API are the other way around. HTTP is the protocol: the rules for requests and responses on the web. An API is what a service offers to other programs, and a web API uses HTTP to do so.]{.feedback}
+- 1 HTTP, 2 Pydantic, 3 JSON, 4 API [JSON and Pydantic are the other way around. JSON is the text format of the data. Pydantic is the library that checks the data against a class that you write.]{.feedback}
+- 1 HTTP, 2 JSON, 3 Pydantic, 4 API [Your program sends an HTTP request to the weather service's API, gets JSON back, turns it into dictionaries and lists with `response.json()`, and checks it with a Pydantic model.]{.feedback}
+- 1 API, 2 Pydantic, 3 JSON, 4 HTTP [Each pair is the other way around. HTTP is the protocol for requests and responses, and an API is what a service offers to other programs. JSON is the text format, and Pydantic is the library that checks the data.]{.feedback}
 :::
 
 ::: {.quiz .exam-question data-answer="2"}
@@ -202,10 +206,10 @@ def common(a, b):
     return result
 ```
 
-- O(n²), because `value in b` searches the list `b` for every value of `a`. With `b = set(b)` at the start, each search takes about the same time however long `b` is, so the function becomes O(n) on average. [On a list, `in` is a linear search: a loop that you don't see. Inside the `for` loop over `a`, that gives about n × n steps. A set finds a value without looking at all its values.]{.feedback}
-- O(n), because the function has one loop, so its running time already grows as slowly as it can. [`value in b` hides a second loop: on a list, `in` looks at the values one by one.]{.feedback}
-- O(n²), and sorting `a` first makes it O(n). [The slow part is searching `b` for every value. Sorting `a` doesn't change how `in` searches `b`.]{.feedback}
-- O(log n), because `in` uses binary search. [Binary search only works on a sorted list, and `in` on a list doesn't use it: it looks at the values one by one.]{.feedback}
+- O(n²), because `in` searches the list `b` for each value of `a`. Making `b` a set gives O(n). [On a list, `in` is a linear search: a loop that you don't see. Inside the `for` loop over `a`, that gives about n × n steps. With `b = set(b)` at the start, each search takes about the same time however long `b` is, so the function becomes O(n) on average.]{.feedback}
+- O(n), because the function has only one loop. It is already as fast as it can be for long lists. [`value in b` hides a second loop: on a list, `in` looks at the values one by one.]{.feedback}
+- O(n²), because there are two lists of n values. Sorting `a` first makes the function O(n). [Having two lists doesn't make a function O(n²): the slow part is searching `b` for every value of `a`. Sorting `a` doesn't change how `in` searches `b`.]{.feedback}
+- O(log n), because `in` uses binary search on a list. A longer list hardly slows it down. [Binary search only works on a sorted list, and `in` on a list doesn't use it: it looks at the values one by one.]{.feedback}
 :::
 
 ## Part 2: Programming
@@ -354,6 +358,59 @@ The first purchase of a category creates its key; later purchases add to it. `to
 
 ::: {.exam-code data-points="2"}
 A rectangle is a list of four numbers, `[x, y, w, h]`: `(x, y)` is its top-left corner, `w` its width and `h` its height. The y-axis points up, as in mathematics, so the rectangle covers the x values from `x` to `x + w` and the y values from `y - h` to `y`.
+
+<figure class="exam-figure">
+<svg viewBox="0 0 480 330" width="560" role="img" aria-label="A coordinate system with x increasing to the right and y increasing upward. The rectangle [2, 5, 4, 3] has its top-left corner at (2, 5), a width of 4 and a height of 3, so its bottom-right corner is at (6, 2)." font-family="inherit" font-size="16" fill="currentColor">
+<line x1="50" y1="290" x2="50" y2="34.0" stroke="currentColor" stroke-opacity="0.12"/>
+<line x1="90" y1="290" x2="90" y2="34.0" stroke="currentColor" stroke-opacity="0.12"/>
+<line x1="130" y1="290" x2="130" y2="34.0" stroke="currentColor" stroke-opacity="0.12"/>
+<line x1="170" y1="290" x2="170" y2="34.0" stroke="currentColor" stroke-opacity="0.12"/>
+<line x1="210" y1="290" x2="210" y2="34.0" stroke="currentColor" stroke-opacity="0.12"/>
+<line x1="250" y1="290" x2="250" y2="34.0" stroke="currentColor" stroke-opacity="0.12"/>
+<line x1="290" y1="290" x2="290" y2="34.0" stroke="currentColor" stroke-opacity="0.12"/>
+<line x1="330" y1="290" x2="330" y2="34.0" stroke="currentColor" stroke-opacity="0.12"/>
+<line x1="370" y1="290" x2="370" y2="34.0" stroke="currentColor" stroke-opacity="0.12"/>
+<line x1="50" y1="290" x2="386.0" y2="290" stroke="currentColor" stroke-opacity="0.12"/>
+<line x1="50" y1="250" x2="386.0" y2="250" stroke="currentColor" stroke-opacity="0.12"/>
+<line x1="50" y1="210" x2="386.0" y2="210" stroke="currentColor" stroke-opacity="0.12"/>
+<line x1="50" y1="170" x2="386.0" y2="170" stroke="currentColor" stroke-opacity="0.12"/>
+<line x1="50" y1="130" x2="386.0" y2="130" stroke="currentColor" stroke-opacity="0.12"/>
+<line x1="50" y1="90" x2="386.0" y2="90" stroke="currentColor" stroke-opacity="0.12"/>
+<line x1="50" y1="50" x2="386.0" y2="50" stroke="currentColor" stroke-opacity="0.12"/>
+<line x1="50" y1="290" x2="398.0" y2="290" stroke="currentColor" stroke-width="1.5"/>
+<path d="M406.0 290 l-10 -5 v10 z" fill="currentColor"/>
+<line x1="50" y1="290" x2="50" y2="22.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M50 14.0 l-5 10 h10 z" fill="currentColor"/>
+<text x="400.0" y="314" font-style="italic" font-size="17">x</text>
+<text x="26" y="22.0" font-style="italic" font-size="17">y</text>
+<text x="50" y="310" text-anchor="middle" font-size="14">0</text>
+<text x="90" y="310" text-anchor="middle" font-size="14">1</text>
+<text x="130" y="310" text-anchor="middle" font-size="14">2</text>
+<text x="170" y="310" text-anchor="middle" font-size="14">3</text>
+<text x="210" y="310" text-anchor="middle" font-size="14">4</text>
+<text x="250" y="310" text-anchor="middle" font-size="14">5</text>
+<text x="290" y="310" text-anchor="middle" font-size="14">6</text>
+<text x="330" y="310" text-anchor="middle" font-size="14">7</text>
+<text x="370" y="310" text-anchor="middle" font-size="14">8</text>
+<text x="41" y="255" text-anchor="end" font-size="14">1</text>
+<text x="41" y="215" text-anchor="end" font-size="14">2</text>
+<text x="41" y="175" text-anchor="end" font-size="14">3</text>
+<text x="41" y="135" text-anchor="end" font-size="14">4</text>
+<text x="41" y="95" text-anchor="end" font-size="14">5</text>
+<text x="41" y="55" text-anchor="end" font-size="14">6</text>
+<rect x="130" y="90" width="160" height="120" fill="#f47a20" fill-opacity="0.18" stroke="#f47a20" stroke-width="2"/>
+<text x="210" y="156.0" text-anchor="middle" font-family="monospace" font-size="15">[2, 5, 4, 3]</text>
+<circle cx="130" cy="90" r="5" fill="#f47a20"/>
+<text x="126" y="78">(x, y) = (2, 5)</text>
+<circle cx="290" cy="210" r="4" fill="currentColor"/>
+<path d="M130 226 v12 M290 226 v12 M130 232 H290" stroke="currentColor" fill="none"/>
+<text x="210" y="252" text-anchor="middle">w = 4</text>
+<path d="M306 90 h12 M306 210 h12 M312 90 V210" stroke="currentColor" fill="none"/>
+<text x="322" y="156.0">h = 3</text>
+<text x="300" y="254">(x + w, y − h) = (6, 2)</text>
+</svg>
+<figcaption>The rectangle <code>[2, 5, 4, 3]</code>: its top-left corner is (2, 5), it is 4 wide and 3 high, so it covers the x values from 2 to 6 and the y values from 2 to 5.</figcaption>
+</figure>
 
 Write a function `overlap(rect1, rect2)` that returns `True` if the two rectangles overlap and `False` if they don't. Rectangles that only touch, at an edge or a corner, don't overlap. `overlap([0, 10, 4, 4], [2, 8, 4, 4])` returns `True`. `overlap([0, 10, 4, 4], [4, 10, 4, 4])` returns `False`: the second rectangle starts where the first ends.
 

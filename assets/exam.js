@@ -48,7 +48,8 @@
   const questions = [];
 
   function mount(quiz, index) {
-    const list = quiz.querySelector("ul, ol");
+    // The options are the last list of the question: the question text may have a list of its own.
+    const list = Array.from(quiz.children).filter((child) => child.matches("ul, ol")).pop();
     if (!list) return;
     const key = `q${index + 1}`;
     const answer = Number(quiz.dataset.answer);
@@ -102,18 +103,26 @@
     const message = grade.textContent;
     const all = message.match(/All (\d+) tests passed/);
     if (all && grade.classList.contains("alert-success")) {
-      return { points, text: `all ${all[1]} tests passed` };
+      return { points, text: `${all[1]} of ${all[1]}` };
     }
     const some = message.match(/(\d+) of (\d+) tests passed/);
     if (some) {
       const share = Number(some[1]) / Number(some[2]);
-      return { points: points * share, text: `${some[1]} of ${some[2]} tests passed` };
+      return { points: points * share, text: `${some[1]} of ${some[2]}` };
     }
-    return { points: 0, text: "no test passed" };
+    return { points: 0, text: "none" };
   }
 
   function format(number) {
-    return Number.isInteger(number) ? String(number) : number.toFixed(1);
+    const rounded = Math.round(number * 10) / 10;
+    return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+  }
+
+  // "Problem 4: Overlapping rectangles", from the heading of the problem's section.
+  function problemName(block, i) {
+    const section = block.closest("section");
+    const heading = section ? section.querySelector("h3") : null;
+    return heading ? heading.textContent.trim() : `Problem ${i + 1}`;
   }
 
   function finish(area) {
@@ -140,9 +149,10 @@
     let codeMax = 0;
     const rows = blocks.map((block, i) => {
       const result = codePoints(block);
+      const points = Number(block.dataset.points) || 0;
       codeTotal += result.points;
-      codeMax += Number(block.dataset.points) || 0;
-      return `<tr><td>Problem ${i + 1}</td><td>${result.text}</td><td>${format(Math.round(result.points * 10) / 10)}</td></tr>`;
+      codeMax += points;
+      return `<tr><td>${problemName(block, i)}</td><td>${result.text}</td><td>${format(result.points)} of ${points}</td></tr>`;
     });
 
     const total = quizPoints + codeTotal;
@@ -151,12 +161,28 @@
     const passed = score >= PASS;
     area.innerHTML = `
       <div class="exam-score ${passed ? "is-pass" : "is-fail"}">
-        <p class="exam-score-main">${format(score)} out of 100: ${passed ? "you passed" : "not passed yet"}</p>
-        <p>Part 1: ${quizPoints} of ${questions.length} points. Part 2: ${format(Math.round(codeTotal * 10) / 10)} of ${codeMax} points.
-        Together ${format(Math.round(total * 10) / 10)} of ${max} points; you need ${PASS} out of 100 to pass.</p>
-        <table class="table exam-score-table"><thead><tr><th>Part 2</th><th>Tests</th><th>Points</th></tr></thead>
-        <tbody>${rows.join("")}</tbody></table>
-        <p>The answers of Part 1 are marked above, each with an explanation, and every problem of Part 2 now shows a solution.</p>
+        <p class="exam-score-verdict">${passed ? "You passed the exam" : "You haven't passed the exam yet"}</p>
+        <div class="exam-score-tiles">
+          <div class="exam-tile">
+            <span class="exam-tile-label">Part 1: Questions</span>
+            <span class="exam-tile-value">${quizPoints}<small> of ${questions.length} points</small></span>
+          </div>
+          <div class="exam-tile">
+            <span class="exam-tile-label">Part 2: Programming</span>
+            <span class="exam-tile-value">${format(codeTotal)}<small> of ${codeMax} points</small></span>
+          </div>
+          <div class="exam-tile is-score">
+            <span class="exam-tile-label">Score</span>
+            <span class="exam-tile-value">${format(score)}<small> out of 100</small></span>
+          </div>
+        </div>
+        <p>Together you have ${format(total)} of ${max} points, which gives a score of ${format(score)} out of 100.
+        You pass with ${PASS} or more.</p>
+        <table class="table exam-score-table">
+          <thead><tr><th>Part 2</th><th>Tests passed</th><th>Points</th></tr></thead>
+          <tbody>${rows.join("")}</tbody>
+        </table>
+        <p>Scroll up to see the right answers of Part 1, each with an explanation, and a solution for every problem of Part 2.</p>
         <button type="button" class="btn btn-outline-secondary exam-restart">Clear my answers and start again</button>
       </div>`;
     area.querySelector(".exam-restart").addEventListener("click", () => {

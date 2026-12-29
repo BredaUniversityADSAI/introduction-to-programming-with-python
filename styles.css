@@ -4818,13 +4818,92 @@ body.exam-finished .exam-solution {
   border-left-color: #b42318;
 }
 
-.exam-score-main {
-  font-size: 1.25rem;
+.exam-score-verdict {
+  font-size: 1.35rem;
   font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.exam-score.is-pass .exam-score-verdict {
+  color: #138a5e;
+}
+
+.exam-score.is-fail .exam-score-verdict {
+  color: #b42318;
+}
+
+.exam-score-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.exam-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #e6e9ef;
+  border-radius: 10px;
+}
+
+.exam-tile-label {
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+.exam-tile-value {
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.exam-tile-value small {
+  font-size: 0.9rem;
+  font-weight: 400;
+  opacity: 0.75;
+}
+
+.exam-score.is-pass .exam-tile.is-score {
+  border-color: #138a5e;
+  background: rgba(19, 138, 94, 0.06);
+}
+
+.exam-score.is-fail .exam-tile.is-score {
+  border-color: #b42318;
+  background: rgba(180, 35, 24, 0.05);
+}
+
+@media (max-width: 575px) {
+  .exam-score-tiles {
+    grid-template-columns: 1fr;
+  }
 }
 
 .exam-score-table {
-  max-width: 30rem;
+  max-width: 36rem;
+}
+
+.exam-score-table td:nth-child(n + 2),
+.exam-score-table th:nth-child(n + 2) {
+  white-space: nowrap;
+}
+
+.exam-figure {
+  margin: 1rem 0;
+}
+
+.exam-figure svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.exam-figure figcaption {
+  margin-top: 0.25rem;
+  font-size: 0.9rem;
+  opacity: 0.8;
 }
 
 body.quarto-dark .exam-score {
@@ -4837,4 +4916,32 @@ body.quarto-dark .exam-score.is-pass {
 
 body.quarto-dark .exam-score.is-fail {
   border-left-color: #f97066;
+}
+
+body.quarto-dark .exam-tile {
+  border-color: #2a3744;
+}
+
+body.quarto-dark .exam-score.is-pass .exam-score-verdict {
+  color: #4cc79a;
+}
+
+body.quarto-dark .exam-score.is-fail .exam-score-verdict {
+  color: #f97066;
+}
+
+body.quarto-dark .exam-score.is-pass .exam-tile.is-score {
+  border-color: #4cc79a;
+  background: rgba(76, 199, 154, 0.08);
+}
+
+body.quarto-dark .exam-score.is-fail .exam-tile.is-score {
+  border-color: #f97066;
+  background: rgba(249, 112, 102, 0.08);
+}
+
+body.quarto-dark .exam-score .btn-outline-secondary,
+body.quarto-dark .exam-confirm .btn-outline-secondary {
+  color: #dee2e6;
+  border-color: #8a96a3;
 }
