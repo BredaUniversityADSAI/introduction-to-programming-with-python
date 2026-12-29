@@ -146,7 +146,7 @@ Your client has tried the chatbot and thinks that it gives unnecessarily long an
 4. Make one plot that shows the difference, for example a bar chart of the average length per role (`plt.bar`) or a histogram of the lengths of the answers (`plt.hist`). The [plot types of Matplotlib](https://matplotlib.org/stable/plot_types/index.html) show how they look.
 5. Write your conclusion in a Markdown cell, in a few sentences: are the answers unnecessarily long? Which numbers and which plot support your answer? What do you advise your client? Decide first what "too long" means for your use case: compared with the question, or compared with what a user wants to read on a screen.
 
-If you conclude that the answers are too long, try to fix it: add a sentence to `INSTRUCTIONS`, such as `Answer in at most three sentences.` Rename `history.json` to `history_before.json`, ask the same questions again, and compare the two files in your notebook. Data before and after a change shows whether the change worked.
+If you conclude that the answers are too long, try to fix it: add a sentence to `INSTRUCTIONS`, such as `Answer in at most three sentences.` Rename `history.json` to `history_before.json`, ask the same questions again, and compare the two files in your notebook. Data before and after a change shows whether the change worked, if nothing else changed. One thing that you don't control: `openrouter/free` can choose a different model for each request, so part of a difference can come from the model instead of from your instruction. Mention this in your conclusion.
 
 Commit `analysis.ipynb`, but don't print whole conversations in it: the repository shows your analysis, not the conversations, which is why `history.json` stays out of Git.
 

@@ -54,7 +54,7 @@ In the Module 1 [Review](../1_getting_started/05_review.qmd#back-to-deepseek-v3)
 
 ## Quiz
 
-These questions are easy if you have worked through the module. Choose an answer to see whether it is right and why.
+Use these questions to check your understanding. Choose an answer to see whether it is right and why. If you get one wrong, read the explanation and look at the page again.
 
 ::: {.quiz data-answer="1"}
 What does this code show?

@@ -98,7 +98,7 @@ This searches the list once. The DeepSeek version is easier to read, and searchi
 
 ## Quiz
 
-These questions are easy if you have worked through the module. Choose an answer to see whether it is right and why.
+Use these questions to check your understanding. Choose an answer to see whether it is right and why. If you get one wrong, read the explanation and look at the page again.
 
 ::: {.quiz data-answer="2"}
 `a = np.array([1, 2, 3])`. What is `a * 2`?

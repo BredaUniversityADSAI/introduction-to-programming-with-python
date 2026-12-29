@@ -35,6 +35,15 @@
       const close = want && tabs.find((t) => name(t).includes(want) || want.includes(name(t)));
       activate(close || tabs[0]);
     });
+    syncAria();
+  }
+
+  // Quarto switches the class "active" of synced tabs but not their aria-selected, so a screen reader would announce
+  // the wrong tab: keep aria-selected in step with the class.
+  function syncAria() {
+    document.querySelectorAll("div.panel-tabset[data-group] a[id^='tabset-']").forEach(function (tab) {
+      tab.setAttribute("aria-selected", tab.classList.contains("active") ? "true" : "false");
+    });
   }
 
   // Quarto sets the tabs on "pageshow", in a script that runs after this one: wait a moment.

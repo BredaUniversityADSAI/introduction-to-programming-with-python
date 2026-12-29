@@ -51,7 +51,7 @@ Line 161 is the main guard, `if __name__ == "__main__":`. The lines below it run
 
 ## Quiz
 
-These questions are easy if you have worked through the module. Choose an answer to see whether it is right and why.
+Use these questions to check your understanding. Choose an answer to see whether it is right and why. If you get one wrong, read the explanation and look at the page again.
 
 ::: {.quiz data-answer="1"}
 How do you run the script `step_01_hello.py` in the course?

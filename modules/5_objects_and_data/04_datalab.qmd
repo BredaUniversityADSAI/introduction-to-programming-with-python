@@ -40,7 +40,7 @@ If your `chatbot.py` doesn't work, replace its contents with this version, or [d
 
 ## Part A: What a language model API does {#llm-api}
 
-A large language model is far too big to run on a laptop: it runs on servers with many GPUs. Your chatbot uses it over the internet, through an API, as you saw in the [Module 5 Review](03_review.qmd). In this project you use **OpenRouter**, a service that gives access to many language models through one API, and has free models.
+The language models behind chatbots such as ChatGPT are far too big to run on a laptop: they run on servers with many GPUs. Smaller models can run on a laptop, but they need a lot of memory and give weaker answers. Your chatbot uses a large model over the internet, through an API, as you saw in the [Module 5 Review](03_review.qmd). In this project you use **OpenRouter**, a service that gives access to many language models through one API, and has free models.
 
 ```{=html}
 <div class="sd-flow" role="img" aria-label="chatbot.py on your computer sends a request with the messages to OpenRouter. OpenRouter passes it to a language model on a remote server. The answer comes back the same way.">
@@ -70,7 +70,7 @@ An API key is a secret, like a password: anyone who has it can use the API in yo
 ::: {.callout-note title="Free models"}
 This project uses `openrouter/free`: a router that sends each request to one of the free models that OpenRouter offers at that moment. Free models have usage limits, such as a maximum number of requests per minute and per day. They can be busy or unavailable for a while, and the set of free models changes over time. OpenRouter's documentation lists the current [limits](https://openrouter.ai/docs/api-reference/limits) and [free models](https://openrouter.ai/collections/free-models).
 
-If you can't create an account or a key, or the free models don't work for you, read [Without OpenRouter](#offline) below: you can still do every part of this iteration.
+If you can't create an account or a key, or the free models don't work for you, read [Without OpenRouter](#offline) below: you can still write and run the code of every part, with a recorded answer instead of a real one.
 :::
 
 ::: {.callout-warning title="What happens to what you send" #privacy}
@@ -528,7 +528,7 @@ The model has never "remembered" anything: your program read the conversation fr
 
 ## Without OpenRouter {#offline}
 
-If you can't use OpenRouter, because you can't create an account, the free models are unavailable, or you have no internet connection, replace `get_response` with this offline version for the time being. It returns a recorded answer in the same structure as the API, and it still uses `Message`, so Parts D to G work the same:
+If you can't use OpenRouter, because you can't create an account, the free models are unavailable, or you have no internet connection, replace `get_response` with this offline version for the time being. It returns a recorded answer in the same structure as the API, and it still uses `Message`, so the code of Parts D to G works the same. The recorded answer doesn't read your knowledge base or your earlier messages, so you can't do the tests of what the model answers, such as [Test the knowledge base](#test-knowledge):
 
 ```python
 def get_response(messages, api_key):

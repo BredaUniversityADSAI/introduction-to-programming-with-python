@@ -135,9 +135,9 @@ Work through the checklist:
 - [ ] Persistence. Start the chatbot again: it prints how many messages it loaded, and remembers the conversation.
 - [ ] An empty start. Rename `history.json` to `history_backup.json` and start the chatbot: it starts without `Loaded ...`, and creates a new `history.json` after the first answer. Then rename the backup back if you want to keep your old conversation.
 - [ ] An API error. Put a wrong key in `.env` and ask a question: the chatbot prints an error and asks for the next question. `history.json` doesn't contain the failed question. Put the right key back.
-- [ ] No key. Rename `.env` to `env_backup` and start the chatbot: it prints `No API key found...` and stops. Rename it back to `.env`.
+- [ ] No key. Rename `.env` to `.env_backup` and start the chatbot: it prints `No API key found...` and stops. Rename it back to `.env`.
 - [ ] No knowledge base. Rename `knowledge.txt` to `knowledge_backup.txt` and start the chatbot: it prints `No knowledge base found...` and stops. Rename it back to `knowledge.txt`.
-- [ ] Git. `git status` doesn't list `.env` or `history.json`. Delete any backup copies when you are done.
+- [ ] Git. `git status` doesn't list `.env`, `history.json` or their backups. Delete any backup copies when you are done.
 
 If a test fails, compare your code with the solution above, one part at a time.
 

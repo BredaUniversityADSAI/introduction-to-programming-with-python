@@ -148,21 +148,22 @@ Always run `uv run chatbot.py` in your chatbot folder. uv uses the environment o
 
 ## 5. Tell Git what to ignore {#gitignore}
 
-Before you make the first commit, decide which files Git should not track. In later iterations your chatbot gets two files that must never go to GitHub:
+Before you make the first commit, decide which files Git should not track. In later iterations your chatbot gets files that must never go to GitHub:
 
 - `.env`, in Iteration 5, holds your personal API key: a secret, like a password;
-- `history.json`, also in Iteration 5, holds your conversations, which can be private.
+- `history.json`, also in Iteration 5, holds your conversations, which can be private. In Iterations 6 and 7 you also make backup copies of these files, and you may export the conversation to `conversation.csv`.
 
-Create a file `.gitignore` in the project folder ([Git](05_git.qmd#gitignore)) with these four lines, and save it:
+Create a file `.gitignore` in the project folder ([Git](05_git.qmd#gitignore)) with these five lines, and save it:
 
 ```text
-.env
-history.json
+.env*
+history*.json
+conversation.csv
 .venv/
 __pycache__/
 ```
 
-The first two don't exist yet. You list them now, so that they can't end up in a commit by accident later. `.venv/` is the environment that uv makes, and `__pycache__/` is a folder that Python makes when one file imports another, which you see in Module 6.
+The first three don't match any file yet. You list them now, so that those files can't end up in a commit by accident later. The `*` stands for any text, so `.env*` also matches a backup such as `.env_backup`, and `history*.json` matches `history_backup.json`. `.venv/` is the environment that uv makes, and `__pycache__/` is a folder that Python makes when one file imports another, which you see in Module 6.
 
 ## 6. Make the first commit {#commit}
 

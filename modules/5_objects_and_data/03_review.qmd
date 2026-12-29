@@ -130,7 +130,7 @@ These are nested models, as in the Explore further section of [Data from Files &
 
 ## Quiz
 
-These questions are easy if you have worked through the module. Choose an answer to see whether it is right and why.
+Use these questions to check your understanding. Choose an answer to see whether it is right and why. If you get one wrong, read the explanation and look at the page again.
 
 ::: {.quiz data-answer="2"}
 Inside a method of a class, what is `self`?

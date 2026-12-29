@@ -236,7 +236,7 @@ Traceback (most recent call last):
 ValueError: could not convert string to float: 'hey'
 ```
 
-To prevent this, modify the code and add input validation. If the user enters invalid input, show them a message, without letting the program to fail. Try to obtain a similar output:
+To prevent this, modify the code and add input validation. If the user enters invalid input, show them a message, without letting the program fail. Try to obtain a similar output:
 
 ```python
 6_python_scripts % uv run step_05_functions_3.py
@@ -248,6 +248,8 @@ Please enter a number.
 ```
 
 When working with external data, input validation is essential. You should never assume that incoming data will have the expected structure, type, or values.
+
+This step has no solution of its own: the solution of `step_06_your_turn.py`, at the end of this page, shows input validation in the same way.
 
 ---
 
@@ -262,8 +264,8 @@ Create a rectangle calculator that:
 3. converts both inputs to numbers;
 4. uses one function to calculate the area;
 5. uses another function to calculate the perimeter;
-6. prints both results.
-7. include input validation
+6. prints both results;
+7. shows a message instead of an error when the user doesn't type a number (input validation).
 
 Use these formulas:
 
@@ -300,6 +302,8 @@ Perimeter: 16.0
 ```
 
 Test the program with at least three different rectangles.
+
+The solution is at the end of this page, in the solution box of [step_16_your_turn.py](#step_16_your_turn.py), because step 16 changes this file once more. Try it yourself first.
 
 ---
 

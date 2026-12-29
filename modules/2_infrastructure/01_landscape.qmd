@@ -224,7 +224,7 @@ For the chatbot:
 - A customer reports a wrong answer. Did the search find the wrong passages, or did the language model misread the right ones? The log shows which passages the search found for that question.
 - The tests run automatically before every change goes to the server.
 
-[<i class="bi bi-signpost-split" aria-hidden="true"></i> In this course: you read error messages from Module 1 on, and find and fix mistakes in every module. Writing automated tests comes in later courses.]{.ls-where}
+[<i class="bi bi-signpost-split" aria-hidden="true"></i> In this course: you read error messages from Module 1 on, and find and fix mistakes in every module. In Module 6 you write your first automated tests with `assert`. Testing tools such as pytest come in later courses.]{.ls-where}
 
 ::: {.py-fact .py-fact-wide}
 ![The page of the logbook with the moth, now in the Smithsonian's National Museum of American History. Photo: U.S. Naval History and Heritage Command, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:First_Computer_Bug,_1945.jpg).](../../images/landscape/first-bug.jpg){fig-alt="A page of a logbook with handwritten notes and times. A moth is taped to the page, with the note: First actual case of bug being found."}
@@ -347,7 +347,7 @@ Before Tom's change goes into the main version, Lin reads it and suggests improv
 | 5. Development tools | everyone has the same packages | Module 2: VS Code, Packages & Environments |
 | 6. Databases | customers, orders, products and conversations | Module 5 (files); later courses |
 | 7. Architecture | four parts, each with one job | Modules 3, 5 and 6; later courses |
-| 8. Testing and debugging | where does a wrong answer come from? | every module; later courses |
+| 8. Testing and debugging | where does a wrong answer come from? | every module; tests in Module 6; later courses |
 | 9. Deployment | servers in a data center | Module 1 (Colab); later courses |
 | 10. Security | each customer sees only their own orders | Module 5; later courses |
 | 11. Performance | fast checks and searches | Modules 4 and 7 |
