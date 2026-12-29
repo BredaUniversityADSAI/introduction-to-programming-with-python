@@ -23,16 +23,16 @@
     "license": "CC BY-SA 3.0",
     "changes": "resized to 1000 px wide"
   },
-  "study-assistant.svg": {
+  "company-chatbot.svg": {
     "author": "course authors",
-    "license": "CC BY-NC-SA 4.0"
+    "license": "CC BY 4.0"
   },
   "git-history.svg": {
     "author": "course authors",
-    "license": "CC BY-NC-SA 4.0"
+    "license": "CC BY 4.0"
   },
   "lookup-times.svg": {
     "author": "course authors, made with tools/make_landscape_figures.py",
-    "license": "CC BY-NC-SA 4.0"
+    "license": "CC BY 4.0"
   }
 }

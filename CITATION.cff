@@ -8,7 +8,7 @@ authors:
     affiliation: "Applied Data Science & AI, Breda University of Applied Sciences"
 repository-code: "https://github.com/BredaUniversityADSAI/introduction-to-programming-with-python"
 url: "https://bredauniversityadsai.github.io/introduction-to-programming-with-python/"
-license: CC-BY-NC-SA-4.0
+license: CC-BY-4.0
 keywords:
   - python
   - programming

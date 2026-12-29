@@ -1,14 +1,14 @@
 # License
 
-You are welcome to use this course in your own teaching: copy it, adapt it, translate it and mix it
-into your own course materials, as long as you give credit, don't use it commercially, and share your
-adapted version under the same license.
+You are welcome to use this course in your own teaching: copy it, adapt it, translate it,
+mix it into your own course materials, in class, online or commercially. All we ask is that you
+give credit.
 
 ## What is licensed how
 
 | What | License |
 |---|---|
-| Course content: the website pages, the text, exercises and figures in the notebooks, and the data files | [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/), full text in [`LICENSE-CC-BY-NC-SA-4.0.txt`](LICENSE-CC-BY-NC-SA-4.0.txt) |
+| Course content: the website pages, the text, exercises and figures in the notebooks, and the data files | [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/), full text in [`LICENSE-CC-BY-4.0.txt`](LICENSE-CC-BY-4.0.txt) |
 | Code: code cells in the notebooks, the Python scripts, the Quarto filters, page scripts and site configuration | [MIT License](LICENSE-MIT.txt) |
 
 Copyright © 2025–2026 Breda University of Applied Sciences.
@@ -19,9 +19,10 @@ For example:
 
 > Based on *Introduction to Programming with Python* by M. Alican Noyan, Applied Data Science & AI,
 > Breda University of Applied Sciences, <https://github.com/BredaUniversityADSAI/introduction-to-programming-with-python>,
-> licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+> licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-If you changed the material, say so (for example "adapted from").
+If you changed the material, say so (for example "adapted from"). You don't need to ask us for
+permission, but we'd love to hear how you use it: [open an issue](https://github.com/BredaUniversityADSAI/introduction-to-programming-with-python/issues).
 
 ## Not covered by these licenses
 

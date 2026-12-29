@@ -26,7 +26,7 @@ website:
   page-footer:
     left: >-
       © 2025–2026 [Breda University of Applied Sciences](https://www.buas.nl) ·
-      Content [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), code
+      Content [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), code
       [MIT](https://github.com/BredaUniversityADSAI/introduction-to-programming-with-python/blob/main/LICENSE.md)
     right: "[Applied Data Science & AI](https://ai.buas.nl/)"
 
