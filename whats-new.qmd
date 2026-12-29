@@ -1,0 +1,11 @@
+---
+title: "What's New"
+---
+
+The course is complete. Its version stays below 1.0 until a learner has worked through the whole course; version 1.0 follows after that. Corrections and improvements are listed below, newest first.
+
+Found a mistake or something unclear? Use "Report an issue" on any page, or [open an issue on GitHub](https://github.com/BredaUniversityADSAI/introduction-to-programming-with-python/issues).
+
+## v0.8.0 · 29 December 2026
+
+- The first release. The course is complete: seven modules, from [Your First Lines of Python](modules/1_getting_started/01_first_lines_of_python.qmd) to [Data Analysis & Algorithms](modules/7_numpy_pandas_matplotlib/00_overview.qmd), and the [Final Exam](modules/8_final_exam/01_final_exam.qmd). Each module has lessons, a Review, a Coding Practice page with five problems that are tested in your browser, and a DataLab iteration of the project in which you build an AI chatbot step by step.

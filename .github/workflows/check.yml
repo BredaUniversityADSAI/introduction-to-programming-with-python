@@ -1,0 +1,37 @@
+name: Check the course
+
+# Catches the common regressions before a release: the rendered site must have no links that
+# Quarto could not resolve, no broken local links or images, and no Colab buttons pointing to
+# missing notebooks (tools/check_site.py). The notebooks are shown as saved, so they are not run.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    # Only in the course repository, not in learners' copies of it (Set Up Your Course).
+    if: github.repository == 'BredaUniversityADSAI/introduction-to-programming-with-python'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+
+      - name: Render the site
+        run: |
+          quarto render 2>&1 | tee render.log
+          if grep -q "Unable to resolve" render.log; then
+            echo "Quarto could not resolve some links (see above)"; exit 1
+          fi
+
+      - name: Check links, images and Colab buttons
+        run: python3 tools/check_site.py _book

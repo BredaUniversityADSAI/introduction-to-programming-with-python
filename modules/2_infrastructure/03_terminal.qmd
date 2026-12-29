@@ -62,7 +62,7 @@ Programmers use the terminal a lot, for several reasons:
 
 ## 2. Open a terminal {#open-a-terminal}
 
-::: {.panel-tabset group="os"}
+::: {.panel-tabset group="python-os"}
 
 ### <i class="bi bi-windows" aria-hidden="true"></i> Windows
 
@@ -84,7 +84,7 @@ The text before the cursor is the **prompt**. It shows that the terminal waits f
 
 Type `ls` and press Enter. `ls` ("list") shows the files and folders in the folder where the terminal works. A new terminal starts in your home folder, so you see folders such as Desktop, Documents and Downloads. Your list is different from the one below, because it shows your own files:
 
-::: {.panel-tabset group="os"}
+::: {.panel-tabset group="python-os"}
 
 ### <i class="bi bi-windows" aria-hidden="true"></i> Windows
 
@@ -135,7 +135,7 @@ Now open your home folder in File Explorer or Finder: you see the same folders. 
 
 Type the command below and press Enter. `ping` sends a small message over the internet to the server `google.com` and waits for its answer, again and again:
 
-::: {.panel-tabset group="os"}
+::: {.panel-tabset group="python-os"}
 
 ### <i class="bi bi-windows" aria-hidden="true"></i> Windows
 
@@ -233,7 +233,7 @@ Try it in your terminal. Type each command and press Enter, and look at the prom
 
 Your terminal now looks like this. Your Downloads folder holds other files than `report.pdf`, so your `ls` shows a different list:
 
-::: {.panel-tabset group="os"}
+::: {.panel-tabset group="python-os"}
 
 ### <i class="bi bi-windows" aria-hidden="true"></i> Windows
 
@@ -364,7 +364,7 @@ A file you remove with `rm` is gone immediately. Check the name before you press
 
 Open a terminal and type the commands below, one at a time: type the text after the prompt and press Enter. You make the folder `my-first-project` in your home folder, put a file in it, look at it, and remove the file again. Keep the folder: you use it on the next pages.
 
-::: {.panel-tabset group="os"}
+::: {.panel-tabset group="python-os"}
 
 ### <i class="bi bi-windows" aria-hidden="true"></i> Windows
 
@@ -430,7 +430,7 @@ Some commands print nothing: `cd` and `rm` (and `mkdir` on macOS and Linux) do t
 
 Files and folders whose name starts with a dot, such as `.git`, are hidden: `ls`, File Explorer and Finder don't show them. Programs use them for their settings, so that they don't get in your way. On the next pages you meet three of them: `.git`, where Git keeps the history of a project, and `.venv` and `.gitignore`. To see hidden files in the terminal:
 
-::: {.panel-tabset group="os"}
+::: {.panel-tabset group="python-os"}
 
 ### <i class="bi bi-windows" aria-hidden="true"></i> Windows
 

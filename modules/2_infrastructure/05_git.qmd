@@ -76,7 +76,7 @@ The **staging area** holds the changes for the next commit.
 
 Open the terminal in VS Code ("Terminal" > "New Terminal"), with `my-first-project` open.
 
-::: {.panel-tabset group="os"}
+::: {.panel-tabset group="python-os"}
 
 ### <i class="bi bi-windows" aria-hidden="true"></i> Windows
 

@@ -67,7 +67,7 @@ A repository on GitHub is **public** or **private**. Anyone can see a public rep
 
 How you sign up depends on whether you study in the [Applied Data Science & AI](https://ai.buas.nl/) program at Breda University of Applied Sciences (BUas). The free plan is all you need in both cases.
 
-::: {.panel-tabset group="student"}
+::: {.panel-tabset group="python-student"}
 ## BUas students
 
 Sign up at [github.com](https://github.com/signup) with these requirements:
@@ -101,7 +101,7 @@ gh --version
 
 If you see a version number, such as `gh version 2.108.0`, go on below the tabs. If the terminal says that `gh` is not found or not recognized, install it:
 
-::: {.panel-tabset group="os"}
+::: {.panel-tabset group="python-os"}
 
 ### <i class="bi bi-windows" aria-hidden="true"></i> Windows
 

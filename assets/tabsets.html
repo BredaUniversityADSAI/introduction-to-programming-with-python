@@ -1,11 +1,14 @@
 <script>
 // Grouped tabs (included in every page by _quarto.yml, include-after-body).
 //
-// Quarto syncs the tabsets of a group (such as group="os") by the exact name of a tab, and remembers the choice for
-// other pages. Our "os" tabsets don't all have the same tabs: some have Windows / macOS / Linux, others Windows /
+// Quarto syncs the tabsets of a group (such as group="python-os") by the exact name of a tab, and remembers the choice for
+// other pages. Our "python-os" tabsets don't all have the same tabs: some have Windows / macOS / Linux, others Windows /
 // macOS and Linux. When a tabset had no tab with the chosen name, Quarto switched all its tabs off, and the box was
 // empty, also on the next page. This script runs after Quarto and gives such a tabset the closest tab instead
 // ("macOS" <-> "macOS and Linux", "Linux" -> "macOS and Linux"), or its first tab.
+//
+// The groups are called python-os and python-student, not os and student: on ai.buas.nl this course shares the
+// browser's storage with the Introduction to ML course, whose "os" tabs have other names.
 //
 // It also keeps the tab that you click at the same place on the screen. Otherwise the page jumps when a synced
 // tabset above it changes height.

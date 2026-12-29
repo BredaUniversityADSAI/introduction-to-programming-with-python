@@ -5,14 +5,14 @@ The open version of the first-year Python course of
 It starts at your first line of code and ends with data analysis in NumPy, pandas and Matplotlib.
 Along the way you build an AI chatbot for a client. No programming experience is needed.
 
-**Course website:** <https://bredauniversityadsai.github.io/introduction-to-programming-with-python/>
+**Course website:** <https://ai.buas.nl/open-courses/introduction-to-programming-with-python/>
 
 ## Start here
 
 Read the course on the website and start with
-[Your First Lines of Python](https://bredauniversityadsai.github.io/introduction-to-programming-with-python/modules/1_getting_started/01_first_lines_of_python.html).
+[Your First Lines of Python](https://ai.buas.nl/open-courses/introduction-to-programming-with-python/modules/1_getting_started/01_first_lines_of_python.html).
 Module 1 runs in your browser and in Google Colab, without installing anything. In Module 2,
-[Set Up Your Course](https://bredauniversityadsai.github.io/introduction-to-programming-with-python/modules/2_infrastructure/09_set_up_your_course.html)
+[Set Up Your Course](https://ai.buas.nl/open-courses/introduction-to-programming-with-python/modules/2_infrastructure/09_set_up_your_course.html)
 explains how to make a private copy of this repository ("Use this template"), download it in VS Code and run
 `uv sync`. Then work through the notebooks in `modules/`, in the order of their numbers.
 
@@ -44,8 +44,13 @@ quarto render     # into _book/
 quarto preview    # live preview
 ```
 
-The notebooks are shown as saved; they are not executed during the build. Every push to `main`
-publishes the website on GitHub Pages (`.github/workflows/publish.yml`).
+The notebooks are shown as saved; they are not executed during the build.
+
+The site at <https://ai.buas.nl/open-courses/introduction-to-programming-with-python/> is built from version tags: a
+tag `vX.Y.Z` builds the site and attaches it to a GitHub Release, and the ADS&AI department site serves the release
+it points to. Pushes to `main` only refresh the old github.io address and run the checks
+(`.github/workflows/check.yml`). What changed in each version is on the
+[What's New](https://ai.buas.nl/open-courses/introduction-to-programming-with-python/whats-new.html) page.
 
 ## License
 

@@ -28,7 +28,7 @@ In Module 1 you worked in Google Colab. From Module 3 on, you work on your own c
 
 How you get the course on your computer depends on whether you study in the [Applied Data Science & AI](https://ai.buas.nl/) program at Breda University of Applied Sciences (BUas).
 
-::: {.panel-tabset group="student"}
+::: {.panel-tabset group="python-student"}
 ## BUas students
 
 You don't make your own copy of this course. You get a private block repository through Classroom50, and it already contains the notebooks and the other files of the course.

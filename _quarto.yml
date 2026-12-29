@@ -5,6 +5,7 @@ project:
   render:
     - index.qmd
     - ai-policy.qmd
+    - whats-new.qmd
     - modules/
   resources:
     - fonts/
@@ -16,8 +17,9 @@ project:
 website:
   title: "Introduction to Programming with Python"
   page-navigation: true
-  # Served from GitHub Pages for now; it moves to ai.buas.nl/open-courses/ later.
-  site-url: https://bredauniversityadsai.github.io/introduction-to-programming-with-python/
+  # Served by the ADS&AI department site from the tagged releases (.github/workflows/release.yml);
+  # the old github.io address only redirects (publish.yml).
+  site-url: https://ai.buas.nl/open-courses/introduction-to-programming-with-python/
   favicon: images/favicon/favicon.png
   description: "A free, open introductory Python course from Breda University of Applied Sciences: from your first variable to working with files, APIs and data in NumPy, pandas and Matplotlib."
   open-graph: true
@@ -181,6 +183,9 @@ website:
     # 5 programming problems in the browser, scored by assets/exam.js.
     - href: modules/8_final_exam/01_final_exam.qmd
       text: "Final Exam"
+
+    - href: whats-new.qmd
+      text: "What's New"
 
 format:
   html:

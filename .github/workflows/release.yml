@@ -1,0 +1,50 @@
+name: Release
+
+# Push a version tag (e.g. v0.8.0) to build the site for ai.buas.nl and attach it to a GitHub
+# Release as site.tar.gz. The ADS&AI department site downloads that file and serves it at
+# https://ai.buas.nl/open-courses/introduction-to-programming-with-python/ (it pins which release
+# is live). Pushes to main only refresh the old GitHub Pages address (publish.yml).
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    # Only in the course repository, not in learners' copies of it (Set Up Your Course).
+    if: github.repository == 'BredaUniversityADSAI/introduction-to-programming-with-python'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+
+      # The notebooks are shown as saved (not executed), so the build needs Quarto only.
+      - name: Render the site
+        env:
+          # Colab buttons open the notebooks of this tag (filters/colab-button.lua)
+          COLAB_REF: ${{ github.ref_name }}
+        run: quarto render
+
+      - name: Package the site
+        run: tar -C _book -czf site.tar.gz .
+
+      - name: Create the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" site.tar.gz \
+            --title "Introduction to Programming with Python $TAG" \
+            --notes "Site build for https://ai.buas.nl/open-courses/introduction-to-programming-with-python/ (asset: site.tar.gz). Release notes: https://ai.buas.nl/open-courses/introduction-to-programming-with-python/whats-new.html"
+
+      # Learners copy the course with "Use this template", which copies the default branch.
+      # The default branch is stable, which always holds the latest release (main is the
+      # working draft).
+      - name: Move the stable branch to this release
+        run: git push --force origin "HEAD:refs/heads/stable"

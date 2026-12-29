@@ -87,7 +87,7 @@ When you work on your chatbot, open your chatbot folder in VS Code, not one of t
 
 How you get the chatbot repository depends on whether you study in the Applied Data Science & AI program at BUas, as on [Set Up Your Course](09_set_up_your_course.qmd).
 
-::: {.panel-tabset group="student"}
+::: {.panel-tabset group="python-student"}
 ## BUas students
 
 At BUas, your repositories are managed through Classroom50: your block repository, and your chatbot repository too. Follow the instructions on the course pages of [adsai.buas.nl](https://adsai.buas.nl/) to get your chatbot repository on your computer. They also tell you which of the steps below you do.

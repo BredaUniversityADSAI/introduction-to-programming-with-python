@@ -330,7 +330,7 @@ This course is open to everyone, and most instructions are the same for all lear
 
 ::::
 
-::: {.panel-tabset group="student"}
+::: {.panel-tabset group="python-student"}
 ## BUas students
 
 You study Applied Data Science & AI at Breda University of Applied Sciences. You get your repositories through Classroom50: a block repository with the course materials, and a repository for your DataLab chatbot. Where a page says so, you follow the instructions in the BUas learning environment.

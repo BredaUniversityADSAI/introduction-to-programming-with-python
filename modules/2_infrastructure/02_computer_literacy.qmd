@@ -268,7 +268,7 @@ In the OR circuit, switch A is open and switch B is closed. Is the light on?
 
 ### What does your computer have? {#your-computer}
 
-::: {.panel-tabset group="os"}
+::: {.panel-tabset group="python-os"}
 
 ### <i class="bi bi-windows" aria-hidden="true"></i> Windows
 
@@ -339,7 +339,7 @@ A **path** is the address of a file or folder: the folders you pass on the way f
 A **path** is the address of a file or folder in the file system.
 :::
 
-::: {.panel-tabset group="os"}
+::: {.panel-tabset group="python-os"}
 
 ### <i class="bi bi-windows" aria-hidden="true"></i> Windows
 

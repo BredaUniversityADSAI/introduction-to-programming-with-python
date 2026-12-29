@@ -84,7 +84,7 @@ uv --version
 
 If you see a version number, such as `uv 0.11.7`, uv is installed: go to step 5. If the terminal says that `uv` is not found or not recognized, install it:
 
-::: {.panel-tabset group="os"}
+::: {.panel-tabset group="python-os"}
 
 ### <i class="bi bi-windows" aria-hidden="true"></i> Windows
 

@@ -372,7 +372,7 @@ There is no `.venv` on GitHub, because uv put a `.gitignore` with the single lin
 
 Delete `.venv`, the whole environment, and let uv build it again:
 
-::: {.panel-tabset group="os"}
+::: {.panel-tabset group="python-os"}
 
 ### <i class="bi bi-windows" aria-hidden="true"></i> Windows
 
