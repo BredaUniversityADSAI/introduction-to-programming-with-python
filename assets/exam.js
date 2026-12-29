@@ -17,6 +17,8 @@
 // passed." The last run counts: a problem earns data-points times the share of tests passed.
 //
 // <div id="exam-finish"></div> marks the place of the "Finish the exam" button and the result.
+// <div class="exam-reset"></div> gets a "Clear my answers" button: it empties the stored answers and
+// reloads the page, which also empties the code boxes. The finish area has one as well.
 // Finishing shows the score, marks the answers, shows the explanations and the solutions
 // (::: {.exam-solution}, hidden until then by styles.css) and locks Part 1.
 // Styles are in the Final Exam block of styles.css; the options use the quiz styles.
@@ -185,11 +187,41 @@
         <p>Scroll up to see the right answers of Part 1, each with an explanation, and a solution for every problem of Part 2.</p>
         <button type="button" class="btn btn-outline-secondary exam-restart">Clear my answers and start again</button>
       </div>`;
-    area.querySelector(".exam-restart").addEventListener("click", () => {
-      localStorage.removeItem(STORE);
-      window.location.reload();
-    });
+    area.querySelector(".exam-restart").addEventListener("click", clearAndReload);
     document.body.classList.add("exam-finished");
+  }
+
+  function clearAndReload() {
+    try {
+      localStorage.removeItem(STORE);
+    } catch (error) {
+      // Nothing stored.
+    }
+    window.location.reload();
+  }
+
+  function mountReset(area) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "btn btn-outline-secondary";
+    button.textContent = "Clear my answers";
+    const confirm = document.createElement("div");
+    confirm.className = "exam-confirm";
+    confirm.hidden = true;
+    confirm.innerHTML = `
+      <p>This clears your answers in Part 1 and your code in Part 2, and starts the exam again.</p>
+      <button type="button" class="btn btn-primary exam-confirm-yes">Yes, clear my answers</button>
+      <button type="button" class="btn btn-outline-secondary exam-confirm-no">Go back</button>`;
+    button.addEventListener("click", () => {
+      confirm.hidden = false;
+      button.hidden = true;
+    });
+    confirm.querySelector(".exam-confirm-yes").addEventListener("click", clearAndReload);
+    confirm.querySelector(".exam-confirm-no").addEventListener("click", () => {
+      confirm.hidden = true;
+      button.hidden = false;
+    });
+    area.append(button, confirm);
   }
 
   function mountFinish(area) {
@@ -221,11 +253,15 @@
         button.hidden = false;
       });
     });
-    area.append(button, confirm);
+    const reset = document.createElement("div");
+    reset.className = "exam-reset";
+    mountReset(reset);
+    area.append(button, confirm, reset);
   }
 
   function init() {
     document.querySelectorAll(".exam-question[data-answer]").forEach(mount);
+    document.querySelectorAll(".exam-reset").forEach(mountReset);
     const area = document.getElementById("exam-finish");
     if (area) mountFinish(area);
   }

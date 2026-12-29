@@ -4798,6 +4798,19 @@ body.exam-finished .exam-solution {
   margin-top: 0.75rem;
 }
 
+.exam-reset {
+  margin: 0.75rem 0 1rem;
+}
+
+#exam-finish > .exam-reset {
+  display: inline-block;
+  margin: 0 0 0 0.5rem;
+}
+
+body.exam-finished .exam-reset {
+  display: none;
+}
+
 .exam-confirm .btn {
   margin: 0.25rem 0.5rem 0.25rem 0;
 }
@@ -4941,7 +4954,8 @@ body.quarto-dark .exam-score.is-fail .exam-tile.is-score {
 }
 
 body.quarto-dark .exam-score .btn-outline-secondary,
-body.quarto-dark .exam-confirm .btn-outline-secondary {
+body.quarto-dark .exam-confirm .btn-outline-secondary,
+body.quarto-dark .exam-reset .btn-outline-secondary {
   color: #dee2e6;
   border-color: #8a96a3;
 }
