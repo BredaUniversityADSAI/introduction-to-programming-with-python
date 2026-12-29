@@ -48,7 +48,7 @@ The notebooks are shown as saved; they are not executed during the build.
 
 The site at <https://ai.buas.nl/open-courses/introduction-to-programming-with-python/> is built from version tags: a
 tag `vX.Y.Z` builds the site and attaches it to a GitHub Release, and the ADS&AI department site serves the release
-it points to. Pushes to `main` only refresh the old github.io address and run the checks
+it points to. Pushes to `main` only refresh the redirects from the old github.io address and run the checks
 (`.github/workflows/check.yml`). What changed in each version is on the
 [What's New](https://ai.buas.nl/open-courses/introduction-to-programming-with-python/whats-new.html) page.
 

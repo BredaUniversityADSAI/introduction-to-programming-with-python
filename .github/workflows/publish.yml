@@ -1,8 +1,8 @@
-name: Publish website
+name: Redirect GitHub Pages to ai.buas.nl
 
-# Renders the Quarto website and publishes it on GitHub Pages at every push to main.
-# The notebooks are shown as they are saved (they are not executed), so the build
-# needs Quarto only. Later the course moves to ai.buas.nl/open-courses/ with releases.
+# The course is served at https://ai.buas.nl/open-courses/introduction-to-programming-with-python/
+# (tagged releases, see release.yml). GitHub Pages only forwards the old address: every page
+# redirects to the same page on ai.buas.nl (tools/make_redirects.py).
 
 on:
   push:
@@ -35,16 +35,19 @@ jobs:
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
 
-      - name: Render Quarto website
+      - name: Render Quarto website (for the list of pages)
         run: quarto render
+
+      - name: Replace the pages with redirects to ai.buas.nl
+        run: python3 tools/make_redirects.py _book _redirect
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload the website
+      - name: Upload the redirect pages
         uses: actions/upload-pages-artifact@v3
         with:
-          path: _book
+          path: _redirect
 
       - name: Deploy to GitHub Pages
         id: deployment
