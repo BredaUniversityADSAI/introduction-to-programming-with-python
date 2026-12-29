@@ -171,13 +171,13 @@ Your chatbot grows in seven iterations, one per module:
 
 ```{=html}
 <div class="dl-journey">
-  <div class="dl-stop"><span class="n">1</span><span class="m">Module 1</span><strong><a href="modules/1_getting_started/06_datalab.html">Your Chatbot's First Words</a></strong><span class="d">Answers a few questions with <code>if</code> and <code>else</code>.</span></div>
-  <div class="dl-stop"><span class="n">2</span><span class="m">Module 2</span><strong><a href="modules/2_infrastructure/11_datalab.html">Give Your Chatbot a Home</a></strong><span class="d">Runs on your computer, tracked with Git, stored on GitHub.</span></div>
-  <div class="dl-stop"><span class="n">3</span><span class="m">Module 3</span><strong><a href="modules/3_functions_loops_strings/05_datalab.html">Have a Conversation</a></strong><span class="d">Keeps answering until you type <code>/exit</code>.</span></div>
-  <div class="dl-stop"><span class="n">4</span><span class="m">Module 4</span><strong><a href="modules/4_data_structures/05_datalab.html">Give Your Chatbot Memory</a></strong><span class="d">Stores the conversation in a list of messages.</span></div>
-  <div class="dl-stop"><span class="n">5</span><span class="m">Module 5</span><strong><a href="modules/5_objects_and_data/04_datalab.html">Give Your Chatbot Intelligence</a></strong><span class="d">Answers with a real language model and a knowledge base, and saves the conversation to a file.</span></div>
-  <div class="dl-stop"><span class="n">6</span><span class="m">Module 6</span><strong><a href="modules/6_python_scripts/03_datalab.html">Build Your Chatbot Application</a></strong><span class="d">One clean script with a <code>main()</code> function.</span></div>
-  <div class="dl-stop"><span class="n">7</span><span class="m">Module 7</span><strong><a href="modules/7_numpy_pandas_matplotlib/04_datalab.html">Understand Your Conversations</a></strong><span class="d">Statistics, a plot and a search with <code>/stats</code> and <code>/search</code>.</span></div>
+  <div class="dl-stop"><span class="n">1</span><span class="m">Module 1</span><strong><a href="modules/1_getting_started/07_datalab.html">Your Chatbot's First Words</a></strong><span class="d">Answers a few questions with <code>if</code> and <code>else</code>.</span></div>
+  <div class="dl-stop"><span class="n">2</span><span class="m">Module 2</span><strong><a href="modules/2_infrastructure/12_datalab.html">Give Your Chatbot a Home</a></strong><span class="d">Runs on your computer, tracked with Git, stored on GitHub.</span></div>
+  <div class="dl-stop"><span class="n">3</span><span class="m">Module 3</span><strong><a href="modules/3_functions_loops_strings/06_datalab.html">Have a Conversation</a></strong><span class="d">Keeps answering until you type <code>/exit</code>.</span></div>
+  <div class="dl-stop"><span class="n">4</span><span class="m">Module 4</span><strong><a href="modules/4_data_structures/06_datalab.html">Give Your Chatbot Memory</a></strong><span class="d">Stores the conversation in a list of messages.</span></div>
+  <div class="dl-stop"><span class="n">5</span><span class="m">Module 5</span><strong><a href="modules/5_objects_and_data/05_datalab.html">Give Your Chatbot Intelligence</a></strong><span class="d">Answers with a real language model and a knowledge base, and saves the conversation to a file.</span></div>
+  <div class="dl-stop"><span class="n">6</span><span class="m">Module 6</span><strong><a href="modules/6_python_scripts/04_datalab.html">Build Your Chatbot Application</a></strong><span class="d">One clean script with a <code>main()</code> function.</span></div>
+  <div class="dl-stop"><span class="n">7</span><span class="m">Module 7</span><strong><a href="modules/7_numpy_pandas_matplotlib/05_datalab.html">Understand Your Conversations</a></strong><span class="d">Statistics, a plot and a search with <code>/stats</code> and <code>/search</code>.</span></div>
 </div>
 ```
 

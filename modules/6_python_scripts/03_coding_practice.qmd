@@ -1,0 +1,218 @@
+---
+title: "Module 6 Coding Practice"
+# The code runs in the reader's browser, not at build time: no Jupyter kernel needed.
+engine: markdown
+# live-html (quarto-live extension) runs the {pyodide} blocks in the browser. The site's
+# html options in _quarto.yml don't apply to this format: keep these in step with them.
+format:
+  live-html:
+    theme:
+      light: [cosmo, ../../theme-fonts.scss]
+      dark: [cosmo, ../../theme-fonts.scss, ../../theme-dark.scss]
+    css: ../../styles.css
+    toc: true
+    number-sections: false
+    link-external-newwindow: true
+# The tests that the check blocks import (from assets.practice_check import ...): quarto-live copies the
+# file into the browser's Python.
+pyodide:
+  resources:
+    - ../../assets/practice_check.py
+---
+
+This page has five problems to solve on your own, without hints. Each problem says what your code should do, and you decide how. Write your code in the box and click "Run Code". Your code runs, and then tests check it with several inputs. A green box means that all tests passed. A red box shows the first test that failed: what went in, what your code gave and what was expected.
+
+This module is about scripts and files that import each other, which a box on a web page can't hold. These problems use what you learned in Modules 1 to 5 instead. Each problem asks for a function. Keep its name and parameters as given, because the tests call it.
+
+The code runs in your browser, as on [Your First Lines of Python](../1_getting_started/01_first_lines_of_python.qmd): you don't need VS Code for this page. The first time you run code, the "Run Code" buttons stay gray for a few seconds while your browser loads Python. If the buttons stay gray after you click "Run Code", your code is probably stuck in an infinite loop. Copy your code, reload the page, paste it back and look at the loop again.
+
+Try each problem on your own before you look at the solution. If you are stuck, take a break and come back to it. "Show Solution" shows one possible solution: yours can look different and be just as right.
+
+## 1. A strong password
+
+Write a function `strong_password(password)` that returns `True` if `password` has at least 8 characters, at least one digit and at least one capital letter, and no spaces. Otherwise it returns `False`.
+
+```{pyodide}
+#| exercise: ex_password
+def strong_password(password):
+    
+```
+
+```{pyodide}
+#| exercise: ex_password
+#| check: true
+from assets.practice_check import check
+check(envir_result, "strong_password", [
+    (("Secret123",), True),
+    (("ABCDEFG1",), True),
+    (("secret123",), False),
+    (("Secretabc",), False),
+    (("Sec1",), False),
+    (("Secret 123",), False),
+    (("12345678",), False),
+])
+```
+
+::: {.solution exercise="ex_password"}
+```python
+def strong_password(password):
+    has_digit = False
+    has_capital = False
+    for char in password:
+        if char.isdigit():
+            has_digit = True
+        if char >= "A" and char <= "Z":
+            has_capital = True
+    return len(password) >= 8 and has_digit and has_capital and " " not in password
+```
+
+Strings are compared letter by letter in alphabetical order, so a capital letter lies between `"A"` and `"Z"`. The string method `isupper` does the same test.
+:::
+
+## 2. A duration
+
+Write a function `format_duration(seconds)` that returns a number of seconds as hours, minutes and seconds: `format_duration(3725)` returns `"1h 02m 05s"`. Minutes and seconds always have two digits, and the hours have as many as they need: `format_duration(36000)` returns `"10h 00m 00s"`.
+
+```{pyodide}
+#| exercise: ex_duration
+def format_duration(seconds):
+    
+```
+
+```{pyodide}
+#| exercise: ex_duration
+#| check: true
+from assets.practice_check import check
+check(envir_result, "format_duration", [
+    ((3725,), "1h 02m 05s"),
+    ((0,), "0h 00m 00s"),
+    ((59,), "0h 00m 59s"),
+    ((60,), "0h 01m 00s"),
+    ((36000,), "10h 00m 00s"),
+    ((86399,), "23h 59m 59s"),
+])
+```
+
+::: {.solution exercise="ex_duration"}
+```python
+def format_duration(seconds):
+    hours = seconds // 3600
+    minutes = seconds % 3600 // 60
+    rest = seconds % 60
+    return f"{hours}h {minutes:02}m {rest:02}s"
+```
+
+In an f-string, `:02` makes a number at least two characters wide and fills it with zeros: `f"{5:02}"` is `"05"`.
+:::
+
+## 3. Roman numerals
+
+Roman numerals use I = 1, V = 5, X = 10, L = 50, C = 100, D = 500 and M = 1000. You add up the values, except when a smaller value comes before a larger one: then you subtract it. So XIV is 10 + (5 − 1) = 14, and MCMXCIV is 1994. Write a function `roman_to_int(numeral)` that returns the value of a Roman numeral.
+
+```{pyodide}
+#| exercise: ex_roman
+def roman_to_int(numeral):
+    
+```
+
+```{pyodide}
+#| exercise: ex_roman
+#| check: true
+from assets.practice_check import check
+check(envir_result, "roman_to_int", [
+    (("III",), 3), (("IV",), 4), (("IX",), 9), (("XIV",), 14),
+    (("XL",), 40), (("MCMXCIV",), 1994), (("MMXXVI",), 2026),
+])
+```
+
+::: {.solution exercise="ex_roman"}
+```python
+def roman_to_int(numeral):
+    values = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100, "D": 500, "M": 1000}
+    total = 0
+    for i in range(len(numeral)):
+        value = values[numeral[i]]
+        if i + 1 < len(numeral) and value < values[numeral[i + 1]]:
+            total = total - value
+        else:
+            total = total + value
+    return total
+```
+
+Each letter is compared with the next one. The last letter has no next one, so `i + 1 < len(numeral)` is tested first.
+:::
+
+## 4. Binary numbers
+
+In a binary number every digit is 0 or 1, and every position is worth twice the position to its right: 1011 is 8 + 0 + 2 + 1 = 11. Write a function `binary_to_decimal(bits)` that returns the value of a binary number given as a string, such as `"1011"`. Work it out with a loop: `int(bits, 2)` would do it for you.
+
+```{pyodide}
+#| exercise: ex_binary
+def binary_to_decimal(bits):
+    
+```
+
+```{pyodide}
+#| exercise: ex_binary
+#| check: true
+from assets.practice_check import check
+check(envir_result, "binary_to_decimal", [
+    (("1011",), 11), (("0",), 0), (("1",), 1), (("10000",), 16), (("11111111",), 255), (("0110",), 6),
+])
+```
+
+::: {.solution exercise="ex_binary"}
+```python
+def binary_to_decimal(bits):
+    value = 0
+    for bit in bits:
+        value = value * 2 + int(bit)
+    return value
+```
+
+Every next digit doubles the value so far and adds itself. For 1011: 1, then 2 + 0 = 2, then 4 + 1 = 5, then 10 + 1 = 11.
+:::
+
+## 5. Wrapping text
+
+Write a function `wrap(text, width)` that splits `text` into lines of at most `width` characters and returns them as a list. Fill each line with as many words as fit, separated by single spaces, then start a new line. The words in `text` are separated by single spaces, and no word is longer than `width`. `wrap("the quick brown fox", 10)` returns `["the quick", "brown fox"]`.
+
+```{pyodide}
+#| exercise: ex_wrap
+def wrap(text, width):
+    
+```
+
+```{pyodide}
+#| exercise: ex_wrap
+#| check: true
+from assets.practice_check import check
+check(envir_result, "wrap", [
+    (("the quick brown fox", 10), ["the quick", "brown fox"]),
+    (("the quick brown fox jumps over the lazy dog", 10), ["the quick", "brown fox", "jumps over", "the lazy", "dog"]),
+    (("hello", 10), ["hello"]),
+    (("a b c d", 3), ["a b", "c d"]),
+    (("one two", 7), ["one two"]),
+    (("ab cd ef", 4), ["ab", "cd", "ef"]),
+])
+```
+
+::: {.solution exercise="ex_wrap"}
+```python
+def wrap(text, width):
+    lines = []
+    line = ""
+    for word in text.split(" "):
+        if line == "":
+            line = word
+        elif len(line) + 1 + len(word) <= width:
+            line = line + " " + word
+        else:
+            lines.append(line)
+            line = word
+    lines.append(line)
+    return lines
+```
+
+A word fits if the line, a space and the word together are at most `width` long. After the loop, the last line still has to be added.
+:::

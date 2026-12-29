@@ -23,10 +23,11 @@ Work through the Self-study in order:
 1. [NumPy, pandas & Matplotlib](01_numpy_pandas_matplotlib.ipynb): array basics, reshaping, indexing and vectorization in NumPy; Series, DataFrames, missing data and merging in pandas; plots in Matplotlib.
 2. [Algorithms](02_algorithms.qmd): linear and binary search, measuring time, best, average and worst case, time and space complexity, Big O notation, and Dijkstra's algorithm for the shortest route, with interactive figures and code that runs in your browser. Reading the page takes about 30 minutes; with the code, the quick checks and the exercises, plan about 90 minutes.
 3. [Review](03_review.qmd): a summary of the module, another look at the code of DeepSeek-V3, and a short quiz.
+4. [Coding Practice](04_coding_practice.qmd): five problems to solve on your own, with tests in the browser that check your code.
 
 ## DataLab: Iteration 7
 
-After the Review, you apply what you learned in [Iteration 7: Understand Your Conversations](04_datalab.qmd). The last iteration: your chatbot analyzes its own conversations. `/stats` shows statistics with pandas and NumPy and a plot with Matplotlib, and `/search` finds earlier messages with a linear search. You answer a question of your client with data, test `/search` with `assert`, and finish with a change request: a feature that you design and build on your own.
+After the Coding Practice, you apply what you learned in [Iteration 7: Understand Your Conversations](05_datalab.qmd). The last iteration: your chatbot analyzes its own conversations. `/stats` shows statistics with pandas and NumPy and a plot with Matplotlib, and `/search` finds earlier messages with a linear search. You answer a question of your client with data, test `/search` with `assert`, and finish with a change request: a feature that you design and build on your own.
 
 ## After this module
 

@@ -1,5 +1,8 @@
 ---
 title: "DataLab Iteration 5: Give Your Chatbot Intelligence"
+# Redirect from the address the page had until the Coding Practice page was added before it.
+aliases:
+  - 04_datalab.html
 ---
 
 ::: {.dl-progress-wrap .at-5}
@@ -17,7 +20,7 @@ A chatbot that answers questions about your use case with a real language model 
 ::: {}
 You need
 
-`chatbot.py` from [Iteration 4](../4_data_structures/05_datalab.qmd), your [use case](../1_getting_started/06_datalab.qmd#use-case), [Object-Oriented Programming](01_object_oriented_programming.ipynb), [Data from Files & APIs](02_files_and_apis.ipynb) and the [Module 5 Review](03_review.qmd).
+`chatbot.py` from [Iteration 4](../4_data_structures/06_datalab.qmd), your [use case](../1_getting_started/07_datalab.qmd#use-case), [Object-Oriented Programming](01_object_oriented_programming.ipynb), [Data from Files & APIs](02_files_and_apis.ipynb) and the [Module 5 Review](03_review.qmd).
 :::
 ::: {}
 You apply
@@ -54,7 +57,7 @@ The language models behind chatbots such as ChatGPT are far too big to run on a 
 
 - Your Python program runs on your computer. The language model runs on a remote server.
 - You don't download or train a model. You send a request, and you get an answer back.
-- The request is structured data: JSON with the name of the model and the list of messages, in the format of [Iteration 4](../4_data_structures/05_datalab.qmd#structure). The response is JSON too.
+- The request is structured data: JSON with the name of the model and the list of messages, in the format of [Iteration 4](../4_data_structures/06_datalab.qmd#structure). The response is JSON too.
 - The API doesn't remember anything between two requests. Your application keeps the conversation history and sends it with every request. That is how the model "remembers" what was said before.
 
 ## Part B: Set up OpenRouter {#setup}
@@ -97,7 +100,7 @@ Create a file `.env` in the project folder, next to `chatbot.py`, with one line.
 OPENROUTER_API_KEY=your_api_key_here
 ```
 
-Run `git status`. `.env` is not in the list, because you put it in `.gitignore` in [Iteration 2](../2_infrastructure/11_datalab.qmd#gitignore). If `.env` is in the list, fix your `.gitignore` before you do anything else.
+Run `git status`. `.env` is not in the list, because you put it in `.gitignore` in [Iteration 2](../2_infrastructure/12_datalab.qmd#gitignore). If `.env` is in the list, fix your `.gitignore` before you do anything else.
 
 Your program reads the key from an **environment variable**: a named value that a program gets from outside its code, from the operating system or the terminal that started it. The `.env` file is a convenient place to keep such values for one project. This keeps the secret out of your code, so you can share and commit the code without the key, and each person who runs it uses their own key.
 
@@ -578,4 +581,4 @@ Your chatbot is now a real AI application: it answers questions with your client
 
 ## Next: Build Your Chatbot Application {#next}
 
-In Module 6 you learn to write Python scripts with functions and a main guard. In [Iteration 6](../6_python_scripts/03_datalab.qmd) you organize `chatbot.py` into a clean application, and test it from start to end.
+In Module 6 you learn to write Python scripts with functions and a main guard. In [Iteration 6](../6_python_scripts/04_datalab.qmd) you organize `chatbot.py` into a clean application, and test it from start to end.

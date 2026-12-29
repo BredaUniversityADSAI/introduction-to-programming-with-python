@@ -20,10 +20,11 @@ Work through the Self-study in order:
 
 1. [Working with Python Scripts](01_working_with_scripts.qmd): sixteen short scripts, from `step_01_hello.py` to `step_16_your_turn.py`, about running scripts, functions, imports, `__name__`, and testing your functions with `assert`.
 2. [Review](02_review.qmd): a summary of the module, another look at the code of DeepSeek-V3, and a short quiz.
+3. [Coding Practice](03_coding_practice.qmd): five problems to solve on your own, with tests in the browser that check your code.
 
 ## DataLab: Iteration 6
 
-After the Review, you apply what you learned in [Iteration 6: Build Your Chatbot Application](03_datalab.qmd). You organize `chatbot.py` into a clean application, with a `main()` function and a main guard, and test it from start to end against a checklist.
+After the Coding Practice, you apply what you learned in [Iteration 6: Build Your Chatbot Application](04_datalab.qmd). You organize `chatbot.py` into a clean application, with a `main()` function and a main guard, and test it from start to end against a checklist.
 
 ## After this module
 

@@ -50,7 +50,7 @@ Tell the assistant that you are learning and what kind of help you want. You can
 
 ## 5. What not to share {#privacy}
 
-What you type into an AI assistant goes to the company that runs it, which may store it and use it to train its models. Never paste personal data, passwords, API keys, or information of a client or an employer that you may not share. The same holds for the chatbot that you build in the DataLab: [What happens to what you send](modules/5_objects_and_data/04_datalab.qmd#privacy).
+What you type into an AI assistant goes to the company that runs it, which may store it and use it to train its models. Never paste personal data, passwords, API keys, or information of a client or an employer that you may not share. The same holds for the chatbot that you build in the DataLab: [What happens to what you send](modules/5_objects_and_data/05_datalab.qmd#privacy).
 
 ## 6. The language model in your chatbot {#datalab}
 

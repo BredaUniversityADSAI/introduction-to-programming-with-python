@@ -1,5 +1,8 @@
 ---
 title: "DataLab Iteration 1: Your Chatbot's First Words"
+# Redirect from the address the page had until the Coding Practice page was added before it.
+aliases:
+  - 06_datalab.html
 # Like Your First Lines of Python, this page runs Python in the browser (quarto-live).
 engine: markdown
 format:
@@ -442,4 +445,4 @@ Keep your code from Exercise 5: copy it into a text file or a note. The editors 
 
 ## Next: Give Your Chatbot a Home {#next}
 
-In Module 2 you learn the tools that software developers use: the terminal, VS Code, Git, GitHub and uv. In [Iteration 2](../2_infrastructure/11_datalab.qmd) you use them to give your chatbot a home on your own computer and on GitHub. The chatbot itself doesn't change.
+In Module 2 you learn the tools that software developers use: the terminal, VS Code, Git, GitHub and uv. In [Iteration 2](../2_infrastructure/12_datalab.qmd) you use them to give your chatbot a home on your own computer and on GitHub. The chatbot itself doesn't change.

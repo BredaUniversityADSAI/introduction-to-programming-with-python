@@ -1,5 +1,8 @@
 ---
 title: "DataLab Iteration 4: Give Your Chatbot Memory"
+# Redirect from the address the page had until the Coding Practice page was added before it.
+aliases:
+  - 05_datalab.html
 ---
 
 ::: {.dl-progress-wrap .at-4}
@@ -21,7 +24,7 @@ A chatbot that stores the conversation in a list while it runs, and shows it at 
 ::: {}
 You need
 
-`chatbot.py` from [Iteration 3](../3_functions_loops_strings/05_datalab.qmd), and [Lists](01_lists.ipynb) and [Dictionaries](02_dictionaries.ipynb).
+`chatbot.py` from [Iteration 3](../3_functions_loops_strings/06_datalab.qmd), and [Lists](01_lists.ipynb) and [Dictionaries](02_dictionaries.ipynb).
 :::
 ::: {}
 You apply
@@ -83,7 +86,7 @@ user_message = {
 history.append(user_message)
 ```
 
-The content is `question`, the text exactly as the user typed it, and not the cleaned copy of [Iteration 3](../3_functions_loops_strings/05_datalab.qmd#clean).
+The content is `question`, the text exactly as the user typed it, and not the cleaned copy of [Iteration 3](../3_functions_loops_strings/06_datalab.qmd#clean).
 
 ## 3. Store the chatbot's answer {#assistant-message}
 
@@ -171,4 +174,4 @@ There is a second limitation. Close the chatbot and start it again: the history 
 
 ## Next: Give Your Chatbot Intelligence {#next}
 
-In Module 5 you learn about classes and objects, and about data in files and from web APIs. In [Iteration 5](../5_objects_and_data/04_datalab.qmd) you send this conversation history to a real language model, together with the knowledge base of your use case, so that it can answer questions about your client and follow-up questions. You also save the history in a file, so that your chatbot remembers it the next day.
+In Module 5 you learn about classes and objects, and about data in files and from web APIs. In [Iteration 5](../5_objects_and_data/05_datalab.qmd) you send this conversation history to a real language model, together with the knowledge base of your use case, so that it can answer questions about your client and follow-up questions. You also save the history in a file, so that your chatbot remembers it the next day.

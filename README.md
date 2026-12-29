@@ -29,7 +29,7 @@ explains how to make a private copy of this repository ("Use this template"), do
 | 7. Data Analysis & Algorithms | [`modules/7_numpy_pandas_matplotlib/`](modules/7_numpy_pandas_matplotlib/) | arrays, data frames, plots, algorithms and Big O |
 | Extra Practice | [`modules/8_extra_practice/`](modules/8_extra_practice/) | exercises in three levels, with tests |
 
-Each module has a Self-study (the lessons and a Review) and a DataLab iteration (`NN_datalab.qmd`) of the
+Each module has a Self-study (the lessons, a Review and a Coding Practice page) and a DataLab iteration (`NN_datalab.qmd`) of the
 project Building Your AI Chatbot. The client is a company that wants a chatbot that answers questions with its
 own information; each learner chooses a use case (BUas students: the client of their Block Y1A project). One
 terminal chatbot grows from a few `if` statements in Module 1 to an application that talks to a language model

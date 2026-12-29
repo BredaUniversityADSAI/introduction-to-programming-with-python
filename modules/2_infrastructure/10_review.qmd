@@ -79,7 +79,7 @@ By the end of this module, you have three projects:
 |---|---|---|
 | `my-first-project` | learning the tools of this module | optional after Module 2 |
 | your copy of the course, `introduction-to-programming-with-python`, or your block repository at BUas | the course materials and your self-study exercises | yes |
-| your chatbot folder, for example `my-ai-chatbot` | your DataLab project, from [Iteration 2](11_datalab.qmd) on | yes |
+| your chatbot folder, for example `my-ai-chatbot` | your DataLab project, from [Iteration 2](12_datalab.qmd) on | yes |
 
 Each project has its own folder, Git history and Python environment: the `.git`, `.venv`, `pyproject.toml` and `uv.lock` in a folder belong to that project only. Keep the folders next to each other, not one inside another. In this course each project is a repository of its own. That is a choice, not a rule of Git: one repository can also hold several projects, each in its own folder with its own environment. When you start working on a project, open that project's folder in VS Code. Then the Explorer, the terminal, Git and uv all work in that project.
 
@@ -280,6 +280,6 @@ When you first saw it, many of the tools and words in it were probably new. Can 
 
 You built this development environment yourself, and you use it in the rest of the course.
 
-Next: [Iteration 2: Give Your Chatbot a Home](11_datalab.qmd), where you build the third project, your chatbot.
+Next: the [Coding Practice](11_coding_practice.qmd), five Python problems with what you learned in Module 1, and then [Iteration 2: Give Your Chatbot a Home](12_datalab.qmd), where you build the third project, your chatbot.
 
 <script src="../../assets/quiz.js"></script>

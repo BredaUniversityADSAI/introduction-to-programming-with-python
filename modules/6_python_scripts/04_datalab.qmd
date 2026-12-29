@@ -1,5 +1,8 @@
 ---
 title: "DataLab Iteration 6: Build Your Chatbot Application"
+# Redirect from the address the page had until the Coding Practice page was added before it.
+aliases:
+  - 03_datalab.html
 ---
 
 ::: {.dl-progress-wrap .at-6}
@@ -17,7 +20,7 @@ One organized script with a `main()` function and a main guard, tested from star
 ::: {}
 You need
 
-`chatbot.py` from [Iteration 5](../5_objects_and_data/04_datalab.qmd), and [Working with Python Scripts](01_working_with_scripts.qmd).
+`chatbot.py` from [Iteration 5](../5_objects_and_data/05_datalab.qmd), and [Working with Python Scripts](01_working_with_scripts.qmd).
 :::
 ::: {}
 You apply
@@ -30,7 +33,7 @@ You apply
 :::
 
 ::: {.callout-note collapse="true" title="Starting code: the chatbot after Iteration 5"}
-If your `chatbot.py` doesn't work, replace its contents with this version, or [download it](../../assets/chatbot/iteration_5.py){download="chatbot.py"}. You also need the `.env` file and the packages of [Iteration 5, Part B](../5_objects_and_data/04_datalab.qmd#setup), and your `knowledge.txt` from [Part D](../5_objects_and_data/04_datalab.qmd#knowledge-file).
+If your `chatbot.py` doesn't work, replace its contents with this version, or [download it](../../assets/chatbot/iteration_5.py){download="chatbot.py"}. You also need the `.env` file and the packages of [Iteration 5, Part B](../5_objects_and_data/05_datalab.qmd#setup), and your `knowledge.txt` from [Part D](../5_objects_and_data/05_datalab.qmd#knowledge-file).
 
 ```{.python include="../../assets/chatbot/iteration_5.py"}
 ```
@@ -120,7 +123,7 @@ Read your file from top to bottom, as if someone else wrote it:
 
 ## 4. Test your application {#test}
 
-A real application gets tested before each release. Most of what your chatbot does depends on a person who types and on a language model that answers, which a few `assert` lines can't check. So you test it by hand, against a checklist. In [Iteration 7](../7_numpy_pandas_matplotlib/04_datalab.qmd#test-search) you add an automated test for a function that needs neither. Always start it in your chatbot folder: `HISTORY_FILE` and `KNOWLEDGE_FILE` are relative paths, so Python looks for the files in the folder where you are ([The Terminal](../2_infrastructure/03_terminal.qmd#working-directory)). uv also uses the environment of the project in that folder.
+A real application gets tested before each release. Most of what your chatbot does depends on a person who types and on a language model that answers, which a few `assert` lines can't check. So you test it by hand, against a checklist. In [Iteration 7](../7_numpy_pandas_matplotlib/05_datalab.qmd#test-search) you add an automated test for a function that needs neither. Always start it in your chatbot folder: `HISTORY_FILE` and `KNOWLEDGE_FILE` are relative paths, so Python looks for the files in the folder where you are ([The Terminal](../2_infrastructure/03_terminal.qmd#working-directory)). uv also uses the environment of the project in that folder.
 
 Open your chatbot folder in VS Code, so that the terminal of VS Code starts there, and type:
 
@@ -155,4 +158,4 @@ You now have one complete, organized Python application: a chatbot that runs fro
 
 ## Next: Understand Your Conversations {#next}
 
-Your chatbot doesn't only produce answers: every conversation also produces data, in `history.json`. In Module 7 you learn NumPy, pandas, Matplotlib and algorithms. In [Iteration 7](../7_numpy_pandas_matplotlib/04_datalab.qmd) you use them to analyze and search your own conversations.
+Your chatbot doesn't only produce answers: every conversation also produces data, in `history.json`. In Module 7 you learn NumPy, pandas, Matplotlib and algorithms. In [Iteration 7](../7_numpy_pandas_matplotlib/05_datalab.qmd) you use them to analyze and search your own conversations.

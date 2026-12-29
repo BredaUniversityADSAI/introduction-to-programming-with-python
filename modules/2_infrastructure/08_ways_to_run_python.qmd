@@ -511,7 +511,7 @@ If `15` is missing on GitHub, you committed the notebook before you saved it. Sa
 
 - Python in the terminal, to try one or two lines quickly.
 - A notebook, to explore and learn step by step, with explanations, code and results together. You learn the Python of Modules 3, 4, 5 and 7 in notebooks.
-- A script, for a program that you run as a whole, again and again. From [DataLab Iteration 2](11_datalab.qmd) on, your chatbot is a script, `chatbot.py`, and [Module 6](../6_python_scripts/00_overview.qmd) goes deeper into scripts.
+- A script, for a program that you run as a whole, again and again. From [DataLab Iteration 2](12_datalab.qmd) on, your chatbot is a script, `chatbot.py`, and [Module 6](../6_python_scripts/00_overview.qmd) goes deeper into scripts.
 
 In Modules 3 to 5 you learn in notebooks and build your chatbot in a script. When you move code from a notebook into `chatbot.py`, remember section 5: add `print` where you want to see a value, and remember that the script starts from nothing every time you run it.
 

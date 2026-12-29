@@ -1,0 +1,239 @@
+---
+title: "Module 1 Coding Practice"
+# The code runs in the reader's browser, not at build time: no Jupyter kernel needed.
+engine: markdown
+# live-html (quarto-live extension) runs the {pyodide} blocks in the browser. The site's
+# html options in _quarto.yml don't apply to this format: keep these in step with them.
+format:
+  live-html:
+    theme:
+      light: [cosmo, ../../theme-fonts.scss]
+      dark: [cosmo, ../../theme-fonts.scss, ../../theme-dark.scss]
+    css: ../../styles.css
+    toc: true
+    number-sections: false
+    link-external-newwindow: true
+# The tests that the check blocks import (from assets.practice_check import ...): quarto-live copies the
+# file into the browser's Python.
+pyodide:
+  resources:
+    - ../../assets/practice_check.py
+---
+
+This page has five problems to solve on your own, without hints. Each problem says what your code should do, and you decide how. Write your code in the box and click "Run Code". Your code runs, and then tests check it with several inputs. A green box means that all tests passed. A red box shows the first test that failed: what went in, what your code gave and what was expected.
+
+The problems use what you learned in this module: variables, arithmetic and `if` statements. Each problem starts from variables that already have a value, such as `year`. Use them in your code, but don't give them a value yourself: the tests run your code several times, each time with different values.
+
+The first time you run code, the "Run Code" buttons stay gray for a few seconds while your browser loads Python.
+
+Try each problem on your own before you look at the solution. If you are stuck, take a break and come back to it. "Show Solution" shows one possible solution: yours can look different and be just as right.
+
+## 1. Minutes and hours
+
+The variable `total_minutes` holds a number of minutes, a whole number of 0 or more. Store the whole hours in a variable `hours` and the minutes that are left in a variable `minutes`. For 135 minutes, `hours` is 2 and `minutes` is 15.
+
+```{pyodide}
+#| exercise: ex_minutes
+#| setup: true
+total_minutes = 135
+```
+
+```{pyodide}
+#| exercise: ex_minutes
+
+```
+
+```{pyodide}
+#| exercise: ex_minutes
+#| check: true
+from assets.practice_check import check_program
+check_program(user_code, [
+    ({"total_minutes": 135}, {"hours": 2, "minutes": 15}),
+    ({"total_minutes": 60}, {"hours": 1, "minutes": 0}),
+    ({"total_minutes": 59}, {"hours": 0, "minutes": 59}),
+    ({"total_minutes": 0}, {"hours": 0, "minutes": 0}),
+    ({"total_minutes": 1000}, {"hours": 16, "minutes": 40}),
+])
+```
+
+::: {.solution exercise="ex_minutes"}
+```python
+hours = total_minutes // 60
+minutes = total_minutes % 60
+```
+
+`//` gives the whole hours, and `%` gives the rest of the division: the minutes that are left.
+:::
+
+## 2. Paying with notes
+
+The variable `amount` holds an amount in whole euros. You pay it with as many 50-euro notes as possible, then as many 20-euro notes as possible, then as many 10-euro notes as possible. Store the numbers of notes in `notes_50`, `notes_20` and `notes_10`, and the euros that are left, less than 10, in `rest`. For 185 euros: 3 notes of 50, 1 of 20, 1 of 10, and 5 euros rest.
+
+```{pyodide}
+#| exercise: ex_notes
+#| setup: true
+amount = 185
+```
+
+```{pyodide}
+#| exercise: ex_notes
+
+```
+
+```{pyodide}
+#| exercise: ex_notes
+#| check: true
+from assets.practice_check import check_program
+check_program(user_code, [
+    ({"amount": 185}, {"notes_50": 3, "notes_20": 1, "notes_10": 1, "rest": 5}),
+    ({"amount": 49}, {"notes_50": 0, "notes_20": 2, "notes_10": 0, "rest": 9}),
+    ({"amount": 50}, {"notes_50": 1, "notes_20": 0, "notes_10": 0, "rest": 0}),
+    ({"amount": 0}, {"notes_50": 0, "notes_20": 0, "notes_10": 0, "rest": 0}),
+    ({"amount": 1234}, {"notes_50": 24, "notes_20": 1, "notes_10": 1, "rest": 4}),
+])
+```
+
+::: {.solution exercise="ex_notes"}
+```python
+notes_50 = amount // 50
+left = amount % 50
+notes_20 = left // 20
+left = left % 20
+notes_10 = left // 10
+rest = left % 10
+```
+
+After each kind of note, `left` holds the euros that are still to be paid.
+:::
+
+## 3. Leap years
+
+The variable `year` holds a year. A year is a leap year if it is divisible by 4, except years that are divisible by 100: those are leap years only if they are also divisible by 400. So 2024 and 2000 are leap years, and 2023 and 1900 aren't. Print `leap` if `year` is a leap year, and `not leap` if it isn't.
+
+```{pyodide}
+#| exercise: ex_leap
+#| setup: true
+year = 2024
+```
+
+```{pyodide}
+#| exercise: ex_leap
+
+```
+
+```{pyodide}
+#| exercise: ex_leap
+#| check: true
+from assets.practice_check import check_program
+check_program(user_code, [
+    ({"year": 2024}, {"printed": "leap"}),
+    ({"year": 2023}, {"printed": "not leap"}),
+    ({"year": 1900}, {"printed": "not leap"}),
+    ({"year": 2000}, {"printed": "leap"}),
+    ({"year": 2100}, {"printed": "not leap"}),
+    ({"year": 1996}, {"printed": "leap"}),
+])
+```
+
+::: {.solution exercise="ex_leap"}
+```python
+if year % 4 == 0 and (year % 100 != 0 or year % 400 == 0):
+    print("leap")
+else:
+    print("not leap")
+```
+:::
+
+## 4. Parking
+
+Parking is free for the first 30 minutes. After that, every hour costs 2 euros, and a part of an hour counts as a whole hour: 31 to 90 minutes cost 2 euros, and 91 to 150 minutes cost 4 euros. The variable `minutes` holds how long a car was parked, a whole number of 0 or more. Store the price in euros in a variable `cost`.
+
+```{pyodide}
+#| exercise: ex_parking
+#| setup: true
+minutes = 100
+```
+
+```{pyodide}
+#| exercise: ex_parking
+
+```
+
+```{pyodide}
+#| exercise: ex_parking
+#| check: true
+from assets.practice_check import check_program
+check_program(user_code, [
+    ({"minutes": 100}, {"cost": 4}),
+    ({"minutes": 20}, {"cost": 0}),
+    ({"minutes": 30}, {"cost": 0}),
+    ({"minutes": 31}, {"cost": 2}),
+    ({"minutes": 90}, {"cost": 2}),
+    ({"minutes": 91}, {"cost": 4}),
+    ({"minutes": 150}, {"cost": 4}),
+    ({"minutes": 151}, {"cost": 6}),
+])
+```
+
+::: {.solution exercise="ex_parking"}
+```python
+if minutes <= 30:
+    cost = 0
+else:
+    paid_minutes = minutes - 30
+    hours = paid_minutes // 60
+    if paid_minutes % 60 > 0:
+        hours = hours + 1
+    cost = hours * 2
+```
+
+`paid_minutes // 60` counts the whole hours. If `paid_minutes % 60` is more than 0, there is a part of an hour, which counts as one more hour.
+:::
+
+## 5. Triangles
+
+The variables `a`, `b` and `c` hold the lengths of three sides, numbers greater than 0. They make no triangle if one side is as long as the other two together, or longer. Print `not a triangle` in that case. Otherwise print `equilateral` if all three sides are equal, `isosceles` if exactly two are equal, and `scalene` if all three are different.
+
+```{pyodide}
+#| exercise: ex_triangle
+#| setup: true
+a = 3
+b = 4
+c = 5
+```
+
+```{pyodide}
+#| exercise: ex_triangle
+
+```
+
+```{pyodide}
+#| exercise: ex_triangle
+#| check: true
+from assets.practice_check import check_program
+check_program(user_code, [
+    ({"a": 3, "b": 4, "c": 5}, {"printed": "scalene"}),
+    ({"a": 3, "b": 3, "c": 3}, {"printed": "equilateral"}),
+    ({"a": 3, "b": 3, "c": 5}, {"printed": "isosceles"}),
+    ({"a": 5, "b": 3, "c": 3}, {"printed": "isosceles"}),
+    ({"a": 3, "b": 5, "c": 3}, {"printed": "isosceles"}),
+    ({"a": 1, "b": 2, "c": 3}, {"printed": "not a triangle"}),
+    ({"a": 1, "b": 1, "c": 5}, {"printed": "not a triangle"}),
+    ({"a": 10, "b": 2, "c": 3}, {"printed": "not a triangle"}),
+])
+```
+
+::: {.solution exercise="ex_triangle"}
+```python
+if a >= b + c or b >= a + c or c >= a + b:
+    print("not a triangle")
+elif a == b and b == c:
+    print("equilateral")
+elif a == b or b == c or a == c:
+    print("isosceles")
+else:
+    print("scalene")
+```
+
+The order of the tests matters: once the sides make a triangle, a test for three equal sides has to come before the test for two.
+:::

@@ -24,10 +24,11 @@ Work through the Self-study in order:
 2. [Dictionaries](02_dictionaries.ipynb): keys and values, counting with a dictionary, dictionaries with loops and conditions, and nested data: lists of dictionaries and how to copy them.
 3. [Tuples & Sets](03_tuples.ipynb): tuples, tuple assignment, dictionaries and tuples, sets and the `collections` module.
 4. [Review](04_review.qmd): a summary of the module, another look at the code of DeepSeek-V3, and a short quiz.
+5. [Coding Practice](05_coding_practice.qmd): five problems to solve on your own, with tests in the browser that check your code.
 
 ## DataLab: Iteration 4
 
-After the Review, you apply what you learned in [Iteration 4: Give Your Chatbot Memory](05_datalab.qmd). Your chatbot stores the conversation in a list of dictionaries, one per message, with a role and a content: the format that real AI applications use, and that you send to a language model in the next iteration.
+After the Coding Practice, you apply what you learned in [Iteration 4: Give Your Chatbot Memory](06_datalab.qmd). Your chatbot stores the conversation in a list of dictionaries, one per message, with a role and a content: the format that real AI applications use, and that you send to a language model in the next iteration.
 
 ## After this module
 

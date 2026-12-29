@@ -36,7 +36,8 @@ website:
 
   # The sidebar defines both the visual hierarchy and the previous/next order.
   # Folders and file numbers in modules/ follow this order: keep them in step.
-  # Each module lists its pages directly (user, 23 Dec 2026): the Self-study pages (the lessons and the Review), then
+  # Each module lists its pages directly (user, 23 Dec 2026): the Self-study pages (the lessons, the Review and the
+  # Coding Practice: five problems with tests, in the browser via quarto-live and assets/practice_check.py), then
   # one page "DataLab", NN_datalab.qmd: Building Your AI Chatbot, one chatbot built in seven iterations. The words
   # Self-study and DataLab: Iteration N stay on the module overview pages and in the page titles. The code of
   # each iteration is in assets/chatbot/ (iteration_N.py, and chatbot.py for the final version).
@@ -68,7 +69,9 @@ website:
           text: "Conditional Execution"
         - href: modules/1_getting_started/05_review.qmd
           text: "Review"
-        - href: modules/1_getting_started/06_datalab.qmd
+        - href: modules/1_getting_started/06_coding_practice.qmd
+          text: "Coding Practice"
+        - href: modules/1_getting_started/07_datalab.qmd
           text: "DataLab"
 
     # Module 2: an overview of software development (The Landscape), the computer, then one tool
@@ -97,7 +100,9 @@ website:
           text: "Set Up Your Course"
         - href: modules/2_infrastructure/10_review.qmd
           text: "Review"
-        - href: modules/2_infrastructure/11_datalab.qmd
+        - href: modules/2_infrastructure/11_coding_practice.qmd
+          text: "Coding Practice"
+        - href: modules/2_infrastructure/12_datalab.qmd
           text: "DataLab"
 
     - section: "3. Functions, Loops & Strings"
@@ -111,7 +116,9 @@ website:
           text: "Strings"
         - href: modules/3_functions_loops_strings/04_review.qmd
           text: "Review"
-        - href: modules/3_functions_loops_strings/05_datalab.qmd
+        - href: modules/3_functions_loops_strings/05_coding_practice.qmd
+          text: "Coding Practice"
+        - href: modules/3_functions_loops_strings/06_datalab.qmd
           text: "DataLab"
 
     - section: "4. Data Structures"
@@ -125,7 +132,9 @@ website:
           text: "Tuples & Sets"
         - href: modules/4_data_structures/04_review.qmd
           text: "Review"
-        - href: modules/4_data_structures/05_datalab.qmd
+        - href: modules/4_data_structures/05_coding_practice.qmd
+          text: "Coding Practice"
+        - href: modules/4_data_structures/06_datalab.qmd
           text: "DataLab"
 
     - section: "5. Objects & Data"
@@ -137,7 +146,9 @@ website:
           text: "Data from Files & APIs"
         - href: modules/5_objects_and_data/03_review.qmd
           text: "Review"
-        - href: modules/5_objects_and_data/04_datalab.qmd
+        - href: modules/5_objects_and_data/04_coding_practice.qmd
+          text: "Coding Practice"
+        - href: modules/5_objects_and_data/05_datalab.qmd
           text: "DataLab"
 
     - section: "6. Python Scripts"
@@ -147,7 +158,9 @@ website:
           text: "Working with Python Scripts"
         - href: modules/6_python_scripts/02_review.qmd
           text: "Review"
-        - href: modules/6_python_scripts/03_datalab.qmd
+        - href: modules/6_python_scripts/03_coding_practice.qmd
+          text: "Coding Practice"
+        - href: modules/6_python_scripts/04_datalab.qmd
           text: "DataLab"
 
     - section: "7. Data Analysis & Algorithms"
@@ -159,7 +172,9 @@ website:
           text: "Algorithms"
         - href: modules/7_numpy_pandas_matplotlib/03_review.qmd
           text: "Review"
-        - href: modules/7_numpy_pandas_matplotlib/04_datalab.qmd
+        - href: modules/7_numpy_pandas_matplotlib/04_coding_practice.qmd
+          text: "Coding Practice"
+        - href: modules/7_numpy_pandas_matplotlib/05_datalab.qmd
           text: "DataLab"
 
     - section: "Extra Practice"

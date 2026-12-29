@@ -22,10 +22,11 @@ Work through the Self-study in order:
 2. [Loops](02_loops.ipynb): `while` and `for` loops, infinite loops, `break` and `continue`, loop patterns, nested loops and debugging.
 3. [Strings](03_strings.ipynb): strings as sequences, `len`, slices, the `in` operator, string methods, parsing and f-strings.
 4. [Review](04_review.qmd): a summary of the module, another look at the code of DeepSeek-V3, and a short quiz.
+5. [Coding Practice](05_coding_practice.qmd): five problems to solve on your own, with tests in the browser that check your code.
 
 ## DataLab: Iteration 3
 
-After the Review, you apply what you learned in [Iteration 3: Have a Conversation](05_datalab.qmd). Your chatbot becomes interactive: a function makes the answer, `input()` reads what you type, and a `while` loop keeps the conversation going until you type `/exit`. String methods make it ignore capital letters and extra spaces.
+After the Coding Practice, you apply what you learned in [Iteration 3: Have a Conversation](06_datalab.qmd). Your chatbot becomes interactive: a function makes the answer, `input()` reads what you type, and a `while` loop keeps the conversation going until you type `/exit`. String methods make it ignore capital letters and extra spaces.
 
 ## After this module
 

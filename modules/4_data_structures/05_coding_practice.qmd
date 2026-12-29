@@ -1,0 +1,211 @@
+---
+title: "Module 4 Coding Practice"
+# The code runs in the reader's browser, not at build time: no Jupyter kernel needed.
+engine: markdown
+# live-html (quarto-live extension) runs the {pyodide} blocks in the browser. The site's
+# html options in _quarto.yml don't apply to this format: keep these in step with them.
+format:
+  live-html:
+    theme:
+      light: [cosmo, ../../theme-fonts.scss]
+      dark: [cosmo, ../../theme-fonts.scss, ../../theme-dark.scss]
+    css: ../../styles.css
+    toc: true
+    number-sections: false
+    link-external-newwindow: true
+# The tests that the check blocks import (from assets.practice_check import ...): quarto-live copies the
+# file into the browser's Python.
+pyodide:
+  resources:
+    - ../../assets/practice_check.py
+---
+
+This page has five problems to solve on your own, without hints. Each problem says what your code should do, and you decide how. Write your code in the box and click "Run Code". Your code runs, and then tests check it with several inputs. A green box means that all tests passed. A red box shows the first test that failed: what went in, what your code gave and what was expected.
+
+The problems use what you learned in this module, lists, dictionaries, tuples and sets, together with functions, loops and strings from Module 3. Each problem asks for a function. Keep its name and parameters as given, because the tests call it.
+
+The code runs in your browser, as on [Your First Lines of Python](../1_getting_started/01_first_lines_of_python.qmd): you don't need VS Code for this page. The first time you run code, the "Run Code" buttons stay gray for a few seconds while your browser loads Python. If the buttons stay gray after you click "Run Code", your code is probably stuck in an infinite loop. Copy your code, reload the page, paste it back and look at the loop again.
+
+Try each problem on your own before you look at the solution. If you are stuck, take a break and come back to it. "Show Solution" shows one possible solution: yours can look different and be just as right.
+
+## 1. Rotate a list
+
+Write a function `rotate(numbers, k)` that returns a new list in which every value has moved `k` places to the right; values that move past the end continue at the start. `k` is a whole number of 0 or more, and it can be larger than the length of the list. `rotate([1, 2, 3, 4, 5], 2)` returns `[4, 5, 1, 2, 3]`.
+
+```{pyodide}
+#| exercise: ex_rotate
+def rotate(numbers, k):
+    
+```
+
+```{pyodide}
+#| exercise: ex_rotate
+#| check: true
+from assets.practice_check import check
+check(envir_result, "rotate", [
+    (([1, 2, 3, 4, 5], 2), [4, 5, 1, 2, 3]),
+    (([1, 2, 3], 0), [1, 2, 3]),
+    (([1, 2, 3], 1), [3, 1, 2]),
+    (([1, 2, 3], 3), [1, 2, 3]),
+    (([1, 2, 3], 4), [3, 1, 2]),
+    (([], 3), []),
+])
+```
+
+::: {.solution exercise="ex_rotate"}
+```python
+def rotate(numbers, k):
+    if len(numbers) == 0:
+        return []
+    k = k % len(numbers)
+    return numbers[len(numbers) - k:] + numbers[:len(numbers) - k]
+```
+
+Moving a list of 3 values 3 places brings every value back where it was, so only `k % len(numbers)` places matter. The empty list is a separate case, because `% 0` gives an error.
+:::
+
+## 2. Anagrams
+
+Two texts are anagrams if they contain the same letters, each the same number of times: "listen" and "silent" are. Write a function `are_anagrams(a, b)` that returns `True` if `a` and `b` are anagrams and `False` if they aren't. Ignore spaces and the difference between capitals and small letters: "Dormitory" and "dirty room" are anagrams.
+
+```{pyodide}
+#| exercise: ex_anagram
+def are_anagrams(a, b):
+    
+```
+
+```{pyodide}
+#| exercise: ex_anagram
+#| check: true
+from assets.practice_check import check
+check(envir_result, "are_anagrams", [
+    (("listen", "silent"), True),
+    (("Dormitory", "dirty room"), True),
+    (("abc", "abd"), False),
+    (("aab", "abb"), False),
+    (("abc", "ab"), False),
+    (("", ""), True),
+])
+```
+
+::: {.solution exercise="ex_anagram"}
+```python
+def are_anagrams(a, b):
+    letters_a = sorted(a.lower().replace(" ", ""))
+    letters_b = sorted(b.lower().replace(" ", ""))
+    return letters_a == letters_b
+```
+
+`sorted` turns a string into a sorted list of its characters. Two anagrams give the same list. A set wouldn't work: it forgets how many times a letter appears, so "aab" and "abb" would look the same.
+:::
+
+## 3. Rows and columns
+
+A table is stored as a list of rows, and every row is a list of the same length. Write a function `transpose(rows)` that returns the columns as a list of lists: `transpose([[1, 2, 3], [4, 5, 6]])` returns `[[1, 4], [2, 5], [3, 6]]`. The table has at least one row.
+
+```{pyodide}
+#| exercise: ex_transpose
+def transpose(rows):
+    
+```
+
+```{pyodide}
+#| exercise: ex_transpose
+#| check: true
+from assets.practice_check import check
+check(envir_result, "transpose", [
+    (([[1, 2, 3], [4, 5, 6]],), [[1, 4], [2, 5], [3, 6]]),
+    (([[1]],), [[1]]),
+    (([[1, 2]],), [[1], [2]]),
+    (([[1], [2], [3]],), [[1, 2, 3]]),
+    (([["a", "b"], ["c", "d"]],), [["a", "c"], ["b", "d"]]),
+])
+```
+
+::: {.solution exercise="ex_transpose"}
+```python
+def transpose(rows):
+    columns = []
+    for j in range(len(rows[0])):
+        column = []
+        for row in rows:
+            column.append(row[j])
+        columns.append(column)
+    return columns
+```
+
+Column `j` holds value `j` of every row. With a list comprehension, it is one line: `[[row[j] for row in rows] for j in range(len(rows[0]))]`.
+:::
+
+## 4. Groups
+
+Write a function `split_into_groups(values, size)` that splits a list into groups of `size` values, in order, and returns the groups as a list of lists. The last group can be smaller. `split_into_groups([1, 2, 3, 4, 5, 6, 7], 3)` returns `[[1, 2, 3], [4, 5, 6], [7]]`. `size` is 1 or more.
+
+```{pyodide}
+#| exercise: ex_chunk
+def split_into_groups(values, size):
+    
+```
+
+```{pyodide}
+#| exercise: ex_chunk
+#| check: true
+from assets.practice_check import check
+check(envir_result, "split_into_groups", [
+    (([1, 2, 3, 4, 5, 6, 7], 3), [[1, 2, 3], [4, 5, 6], [7]]),
+    (([1, 2, 3, 4], 2), [[1, 2], [3, 4]]),
+    (([1, 2], 5), [[1, 2]]),
+    (([], 2), []),
+    ((["a", "b", "c"], 1), [["a"], ["b"], ["c"]]),
+])
+```
+
+::: {.solution exercise="ex_chunk"}
+```python
+def split_into_groups(values, size):
+    groups = []
+    for start in range(0, len(values), size):
+        groups.append(values[start:start + size])
+    return groups
+```
+
+`range(0, len(values), size)` gives the position where each group starts. A slice that goes past the end of the list stops at the end, so the last group can be smaller.
+:::
+
+## 5. The best students
+
+Write a function `top_students(grades, n)`. `grades` is a dictionary from names to grades, all different, and `n` is a number from 1 to the number of students. Return a list with the names of the `n` students with the highest grades, the highest first. `top_students({"Ann": 8, "Bo": 9, "Cas": 7}, 2)` returns `["Bo", "Ann"]`.
+
+```{pyodide}
+#| exercise: ex_top
+def top_students(grades, n):
+    
+```
+
+```{pyodide}
+#| exercise: ex_top
+#| check: true
+from assets.practice_check import check
+check(envir_result, "top_students", [
+    (({"Ann": 8, "Bo": 9, "Cas": 7}, 2), ["Bo", "Ann"]),
+    (({"Ann": 8, "Bo": 9, "Cas": 7}, 3), ["Bo", "Ann", "Cas"]),
+    (({"Zoe": 6}, 1), ["Zoe"]),
+    (({"Dirk": 5.5, "Eva": 9.5, "Fien": 7.0, "Gert": 8.0}, 2), ["Eva", "Gert"]),
+])
+```
+
+::: {.solution exercise="ex_top"}
+```python
+def top_students(grades, n):
+    pairs = []
+    for name, grade in grades.items():
+        pairs.append((grade, name))
+    pairs.sort(reverse=True)
+    names = []
+    for grade, name in pairs[:n]:
+        names.append(name)
+    return names
+```
+
+Tuples are compared by their first value, so a list of `(grade, name)` tuples sorts by grade. `reverse=True` puts the highest first.
+:::

@@ -1,0 +1,237 @@
+---
+title: "Module 5 Coding Practice"
+# The code runs in the reader's browser, not at build time: no Jupyter kernel needed.
+engine: markdown
+# live-html (quarto-live extension) runs the {pyodide} blocks in the browser. The site's
+# html options in _quarto.yml don't apply to this format: keep these in step with them.
+format:
+  live-html:
+    theme:
+      light: [cosmo, ../../theme-fonts.scss]
+      dark: [cosmo, ../../theme-fonts.scss, ../../theme-dark.scss]
+    css: ../../styles.css
+    toc: true
+    number-sections: false
+    link-external-newwindow: true
+# The tests that the check blocks import (from assets.practice_check import ...): quarto-live copies the
+# file into the browser's Python.
+pyodide:
+  resources:
+    - ../../assets/practice_check.py
+---
+
+This page has five problems to solve on your own, without hints. Each problem says what your code should do, and you decide how. Write your code in the box and click "Run Code". Your code runs, and then tests check it with several inputs. A green box means that all tests passed. A red box shows the first test that failed: what went in, what your code gave and what was expected.
+
+Problems 1 and 2 ask for a class, problems 3 to 5 for a function. Problems 3 and 4 work with data like the data that you read from files and APIs, but they don't read files themselves. Keep the names of classes, methods, functions and parameters as given, because the tests use them.
+
+The code runs in your browser, as on [Your First Lines of Python](../1_getting_started/01_first_lines_of_python.qmd): you don't need VS Code for this page. The first time you run code, the "Run Code" buttons stay gray for a few seconds while your browser loads Python. If the buttons stay gray after you click "Run Code", your code is probably stuck in an infinite loop. Copy your code, reload the page, paste it back and look at the loop again.
+
+Try each problem on your own before you look at the solution. If you are stuck, take a break and come back to it. "Show Solution" shows one possible solution: yours can look different and be just as right.
+
+## 1. A bank account
+
+Write a class `BankAccount`. `BankAccount(100)` creates an account with a balance of 100, kept in the attribute `balance`. The method `deposit(amount)` adds `amount` to the balance. The method `withdraw(amount)` takes `amount` from the balance and returns `True`, but only if the balance is large enough. If it isn't, the balance stays the same and the method returns `False`.
+
+```{pyodide}
+#| exercise: ex_account
+class BankAccount:
+    
+```
+
+```{pyodide}
+#| exercise: ex_account
+#| check: true
+from assets.practice_check import check_steps
+check_steps(envir_result, "BankAccount", [
+    ["account = BankAccount(100)", ("account.balance", 100)],
+    ["account = BankAccount(100)", "account.deposit(50)", ("account.balance", 150)],
+    ["account = BankAccount(100)", ("account.withdraw(30)", True), ("account.balance", 70)],
+    ["account = BankAccount(100)", ("account.withdraw(500)", False), ("account.balance", 100)],
+    ["account = BankAccount(100)", ("account.withdraw(100)", True), ("account.balance", 0)],
+    ["account = BankAccount(100)", "other = BankAccount(10)", "other.deposit(5)", ("account.balance", 100)],
+])
+```
+
+::: {.solution exercise="ex_account"}
+```python
+class BankAccount:
+    def __init__(self, balance):
+        self.balance = balance
+
+    def deposit(self, amount):
+        self.balance = self.balance + amount
+
+    def withdraw(self, amount):
+        if amount > self.balance:
+            return False
+        self.balance = self.balance - amount
+        return True
+```
+:::
+
+## 2. An inventory
+
+Write a class `Inventory` that keeps track of how many items a shop has of each product. `Inventory()` creates an empty inventory. The method `add(product, quantity)` adds `quantity` items of `product`. The method `count(product)` returns how many items of `product` there are, 0 for a product that was never added. The method `remove(product, quantity)` removes `quantity` items and returns `True`, but only if there are enough. If there aren't, nothing changes and it returns `False`.
+
+```{pyodide}
+#| exercise: ex_inventory
+class Inventory:
+    
+```
+
+```{pyodide}
+#| exercise: ex_inventory
+#| check: true
+from assets.practice_check import check_steps
+check_steps(envir_result, "Inventory", [
+    ["shop = Inventory()", ("shop.count('apple')", 0)],
+    ["shop = Inventory()", "shop.add('apple', 5)", "shop.add('apple', 3)", ("shop.count('apple')", 8)],
+    ["shop = Inventory()", "shop.add('apple', 5)", "shop.add('pear', 2)", ("shop.count('pear')", 2)],
+    ["shop = Inventory()", "shop.add('apple', 5)", ("shop.remove('apple', 2)", True), ("shop.count('apple')", 3)],
+    ["shop = Inventory()", "shop.add('pear', 2)", ("shop.remove('pear', 3)", False), ("shop.count('pear')", 2)],
+    ["shop = Inventory()", ("shop.remove('kiwi', 1)", False)],
+    ["shop = Inventory()", "shop.add('apple', 3)", "other = Inventory()", ("other.count('apple')", 0)],
+])
+```
+
+::: {.solution exercise="ex_inventory"}
+```python
+class Inventory:
+    def __init__(self):
+        self.stock = {}
+
+    def add(self, product, quantity):
+        self.stock[product] = self.stock.get(product, 0) + quantity
+
+    def count(self, product):
+        return self.stock.get(product, 0)
+
+    def remove(self, product, quantity):
+        if self.count(product) < quantity:
+            return False
+        self.stock[product] = self.stock[product] - quantity
+        return True
+```
+
+Each inventory has its own dictionary, made in `__init__`. A dictionary at the class level would be shared by every inventory: the last test checks that.
+:::
+
+## 3. Reading a record
+
+A file has one line per person, such as `"Ann;23;Breda"`: a name, an age and a city, separated by `;`. There can be spaces around the parts. Write a function `parse_record(line)` that returns a dictionary with the keys `"name"`, `"age"` and `"city"`, with the age as a whole number and without the spaces: `parse_record(" Ann ; 23 ; Breda ")` returns `{"name": "Ann", "age": 23, "city": "Breda"}`.
+
+```{pyodide}
+#| exercise: ex_record
+def parse_record(line):
+    
+```
+
+```{pyodide}
+#| exercise: ex_record
+#| check: true
+from assets.practice_check import check
+check(envir_result, "parse_record", [
+    (("Ann;23;Breda",), {"name": "Ann", "age": 23, "city": "Breda"}),
+    ((" Ann ; 23 ; Breda ",), {"name": "Ann", "age": 23, "city": "Breda"}),
+    (("Bram;41;Den Haag",), {"name": "Bram", "age": 41, "city": "Den Haag"}),
+])
+```
+
+::: {.solution exercise="ex_record"}
+```python
+def parse_record(line):
+    parts = line.split(";")
+    return {
+        "name": parts[0].strip(),
+        "age": int(parts[1]),
+        "city": parts[2].strip(),
+    }
+```
+
+`int` ignores spaces around a number, so `int(" 23 ")` is 23. `strip` removes the spaces around the name and the city, but not the space inside "Den Haag".
+:::
+
+## 4. Checking data
+
+A sensor reading should be a dictionary with a key `"sensor"`, whose value is a string, and a key `"value"`, whose value is a number: an `int` or a `float`. Write a function `find_problems(reading)` that returns a list of the problems, in this order: `"missing sensor"` or `"sensor must be a string"`, then `"missing value"` or `"value must be a number"`. A correct reading has no problems: the function returns `[]`.
+
+```{pyodide}
+#| exercise: ex_problems
+def find_problems(reading):
+    
+```
+
+```{pyodide}
+#| exercise: ex_problems
+#| check: true
+from assets.practice_check import check
+check(envir_result, "find_problems", [
+    (({"sensor": "s1", "value": 21.5},), []),
+    (({"sensor": "s1", "value": 3},), []),
+    (({"sensor": "s1"},), ["missing value"]),
+    (({},), ["missing sensor", "missing value"]),
+    (({"sensor": 7, "value": "warm"},), ["sensor must be a string", "value must be a number"]),
+    (({"value": 1.0},), ["missing sensor"]),
+])
+```
+
+::: {.solution exercise="ex_problems"}
+```python
+def find_problems(reading):
+    problems = []
+    if "sensor" not in reading:
+        problems.append("missing sensor")
+    elif not isinstance(reading["sensor"], str):
+        problems.append("sensor must be a string")
+    if "value" not in reading:
+        problems.append("missing value")
+    elif not (isinstance(reading["value"], int) or isinstance(reading["value"], float)):
+        problems.append("value must be a number")
+    return problems
+```
+
+This is what Pydantic does for you: it checks that every field is there and has the right type, and it reports every problem it finds.
+:::
+
+## 5. Brackets
+
+Write a function `balanced(text)` that returns `True` if the brackets `()`, `[]` and `{}` in `text` are balanced: every opening bracket is closed by a closing bracket of the same kind, and pairs don't cross. Other characters don't matter. `balanced("(a[b]{c})")` returns `True`; `balanced("([)]")` and `balanced("((")` return `False`.
+
+```{pyodide}
+#| exercise: ex_brackets
+def balanced(text):
+    
+```
+
+```{pyodide}
+#| exercise: ex_brackets
+#| check: true
+from assets.practice_check import check
+check(envir_result, "balanced", [
+    (("(a[b]{c})",), True),
+    (("",), True),
+    (("x{y}z",), True),
+    (("(]",), False),
+    (("((",), False),
+    (("())",), False),
+    (("([)]",), False),
+    ((")(",), False),
+])
+```
+
+::: {.solution exercise="ex_brackets"}
+```python
+def balanced(text):
+    pairs = {")": "(", "]": "[", "}": "{"}
+    open_brackets = []
+    for char in text:
+        if char in "([{":
+            open_brackets.append(char)
+        elif char in pairs:
+            if len(open_brackets) == 0 or open_brackets.pop() != pairs[char]:
+                return False
+    return len(open_brackets) == 0
+```
+
+The list holds the brackets that are still open, the last one at the end. A closing bracket has to match that last one, which `pop` removes. At the end of the text, no bracket may be left open.
+:::

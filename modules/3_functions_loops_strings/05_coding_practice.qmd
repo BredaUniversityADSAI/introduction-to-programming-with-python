@@ -1,0 +1,209 @@
+---
+title: "Module 3 Coding Practice"
+# The code runs in the reader's browser, not at build time: no Jupyter kernel needed.
+engine: markdown
+# live-html (quarto-live extension) runs the {pyodide} blocks in the browser. The site's
+# html options in _quarto.yml don't apply to this format: keep these in step with them.
+format:
+  live-html:
+    theme:
+      light: [cosmo, ../../theme-fonts.scss]
+      dark: [cosmo, ../../theme-fonts.scss, ../../theme-dark.scss]
+    css: ../../styles.css
+    toc: true
+    number-sections: false
+    link-external-newwindow: true
+# The tests that the check blocks import (from assets.practice_check import ...): quarto-live copies the
+# file into the browser's Python.
+pyodide:
+  resources:
+    - ../../assets/practice_check.py
+---
+
+This page has five problems to solve on your own, without hints. Each problem says what your code should do, and you decide how. Write your code in the box and click "Run Code". Your code runs, and then tests check it with several inputs. A green box means that all tests passed. A red box shows the first test that failed: what went in, what your code gave and what was expected.
+
+The problems use what you learned in this module: functions, loops and strings. Each problem asks for a function. Keep its name and parameters as given, because the tests call it.
+
+The code runs in your browser, as on [Your First Lines of Python](../1_getting_started/01_first_lines_of_python.qmd): you don't need VS Code for this page. The first time you run code, the "Run Code" buttons stay gray for a few seconds while your browser loads Python. If the buttons stay gray after you click "Run Code", your code is probably stuck in an infinite loop. Copy your code, reload the page, paste it back and look at the loop again.
+
+Try each problem on your own before you look at the solution. If you are stuck, take a break and come back to it. "Show Solution" shows one possible solution: yours can look different and be just as right.
+
+## 1. Acronyms
+
+Write a function `acronym(phrase)` that returns the first letter of each word, in capitals. The words in `phrase` are separated by single spaces. `acronym("portable network graphics")` returns `"PNG"`.
+
+```{pyodide}
+#| exercise: ex_acronym
+def acronym(phrase):
+    
+```
+
+```{pyodide}
+#| exercise: ex_acronym
+#| check: true
+from assets.practice_check import check
+check(envir_result, "acronym", [
+    (("portable network graphics",), "PNG"),
+    (("as soon as possible",), "ASAP"),
+    (("Graphics Processing Unit",), "GPU"),
+    (("python",), "P"),
+])
+```
+
+::: {.solution exercise="ex_acronym"}
+```python
+def acronym(phrase):
+    result = phrase[0].upper()
+    for i in range(1, len(phrase)):
+        if phrase[i - 1] == " ":
+            result = result + phrase[i].upper()
+    return result
+```
+
+Every character after a space is the first letter of a word. The first word has no space before it, so it is added before the loop.
+:::
+
+## 2. FizzBuzz
+
+Write a function `fizzbuzz(n)`. It returns `"FizzBuzz"` if `n` is divisible by both 3 and 5, `"Fizz"` if it is divisible by 3 only, `"Buzz"` if it is divisible by 5 only, and otherwise the number as a string: `fizzbuzz(7)` returns `"7"`.
+
+```{pyodide}
+#| exercise: ex_fizzbuzz
+def fizzbuzz(n):
+    
+```
+
+```{pyodide}
+#| exercise: ex_fizzbuzz
+#| check: true
+from assets.practice_check import check
+check(envir_result, "fizzbuzz", [
+    ((3,), "Fizz"), ((5,), "Buzz"), ((15,), "FizzBuzz"), ((7,), "7"),
+    ((30,), "FizzBuzz"), ((1,), "1"), ((9,), "Fizz"), ((10,), "Buzz"),
+])
+```
+
+::: {.solution exercise="ex_fizzbuzz"}
+```python
+def fizzbuzz(n):
+    if n % 15 == 0:
+        return "FizzBuzz"
+    elif n % 3 == 0:
+        return "Fizz"
+    elif n % 5 == 0:
+        return "Buzz"
+    else:
+        return str(n)
+```
+
+A number that is divisible by both 3 and 5 is divisible by 15. That test has to come first: 15 is also divisible by 3.
+:::
+
+## 3. Steps to 1
+
+Start with a whole number `n` of 1 or more. If it is even, halve it; if it is odd, multiply it by 3 and add 1. Repeat until the number is 1. Write a function `steps_to_one(n)` that returns the number of steps. From 6: 6, 3, 10, 5, 16, 8, 4, 2, 1 is 8 steps, and from 1 it is 0 steps.
+
+```{pyodide}
+#| exercise: ex_collatz
+def steps_to_one(n):
+    
+```
+
+```{pyodide}
+#| exercise: ex_collatz
+#| check: true
+from assets.practice_check import check
+check(envir_result, "steps_to_one", [
+    ((6,), 8), ((1,), 0), ((2,), 1), ((7,), 16), ((27,), 111),
+])
+```
+
+::: {.solution exercise="ex_collatz"}
+```python
+def steps_to_one(n):
+    steps = 0
+    while n != 1:
+        if n % 2 == 0:
+            n = n // 2
+        else:
+            n = 3 * n + 1
+        steps = steps + 1
+    return steps
+```
+
+You don't know in advance how many steps there are, so this is a `while` loop. It uses `//`, so `n` stays a whole number.
+:::
+
+## 4. Prime numbers
+
+A prime number is a whole number greater than 1 that is divisible only by 1 and by itself: 2, 3, 5, 7, 11 and so on. Write a function `is_prime(n)` that returns `True` if `n` is a prime number and `False` if it isn't. `n` is a whole number of 0 or more.
+
+```{pyodide}
+#| exercise: ex_prime
+def is_prime(n):
+    
+```
+
+```{pyodide}
+#| exercise: ex_prime
+#| check: true
+from assets.practice_check import check
+check(envir_result, "is_prime", [
+    ((2,), True), ((3,), True), ((4,), False), ((9,), False), ((13,), True),
+    ((25,), False), ((97,), True), ((100,), False), ((1,), False), ((0,), False),
+])
+```
+
+::: {.solution exercise="ex_prime"}
+```python
+def is_prime(n):
+    if n < 2:
+        return False
+    for divisor in range(2, n):
+        if n % divisor == 0:
+            return False
+    return True
+```
+
+The function returns `False` as soon as it finds a divisor. Only when the loop finds none does it reach `return True`.
+:::
+
+## 5. A secret code
+
+Write a function `encode(text, shift)`. `text` holds lowercase letters and spaces. Every letter moves `shift` places forward in the alphabet, and after `z` it continues at `a`; spaces stay spaces. `shift` is a whole number from 0 to 25. `encode("abc", 1)` returns `"bcd"`, and `encode("xyz", 3)` returns `"abc"`.
+
+```{pyodide}
+#| exercise: ex_caesar
+def encode(text, shift):
+    
+```
+
+```{pyodide}
+#| exercise: ex_caesar
+#| check: true
+from assets.practice_check import check
+check(envir_result, "encode", [
+    (("abc", 1), "bcd"),
+    (("xyz", 3), "abc"),
+    (("hello world", 13), "uryyb jbeyq"),
+    (("python", 0), "python"),
+    (("a b", 25), "z a"),
+])
+```
+
+::: {.solution exercise="ex_caesar"}
+```python
+def encode(text, shift):
+    alphabet = "abcdefghijklmnopqrstuvwxyz"
+    result = ""
+    for char in text:
+        if char == " ":
+            result = result + " "
+        else:
+            position = alphabet.find(char)
+            result = result + alphabet[(position + shift) % 26]
+    return result
+```
+
+`find` gives the position of a letter in the alphabet. `% 26` brings positions past `z` back to the start.
+:::

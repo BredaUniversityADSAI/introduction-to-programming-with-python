@@ -97,12 +97,13 @@ Work through the Self-study in order:
 8. [Ways to Run Python](08_ways_to_run_python.qmd): Python in the terminal, a script and a notebook in VS Code, and how they differ.
 9. [Set Up Your Course](09_set_up_your_course.qmd): get the course on your computer (your own copy of it, or at BUas your block repository), build its environment and run a notebook.
 10. [Review](10_review.qmd): how the tools fit together, your three project folders, a summary, five problems to diagnose, a look at what DeepSeek-V3 needs to run, a short quiz and a checklist.
+11. [Coding Practice](11_coding_practice.qmd): five problems to solve on your own with what you learned in Module 1, with tests in the browser that check your code.
 
 The pages from The Terminal on take about 20 to 35 minutes each. The two optional GitHub Skills courses take less than an hour each: plan them for when you have time, after this module or later in the course. If you are a BUas student, Git and GitHub are not only for code: you hand in and get graded on your work in GitHub repositories in every course of the program.
 
 ## DataLab: Iteration 2
 
-After the Review, you apply what you learned in [Iteration 2: Give Your Chatbot a Home](11_datalab.qmd). You move your chatbot from the web page into a project of its own on your computer: a folder with `chatbot.py`, run with uv, tracked with Git and published on GitHub. The chatbot doesn't change: you set it up with the tools of this module.
+After the Coding Practice, you apply what you learned in [Iteration 2: Give Your Chatbot a Home](12_datalab.qmd). You move your chatbot from the web page into a project of its own on your computer: a folder with `chatbot.py`, run with uv, tracked with Git and published on GitHub. The chatbot doesn't change: you set it up with the tools of this module.
 
 ## After this module
 

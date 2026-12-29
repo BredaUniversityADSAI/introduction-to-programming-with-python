@@ -1,5 +1,8 @@
 ---
 title: "DataLab Iteration 3: Have a Conversation"
+# Redirect from the address the page had until the Coding Practice page was added before it.
+aliases:
+  - 05_datalab.html
 ---
 
 ::: {.dl-progress-wrap .at-3}
@@ -17,7 +20,7 @@ A chatbot that you can talk to in the terminal, until you type `/exit`.
 ::: {}
 You need
 
-`chatbot.py` from [Iteration 2](../2_infrastructure/11_datalab.qmd), and [Functions](01_functions.ipynb), [Loops](02_loops.ipynb) and [Strings](03_strings.ipynb).
+`chatbot.py` from [Iteration 2](../2_infrastructure/12_datalab.qmd), and [Functions](01_functions.ipynb), [Loops](02_loops.ipynb) and [Strings](03_strings.ipynb).
 :::
 ::: {}
 You apply
@@ -122,7 +125,7 @@ I do not know the answer yet.
 I do not know the answer yet.
 ```
 
-The last line shows the problem of [Iteration 1](../1_getting_started/06_datalab.qmd#test): `"Hello"` with a capital H gets the default answer.
+The last line shows the problem of [Iteration 1](../1_getting_started/07_datalab.qmd#test): `"Hello"` with a capital H gets the default answer.
 
 ## 3. Ignore capital letters and extra spaces {#clean}
 
@@ -212,7 +215,7 @@ Run `uv run chatbot.py` and check:
 - [ ] `/exit` prints `Goodbye!` and ends the program;
 - [ ] the conversation looks like the example at the top of this page.
 
-Then commit and push, as at the end of [Iteration 2](../2_infrastructure/11_datalab.qmd#checkpoint):
+Then commit and push, as at the end of [Iteration 2](../2_infrastructure/12_datalab.qmd#checkpoint):
 
 ```bash
 git add chatbot.py
@@ -228,4 +231,4 @@ The chatbot still has no memory: each answer depends only on the last question. 
 
 ## Next: Give Your Chatbot Memory {#next}
 
-In Module 4 you learn lists and dictionaries. In [Iteration 4](../4_data_structures/05_datalab.qmd) your chatbot uses them to remember the conversation while it runs.
+In Module 4 you learn lists and dictionaries. In [Iteration 4](../4_data_structures/06_datalab.qmd) your chatbot uses them to remember the conversation while it runs.

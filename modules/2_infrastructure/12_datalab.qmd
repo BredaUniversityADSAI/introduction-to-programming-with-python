@@ -1,5 +1,8 @@
 ---
 title: "DataLab Iteration 2: Give Your Chatbot a Home"
+# Redirect from the address the page had until the Coding Practice page was added before it.
+aliases:
+  - 11_datalab.html
 ---
 
 ::: {.dl-progress-wrap .at-2}
@@ -17,7 +20,7 @@ The same chatbot, now in `chatbot.py` on your computer, tracked with Git and pub
 ::: {}
 You need
 
-Your code from [Iteration 1](../1_getting_started/06_datalab.qmd), and VS Code, uv and Git installed as in this module.
+Your code from [Iteration 1](../1_getting_started/07_datalab.qmd), and VS Code, uv and Git installed as in this module.
 :::
 ::: {}
 You apply
@@ -216,4 +219,4 @@ From now on, finish every iteration with a commit and a push, and check with `gi
 
 ## Next: Have a Conversation {#next}
 
-In Module 3 you learn to write functions, repeat code with loops and work with text. In [Iteration 3](../3_functions_loops_strings/05_datalab.qmd) your chatbot reads what you type and keeps answering until you type `/exit`.
+In Module 3 you learn to write functions, repeat code with loops and work with text. In [Iteration 3](../3_functions_loops_strings/06_datalab.qmd) your chatbot reads what you type and keeps answering until you type `/exit`.

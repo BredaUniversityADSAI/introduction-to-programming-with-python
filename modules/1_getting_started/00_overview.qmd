@@ -24,10 +24,11 @@ Work through the Self-study in order:
 3. [Variables, Expressions & Statements](03_variables.ipynb): values and their types, operators, input from the user, and how to read an error message step by step.
 4. [Conditional Execution](04_conditionals.ipynb): comparisons, `and`, `or` and `not`, decisions with `if`, `elif` and `else`, and catching errors with `try` and `except`.
 5. [Review](05_review.qmd): a summary of the module, another look at the code of the AI model, and a short quiz.
+6. [Coding Practice](06_coding_practice.qmd): five problems to solve on your own, with tests in the browser that check your code.
 
 ## DataLab: Iteration 1
 
-After the Review, you apply what you learned in [Iteration 1: Your Chatbot's First Words](06_datalab.qmd). You start the project of the course: a chatbot that you build in seven iterations, one per module. The page introduces the client, a company that wants a chatbot that answers questions with its own information, and you choose your use case. Then you write its first version on the web page itself, with variables, `print` and `if`: a rule-based chatbot that answers a few questions.
+After the Coding Practice, you apply what you learned in [Iteration 1: Your Chatbot's First Words](07_datalab.qmd). You start the project of the course: a chatbot that you build in seven iterations, one per module. The page introduces the client, a company that wants a chatbot that answers questions with its own information, and you choose your use case. Then you write its first version on the web page itself, with variables, `print` and `if`: a rule-based chatbot that answers a few questions.
 
 ## After this module
 

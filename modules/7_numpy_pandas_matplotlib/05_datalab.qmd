@@ -1,5 +1,8 @@
 ---
 title: "DataLab Iteration 7: Understand Your Conversations"
+# Redirect from the address the page had until the Coding Practice page was added before it.
+aliases:
+  - 04_datalab.html
 ---
 
 ::: {.dl-progress-wrap .at-7}
@@ -17,7 +20,7 @@ Two commands: `/stats` shows statistics and a plot of the conversation, `/search
 ::: {}
 You need
 
-`chatbot.py` from [Iteration 6](../6_python_scripts/03_datalab.qmd), and [NumPy, pandas & Matplotlib](01_numpy_pandas_matplotlib.ipynb) and [Algorithms](02_algorithms.qmd).
+`chatbot.py` from [Iteration 6](../6_python_scripts/04_datalab.qmd), and [NumPy, pandas & Matplotlib](01_numpy_pandas_matplotlib.ipynb) and [Algorithms](02_algorithms.qmd).
 :::
 ::: {}
 You apply
@@ -31,7 +34,7 @@ You apply
 :::
 
 ::: {.callout-note collapse="true" title="Starting code: the chatbot after Iteration 6"}
-If your `chatbot.py` doesn't work, replace its contents with this version, or [download it](../../assets/chatbot/iteration_6.py){download="chatbot.py"}. You also need the `.env` file and the packages of [Iteration 5, Part B](../5_objects_and_data/04_datalab.qmd#setup), and your `knowledge.txt` from [Part D](../5_objects_and_data/04_datalab.qmd#knowledge-file).
+If your `chatbot.py` doesn't work, replace its contents with this version, or [download it](../../assets/chatbot/iteration_6.py){download="chatbot.py"}. You also need the `.env` file and the packages of [Iteration 5, Part B](../5_objects_and_data/05_datalab.qmd#setup), and your `knowledge.txt` from [Part D](../5_objects_and_data/05_datalab.qmd#knowledge-file).
 
 ```{.python include="../../assets/chatbot/iteration_6.py"}
 ```
@@ -202,7 +205,7 @@ assistant: You have a City 500.
 
 ### 1. Write `search_history(history, keyword)` {#search-history}
 
-Write a function that returns a list of all messages whose content contains the keyword. Make the comparison ignore capital letters, as in [Iteration 3](../3_functions_loops_strings/05_datalab.qmd#clean).
+Write a function that returns a list of all messages whose content contains the keyword. Make the comparison ignore capital letters, as in [Iteration 3](../3_functions_loops_strings/06_datalab.qmd#clean).
 
 ::: {.callout-tip collapse="true" title="Hint"}
 Start with an empty list `results`, loop over the history, and append each message for which `keyword.lower() in message["content"].lower()` is `True`. `in` checks whether a string contains another string.
@@ -223,7 +226,7 @@ def search_history(history, keyword):
 
 ### 2. Add the `/search` command {#search-command}
 
-In `main()`, add a check for `/search`, also before the request. Ask for the keyword with `input("Keyword: ")`, call `search_history`, and print each result as its role, a colon and its content, as in [Iteration 4](../4_data_structures/05_datalab.qmd#show). If there are no results, print `No messages found.`
+In `main()`, add a check for `/search`, also before the request. Ask for the keyword with `input("Keyword: ")`, call `search_history`, and print each result as its role, a colon and its content, as in [Iteration 4](../4_data_structures/06_datalab.qmd#show). If there are no results, print `No messages found.`
 
 Finally, tell the user about the new commands: change the welcome line to `Type /exit to quit, /search to search, /stats for statistics.`
 
@@ -249,7 +252,7 @@ assert search_history([], "hello") == []
 print("All tests passed.")
 ```
 
-Run it with `uv run test_chatbot.py`. The tests check capital letters, a keyword with a space, a keyword that isn't there, and an empty history. Importing `chatbot` doesn't start a conversation, because of the main guard of [Iteration 6](../6_python_scripts/03_datalab.qmd#guard). Add a test of your own: a keyword that appears in two messages.
+Run it with `uv run test_chatbot.py`. The tests check capital letters, a keyword with a space, a keyword that isn't there, and an empty history. Importing `chatbot` doesn't start a conversation, because of the main guard of [Iteration 6](../6_python_scripts/04_datalab.qmd#guard). Add a test of your own: a keyword that appears in two messages.
 
 ### 4. The algorithm {#linear-search}
 
@@ -274,7 +277,7 @@ Test your chatbot one last time:
 - [ ] `/search` finds a keyword with and without capital letters, and prints `No messages found.` for a word that you never used;
 - [ ] neither command sends a request: they also work offline;
 - [ ] `uv run test_chatbot.py` prints `All tests passed.`;
-- [ ] a normal conversation, `/exit` and a restart work as in [Iteration 6](../6_python_scripts/03_datalab.qmd#test).
+- [ ] a normal conversation, `/exit` and a restart work as in [Iteration 6](../6_python_scripts/04_datalab.qmd#test).
 
 Commit and push your finished chatbot:
 
@@ -318,7 +321,7 @@ Goodbye!</pre>
 This example uses made-up, shortened answers. With a real language model the answers are longer, so your statistics will be different.
 
 ::: {.callout-tip collapse="true" title="Solution: the complete chatbot.py"}
-The reference solution of the whole project, for the e-bike shop: 128 lines of code, without the empty lines. It needs the file `knowledge.txt` of [Iteration 5](../5_objects_and_data/04_datalab.qmd#knowledge-file). You can also [download it](../../assets/chatbot/chatbot.py){download="chatbot.py"}.
+The reference solution of the whole project, for the e-bike shop: 128 lines of code, without the empty lines. It needs the file `knowledge.txt` of [Iteration 5](../5_objects_and_data/05_datalab.qmd#knowledge-file). You can also [download it](../../assets/chatbot/chatbot.py){download="chatbot.py"}.
 
 ```{.python include="../../assets/chatbot/chatbot.py"}
 ```

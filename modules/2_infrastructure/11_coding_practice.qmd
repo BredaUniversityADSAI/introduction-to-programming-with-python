@@ -1,0 +1,240 @@
+---
+title: "Module 2 Coding Practice"
+# The code runs in the reader's browser, not at build time: no Jupyter kernel needed.
+engine: markdown
+# live-html (quarto-live extension) runs the {pyodide} blocks in the browser. The site's
+# html options in _quarto.yml don't apply to this format: keep these in step with them.
+format:
+  live-html:
+    theme:
+      light: [cosmo, ../../theme-fonts.scss]
+      dark: [cosmo, ../../theme-fonts.scss, ../../theme-dark.scss]
+    css: ../../styles.css
+    toc: true
+    number-sections: false
+    link-external-newwindow: true
+# The tests that the check blocks import (from assets.practice_check import ...): quarto-live copies the
+# file into the browser's Python.
+pyodide:
+  resources:
+    - ../../assets/practice_check.py
+---
+
+This page has five problems to solve on your own, without hints. Each problem says what your code should do, and you decide how. Write your code in the box and click "Run Code". Your code runs, and then tests check it with several inputs. A green box means that all tests passed. A red box shows the first test that failed: what went in, what your code gave and what was expected.
+
+Module 2 doesn't teach new Python, so these problems use what you learned in Module 1: variables, arithmetic, `if` statements, and `try` and `except`. They keep your Python in practice while you set up your tools. Each problem starts from variables that already have a value, such as `year`. Use them in your code, but don't give them a value yourself: the tests run your code several times, each time with different values.
+
+The code runs in your browser, as on [Your First Lines of Python](../1_getting_started/01_first_lines_of_python.qmd): you don't need VS Code for this page. The first time you run code, the "Run Code" buttons stay gray for a few seconds while your browser loads Python.
+
+Try each problem on your own before you look at the solution. If you are stuck, take a break and come back to it. "Show Solution" shows one possible solution: yours can look different and be just as right.
+
+## 1. What time will it be?
+
+It is `hour`:`minute` on a 24-hour clock: `hour` is a whole number from 0 to 23, and `minute` from 0 to 59. The variable `minutes_later` holds a number of minutes, 0 or more. Store the time `minutes_later` minutes from now in `new_hour` and `new_minute`. From 23:50, 20 minutes later it is 0:10.
+
+```{pyodide}
+#| exercise: ex_clock
+#| setup: true
+hour = 23
+minute = 50
+minutes_later = 20
+```
+
+```{pyodide}
+#| exercise: ex_clock
+
+```
+
+```{pyodide}
+#| exercise: ex_clock
+#| check: true
+from assets.practice_check import check_program
+check_program(user_code, [
+    ({"hour": 23, "minute": 50, "minutes_later": 20}, {"new_hour": 0, "new_minute": 10}),
+    ({"hour": 9, "minute": 30, "minutes_later": 45}, {"new_hour": 10, "new_minute": 15}),
+    ({"hour": 0, "minute": 0, "minutes_later": 0}, {"new_hour": 0, "new_minute": 0}),
+    ({"hour": 12, "minute": 0, "minutes_later": 1440}, {"new_hour": 12, "new_minute": 0}),
+    ({"hour": 22, "minute": 15, "minutes_later": 200}, {"new_hour": 1, "new_minute": 35}),
+])
+```
+
+::: {.solution exercise="ex_clock"}
+```python
+total = hour * 60 + minute + minutes_later
+new_hour = total // 60 % 24
+new_minute = total % 60
+```
+
+Count everything in minutes since midnight. `% 24` starts the hours again at 0 after midnight.
+:::
+
+## 2. Rock, paper, scissors
+
+The variables `player1` and `player2` each hold `"rock"`, `"paper"` or `"scissors"`. Rock beats scissors, scissors beats paper, and paper beats rock. Print `player 1 wins`, `player 2 wins` or `draw`.
+
+```{pyodide}
+#| exercise: ex_rps
+#| setup: true
+player1 = "rock"
+player2 = "scissors"
+```
+
+```{pyodide}
+#| exercise: ex_rps
+
+```
+
+```{pyodide}
+#| exercise: ex_rps
+#| check: true
+from assets.practice_check import check_program
+cases = []
+for p1, p2, result in [
+    ("rock", "scissors", "player 1 wins"), ("scissors", "paper", "player 1 wins"),
+    ("paper", "rock", "player 1 wins"), ("scissors", "rock", "player 2 wins"),
+    ("paper", "scissors", "player 2 wins"), ("rock", "paper", "player 2 wins"),
+    ("rock", "rock", "draw"), ("paper", "paper", "draw"), ("scissors", "scissors", "draw"),
+]:
+    cases.append(({"player1": p1, "player2": p2}, {"printed": result}))
+check_program(user_code, cases)
+```
+
+::: {.solution exercise="ex_rps"}
+```python
+if player1 == player2:
+    print("draw")
+elif (player1 == "rock" and player2 == "scissors") or (player1 == "scissors" and player2 == "paper") or (player1 == "paper" and player2 == "rock"):
+    print("player 1 wins")
+else:
+    print("player 2 wins")
+```
+
+When it isn't a draw and player 1 doesn't win, player 2 wins: `else` covers those three cases.
+:::
+
+## 3. Round to 5
+
+The variable `n` holds a whole number of 0 or more. Store the multiple of 5 that is nearest to `n` in a variable `rounded`: 12 becomes 10, 13 becomes 15, and 15 stays 15.
+
+```{pyodide}
+#| exercise: ex_round5
+#| setup: true
+n = 13
+```
+
+```{pyodide}
+#| exercise: ex_round5
+
+```
+
+```{pyodide}
+#| exercise: ex_round5
+#| check: true
+from assets.practice_check import check_program
+check_program(user_code, [
+    ({"n": 13}, {"rounded": 15}),
+    ({"n": 12}, {"rounded": 10}),
+    ({"n": 15}, {"rounded": 15}),
+    ({"n": 0}, {"rounded": 0}),
+    ({"n": 2}, {"rounded": 0}),
+    ({"n": 3}, {"rounded": 5}),
+    ({"n": 99}, {"rounded": 100}),
+])
+```
+
+::: {.solution exercise="ex_round5"}
+```python
+remainder = n % 5
+if remainder <= 2:
+    rounded = n - remainder
+else:
+    rounded = n + 5 - remainder
+```
+
+`n % 5` is how far `n` is above the multiple of 5 below it. Up to 2, that multiple is nearest; from 3, the next one is.
+:::
+
+## 4. A number backwards
+
+The variable `n` holds a whole number from 100 to 999. Store the number with its digits in the opposite order in a variable `backwards`: 472 becomes 274, and 120 becomes 21. Calculate it with `//` and `%`.
+
+```{pyodide}
+#| exercise: ex_reverse
+#| setup: true
+n = 472
+```
+
+```{pyodide}
+#| exercise: ex_reverse
+
+```
+
+```{pyodide}
+#| exercise: ex_reverse
+#| check: true
+from assets.practice_check import check_program
+check_program(user_code, [
+    ({"n": 472}, {"backwards": 274}),
+    ({"n": 120}, {"backwards": 21}),
+    ({"n": 100}, {"backwards": 1}),
+    ({"n": 909}, {"backwards": 909}),
+    ({"n": 999}, {"backwards": 999}),
+    ({"n": 386}, {"backwards": 683}),
+])
+```
+
+::: {.solution exercise="ex_reverse"}
+```python
+hundreds = n // 100
+tens = n // 10 % 10
+ones = n % 10
+backwards = ones * 100 + tens * 10 + hundreds
+```
+
+`n % 10` is the last digit, `n // 10` removes it, and `n // 100` is the first digit.
+:::
+
+## 5. Safe division
+
+The variables `a_text` and `b_text` hold text that someone typed. Turn both into whole numbers and print `a` divided by `b` with `/`. If one of them isn't a whole number, print `not a number`. If both are, but `b` is 0, print `cannot divide by zero`.
+
+```{pyodide}
+#| exercise: ex_divide
+#| setup: true
+a_text = "10"
+b_text = "4"
+```
+
+```{pyodide}
+#| exercise: ex_divide
+
+```
+
+```{pyodide}
+#| exercise: ex_divide
+#| check: true
+from assets.practice_check import check_program
+check_program(user_code, [
+    ({"a_text": "10", "b_text": "4"}, {"printed": "2.5"}),
+    ({"a_text": "-9", "b_text": "3"}, {"printed": "-3.0"}),
+    ({"a_text": "7", "b_text": "0"}, {"printed": "cannot divide by zero"}),
+    ({"a_text": "ten", "b_text": "2"}, {"printed": "not a number"}),
+    ({"a_text": "3", "b_text": "x"}, {"printed": "not a number"}),
+    ({"a_text": "2.5", "b_text": "0"}, {"printed": "not a number"}),
+])
+```
+
+::: {.solution exercise="ex_divide"}
+```python
+try:
+    a = int(a_text)
+    b = int(b_text)
+    print(a / b)
+except ValueError:
+    print("not a number")
+except ZeroDivisionError:
+    print("cannot divide by zero")
+```
+
+`int` raises a `ValueError` for text that isn't a whole number, and dividing by 0 raises a `ZeroDivisionError`. Each `except` handles one of them.
+:::
