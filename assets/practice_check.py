@@ -8,6 +8,9 @@ block is a dictionary with "correct" and "message": quarto-live shows it in a gr
 A page loads this file with `pyodide: resources: [../../assets/practice_check.py]` in its front
 matter, and a check block imports it with `from assets.practice_check import ...`.
 
+Every check runs all its tests. The message shows the first failed test and "N of M tests passed",
+which the Final Exam page (assets/exam.js) reads to give partial points.
+
 - check: test a function against (arguments, expected result) pairs.
 - check_program: run code without functions (Modules 1 and 2) with different starting values.
 - check_steps: test a class with short scenarios of statements and expressions.
@@ -68,11 +71,19 @@ def _uses(user_code, names):
     return None
 
 
+def _summary(failure, passed, total):
+    """The result of a check: green if every test passed, otherwise the first failure and the count."""
+    if failure is None:
+        return _result(True, f"All {total} tests passed.")
+    return _result(False, f"{failure} {passed} of {total} tests passed.")
+
+
 def check(envir_result, name, cases, user_code=None, forbidden=()):
     """Call the function `name` with each tuple of arguments in `cases` and compare the result.
 
     cases: a list of (arguments, expected), where arguments is a tuple: ((3, 4), 7) tests f(3, 4).
     forbidden: names of functions or methods the code may not call, such as ("sorted", "sort").
+    Every test runs; the message shows the first failed test and how many tests passed.
     """
     function = envir_result.get(name)
     if not callable(function):
@@ -81,18 +92,22 @@ def check(envir_result, name, cases, user_code=None, forbidden=()):
         used = _uses(user_code, forbidden)
         if used:
             return _result(False, f"Solve this one without {used}.")
+    failure = None
+    passed = 0
     for arguments, expected in cases:
         call = f"{name}({', '.join(repr(argument) for argument in arguments)})"
         try:
             got = function(*copy.deepcopy(arguments))
         except Exception as error:
-            return _result(False, f"{call} stopped with {type(error).__name__}: {error}")
-        if not _same(got, expected):
-            message = f"{call} returned {got!r}, expected {expected!r}."
+            failure = failure or f"{call} stopped with {type(error).__name__}: {error}."
+            continue
+        if _same(got, expected):
+            passed += 1
+        elif failure is None:
+            failure = f"{call} returned {got!r}, expected {expected!r}."
             if got is None:
-                message += " Does your function return its result, instead of printing it?"
-            return _result(False, message)
-    return _result(True, f"All {len(cases)} tests passed.")
+                failure += " Does your function return its result, instead of printing it?"
+    return _summary(failure, passed, len(cases))
 
 
 def _set_to_constant(user_code, names):
@@ -121,6 +136,8 @@ def check_program(user_code, cases):
             False,
             f"Don't give {constant} a value yourself: the tests run your code with different values of {constant}.",
         )
+    failure = None
+    passed = 0
     for given, expected in cases:
         values = ", ".join(f"{name} = {value!r}" for name, value in given.items())
         variables = copy.deepcopy(given)
@@ -129,27 +146,37 @@ def check_program(user_code, cases):
             with contextlib.redirect_stdout(output):
                 exec(user_code, variables)
         except Exception as error:
-            return _result(False, f"With {values}, your code stopped with {type(error).__name__}: {error}")
+            failure = failure or f"With {values}, your code stopped with {type(error).__name__}: {error}."
+            continue
+        problem = None
         for name, value in expected.items():
             if name == "printed":
                 printed = output.getvalue().strip()
                 if printed != value:
-                    return _result(False, f"With {values}, your code printed {printed!r}, expected {value!r}.")
+                    problem = f"With {values}, your code printed {printed!r}, expected {value!r}."
             elif name not in variables:
-                return _result(False, f"Your code doesn't create the variable {name}.")
+                problem = f"Your code doesn't create the variable {name}."
             elif not _same(variables[name], value):
-                return _result(False, f"With {values}, {name} is {variables[name]!r}, expected {value!r}.")
-    return _result(True, f"All {len(cases)} tests passed.")
+                problem = f"With {values}, {name} is {variables[name]!r}, expected {value!r}."
+            if problem:
+                break
+        if problem is None:
+            passed += 1
+        else:
+            failure = failure or problem
+    return _summary(failure, passed, len(cases))
 
 
 def check_steps(envir_result, name, scenarios):
     """Test a class called `name` with short scenarios. Each scenario is a list of steps: statements,
     such as "account = BankAccount(100)", and (expression, expected) pairs, such as ("account.balance", 100).
-    A failed test shows the steps of its scenario before it.
+    A failed test shows the steps of its scenario before it; the rest of that scenario counts as failed.
     """
     if name not in envir_result:
         return _result(False, f"Define a class called {name}.")
-    tests = 0
+    failure = None
+    passed = 0
+    total = sum(1 for steps in scenarios for step in steps if not isinstance(step, str))
     for steps in scenarios:
         variables = dict(envir_result)
         done = []
@@ -159,16 +186,19 @@ def check_steps(envir_result, name, scenarios):
                 try:
                     exec(step, variables)
                 except Exception as error:
-                    return _result(False, f"{before}{step} stopped with {type(error).__name__}: {error}")
+                    failure = failure or f"{before}{step} stopped with {type(error).__name__}: {error}."
+                    break
                 done.append(step)
                 continue
             expression, expected = step
-            tests += 1
             try:
                 got = eval(expression, variables)
             except Exception as error:
-                return _result(False, f"{before}{expression} stopped with {type(error).__name__}: {error}")
+                failure = failure or f"{before}{expression} stopped with {type(error).__name__}: {error}."
+                break
             if not _same(got, expected):
-                return _result(False, f"{before}{expression} is {got!r}, expected {expected!r}.")
+                failure = failure or f"{before}{expression} is {got!r}, expected {expected!r}."
+                break
+            passed += 1
             done.append(expression)
-    return _result(True, f"All {tests} tests passed.")
+    return _summary(failure, passed, total)

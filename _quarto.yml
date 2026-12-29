@@ -177,10 +177,10 @@ website:
         - href: modules/7_numpy_pandas_matplotlib/05_datalab.qmd
           text: "DataLab"
 
-    - section: "Extra Practice"
-      contents:
-        - href: modules/8_extra_practice/01_practice_exercises.ipynb
-          text: "Practice Exercises"
+    # The Final Exam replaced the Extra Practice notebook (29 Dec 2026, user's request): 10 questions and
+    # 5 programming problems in the browser, scored by assets/exam.js.
+    - href: modules/8_final_exam/01_final_exam.qmd
+      text: "Final Exam"
 
 format:
   html:

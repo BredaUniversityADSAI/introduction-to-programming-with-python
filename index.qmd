@@ -274,11 +274,11 @@ Arrays, data frames and plots: the libraries you use for data analysis and machi
 :::
 
 ::: {.py-module}
-<div class="num">Extra</div>
+<div class="num">Exam</div>
 
-### Practice Exercises
+### Final Exam
 
-Extra exercises in three levels, each with tests that check your answer: [Practice Exercises](modules/8_extra_practice/01_practice_exercises.ipynb).
+10 multiple-choice questions and 5 programming problems, in 90 minutes, in your browser: [Final Exam](modules/8_final_exam/01_final_exam.qmd).
 :::
 
 :::::

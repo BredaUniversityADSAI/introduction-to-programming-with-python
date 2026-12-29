@@ -27,7 +27,7 @@ explains how to make a private copy of this repository ("Use this template"), do
 | 5. Objects & Data | [`modules/5_objects_and_data/`](modules/5_objects_and_data/) | classes, files and paths, CSV and JSON, APIs, Pydantic |
 | 6. Python Scripts | [`modules/6_python_scripts/`](modules/6_python_scripts/) | running scripts, imports between files, `__name__` |
 | 7. Data Analysis & Algorithms | [`modules/7_numpy_pandas_matplotlib/`](modules/7_numpy_pandas_matplotlib/) | arrays, data frames, plots, algorithms and Big O |
-| Extra Practice | [`modules/8_extra_practice/`](modules/8_extra_practice/) | exercises in three levels, with tests |
+| Final Exam | [`modules/8_final_exam/`](modules/8_final_exam/) | 10 multiple-choice questions and 5 programming problems with tests |
 
 Each module has a Self-study (the lessons, a Review and a Coding Practice page) and a DataLab iteration (`NN_datalab.qmd`) of the
 project Building Your AI Chatbot. The client is a company that wants a chatbot that answers questions with its

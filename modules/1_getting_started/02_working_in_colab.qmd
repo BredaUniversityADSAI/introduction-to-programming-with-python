@@ -9,7 +9,7 @@ You work through Module 1 in your web browser, without installing anything. [You
 
 1. Module 1 in your browser: Your First Lines of Python, then the notebooks Variables and Conditionals in Google Colab.
 2. Module 2 about your computer and the tools of software development: after [The Landscape](../2_infrastructure/01_landscape.qmd) and [Computer Literacy](../2_infrastructure/02_computer_literacy.qmd), you learn the terminal, VS Code, Git, GitHub and uv one at a time on a small project of your own, and then [set up your course](../2_infrastructure/09_set_up_your_course.qmd) with them.
-3. Modules 3 to 7 and the Extra Practice on your own computer.
+3. Modules 3 to 7 on your own computer, and at the end the [Final Exam](../8_final_exam/01_final_exam.qmd), which runs in your browser again.
 
 The order of the menu on the left is the order of the course: follow the Next link at the bottom of each page.
 

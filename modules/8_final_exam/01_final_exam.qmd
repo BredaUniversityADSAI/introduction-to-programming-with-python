@@ -1,0 +1,479 @@
+---
+title: "Final Exam"
+# Redirect from the Practice Exercises notebook, which this page replaced (29 Dec 2026).
+aliases:
+  - ../8_extra_practice/01_practice_exercises.html
+# The code runs in the reader's browser, not at build time: no Jupyter kernel needed.
+engine: markdown
+# live-html (quarto-live extension) runs the {pyodide} blocks in the browser. The site's
+# html options in _quarto.yml don't apply to this format: keep these in step with them.
+format:
+  live-html:
+    theme:
+      light: [cosmo, ../../theme-fonts.scss]
+      dark: [cosmo, ../../theme-fonts.scss, ../../theme-dark.scss]
+    css: ../../styles.css
+    toc: true
+    number-sections: false
+    link-external-newwindow: true
+# The tests that the check blocks import (from assets.practice_check import ...): quarto-live copies the
+# file into the browser's Python.
+pyodide:
+  resources:
+    - ../../assets/practice_check.py
+---
+
+This exam checks what you can do with Python on your own after Modules 1 to 7. It has two parts, and in both the questions go from easy to hard:
+
+- Part 1: 10 multiple-choice questions, 1 point each.
+- Part 2: 5 programming problems, 2 points each. Tests check your code, and you get points for the share of tests that pass: with 9 of 12 tests passed, you get 1.5 points.
+
+Your score is your points out of 20, converted to a score out of 100. You pass with 55 or more, which is 11 points. If you have worked through the course, you can pass; a high score takes more.
+
+You have 90 minutes, and you decide how to divide them between the two parts. Take the exam as you would take a real one: in one session, on your own, without AI tools, notes, the course pages or the internet. Then your score tells you what you can do without help.
+
+How the page works:
+
+- Your answers in Part 1 are saved in your browser, so reloading the page doesn't lose them. You see whether they are right after you finish the exam.
+- In Part 2 you write your code in the box and click "Run Code". The tests run and show how many passed and the first test that failed. You can change your code and run it again as often as you want: the last run counts. The first time you run code, the "Run Code" buttons stay gray for a few seconds while your browser loads Python.
+- Your code in Part 2 isn't saved. If the "Run Code" buttons stay gray after you click one, your code is probably stuck in an infinite loop: copy your code, reload the page, paste it back and run it again.
+- When you are done, click "Finish the exam" at the bottom of the page. The page then shows your score, the right answers with an explanation, and a solution for every problem.
+
+## Part 1: Questions
+
+::: {.quiz .exam-question data-answer="1"}
+The user types `25`. What does this code print?
+
+```python
+temperature = float(input("Temperature: "))
+if temperature > 20:
+    print("warm")
+elif temperature > 10:
+    print("mild")
+else:
+    print("cold")
+```
+
+- `warm` [Python checks the conditions from the top and runs only the first branch whose condition is true. `float` has turned the text `"25"` into the number 25.0, so the comparisons work.]{.feedback}
+- `warm`, then `mild` [Only one branch of an `if`-`elif`-`else` runs: the first one whose condition is true. 25.0 > 10 is also true, but Python doesn't check that condition any more.]{.feedback}
+- `mild` [Python checks the conditions from the top. 25.0 > 20 is true, so the first branch runs.]{.feedback}
+- An error, because `input` returns text, which can't be compared with a number. [`input` does return text, but `float` turns it into a number before the comparisons.]{.feedback}
+:::
+
+::: {.quiz .exam-question data-answer="2"}
+What does this code print?
+
+```python
+word = "python"
+numbers = [10, 20, 30, 40, 50]
+print(word[1], numbers[-1], numbers[1:3])
+```
+
+- `p 50 [10, 20, 30]` [Indexes start at 0, so `word[1]` is the second character, `y`. The slice `numbers[1:3]` starts at index 1 and stops before index 3.]{.feedback}
+- `y 50 [20, 30]` [Indexes start at 0, so `word[1]` is the second character. Index -1 is the last value. A slice includes its start and stops before its end, so `numbers[1:3]` holds the values at indexes 1 and 2.]{.feedback}
+- `y 40 [20, 30, 40]` [Index -1 is the last value, 50. A slice stops before its end: the value at index 3 isn't included.]{.feedback}
+- `p 10 [20, 30]` [Indexes start at 0, so `word[1]` is `y`. A negative index counts from the end: -1 is the last value.]{.feedback}
+:::
+
+::: {.quiz .exam-question data-answer="3"}
+You changed `analysis.py`, and in the terminal you ran `git add analysis.py` and `git commit -m "Add a plot"`. Your teammate opens the repository on GitHub, but doesn't see your change. Why not?
+
+- Git only records changes that you make in VS Code. [Git doesn't depend on the editor: the Source Control panel of VS Code runs the same Git commands that you can type in the terminal.]{.feedback}
+- A commit has to be made on the GitHub website to be saved. [A commit is saved in the repository on your computer: `git log` shows it, also without an internet connection.]{.feedback}
+- The commit is in the repository on your computer, and GitHub only gets it when you run `git push`. [Git works on your computer: `add` and `commit` record a version in your local repository. `git push` sends your commits to GitHub, and your teammate gets them with `git pull`.]{.feedback}
+- A commit only records which files changed, not what changed in them. [A commit stores the content of the files, which is why you can go back to any earlier version.]{.feedback}
+:::
+
+::: {.quiz .exam-question data-answer="4"}
+What does this code print?
+
+```python
+def total_price(price, quantity):
+    print(price * quantity)
+
+result = total_price(4, 3)
+print(result)
+```
+
+- `12` [The function prints 12, but then the last line prints `result` as well.]{.feedback}
+- `12`, then `12` [`print` shows a value, but it doesn't give the value back to the code that called the function. The function has no `return`, so `result` doesn't get 12.]{.feedback}
+- `None` [Calling the function runs its body, which prints 12 before the last line runs.]{.feedback}
+- `12`, then `None` [The function prints 12, but it has no `return`, so it returns `None`, and `result` is `None`. A function that should give a value to the code that calls it needs `return`: `print` only shows the value.]{.feedback}
+:::
+
+::: {.quiz .exam-question data-answer="1"}
+Your project uses the package `requests` and runs on your computer. A teammate clones the repository, runs the code and gets `ModuleNotFoundError: No module named 'requests'`. You see that `pyproject.toml` doesn't list `requests`. What is the best fix?
+
+- Run `uv add requests` and commit `pyproject.toml` and `uv.lock`. [`uv add` records the package in `pyproject.toml` and its exact version in `uv.lock`. Then `uv sync` or `uv run` builds the same environment on your teammate's computer. The package was installed on your computer without being recorded, for example with `pip`.]{.feedback}
+- Commit the `.venv` folder, so that your teammate gets your packages. [The environment stays out of Git: it is large and made for your computer and operating system. The project records what it needs in `pyproject.toml` and `uv.lock`, and every computer builds its own `.venv` from them.]{.feedback}
+- Ask your teammate to install `requests` with `pip`. [That fixes their computer for now, but the project still doesn't record that it needs `requests`, or which version: the next person gets the same error.]{.feedback}
+- Put all the code in one file, so that Python can find it. [The error isn't about your own files: Python can't find a package that your code imports.]{.feedback}
+:::
+
+::: {.quiz .exam-question data-answer="3"}
+A weather API answers with this JSON. After `data = response.json()`, which expression gives `16.0`?
+
+```json
+{"city": "Breda", "forecast": [{"day": "Mon", "max": 14.5}, {"day": "Tue", "max": 16.0}]}
+```
+
+- `data["forecast"][2]["max"]` [Indexes start at 0: the forecast for Tuesday is at index 1.]{.feedback}
+- `data.forecast[1].max` [`response.json()` turns JSON into dictionaries and lists. You get a value from a dictionary with its key in square brackets, not with a dot.]{.feedback}
+- `data["forecast"][1]["max"]` [JSON objects become dictionaries and JSON arrays become lists. `data["forecast"]` is a list of two dictionaries, `[1]` is the second of them, and `["max"]` its maximum temperature.]{.feedback}
+- `data["max"][1]` [`"max"` isn't a key of `data`: it is a key of the dictionaries in the list `data["forecast"]`.]{.feedback}
+:::
+
+::: {.quiz .exam-question data-answer="2"}
+What does this code print?
+
+```python
+class Counter:
+    def __init__(self):
+        self.count = 0
+
+    def add(self):
+        self.count = self.count + 1
+
+
+a = Counter()
+b = Counter()
+c = a
+a.add()
+b.add()
+c.add()
+print(a.count, b.count, c.count)
+```
+
+- `1 1 1` [`c = a` doesn't create a new object: `c` is a second name for the object `a`. So `a.add()` and `c.add()` both add 1 to the same count.]{.feedback}
+- `2 1 2` [`a` and `b` are two objects, and each keeps its own `count`. `c = a` doesn't create a third object: `c` is another name for the object `a`, so `a.add()` and `c.add()` change the same object.]{.feedback}
+- `3 3 3` [Each object made with `Counter()` has its own `count`: `b.add()` doesn't change `a`.]{.feedback}
+- `2 1 1` [`c` and `a` are names for the same object, so they always show the same count.]{.feedback}
+:::
+
+::: {.quiz .exam-question data-answer="4"}
+A project has two files, `helpers.py` and `main.py`. You run `uv run main.py`. What does it print?
+
+`helpers.py`:
+
+```python
+print("Loading helpers")
+
+
+def double(n):
+    return n * 2
+
+
+if __name__ == "__main__":
+    print(double(5))
+```
+
+`main.py`:
+
+```python
+import helpers
+
+print(helpers.double(3))
+```
+
+- `6` [`import helpers` runs the code at the top level of `helpers.py`, so it prints `Loading helpers` first.]{.feedback}
+- `Loading helpers`, `10`, then `6` [The block under `if __name__ == "__main__":` only runs when you run `helpers.py` itself. When it is imported, its `__name__` is `"helpers"`.]{.feedback}
+- `10`, then `6` [`import` runs the top-level code of `helpers.py`, which prints `Loading helpers`. The block under `if __name__ == "__main__":` doesn't run when the file is imported.]{.feedback}
+- `Loading helpers`, then `6` [Importing a file runs its top-level code, which prints `Loading helpers` and defines `double`. The block under `if __name__ == "__main__":` only runs when `helpers.py` is the file you run, so `print(double(5))` doesn't run. Then `main.py` prints `helpers.double(3)`, which is 6.]{.feedback}
+:::
+
+::: {.quiz .exam-question data-answer="3"}
+`temperatures` is a NumPy array of daily temperatures. Which line calculates the mean of the temperatures above 20 degrees, without a loop?
+
+- `temperatures.mean() > 20` [This compares the mean of all the temperatures with 20, which gives `True` or `False`.]{.feedback}
+- `(temperatures > 20).mean()` [`temperatures > 20` is an array of `True` and `False` values. Its mean is the share of days above 20 degrees, not their mean temperature.]{.feedback}
+- `temperatures[temperatures > 20].mean()` [`temperatures > 20` is a boolean mask, with `True` or `False` for each value. Used as an index, it selects the values above 20, and `.mean()` averages only those. A column of a pandas DataFrame works the same way.]{.feedback}
+- `[t for t in temperatures if t > 20].mean()` [A list comprehension is a loop, and it makes a list, which has no `mean` method: this line raises an error.]{.feedback}
+:::
+
+::: {.quiz .exam-question data-answer="1"}
+`a` and `b` are lists of n values each. How does the running time of this function grow with n, and what makes it faster for long lists?
+
+```python
+def common(a, b):
+    result = []
+    for value in a:
+        if value in b:
+            result.append(value)
+    return result
+```
+
+- O(n²), because `value in b` searches the list `b` for every value of `a`. With `b = set(b)` at the start, each search takes about the same time however long `b` is, so the function becomes O(n) on average. [On a list, `in` is a linear search: a loop that you don't see. Inside the `for` loop over `a`, that gives about n × n steps. A set finds a value without looking at all its values.]{.feedback}
+- O(n), because the function has one loop, so its running time already grows as slowly as it can. [`value in b` hides a second loop: on a list, `in` looks at the values one by one.]{.feedback}
+- O(n²), and sorting `a` first makes it O(n). [The slow part is searching `b` for every value. Sorting `a` doesn't change how `in` searches `b`.]{.feedback}
+- O(log n), because `in` uses binary search. [Binary search only works on a sorted list, and `in` on a list doesn't use it: it looks at the values one by one.]{.feedback}
+:::
+
+## Part 2: Programming
+
+Each problem asks for a function. Keep its name and parameters as given, because the tests call it.
+
+### Problem 1: Negative numbers
+
+::: {.exam-code data-points="2"}
+Write a function `negatives(numbers)` that returns a new list with the negative numbers of `numbers`, in the order in which they appear. 0 isn't negative. `negatives([3, -1, 4, -5])` returns `[-1, -5]`.
+
+```{pyodide}
+#| exercise: ex_negatives
+def negatives(numbers):
+
+```
+
+```{pyodide}
+#| exercise: ex_negatives
+#| check: true
+from assets.practice_check import check
+check(envir_result, "negatives", [
+    (([3, -1, 4, -5],), [-1, -5]),
+    (([],), []),
+    (([1, 2, 3],), []),
+    (([-2],), [-2]),
+    (([0, -0.5, 2],), [-0.5]),
+    (([0],), []),
+    (([-1, -1, 2],), [-1, -1]),
+    (([-3, -2, -1],), [-3, -2, -1]),
+    (([5, -10, 0, 10, -5],), [-10, -5]),
+    (([100],), []),
+    (([-7, 7],), [-7]),
+    (([2.5, -2.5],), [-2.5]),
+])
+```
+:::
+
+::: {.exam-solution}
+A solution:
+
+```python
+def negatives(numbers):
+    result = []
+    for number in numbers:
+        if number < 0:
+            result.append(number)
+    return result
+```
+:::
+
+### Problem 2: The longest word
+
+::: {.exam-code data-points="2"}
+Write a function `longest_word(sentence)` that returns the longest word of `sentence`. The words are separated by single spaces, and there is at least one word. If several words are equally long, return the first of them: `longest_word("a bb cc")` returns `"bb"`.
+
+```{pyodide}
+#| exercise: ex_longest
+def longest_word(sentence):
+
+```
+
+```{pyodide}
+#| exercise: ex_longest
+#| check: true
+from assets.practice_check import check
+check(envir_result, "longest_word", [
+    (("the quick brown fox",), "quick"),
+    (("a bb cc",), "bb"),
+    (("hello",), "hello"),
+    (("I love Python",), "Python"),
+    (("one two six",), "one"),
+    (("data science is fun",), "science"),
+    (("ab abc abcd abc",), "abcd"),
+    (("x",), "x"),
+    (("same size word",), "same"),
+    (("go to bed",), "bed"),
+    (("Breda University of Applied Sciences",), "University"),
+])
+```
+:::
+
+::: {.exam-solution}
+A solution:
+
+```python
+def longest_word(sentence):
+    longest = ""
+    for word in sentence.split(" "):
+        if len(word) > len(longest):
+            longest = word
+    return longest
+```
+
+`>` keeps the first of several equally long words: a later word only replaces it if it is longer. With `>=`, the last of them would win.
+:::
+
+### Problem 3: Spending per category
+
+::: {.exam-code data-points="2"}
+A list of purchases holds `(category, amount)` tuples, such as `("food", 12.5)`. Write a function `spending_by_category(purchases)` that returns a dictionary from each category to the total amount spent in it. `spending_by_category([("food", 12.5), ("books", 20), ("food", 7.5)])` returns `{"food": 20.0, "books": 20}`.
+
+```{pyodide}
+#| exercise: ex_spending
+def spending_by_category(purchases):
+
+```
+
+```{pyodide}
+#| exercise: ex_spending
+#| check: true
+from assets.practice_check import check
+check(envir_result, "spending_by_category", [
+    (([("food", 12.5), ("books", 20), ("food", 7.5)],), {"food": 20.0, "books": 20}),
+    (([],), {}),
+    (([("rent", 800)],), {"rent": 800}),
+    (([("a", 1), ("b", 2), ("a", 3), ("b", 4), ("c", 5)],), {"a": 4, "b": 6, "c": 5}),
+    (([("food", 2.25), ("food", 2.25)],), {"food": 4.5}),
+    (([("x", 0), ("x", 0)],), {"x": 0}),
+    (([("food", 10), ("Food", 5)],), {"food": 10, "Food": 5}),
+    (([("travel", 15.5), ("food", 4.5), ("travel", 4.5)],), {"travel": 20.0, "food": 4.5}),
+    (([("shoes", -40), ("shoes", 40)],), {"shoes": 0}),
+    (([("books", 3), ("books", 3), ("books", 3)],), {"books": 9}),
+])
+```
+:::
+
+::: {.exam-solution}
+A solution:
+
+```python
+def spending_by_category(purchases):
+    totals = {}
+    for category, amount in purchases:
+        if category in totals:
+            totals[category] = totals[category] + amount
+        else:
+            totals[category] = amount
+    return totals
+```
+
+The first purchase of a category creates its key; later purchases add to it. `totals[category] = totals.get(category, 0) + amount` does both in one line.
+:::
+
+### Problem 4: Overlapping rectangles
+
+::: {.exam-code data-points="2"}
+A rectangle is a list of four numbers, `[x, y, w, h]`: `(x, y)` is its top-left corner, `w` its width and `h` its height. The y-axis points up, as in mathematics, so the rectangle covers the x values from `x` to `x + w` and the y values from `y - h` to `y`.
+
+Write a function `overlap(rect1, rect2)` that returns `True` if the two rectangles overlap and `False` if they don't. Rectangles that only touch, at an edge or a corner, don't overlap. `overlap([0, 10, 4, 4], [2, 8, 4, 4])` returns `True`. `overlap([0, 10, 4, 4], [4, 10, 4, 4])` returns `False`: the second rectangle starts where the first ends.
+
+```{pyodide}
+#| exercise: ex_overlap
+def overlap(rect1, rect2):
+
+```
+
+```{pyodide}
+#| exercise: ex_overlap
+#| check: true
+from assets.practice_check import check
+check(envir_result, "overlap", [
+    (([0, 10, 4, 4], [2, 8, 4, 4]), True),
+    (([0, 10, 4, 4], [5, 10, 4, 4]), False),
+    (([0, 10, 4, 4], [4, 10, 4, 4]), False),
+    (([0, 10, 4, 4], [0, 6, 4, 4]), False),
+    (([0, 10, 4, 4], [4, 6, 2, 2]), False),
+    (([0, 10, 10, 10], [2, 8, 2, 2]), True),
+    (([2, 8, 2, 2], [0, 10, 10, 10]), True),
+    (([0, 6, 10, 2], [4, 10, 2, 10]), True),
+    (([1, 1, 1, 1], [1, 1, 1, 1]), True),
+    (([0, 0, 2, 2], [1, -1, 2, 2]), True),
+    (([0, 10, 4, 4], [0, 2, 4, 4]), False),
+    (([0, 10, 4, 4], [3, 13, 2, 4]), True),
+    (([5, 5, 1, 1], [0, 10, 4, 4]), False),
+    (([0, 10, 4, 1], [0, 11, 4, 2]), True),
+    (([0, 10, 4, 1], [0, 12, 4, 2]), False),
+    (([0, 10, 4, 4], [1, 3, 2, 2]), False),
+    (([0, 10, 4, 4], [2, 20, 4, 4]), False),
+    (([0, 0, 5, 1], [1, 5, 1, 1]), False),
+    (([4, 10, 2, 10], [0, 6, 10, 2]), True),
+    (([2, 8, 4, 4], [0, 10, 4, 4]), True),
+    (([0, 10, 4, 4], [-2, 12, 4, 4]), True),
+    (([0, 10, 4, 4], [3, 7, 4, 4]), True),
+])
+```
+:::
+
+::: {.exam-solution}
+A solution:
+
+```python
+def overlap(rect1, rect2):
+    x1, y1, w1, h1 = rect1
+    x2, y2, w2, h2 = rect2
+    if x1 + w1 <= x2 or x2 + w2 <= x1:
+        return False
+    if y1 - h1 >= y2 or y2 - h2 >= y1:
+        return False
+    return True
+```
+
+Two rectangles don't overlap when one is completely to the left of the other, or completely below it. In every other case they overlap. Checking whether a corner of one rectangle lies inside the other misses rectangles that cross like a plus sign, where no corner is inside the other rectangle.
+:::
+
+### Problem 5: A seat at a round table
+
+::: {.exam-code data-points="2"}
+The string `seats` describes the seats around a round table: `"1"` is a taken seat and `"0"` a free one. The first and the last seat are next to each other. The distance between two seats is the number of steps from seat to seat along the shorter way around the table.
+
+Write a function `pick_seat(seats)` that returns the greatest distance that a free seat can have to its nearest taken seat. For `"1000"` it is 2: the free seat opposite the taken seat is 2 steps away from it, in both directions. There is at least one taken seat and at least one free seat.
+
+```{pyodide}
+#| exercise: ex_seat
+def pick_seat(seats):
+
+```
+
+```{pyodide}
+#| exercise: ex_seat
+#| check: true
+from assets.practice_check import check
+check(envir_result, "pick_seat", [
+    (("1000",), 2),
+    (("10",), 1),
+    (("01",), 1),
+    (("1001",), 1),
+    (("1010",), 1),
+    (("100000",), 3),
+    (("0001000",), 3),
+    (("10000001",), 3),
+    (("0110",), 1),
+    (("100100",), 1),
+    (("1000010000",), 2),
+    (("00000001",), 4),
+    (("1000000000",), 5),
+    (("00100",), 2),
+    (("0000100",), 3),
+    (("00000100",), 4),
+    (("1100",), 1),
+])
+```
+:::
+
+::: {.exam-solution}
+A solution:
+
+```python
+def pick_seat(seats):
+    n = len(seats)
+    best = 0
+    for i in range(n):
+        if seats[i] == "0":
+            nearest = n
+            for j in range(n):
+                if seats[j] == "1":
+                    steps = abs(i - j)
+                    distance = min(steps, n - steps)
+                    nearest = min(nearest, distance)
+            best = max(best, nearest)
+    return best
+```
+
+For every free seat, the inner loop finds the nearest taken seat. `abs(i - j)` is the number of steps one way around the table and `n - abs(i - j)` the other way; the shorter way counts. The answer is the largest of these nearest distances.
+:::
+
+## Finish
+
+<div id="exam-finish"></div>
+
+<script src="../../assets/exam.js"></script>

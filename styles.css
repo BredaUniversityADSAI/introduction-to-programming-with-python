@@ -4761,3 +4761,80 @@ body.quarto-dark .m2-map .m2-head { stroke: #8b949e; }
 .ml-home .panel-tabset .tab-content p {
   color: var(--ink);
 }
+
+/* =========================================================
+   Final Exam (modules/8_final_exam/01_final_exam.qmd, assets/exam.js)
+   The questions use the quiz styles above; these rules add the
+   chosen-but-not-yet-marked state, hide the solutions until the
+   exam is finished, and style the score.
+   ========================================================= */
+
+.exam-question .quiz-option:has(input:checked) {
+  border-color: var(--quiz-ink);
+}
+
+.exam-question .quiz-option.is-correct {
+  border-color: var(--quiz-good);
+}
+
+.exam-question .quiz-option.is-wrong {
+  border-color: var(--quiz-bad);
+}
+
+.exam-solution {
+  display: none;
+}
+
+body.exam-finished .exam-solution {
+  display: block;
+  margin: 0.5rem 0 1.5rem;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid #138a5e;
+  background: rgba(19, 138, 94, 0.06);
+  border-radius: 6px;
+}
+
+.exam-confirm {
+  margin-top: 0.75rem;
+}
+
+.exam-confirm .btn {
+  margin: 0.25rem 0.5rem 0.25rem 0;
+}
+
+.exam-score {
+  margin-top: 1rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #e6e9ef;
+  border-left-width: 6px;
+  border-radius: 12px;
+}
+
+.exam-score.is-pass {
+  border-left-color: #138a5e;
+}
+
+.exam-score.is-fail {
+  border-left-color: #b42318;
+}
+
+.exam-score-main {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.exam-score-table {
+  max-width: 30rem;
+}
+
+body.quarto-dark .exam-score {
+  border-color: #2a3744;
+}
+
+body.quarto-dark .exam-score.is-pass {
+  border-left-color: #4cc79a;
+}
+
+body.quarto-dark .exam-score.is-fail {
+  border-left-color: #f97066;
+}
