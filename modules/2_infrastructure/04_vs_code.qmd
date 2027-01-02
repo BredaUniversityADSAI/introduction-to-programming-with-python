@@ -112,7 +112,7 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 
 :::
 
-The installer adds uv to the PATH, so close the terminal, open a new one and check with `uv --version` that uv now works. Other ways to install uv are in the [uv documentation](https://docs.astral.sh/uv/getting-started/installation/).
+The installer adds uv to the PATH, so close the terminal, open a new one and check with `uv --version` that uv now works. On Windows, close VS Code and open it again too, otherwise its terminal doesn't find uv. Other ways to install uv are in the [uv documentation](https://docs.astral.sh/uv/getting-started/installation/).
 
 ## 5. Open your project folder {#open-folder}
 

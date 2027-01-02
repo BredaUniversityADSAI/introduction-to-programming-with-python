@@ -230,7 +230,7 @@ Now run the script again, instead of numbers enter text. It will give an error:
 Enter a:hey
 Enter b:hello
 Traceback (most recent call last):
-  File "/Users/yourname/.../step_05_functions_3.py", line 24, in <module>
+  File "/Users/yourname/.../step_05_functions_3.py", line 20, in <module>
     a = float(a) # input will give you a string e.g. '5'
         ^^^^^^^^
 ValueError: could not convert string to float: 'hey'

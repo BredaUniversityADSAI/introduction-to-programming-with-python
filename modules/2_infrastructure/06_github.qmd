@@ -121,7 +121,7 @@ On Fedora, `sudo dnf install gh`. On Ubuntu and Debian, follow the [instructions
 
 :::
 
-Close the terminal, open a new one and check with `gh --version` that `gh` works. Then sign in:
+Close the terminal, open a new one and check with `gh --version` that `gh` works. On Windows, close VS Code and open it again too, otherwise its terminal doesn't find `gh`. Then sign in:
 
 ```bash
 gh auth login

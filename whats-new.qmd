@@ -6,6 +6,11 @@ The course is complete. Its version stays below 1.0 until a learner has worked t
 
 Found a mistake or something unclear? Use "Report an issue" on any page, or [open an issue on GitHub](https://github.com/BredaUniversityADSAI/introduction-to-programming-with-python/issues).
 
+## v0.8.1 · 2 January 2027
+
+- [VS Code](modules/2_infrastructure/04_vs_code.qmd#install-uv) and [GitHub](modules/2_infrastructure/06_github.qmd): on Windows, close VS Code and open it again after you install uv or `gh`, as on [Git](modules/2_infrastructure/05_git.qmd). A new terminal in the open VS Code doesn't find them yet.
+- [Working with Python Scripts](modules/6_python_scripts/01_working_with_scripts.qmd): the error message of `step_05_functions_3.py` shows the right line number, 20.
+
 ## v0.8.0 · 29 December 2026
 
 - The first release. The course is complete: seven modules, from [Your First Lines of Python](modules/1_getting_started/01_first_lines_of_python.qmd) to [Data Analysis & Algorithms](modules/7_numpy_pandas_matplotlib/00_overview.qmd), and the [Final Exam](modules/8_final_exam/01_final_exam.qmd). Each module has lessons, a Review, a Coding Practice page with five problems that are tested in your browser, and a DataLab iteration of the project in which you build an AI chatbot step by step.

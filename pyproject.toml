@@ -1,6 +1,6 @@
 [project]
 name = "introduction-to-programming-with-python"
-version = "0.8.0"
+version = "0.8.1"
 description = "Introduction to Programming with Python: an open course from BUas Applied Data Science & AI."
 readme = "README.md"
 requires-python = ">=3.12"
